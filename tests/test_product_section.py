@@ -32,9 +32,11 @@ def test_recipe_belongs_to_a_sheet(code):
     assert (REPO_ROOT / "products" / f"{code.lower()}.yaml").is_file()
 
 
-def test_every_wall_product_except_placeholder_has_a_recipe():
-    walls = {p.stem.upper() for p in (REPO_ROOT / "products").glob("swp-*.yaml")}
-    assert walls - set(DATA["build_ups"]) == {"SWP-OTH"}
+def test_every_build_up_product_except_placeholders_has_a_recipe():
+    families = ("swp", "ssp", "rcp", "fcp", "ccp", "wcp", "facp")
+    sheets = {p.stem.upper() for family in families for p in (REPO_ROOT / "products").glob(f"{family}-*.yaml")}
+    missing = sheets - {code.upper() for code in DATA["build_ups"]}
+    assert missing == {"SWP-OTH", "SSP-OTH", "RCP-OTH", "FCP-OTH", "CCP-OTH", "WCP-OTH", "FACP-OTHER"}
 
 
 @pytest.mark.parametrize(
@@ -45,6 +47,7 @@ def test_every_wall_product_except_placeholder_has_a_recipe():
         ({"kind": "foam"}, "kind must be one of"),
         ({"defining": False}, "no part is marked defining"),
         ({"defining": "infill"}, "without an infill material"),
+        ({"along": "w"}, "along must be u or v"),
     ],
 )
 def test_invalid_recipes_are_rejected(tmp_path, patch, message):
@@ -88,7 +91,7 @@ def test_parts_stack_without_overlap(code):
     parts = DATA["build_ups"][code]["parts"]
     w0 = 0.0
     for index, part in enumerate(parts):
-        w1 = w0 + float(part["thickness"])
+        w1 = w0 + ps.drawn_thickness(part)
         for piece in (p for p in section.pieces if p.part_index == index):
             assert w0 - 1e-9 <= piece.box[4] < piece.box[5] <= w1 + 1e-9
         w0 = w1
@@ -102,6 +105,11 @@ def test_camera_side_part_is_cut_back_furthest():
     ends = [max(p.box[1] for p in section.pieces if p.part_index == i) for i in range(3)]
     assert tops == sorted(tops) and tops[-1] == pytest.approx(ps.PIECE_HEIGHT)
     assert ends == sorted(ends) and ends[-1] == pytest.approx(ps.PIECE_LENGTH)
+
+
+def test_thin_sheets_are_drawn_at_minimum_thickness():
+    assert ps.drawn_thickness({"thickness": 0.0125, "plies": 2}) == pytest.approx(2 * ps.MIN_DRAWN_SHEET)
+    assert ps.drawn_thickness({"thickness": 0.20}) == pytest.approx(0.20)
 
 
 def test_studs_mark_only_members_as_defining():
@@ -127,6 +135,65 @@ def test_horizontal_orientation_stacks_along_z():
     )
     assert top.ObjectPlacement.RelativePlacement.Location.Coordinates[2] == pytest.approx(0.25)
     assert slab.GlobalId in section.defining
+
+
+def test_gap_leaves_space_and_brackets_cross_it():
+    recipe = {
+        "orientation": "horizontal",
+        "parts": [
+            {"kind": "layer", "material": "panel", "thickness": 0.04, "defining": True},
+            {"kind": "gap", "thickness": 0.10},
+            {"kind": "brackets", "material": "steel", "thickness": 0.10, "width": 0.05, "spacing": 0.6},
+            {"kind": "layer", "material": "concrete", "thickness": 0.20},
+        ],
+    }
+    section = ps.generate_product_section("TEST", recipe, DATA["palette"])
+    assert not [p for p in section.pieces if p.part_index == 1]
+    brackets = [p for p in section.pieces if p.part_index == 2]
+    assert brackets and all(p.box[5] - p.box[4] == pytest.approx(0.10) for p in brackets)
+
+
+def test_along_u_turns_members_lengthwise():
+    recipe = {
+        "orientation": "horizontal",
+        "parts": [{"kind": "studs", "material": "timber", "thickness": 0.03, "width": 0.05, "spacing": 0.3, "along": "u", "defining": True}],
+    }
+    section = ps.generate_product_section("TEST", recipe, DATA["palette"])
+    for piece in section.pieces:
+        u0, u1, v0, v1, _, _ = piece.box
+        assert u1 - u0 == pytest.approx(ps.PIECE_LENGTH_HORIZONTAL)
+        assert v1 - v0 <= 0.05 + 1e-9
+
+
+def test_ceiling_is_seen_from_below_with_covering_at_the_bottom():
+    section = SECTIONS["CCP-GYPSUM-DIRECT"]
+    assert section.camera_direction and section.camera_direction[2] < 0
+    lowest = min(
+        section.ifc_file.by_type("IfcBuildingElementProxy"),
+        key=lambda p: p.ObjectPlacement.RelativePlacement.Location.Coordinates[2],
+    )
+    assert lowest.GlobalId in section.defining
+
+
+def test_view_below_needs_horizontal(tmp_path):
+    path = tmp_path / "build-ups.yaml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "palette": {"concrete": [0.5, 0.5, 0.5]},
+                "build_ups": {
+                    "SWP-TEST": {
+                        "orientation": "vertical",
+                        "view": "below",
+                        "parts": [{"kind": "layer", "material": "concrete", "thickness": 0.2, "defining": True}],
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="view below needs orientation horizontal"):
+        ps.load_build_ups(path)
 
 
 # ── Attach and runner ────────────────────────────────────────────────────────

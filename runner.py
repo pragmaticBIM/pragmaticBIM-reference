@@ -939,7 +939,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     if args.products or args.only_product:
-        if args.only_product and args.only_product.upper() not in load_build_ups()["build_ups"]:
+        codes = {code.upper() for code in load_build_ups()["build_ups"]}
+        if args.only_product and args.only_product.upper() not in codes:
             print(f"No build-up recipe for product {args.only_product!r}", file=sys.stderr)
             return 1
         succeeded, failed, failed_ids = run_products(

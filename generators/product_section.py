@@ -29,21 +29,30 @@ ACCENT = (1.0, 0.45, 0.1, 1.0)
 
 PIECE_LENGTH = 1.2
 PIECE_HEIGHT = 1.0
+# Horizontal build-ups step along the length only, so the piece is longer.
+PIECE_LENGTH_HORIZONTAL = 1.6
 MAX_STEP = 0.15
 # Total cut-back of the camera-side part, shared out over the steps.
 MAX_TOTAL_CUT = 0.6
-DOUBLE_POST_GAP = 0.01
+DOUBLE_POST_GAP = 0.0
 MIN_PIECE = 0.005
+# Thinner sheets put both outlines into one heavy black line at catalog size.
+MIN_DRAWN_SHEET = 0.02
 
-KINDS = {"layer", "blocks", "studs", "grid"}
+KINDS = {"layer", "blocks", "studs", "grid", "brackets", "gap"}
 ORIENTATIONS = {"vertical", "horizontal"}
+VIEWS = {"above", "below"}
 DEFINING = {True, "members", "infill"}
 REQUIRED_KEYS = {
     "layer": ("thickness",),
     "blocks": ("thickness", "unit_length", "unit_height", "joint"),
     "studs": ("thickness", "width", "spacing"),
     "grid": ("thickness", "width", "spacing", "rail_spacing"),
+    "brackets": ("thickness", "width", "spacing"),
+    "gap": ("thickness",),
 }
+# Eye offsets for render_isometric; "below" looks up at ceilings.
+CAMERA_DIRECTIONS = {"above": None, "below": (1.0, 1.0, -0.8)}
 
 
 @dataclass
@@ -58,6 +67,7 @@ class Piece:
 class ProductSection:
     code: str
     ifc_file: ifcopenshell.file
+    camera_direction: tuple[float, float, float] | None = None
     colors: dict[str, tuple[float, float, float, float]] = field(default_factory=dict)
     defining: set[str] = field(default_factory=set)
     pieces: list[Piece] = field(default_factory=list)
@@ -79,6 +89,10 @@ def load_build_ups(path: Path = BUILD_UPS_PATH) -> dict[str, Any]:
 def _validate_recipe(code: str, recipe: dict, palette: dict) -> None:
     if recipe.get("orientation") not in ORIENTATIONS:
         raise ValueError(f"{code}: orientation must be one of {sorted(ORIENTATIONS)}")
+    if recipe.get("view", "above") not in VIEWS:
+        raise ValueError(f"{code}: view must be one of {sorted(VIEWS)}")
+    if recipe.get("view", "above") == "below" and recipe["orientation"] != "horizontal":
+        raise ValueError(f"{code}: view below needs orientation horizontal")
     parts = recipe.get("parts") or []
     if not parts:
         raise ValueError(f"{code}: no parts")
@@ -92,8 +106,13 @@ def _validate_recipe(code: str, recipe: dict, palette: dict) -> None:
         for key in ("material", "infill"):
             if key in part and part[key] not in palette:
                 raise ValueError(f"{where}: {key} {part[key]!r} is not in the palette")
-        if "material" not in part:
+        if kind == "gap":
+            if "material" in part or part.get("defining"):
+                raise ValueError(f"{where}: a gap has no material and cannot be defining")
+        elif "material" not in part:
             raise ValueError(f"{where}: material missing")
+        if part.get("along", "v") not in ("u", "v"):
+            raise ValueError(f"{where}: along must be u or v")
         for key in REQUIRED_KEYS[kind]:
             if float(part.get(key, 0)) <= 0:
                 raise ValueError(f"{where}: {key} must be positive")
@@ -107,6 +126,12 @@ def _validate_recipe(code: str, recipe: dict, palette: dict) -> None:
         if kind == "grid" and "infill" in part:
             if not 0 < float(part.get("infill_thickness", 0)) <= float(part["thickness"]):
                 raise ValueError(f"{where}: infill_thickness must be positive and within thickness")
+
+
+def drawn_thickness(part: dict) -> float:
+    """Part thickness in the picture: every sheet or ply at least ``MIN_DRAWN_SHEET``."""
+    plies = int(part.get("plies", 1))
+    return max(float(part["thickness"]) / plies, MIN_DRAWN_SHEET) * plies
 
 
 def _step(count: int) -> float:
@@ -199,12 +224,43 @@ def _grid_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tupl
     return pieces
 
 
+def _bracket_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple[str, tuple]]:
+    width, spacing = float(part["width"]), float(part["spacing"])
+    spacing_v = float(part.get("spacing_v", spacing))
+    w1 = w0 + float(part["thickness"])
+    pieces = []
+    u = float(part.get("offset", (spacing - width) / 2.0))
+    while u < u_max - MIN_PIECE:
+        v = float(part.get("offset", (spacing_v - width) / 2.0))
+        while v < v_max - MIN_PIECE:
+            u_range, v_range = _clip(u, u + width, u_max), _clip(v, v + width, v_max)
+            if u_range and v_range:
+                pieces.append(("member", (*u_range, *v_range, w0, w1)))
+            v += spacing_v
+        u += spacing
+    return pieces
+
+
+def _gap_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple[str, tuple]]:
+    return []
+
+
 _PIECE_BUILDERS = {
     "layer": _layer_pieces,
     "blocks": _block_pieces,
     "studs": _stud_pieces,
     "grid": _grid_pieces,
+    "brackets": _bracket_pieces,
+    "gap": _gap_pieces,
 }
+
+
+def _part_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple[str, tuple]]:
+    """Pieces of one part; ``along: u`` turns the pattern so members run along u."""
+    build = _PIECE_BUILDERS[part["kind"]]
+    if part.get("along", "v") == "v":
+        return build(part, u_max, v_max, w0)
+    return [(role, (v0, v1, u0, u1, b0, b1)) for role, (u0, u1, v0, v1, b0, b1) in build(part, v_max, u_max, w0)]
 
 
 def _is_defining(part: dict, role: str) -> bool:
@@ -227,8 +283,9 @@ def generate_product_section(
     ifc_file, _project, _site, _building, storey, body_context = create_project_shell(
         f"Product build-up {code}"
     )
-    section = ProductSection(code=code, ifc_file=ifc_file)
-    parts = recipe["parts"]
+    view = recipe.get("view", "above")
+    section = ProductSection(code=code, ifc_file=ifc_file, camera_direction=CAMERA_DIRECTIONS[view])
+    parts = [{**part, "thickness": drawn_thickness(part)} for part in recipe["parts"]]
     depth = sum(float(part["thickness"]) for part in parts)
     step = _step(len(parts))
     vertical = recipe["orientation"] == "vertical"
@@ -236,13 +293,20 @@ def generate_product_section(
     w0 = 0.0
     for index, part in enumerate(parts):
         cut = step * (len(parts) - 1 - index)
-        u_max, v_max = PIECE_LENGTH - cut, PIECE_HEIGHT - cut
-        for role, box in _PIECE_BUILDERS[part["kind"]](part, u_max, v_max, w0):
+        if vertical:
+            u_max, v_max = PIECE_LENGTH - cut, PIECE_HEIGHT - cut
+        else:
+            u_max, v_max = PIECE_LENGTH_HORIZONTAL - cut, PIECE_HEIGHT
+        for role, box in _part_pieces(part, u_max, v_max, w0):
             u0, u1, v0, v1, b0, b1 = box
-            # The camera looks from +X+Y+Z, so the camera-side part sits at the top end of the depth axis.
+            # The camera looks from +X+Y (+Z above, -Z below): the camera-side part
+            # sits at the camera end of the depth axis.
             if vertical:
                 polyline = rect_polyline(u0, depth - b1, u1, depth - b0)
                 z_bottom, height = v0, v1 - v0
+            elif view == "below":
+                polyline = rect_polyline(u0, v0, u1, v1)
+                z_bottom, height = b0, b1 - b0
             else:
                 polyline = rect_polyline(u0, v0, u1, v1)
                 z_bottom, height = depth - b1, b1 - b0
@@ -281,6 +345,8 @@ def render_product_section(section: ProductSection, png_path: Path, print_path: 
         primary_guids=set(section.colors),
         primary_colors=section.colors,
         color_flooring=False,
+        tight_edges=True,
+        camera_direction=section.camera_direction,
     )
     render_isometric(section.ifc_file, png_path, engrave=False, watermark=True, **kwargs)
     render_isometric(
@@ -309,7 +375,7 @@ def run_products(
     failed = 0
     failed_ids: list[str] = []
     for code, recipe in data["build_ups"].items():
-        if only and code != only.upper():
+        if only and code.upper() != only.upper():
             continue
         try:
             section = generate_product_section(code, recipe, data["palette"])

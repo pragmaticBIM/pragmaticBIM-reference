@@ -1558,6 +1558,7 @@ def render_isometric(
     camera_bounds: np.ndarray | None = None,
     fit_content: bool = True,
     accent: Sequence[float] | None = None,
+    tight_edges: bool = False,
 ) -> Path:
     """Render all geometry in ``ifc_file`` to a fixed-angle isometric image.
 
@@ -1597,6 +1598,8 @@ def render_isometric(
     ``fit_content`` when False, skips the crop-and-rescale pass so a shared
     camera stays identical across pictures.
     ``accent`` optional RGB replacing the orange accent family (see ``recolor_accent``).
+    ``tight_edges`` shrinks the edge depth bias for scenes of thin, abutting
+    layers (product build-ups); default bias suits rooms and buildings.
     If omitted, the first IfcSpace (else first product with geometry) is treated as primary.
     """
     product_meshes = _product_meshes(
@@ -1794,6 +1797,10 @@ def render_isometric(
     toward_bias = max(0.012, 0.006 * max(scene_radius, 1e-3))
     occluder_away = max(0.006, 0.003 * max(scene_radius, 1e-3))
     normal_bias = max(0.004, 0.002 * max(scene_radius, 1e-3))
+    if tight_edges:
+        # Abutting parts share one seam (no outward push) and hidden edges stay
+        # behind layers down to ~1 cm thick.
+        toward_bias, occluder_away, normal_bias = 0.004, 0.002, 0.0
 
     edge_meshes: list[pyrender.Mesh] = []
     for mesh in solid_edge_sources:
