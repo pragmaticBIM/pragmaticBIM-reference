@@ -1,0 +1,140 @@
+# Layer recipes for the product build-up pictures (generators/product_section.py).
+# Typical build-ups, not to scale and not a requirement: they only show what
+# distinguishes one product class from another. The part marked `defining`
+# renders orange; every other part renders in its palette grey.
+#
+# Parts are listed from the camera side inwards. Kinds:
+#   layer   continuous sheet; optional `plies` splits it into equal sheets
+#   blocks  units of `unit_length` x `unit_height` with `joint` gaps, courses staggered
+#   studs   vertical members `width` wide every `spacing`; optional `infill` between them
+#   grid    posts every `spacing` and rails every `rail_spacing`, `width` wide;
+#           optional `infill` panel `infill_thickness` thick, centred in the depth;
+#           `double_posts` draws each post as two split frame halves
+# `defining`: true (whole part), members (studs/posts/rails only) or infill.
+
+# The renderer lights faces brightly: values above about 0.8 read as white.
+palette:
+  concrete: [0.52, 0.52, 0.52]
+  lightweight_concrete: [0.62, 0.62, 0.60]
+  masonry: [0.50, 0.47, 0.45]
+  earth: [0.56, 0.52, 0.47]
+  insulation: [0.70, 0.68, 0.52]
+  gypsum: [0.92, 0.92, 0.92]
+  render: [0.76, 0.76, 0.76]
+  timber: [0.64, 0.58, 0.50]
+  board: [0.60, 0.56, 0.49]
+  steel: [0.40, 0.42, 0.45]
+  glass: [0.46, 0.53, 0.60]
+  panel: [0.68, 0.68, 0.68]
+
+build_ups:
+  SWP-ORTBETON:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: insulation, thickness: 0.16}
+      - {kind: layer, material: concrete, thickness: 0.20, defining: true}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-PREFAB-CONC:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: insulation, thickness: 0.16}
+      - {kind: blocks, material: concrete, thickness: 0.20, unit_length: 0.75, unit_height: 2.0, joint: 0.02, defining: true}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-MASONRY:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: render, thickness: 0.02}
+      - {kind: blocks, material: masonry, thickness: 0.25, unit_length: 0.29, unit_height: 0.19, joint: 0.012, defining: true}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-RAMMED-EARTH:
+    orientation: vertical
+    parts:
+      - {kind: blocks, material: earth, thickness: 0.45, unit_length: 3.0, unit_height: 0.12, joint: 0.006, defining: true}
+
+  SWP-BLT:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: render, thickness: 0.02}
+      - {kind: blocks, material: lightweight_concrete, thickness: 0.36, unit_length: 0.50, unit_height: 0.25, joint: 0.012, defining: true}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-BLT-PANEL:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: render, thickness: 0.02}
+      - {kind: blocks, material: lightweight_concrete, thickness: 0.36, unit_length: 0.80, unit_height: 2.0, joint: 0.02, defining: true}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-TIMBER-SOLID:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: insulation, thickness: 0.16}
+      - {kind: layer, material: timber, thickness: 0.12, plies: 3, defining: true}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-TIMBER-FRAME:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: board, thickness: 0.015}
+      - {kind: studs, material: timber, thickness: 0.16, width: 0.06, spacing: 0.4, infill: insulation, defining: members}
+      - {kind: layer, material: board, thickness: 0.015}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-TIMBER:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: board, thickness: 0.015}
+      - {kind: studs, material: timber, thickness: 0.16, width: 0.08, spacing: 0.4, infill: insulation, defining: members}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-STEEL:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: board, thickness: 0.02}
+      - {kind: studs, material: steel, thickness: 0.15, width: 0.05, spacing: 0.4, infill: insulation, defining: members}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+
+  SWP-DRYWALL:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: gypsum, thickness: 0.0125, plies: 2}
+      - {kind: studs, material: steel, thickness: 0.075, width: 0.05, spacing: 0.4, infill: insulation, defining: members}
+      - {kind: layer, material: gypsum, thickness: 0.0125, plies: 2}
+
+  SWP-ELEMENT-WALL:
+    orientation: vertical
+    parts:
+      - {kind: blocks, material: gypsum, thickness: 0.025, unit_length: 0.6, unit_height: 3.0, joint: 0.008}
+      - {kind: studs, material: steel, thickness: 0.075, width: 0.05, spacing: 0.6, infill: insulation, defining: members}
+      - {kind: blocks, material: gypsum, thickness: 0.025, unit_length: 0.6, unit_height: 3.0, joint: 0.008}
+
+  SWP-LEICHTBAU:
+    orientation: vertical
+    parts:
+      - {kind: layer, material: board, thickness: 0.02}
+      - {kind: layer, material: gypsum, thickness: 0.015}
+      - {kind: studs, material: timber, thickness: 0.12, width: 0.06, spacing: 0.4, infill: insulation, defining: members}
+      - {kind: layer, material: gypsum, thickness: 0.015, plies: 2}
+
+  SWP-SYSTEM-PARTITION:
+    orientation: vertical
+    parts:
+      - {kind: grid, material: steel, thickness: 0.10, width: 0.05, spacing: 0.6, rail_spacing: 0.5, infill: panel, infill_thickness: 0.02, defining: true}
+
+  SWP-CURTAIN-WALL:
+    orientation: vertical
+    parts:
+      - {kind: grid, material: steel, thickness: 0.15, width: 0.05, spacing: 0.6, rail_spacing: 0.6, infill: glass, infill_thickness: 0.03, defining: members}
+
+  SWP-CURTAIN-WALL-STICK:
+    orientation: vertical
+    parts:
+      - {kind: grid, material: steel, thickness: 0.15, width: 0.05, spacing: 0.6, rail_spacing: 0.6, infill: glass, infill_thickness: 0.03, defining: members}
+
+  SWP-CURTAIN-WALL-UNITISED:
+    orientation: vertical
+    parts:
+      - {kind: grid, material: steel, thickness: 0.18, width: 0.08, spacing: 0.6, rail_spacing: 0.6, infill: glass, infill_thickness: 0.03, double_posts: true, defining: members}

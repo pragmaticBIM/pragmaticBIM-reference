@@ -21,6 +21,7 @@ ALLOWED_KEYS = {
     "tender_text",
     "application_notes",
     "picture_link",
+    "picture_print_link",
     "attachment_link",
     "comment",
 }
@@ -91,6 +92,16 @@ def test_read_scheme_reads_deprecation(tmp_path):
     assert concepts["OLD"]["deprecated"] is True
     assert concepts["OLD"]["replaced_by"] == ["NEW"]
     assert "deprecated" not in concepts["NEW"]
+
+
+def test_picture_links_point_at_media_files():
+    missing = [
+        f"{code}: {key} {sheet[key]}"
+        for code, sheet in SHEETS.items()
+        for key in ("picture_link", "picture_print_link")
+        if sheet.get(key) and not (REPO_ROOT / "media" / "images" / sheet[key]).is_file()
+    ]
+    assert not missing, f"picture links without a file in media/images: {missing}"
 
 
 def test_every_top_concept_has_a_sheet():

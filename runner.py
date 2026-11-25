@@ -66,6 +66,7 @@ from catalog.mapping import (
 )
 from catalog.sample_data import SAMPLE_CATALOG
 from generators import room_rules
+from generators.product_section import load_build_ups, run_products
 from generators.room_type_picture import generate_room_type_picture, write_room_type_picture
 from render.engrave_specs import engrave_kwargs_for
 from render.isometric import PRINT_DPI, PRINT_RESOLUTION, render_isometric
@@ -924,7 +925,35 @@ def main(argv: list[str] | None = None) -> int:
         default=None,
         help="Generate the room-type pictures of one room-type slug only (e.g. buero)",
     )
+    parser.add_argument(
+        "--products",
+        action="store_true",
+        help="Render product build-up pictures from products/_build-ups.yaml into {output-dir}/products",
+    )
+    parser.add_argument(
+        "--only-product",
+        type=str,
+        default=None,
+        help="Render the build-up picture of one product class code only (e.g. SWP-MASONRY)",
+    )
     args = parser.parse_args(argv)
+
+    if args.products or args.only_product:
+        if args.only_product and args.only_product.upper() not in load_build_ups()["build_ups"]:
+            print(f"No build-up recipe for product {args.only_product!r}", file=sys.stderr)
+            return 1
+        succeeded, failed, failed_ids = run_products(
+            args.output_dir / "products",
+            only=args.only_product,
+            attach=not args.no_attach,
+        )
+        print()
+        print("=== Summary ===")
+        print(f"Succeeded: {succeeded}")
+        print(f"Failed:    {failed}")
+        if failed_ids:
+            print(f"Failed ids: {', '.join(failed_ids)}")
+        return 1 if failed else 0
 
     if args.room_types or args.only_room_type:
         if args.only_room_type:

@@ -592,6 +592,26 @@ black — put them in the scene's `thin` list. For small accented fittings use
 `camera_padding` (1.3–1.4). Keep devices out of the brand corner (top of the
 named wall at its camera-near end).
 
+## Product build-up pictures (Produktklassen)
+
+Stepped 3D cutaway of a short wall piece per product class, without labels.
+Parts are listed from the camera side inwards; each part nearer the camera is
+cut back one step at the top and the camera-near end. The defining part is
+orange (`ACCENT`), all other parts use their palette grey. The IFC stays in
+memory; only PNG and print TIFF are published. Pilot: wall products
+(`swp-*`, except the placeholder `SWP-OTH`).
+
+| Concern | Where |
+|---|-----|
+| Recipes + grey palette | `products/_build-ups.yaml` (kinds `layer`, `blocks`, `studs`, `grid`; `defining: true / members / infill`) |
+| Generator | `generators/product_section.py` → `generate_product_section`, `run_products` |
+| Attach | `catalog/attach.py` → `attach_preview_to_product` (`picture_link` + `picture_print_link` at the end of the sheet) |
+| Run | `python runner.py --products` or `--only-product SWP-MASONRY` (`--no-attach` for drafts) |
+| Published PNG/TIFF | `media/images/product-<code>.png` / `-print.tif` |
+
+Gotchas: palette values above about 0.8 render white; keep greys spread.
+No engraving (the scene has no white context host), watermark only.
+
 ## Brand engraving (per picture)
 
 Placement is **fixed per catalog entry id** in
