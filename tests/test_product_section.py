@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from shapely.geometry import Polygon
 
 import runner
 from catalog import attach
@@ -22,6 +23,27 @@ SECTIONS = {
 
 def _overlap(a: tuple, b: tuple) -> bool:
     return all(min(a[i + 1], b[i + 1]) - max(a[i], b[i]) > 1e-9 for i in (0, 2, 4))
+
+
+def _as_shape(piece: ps.Piece, axis: str) -> ps.Shape:
+    if piece.shape is not None:
+        return piece.shape
+    u0, u1, v0, v1, w0, w1 = piece.box
+    if axis == "u":
+        return ps.Shape("u", [(u0, w0), (u1, w0), (u1, w1), (u0, w1)], v0, v1)
+    return ps.Shape("v", [(v0, w0), (v1, w0), (v1, w1), (v0, w1)], u0, u1)
+
+
+def _pieces_overlap(a: ps.Piece, b: ps.Piece) -> bool:
+    if not _overlap(a.box, b.box):
+        return False
+    axis = (a.shape or b.shape).axis if (a.shape or b.shape) else "u"
+    sa, sb = _as_shape(a, axis), _as_shape(b, axis)
+    if sa.axis != sb.axis:
+        return True
+    if min(sa.c1, sb.c1) - max(sa.c0, sb.c0) <= 1e-9:
+        return False
+    return Polygon(sa.polygon).intersection(Polygon(sb.polygon)).area > 1e-9
 
 
 # ── Recipes ──────────────────────────────────────────────────────────────────
@@ -95,8 +117,18 @@ def test_parts_stack_without_overlap(code):
         for piece in (p for p in section.pieces if p.part_index == index):
             assert w0 - 1e-9 <= piece.box[4] < piece.box[5] <= w1 + 1e-9
         w0 = w1
-    for a, b in combinations(section.pieces, 2):
-        assert not _overlap(a.box, b.box), f"{code}: pieces of parts {a.part_index} and {b.part_index} overlap"
+    solid = [p for p in section.pieces if p.role != "pipe"]  # pipes lie inside their screed
+    for a, b in combinations(solid, 2):
+        assert not _pieces_overlap(a, b), f"{code}: pieces of parts {a.part_index} and {b.part_index} overlap"
+
+
+@pytest.mark.parametrize("code", sorted(SECTIONS))
+def test_shaped_pieces_have_valid_profiles(code):
+    for piece in SECTIONS[code].pieces:
+        if piece.shape is not None:
+            polygon = Polygon(piece.shape.polygon)
+            assert polygon.is_valid and polygon.area > 0, f"{code}: invalid {piece.role} profile"
+            assert piece.shape.c1 > piece.shape.c0
 
 
 def test_camera_side_part_is_cut_back_furthest():
@@ -110,6 +142,105 @@ def test_camera_side_part_is_cut_back_furthest():
 def test_thin_sheets_are_drawn_at_minimum_thickness():
     assert ps.drawn_thickness({"thickness": 0.0125, "plies": 2}) == pytest.approx(2 * ps.MIN_DRAWN_SHEET)
     assert ps.drawn_thickness({"thickness": 0.20}) == pytest.approx(0.20)
+
+
+def test_membranes_are_drawn_thinner_than_other_sheets():
+    membrane = ps.drawn_thickness({"material": "membrane", "thickness": 0.001})
+    assert membrane == pytest.approx(ps.MIN_DRAWN_MEMBRANE) and membrane < ps.MIN_DRAWN_SHEET
+
+
+def _single_part(part: dict, orientation: str = "vertical") -> ps.ProductSection:
+    return ps.generate_product_section("TEST", {"orientation": orientation, "parts": [part]}, DATA["palette"])
+
+
+def test_clt_boards_turn_from_ply_to_ply():
+    section = _single_part({"kind": "layer", "material": "timber", "thickness": 0.12, "plies": 3, "boards": 0.15, "defining": True})
+    by_ply = {}
+    for piece in section.pieces:
+        by_ply.setdefault(round(piece.box[4], 6), []).append(piece.box)
+    first, second, third = (by_ply[k] for k in sorted(by_ply))
+    assert all(b[1] - b[0] <= 0.15 + 1e-9 and b[3] - b[2] == pytest.approx(ps.PIECE_HEIGHT) for b in first)
+    assert all(b[3] - b[2] <= 0.15 + 1e-9 and b[1] - b[0] == pytest.approx(ps.PIECE_LENGTH) for b in second)
+    assert len(third) == len(first)
+
+
+@pytest.mark.parametrize(("profile", "pair", "walls_per_stud"), [("c", False, 3), ("c", True, 6), ("box", False, 4)])
+def test_hollow_profiles_are_sheet_walls_with_infill_inside(profile, pair, walls_per_stud):
+    part = {"kind": "studs", "material": "steel", "thickness": 0.1, "width": 0.1, "spacing": 0.6,
+            "offset": 0.3, "profile": profile, "pair": pair, "infill": "insulation", "defining": "members"}
+    section = _single_part(part)
+    members = [p for p in section.pieces if p.role == "member"]
+    infill = [p for p in section.pieces if p.role == "infill"]
+    assert len(members) == walls_per_stud * 2  # studs at 0.3 and 0.9 within 1.2
+    assert all(min(b[1] - b[0], b[5] - b[4]) == pytest.approx(ps.DEFAULT_SHEET) for b in (m.box for m in members))
+    assert infill and all(p.shape is not None for p in infill)
+    assert {p.guid for p in members} == section.defining
+    if profile == "box":
+        assert len(infill) == 2 + 3  # one hollow per stud plus the three bays
+
+
+def test_vault_beams_and_shell_are_defining_fill_is_not():
+    section = SECTIONS["SSP-HOLZ-LEHM"]
+    vault = next(i for i, part in enumerate(DATA["build_ups"]["SSP-HOLZ-LEHM"]["parts"]) if part["kind"] == "vault")
+    roles = {p.role: p.guid in section.defining for p in section.pieces if p.part_index == vault}
+    assert roles == {"member": True, "unit": True, "fill": False}
+
+
+def test_deck_concrete_stops_short_of_the_sheet():
+    section = SECTIONS["SSP-COMPOSITE-DECK"]
+    sheet = next(p for p in section.pieces if p.role == "member")
+    concrete = next(p for p in section.pieces if p.role == "infill")
+    assert sheet.box[1] - concrete.box[1] == pytest.approx(ps.DECK_SETBACK)
+    assert sheet.guid in section.defining and concrete.guid not in section.defining
+
+
+def test_heating_pipes_lie_in_the_screed_and_stick_out():
+    section = SECTIONS["FCP-SCREED-HEATED"]
+    screed = next(p for p in section.pieces if p.part_index == 0 and p.role == "sheet")
+    pipes = [p for p in section.pieces if p.role == "pipe"]
+    assert len(pipes) >= 5
+    for pipe in pipes:
+        assert pipe.box[1] > screed.box[1]
+        assert pipe.box[5] == pytest.approx(screed.box[5])
+        assert pipe.guid not in section.defining
+
+
+def test_standing_seam_sheets_fold_over_their_neighbour():
+    section = SECTIONS["FaCP-METAL-SHEET-STANDING-SEAM"]
+    pans = sorted((p for p in section.pieces if p.part_index == 0), key=lambda p: p.box[0])
+    assert len(pans) >= 2
+    first, second = Polygon(pans[0].shape.polygon), Polygon(pans[1].shape.polygon)
+    assert first.bounds[2] > second.bounds[0]  # the fold reaches over the next sheet
+    assert first.intersection(second).area < 1e-9
+
+
+def test_floor_coverings_get_a_room_wall_with_skirting():
+    section = SECTIONS["FCP-PARQUET"]
+    context = [p for p in section.pieces if p.part_index == -1]
+    assert len(context) == 2 and not any(p.guid in section.defining for p in context)
+    wall, skirting = sorted(context, key=lambda p: p.box[2])
+    assert wall.box[3] == pytest.approx(0.0) and skirting.box[5] == pytest.approx(0.0)
+
+
+def test_room_wall_needs_a_floor_seen_from_above(tmp_path):
+    path = tmp_path / "build-ups.yaml"
+    path.write_text(
+        yaml.safe_dump(
+            {
+                "palette": {"concrete": [0.5, 0.5, 0.5]},
+                "build_ups": {
+                    "SWP-TEST": {
+                        "orientation": "vertical",
+                        "room_wall": {"material": "concrete", "thickness": 0.1, "height": 0.4},
+                        "parts": [{"kind": "layer", "material": "concrete", "thickness": 0.2, "defining": True}],
+                    }
+                },
+            }
+        ),
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="room_wall needs"):
+        ps.load_build_ups(path)
 
 
 def test_studs_mark_only_members_as_defining():

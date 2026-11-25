@@ -4,21 +4,32 @@
 # renders orange; every other part renders in its palette grey.
 #
 # Parts are listed from the camera side inwards. Kinds:
-#   layer   continuous sheet; optional `plies` splits it into equal sheets
+#   layer   continuous sheet; optional `plies` splits it into equal sheets, `boards`
+#           splits every ply into boards that turn 90 degrees from ply to ply (CLT);
+#           `pipes` lays round pipes on its bottom (diameter, spacing, protrude past the end)
 #   blocks  units of `unit_length` x `unit_height` with `joint` gaps, courses staggered
-#   studs   vertical members `width` wide every `spacing`; optional `infill` between them
+#   studs   vertical members `width` wide every `spacing` from `offset`; optional `infill`
+#           between them; `profile: c | box` draws hollow steel profiles with a `sheet`
+#           wall and the infill inside them too; `pair` puts two C profiles back to back
 #   grid    posts every `spacing` and rails every `rail_spacing`, `width` wide;
 #           optional `infill` panel `infill_thickness` thick, centred in the depth;
 #           `double_posts` draws each post as two split frame halves
 #   brackets  square members `width` wide across the part depth, every `spacing`
 #           (and `spacing_v`) from `offset`: hangers, pedestals, facade brackets
 #   gap     empty space (ventilation, plenum); no material
+#   vault   `beams` `width` wide every `spacing`, a segmental vault of `material`
+#           `shell` thick rising `rise` between them, optional `fill` on top
+#   deck    trapezoidal `material` sheet (`pitch`, `rib_depth`, `rib_width`, `top_width`)
+#           under `infill`; the infill stops short so the sheet shows
+#   seams   standing-seam sheets `pitch` wide, each folded over the next one's upstand
 # `along: u` turns a pattern so members run along the length instead of the height.
-# `defining`: true (whole part), members (studs/posts/rails only) or infill.
+# `defining`: true (whole part), members (studs/posts/rails/beams/sheet only) or infill.
+# Fill, pipes and the room wall stay grey; pipes take their own `defining`.
 # Recipe `orientation`: vertical (wall, camera side = exterior or room side) or
 # horizontal (slab, camera side = top). `view: below` puts the camera under a
 # horizontal build-up (ceilings); parts are then listed from the bottom up.
-# Sheets thinner than 2 cm are drawn 2 cm thick.
+# `room_wall` stands a wall stub with a skirting board behind a floor build-up.
+# Sheets thinner than 2 cm are drawn 2 cm thick, membranes 4 mm.
 
 # The renderer lights faces brightly: values above about 0.8 read as white.
 palette:
@@ -26,6 +37,7 @@ palette:
   lightweight_concrete: [0.62, 0.62, 0.60]
   masonry: [0.50, 0.47, 0.45]
   earth: [0.56, 0.52, 0.47]
+  loose_fill: [0.60, 0.57, 0.52]
   insulation: [0.70, 0.68, 0.52]
   gypsum: [0.92, 0.92, 0.92]
   render: [0.76, 0.76, 0.76]
@@ -44,7 +56,7 @@ palette:
   synthetic: [0.72, 0.72, 0.74]
   textile: [0.70, 0.69, 0.67]
   paint: [0.88, 0.88, 0.88]
-  pipe: [0.42, 0.42, 0.46]
+  pipe: [0.30, 0.30, 0.34]
   pv: [0.30, 0.33, 0.40]
 
 # Shared neutral context parts, reused below through YAML anchors.
@@ -54,7 +66,7 @@ context:
   slab: &slab {kind: layer, material: concrete, thickness: 0.20}
   roof_insulation: &roof_insulation {kind: layer, material: insulation, thickness: 0.18}
   vapour_barrier: &vapour_barrier {kind: layer, material: membrane, thickness: 0.004}
-  roof_membrane: &roof_membrane {kind: layer, material: membrane, thickness: 0.01}
+  roof_membrane: &roof_membrane {kind: layer, material: membrane, thickness: 0.005}
   roof_boarding: &roof_boarding {kind: layer, material: board, thickness: 0.024}
   rafters: &rafters {kind: studs, material: timber, thickness: 0.16, width: 0.08, spacing: 0.6, infill: insulation}
   roof_battens: &roof_battens {kind: studs, material: timber, thickness: 0.03, width: 0.05, spacing: 0.35, along: u}
@@ -69,6 +81,7 @@ context:
   facade_wall: &facade_wall {kind: layer, material: concrete, thickness: 0.18}
   facade_rails: &facade_rails {kind: studs, material: steel, thickness: 0.04, width: 0.04, spacing: 0.6}
   facade_battens: &facade_battens {kind: studs, material: timber, thickness: 0.04, width: 0.06, spacing: 0.6}
+  room_wall: &room_wall {material: render, thickness: 0.12, height: 0.4, skirting: {material: timber, thickness: 0.015, height: 0.06}}
 
 build_ups:
   SWP-ORTBETON:
@@ -114,11 +127,9 @@ build_ups:
   SWP-TIMBER-SOLID:
     orientation: vertical
     parts:
-      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 0.15, unit_height: 3.0, joint: 0.004, defining: true}
-      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 3.0, unit_height: 0.15, joint: 0.004, defining: true}
-      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 0.15, unit_height: 3.0, joint: 0.004, defining: true}
-      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 3.0, unit_height: 0.15, joint: 0.004, defining: true}
-      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 0.15, unit_height: 3.0, joint: 0.004, defining: true}
+      - {kind: layer, material: insulation, thickness: 0.16}
+      - {kind: layer, material: timber, thickness: 0.12, plies: 5, boards: 0.15, defining: true}
+      - {kind: layer, material: gypsum, thickness: 0.015}
 
   SWP-TIMBER-FRAME:
     orientation: vertical
@@ -139,21 +150,22 @@ build_ups:
     orientation: vertical
     parts:
       - {kind: layer, material: board, thickness: 0.02}
-      - {kind: studs, material: steel, thickness: 0.15, width: 0.05, spacing: 0.4, infill: insulation, defining: members}
+      - {kind: studs, material: steel, thickness: 0.10, width: 0.10, spacing: 0.6, profile: box, infill: insulation, defining: members}
+      - {kind: studs, material: steel, thickness: 0.10, width: 0.10, spacing: 0.6, offset: 0.3, profile: box, infill: insulation, defining: members}
       - {kind: layer, material: gypsum, thickness: 0.015}
 
   SWP-DRYWALL:
     orientation: vertical
     parts:
       - {kind: layer, material: gypsum, thickness: 0.0125, plies: 2}
-      - {kind: studs, material: steel, thickness: 0.075, width: 0.05, spacing: 0.4, infill: insulation, defining: members}
+      - {kind: studs, material: steel, thickness: 0.075, width: 0.05, spacing: 0.4, profile: c, infill: insulation, defining: members}
       - {kind: layer, material: gypsum, thickness: 0.0125, plies: 2}
 
   SWP-ELEMENT-WALL:
     orientation: vertical
     parts:
       - {kind: blocks, material: gypsum, thickness: 0.025, unit_length: 0.6, unit_height: 3.0, joint: 0.008}
-      - {kind: studs, material: steel, thickness: 0.075, width: 0.05, spacing: 0.6, infill: insulation, defining: members}
+      - {kind: studs, material: steel, thickness: 0.075, width: 0.05, spacing: 0.6, offset: 0.546, profile: c, pair: true, infill: insulation, defining: members}
       - {kind: blocks, material: gypsum, thickness: 0.025, unit_length: 0.6, unit_height: 3.0, joint: 0.008}
 
   SWP-LEICHTBAU:
@@ -206,7 +218,7 @@ build_ups:
     parts:
       - *floor_screed
       - *impact_insulation
-      - {kind: layer, material: timber, thickness: 0.16, plies: 5, defining: true}
+      - {kind: layer, material: timber, thickness: 0.16, plies: 5, boards: 0.15, defining: true}
 
   SSP-TIMBER:
     orientation: horizontal
@@ -252,16 +264,12 @@ build_ups:
     parts:
       - *floor_screed
       - *impact_insulation
-      - {kind: layer, material: earth, thickness: 0.08, defining: true}
-      - {kind: blocks, material: timber, thickness: 0.12, unit_length: 3.0, unit_height: 0.1, joint: 0.004, defining: true}
+      - {kind: vault, material: earth, beams: timber, fill: loose_fill, thickness: 0.22, width: 0.12, spacing: 0.6, shell: 0.05, rise: 0.10, along: u, defining: true}
 
   SSP-COMPOSITE-DECK:
     orientation: horizontal
     parts:
-      - *floor_screed
-      - *impact_insulation
-      - {kind: layer, material: concrete, thickness: 0.08, defining: true}
-      - {kind: studs, material: concrete, thickness: 0.06, width: 0.12, spacing: 0.3, along: u, defining: true}
+      - {kind: deck, material: steel, infill: concrete, thickness: 0.18, pitch: 0.3, rib_depth: 0.10, rib_width: 0.13, top_width: 0.05, along: u, defining: members}
 
   SSP-STEEL-COMPOSITE:
     orientation: horizontal
@@ -284,7 +292,7 @@ build_ups:
   RCP-FLAT-BITUMEN:
     orientation: horizontal
     parts:
-      - {kind: layer, material: membrane, thickness: 0.01, plies: 2, defining: true}
+      - {kind: layer, material: membrane, thickness: 0.008, plies: 2, defining: true}
       - *roof_insulation
       - *vapour_barrier
       - *slab
@@ -395,6 +403,7 @@ build_ups:
 
   FCP-CARPET:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: layer, material: textile, thickness: 0.01, defining: true}
       - *floor_screed
@@ -403,6 +412,7 @@ build_ups:
 
   FCP-LINOLIUM:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: layer, material: synthetic, thickness: 0.0025, defining: true}
       - *floor_screed
@@ -411,6 +421,7 @@ build_ups:
 
   FCP-LVT:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: synthetic, thickness: 0.005, unit_length: 1.2, unit_height: 0.2, joint: 0.003, defining: true}
       - *floor_screed
@@ -419,6 +430,7 @@ build_ups:
 
   FCP-LAMINATE:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: board, thickness: 0.008, unit_length: 0.9, unit_height: 0.2, joint: 0.003, defining: true}
       - {kind: layer, material: insulation, thickness: 0.003}
@@ -427,6 +439,7 @@ build_ups:
 
   FCP-PARQUET:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: timber, thickness: 0.015, unit_length: 0.6, unit_height: 0.1, joint: 0.003, defining: true}
       - *floor_screed
@@ -435,6 +448,7 @@ build_ups:
 
   FCP-CERAMIC-TILE:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: ceramic, thickness: 0.01, unit_length: 0.3, unit_height: 0.3, joint: 0.005, defining: true}
       - *floor_screed
@@ -443,6 +457,7 @@ build_ups:
 
   FCP-NATURAL-STONE:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: stone, thickness: 0.02, unit_length: 0.6, unit_height: 0.4, joint: 0.004, defining: true}
       - {kind: layer, material: screed, thickness: 0.03}
@@ -451,6 +466,7 @@ build_ups:
 
   FCP-ARTIFICIAL-STONE:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: stone, thickness: 0.02, unit_length: 0.4, unit_height: 0.4, joint: 0.004, defining: true}
       - {kind: layer, material: screed, thickness: 0.03}
@@ -459,6 +475,7 @@ build_ups:
 
   FCP-SEAMLESS-RESIN:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: layer, material: synthetic, thickness: 0.004, defining: true}
       - *floor_screed
@@ -467,12 +484,14 @@ build_ups:
 
   FCP-SCREED-BONDED:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: layer, material: screed, thickness: 0.05, defining: true}
       - *slab
 
   FCP-SCREED-FLOATING:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: layer, material: screed, thickness: 0.07, defining: true}
       - *impact_insulation
@@ -480,20 +499,22 @@ build_ups:
 
   FCP-SCREED-HEATED:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
-      - {kind: layer, material: screed, thickness: 0.045, defining: true}
-      - {kind: studs, material: pipe, thickness: 0.02, width: 0.02, spacing: 0.15, along: u, infill: screed, defining: infill}
+      - {kind: layer, material: screed, thickness: 0.07, pipes: {material: pipe, diameter: 0.025, spacing: 0.15, protrude: 0.12}, defining: true}
       - *impact_insulation
       - *slab
 
   FCP-SUBFLOOR:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: layer, material: screed, thickness: 0.03, defining: true}
       - *slab
 
   FCP-ACCESS-FLOOR:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: panel, thickness: 0.04, unit_length: 0.6, unit_height: 0.6, joint: 0.004, defining: true}
       - {kind: brackets, material: steel, thickness: 0.30, width: 0.05, spacing: 0.6, offset: 0.575}
@@ -501,6 +522,7 @@ build_ups:
 
   FCP-RAISED-FLOOR:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: blocks, material: panel, thickness: 0.04, unit_length: 0.6, unit_height: 0.6, joint: 0.004, defining: true}
       - {kind: brackets, material: steel, thickness: 0.50, width: 0.05, spacing: 0.6, offset: 0.575}
@@ -508,6 +530,7 @@ build_ups:
 
   FCP-CAVITY-FLOOR:
     orientation: horizontal
+    room_wall: *room_wall
     parts:
       - {kind: layer, material: screed, thickness: 0.04, defining: true}
       - {kind: brackets, material: steel, thickness: 0.15, width: 0.05, spacing: 0.3}
@@ -579,7 +602,7 @@ build_ups:
     orientation: horizontal
     view: below
     parts:
-      - {kind: layer, material: synthetic, thickness: 0.001, defining: true}
+      - {kind: layer, material: membrane, thickness: 0.001, defining: true}
       - {kind: gap, thickness: 0.10}
       - *slab
 
@@ -814,8 +837,7 @@ build_ups:
   FaCP-METAL-SHEET-STANDING-SEAM:
     orientation: vertical
     parts:
-      - {kind: studs, material: steel, thickness: 0.025, width: 0.015, spacing: 0.45, defining: true}
-      - {kind: layer, material: steel, thickness: 0.001, defining: true}
+      - {kind: seams, material: steel, thickness: 0.045, pitch: 0.25, sheet: 0.005, defining: true}
       - {kind: layer, material: board, thickness: 0.024}
       - *facade_battens
       - *facade_insulation
