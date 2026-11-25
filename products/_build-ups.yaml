@@ -114,9 +114,11 @@ build_ups:
   SWP-TIMBER-SOLID:
     orientation: vertical
     parts:
-      - {kind: layer, material: insulation, thickness: 0.16}
-      - {kind: layer, material: timber, thickness: 0.12, plies: 3, defining: true}
-      - {kind: layer, material: gypsum, thickness: 0.015}
+      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 0.15, unit_height: 3.0, joint: 0.004, defining: true}
+      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 3.0, unit_height: 0.15, joint: 0.004, defining: true}
+      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 0.15, unit_height: 3.0, joint: 0.004, defining: true}
+      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 3.0, unit_height: 0.15, joint: 0.004, defining: true}
+      - {kind: blocks, material: timber, thickness: 0.024, unit_length: 0.15, unit_height: 3.0, joint: 0.004, defining: true}
 
   SWP-TIMBER-FRAME:
     orientation: vertical
