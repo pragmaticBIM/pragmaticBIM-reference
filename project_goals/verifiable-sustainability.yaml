@@ -64,10 +64,10 @@ levels:
     it: Medio
     en: Medium
   description:
-    de: Konstruktionsvolumen aus dem Raummodell, Grundlagen für den Energienachweis nach SIA 380 auf Basis von abstractBIM sowie Überprüfung und Optimierung der Energieperformance in den ersten Betriebsjahren.
-    fr: Volume de construction à partir de la maquette spatiale, données de base du justificatif énergétique selon SIA 380 obtenues avec abstractBIM ainsi que contrôle et optimisation de la performance énergétique durant les premières années d'exploitation.
-    it: Volume di costruzione dal modello degli spazi, dati di base per la verifica energetica secondo SIA 380 ottenuti con abstractBIM nonché verifica e ottimizzazione della prestazione energetica nei primi anni d'esercizio.
-    en: Construction volume from the space model, the basis for energy verification according to SIA 380 using abstractBIM, and verification and optimization of energy performance during the first years of operation.
+    de: Konstruktionsvolumen aus dem Raummodell, Grundlagen für den Energienachweis auf Basis von abstractBIM sowie Überprüfung und Optimierung der Energieperformance in den ersten Betriebsjahren.
+    fr: Volume de construction à partir de la maquette spatiale, données de base du justificatif énergétique obtenues avec abstractBIM ainsi que contrôle et optimisation de la performance énergétique durant les premières années d'exploitation.
+    it: Volume di costruzione dal modello degli spazi, dati di base per la verifica energetica ottenuti con abstractBIM nonché verifica e ottimizzazione della prestazione energetica nei primi anni d'esercizio.
+    en: Construction volume from the space model, the basis for energy verification using abstractBIM, and verification and optimization of energy performance during the first years of operation.
   status: active
   activated_workflows:
   - pragmaticbim:workflow/des-construction-volume
@@ -83,10 +83,10 @@ levels:
     it: Alto
     en: High
   description:
-    de: Konstruktionsvolumen aus dem Raummodell, überprüfte Energieperformance in den ersten Betriebsjahren, Lebenszyklusberechnung (Ökobilanz), Demontierbarkeit und Materialpass aus dem Modell sowie Nachweis des Schwammstadtprinzips im Aussenraum.
-    fr: Volume de construction à partir du modèle spatial, performance énergétique contrôlée durant les premières années d'exploitation, calcul du cycle de vie (ACV), démontabilité et passeport matériaux à partir de la maquette ainsi que justificatif du principe de ville-éponge dans l'espace extérieur.
-    it: Volume di costruzione dal modello spaziale, prestazione energetica verificata nei primi anni d'esercizio, calcolo del ciclo di vita (LCA), smontabilità e passaporto materiali dal modello nonché verifica del principio di città spugna nello spazio esterno.
-    en: Construction volume from the space model, verified energy performance during the first years of operation, full life-cycle calculation (LCA), disassembly potential, and a material passport derived from the model, plus sponge-city proof in the outdoor area.
+    de: Konstruktionsvolumen aus dem Raummodell, Grundlagen für den Energienachweis auf Basis von abstractBIM sowie Überprüfung und Optimierung der Energieperformance in den ersten Betriebsjahren. Dazu Lebenszyklusberechnung (Ökobilanz), Demontierbarkeit und Materialpass aus dem Modell sowie Nachweis des Schwammstadtprinzips im Aussenraum.
+    fr: Volume de construction à partir de la maquette spatiale, données de base du justificatif énergétique obtenues avec abstractBIM ainsi que contrôle et optimisation de la performance énergétique durant les premières années d'exploitation. En plus, calcul du cycle de vie (ACV), démontabilité et passeport matériaux à partir de la maquette ainsi que justificatif du principe de ville-éponge dans l'espace extérieur.
+    it: Volume di costruzione dal modello degli spazi, dati di base per la verifica energetica ottenuti con abstractBIM nonché verifica e ottimizzazione della prestazione energetica nei primi anni d'esercizio. Inoltre calcolo del ciclo di vita (LCA), smontabilità e passaporto materiali dal modello nonché verifica del principio di città spugna nello spazio esterno.
+    en: Construction volume from the space model, the basis for energy verification using abstractBIM, and verification and optimization of energy performance during the first years of operation. In addition, full life-cycle calculation (LCA), disassembly potential, and a material passport derived from the model, plus sponge-city verification in the outdoor area.
   status: active
   activated_workflows:
   - pragmaticbim:workflow/des-construction-volume

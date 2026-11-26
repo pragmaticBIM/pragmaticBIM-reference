@@ -104,10 +104,10 @@ def test_permit_goal_activates_accessibility_verification() -> None:
 
     assert WORKFLOW_ID in medium["activated_workflows"]
     expected_terms = {
-        "de": "SIA 500",
-        "fr": "SIA 500",
-        "it": "SIA 500",
-        "en": "SIA 500",
+        "de": "Hindernisfreiheit",
+        "fr": "accessibilité",
+        "it": "accessibilità",
+        "en": "accessibility",
     }
     for lang, term in expected_terms.items():
         assert term in medium["description"][lang]
