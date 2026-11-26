@@ -1,4 +1,6 @@
 id: pragmaticbim:benchmark/schule
+jurisdiction:
+- ch
 use: pragmaticbim:use/bildung
 name:
   de: Richtwerte Schule

@@ -1,4 +1,6 @@
 id: pragmaticbim:phase/sia
+jurisdiction:
+- ch
 name:
   de: SIA Phasen
   fr: Phases SIA

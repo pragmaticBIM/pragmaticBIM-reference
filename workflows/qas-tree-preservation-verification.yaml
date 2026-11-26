@@ -75,7 +75,7 @@ description:
 
     **Deliverable**
     - Landscape model of the tree stock with the required geometry, identification, and status information.
-workflow_group: rahmenbedingungen
+workflow_group: boundary_condition
 parent_workflow: pragmaticbim:workflow/qas
 picture_link: null
 status: active

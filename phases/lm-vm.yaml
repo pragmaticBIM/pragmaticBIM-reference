@@ -1,4 +1,6 @@
 id: pragmaticbim:phase/lm-vm
+jurisdiction:
+- se
 name:
   de: LM.VM Leistungsphasen
   fr: Phases de prestations LM.VM

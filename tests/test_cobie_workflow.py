@@ -58,7 +58,7 @@ def test_cobie_workflow_is_an_active_international_handover_profile() -> None:
     assert workflow["id"] == WORKFLOW_ID
     assert workflow["status"] == "active"
     assert workflow["parent_workflow"] == "pragmaticbim:workflow/hov"
-    assert "countries" not in workflow
+    assert "countries" not in workflow and not workflow.get("jurisdiction")
     for language in ("de", "fr", "it", "en"):
         assert "COBie" in workflow["name"][language]
         assert "COBie" in workflow["description"][language]

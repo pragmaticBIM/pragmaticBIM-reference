@@ -185,6 +185,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente

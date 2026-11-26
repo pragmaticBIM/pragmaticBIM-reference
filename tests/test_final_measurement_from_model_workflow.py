@@ -25,7 +25,7 @@ def test_final_measurement_workflow_is_localized_and_active() -> None:
     assert workflow["id"] == WORKFLOW_ID
     assert workflow["code"] == "CON-FINAL-MEASUREMENT"
     assert workflow["status"] == "active"
-    assert workflow["countries"] == ["CH"]
+    assert workflow.get("jurisdiction") == ["ch"]
     assert workflow["parent_workflow"] == "pragmaticbim:workflow/con"
     assert set(workflow["needed_in_domain"]) == {
         "pragmaticbim:domain/architecture",

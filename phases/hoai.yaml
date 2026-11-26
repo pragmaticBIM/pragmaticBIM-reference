@@ -1,4 +1,6 @@
 id: pragmaticbim:phase/hoai
+jurisdiction:
+- de
 name:
   de: HOAI Leistungsphasen
   fr: Phases de prestations HOAI

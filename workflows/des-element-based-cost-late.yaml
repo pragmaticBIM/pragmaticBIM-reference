@@ -92,8 +92,8 @@ parent_workflow: pragmaticbim:workflow/des
 picture_link: null
 status: active
 service_kind: basic
-countries:
-  - CH
+jurisdiction:
+- ch
 needed_in_domain:
   - pragmaticbim:domain/architecture
 comment: >-

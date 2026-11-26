@@ -7,7 +7,7 @@ name:
   it: Sistema di valutazione degli alloggi WBS
   en: Housing evaluation system WBS
 publisher: BWO
-jurisdiction: [CH]
+jurisdiction: [ch]
 valid_from: '2015-11-12'
 valid_until: null
 superseded_by: null

@@ -574,6 +574,14 @@
         },
         "note": {
           "type": "string"
+        },
+        "jurisdiction": {
+          "description": "Geographic applicability of this norm-backed requirement (lowercase ISO codes).",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(general|[a-z]{2}(-[a-z0-9]{1,3})?)$"
+          }
         }
       },
       "allOf": [

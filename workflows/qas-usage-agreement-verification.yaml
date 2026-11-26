@@ -99,5 +99,5 @@ comment: >-
   verified temperature and humidity ranges must remain within the agreed
   limits. Vibration classes require an explicit ordered comparison. Missing
   actual values are reported as gaps, not treated as compliant.
-countries:
-  - CH
+jurisdiction:
+- ch

@@ -13,6 +13,8 @@ description:
 year: 2026
 norm_reference: SN 506 511
 status: active
+jurisdiction:
+- ch
 values:
   de:
     - 'D07.02'

@@ -42,7 +42,7 @@ def test_survey_procurement_workflow_is_localized_and_active() -> None:
     assert workflow["code"] == "BES-EXISTING-SITE"
     assert workflow["status"] == "active"
     assert workflow["parent_workflow"] == "pragmaticbim:workflow/bes"
-    assert workflow["countries"] == ["CH"]
+    assert workflow.get("jurisdiction") == ["ch"]
     assert set(workflow["needed_in_domain"]) == EXPECTED_DOMAINS
     for field in ("name", "description"):
         assert set(workflow[field]) == set(LANGUAGES)
@@ -58,7 +58,7 @@ def test_building_point_cloud_workflow_is_localized_and_active() -> None:
     assert workflow["code"] == "BES-EXISTING-POINT-CLOUD"
     assert workflow["status"] == "active"
     assert workflow["parent_workflow"] == "pragmaticbim:workflow/bes"
-    assert workflow["countries"] == ["CH"]
+    assert workflow.get("jurisdiction") == ["ch"]
     for field in ("name", "description"):
         assert set(workflow[field]) == set(LANGUAGES)
         assert all(str(workflow[field][language]).strip() for language in LANGUAGES)

@@ -22,7 +22,7 @@ def test_regulation_is_localized_swiss_2015() -> None:
     regulation = yaml.safe_load((REPO_ROOT / "regulations" / "vkf-17-15-2015.yaml").read_text(encoding="utf-8"))
     assert regulation["id"] == REGULATION_ID
     assert regulation["edition"] == "2015"
-    assert regulation["jurisdiction"] == ["CH"]
+    assert regulation["jurisdiction"] == ["ch"]
     assert regulation["access"] == "free"
     for lang in LANGS:
         assert str(regulation["name"].get(lang) or "").strip(), lang

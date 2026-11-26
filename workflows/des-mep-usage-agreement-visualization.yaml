@@ -101,5 +101,5 @@ comment: >-
   (IFC4.3), Pset_SpaceOccupancyRequirements und Pset_SpaceLightingDesign.
   Berechnete Heiz- und Kühllasten sowie Bauteil- oder Apparateinventare sind
   nicht Bestandteil dieses AWF.
-countries:
-  - CH
+jurisdiction:
+- ch

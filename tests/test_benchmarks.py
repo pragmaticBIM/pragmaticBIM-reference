@@ -17,7 +17,7 @@ NOTATIONS_FIXTURE = REPO_ROOT / "tests" / "fixtures" / "building_metric_notation
 CONTRACT_DIR = REPO_ROOT.parents[1] / "pragmatic-bim-data-contract"
 
 LANGS = ("de", "fr", "it", "en")
-BENCHMARK_KEYS = {"id", "use", "name", "ranges", "status"}
+BENCHMARK_KEYS = {"id", "use", "name", "ranges", "status", "jurisdiction"}
 RANGE_KEYS = {"metric", "min", "max", "target", "source", "comment"}
 REQUIRED_USES = {"wohnen", "arbeit", "bildung"}
 

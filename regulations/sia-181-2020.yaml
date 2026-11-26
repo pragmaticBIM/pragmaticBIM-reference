@@ -7,7 +7,7 @@ name:
   it: "SIA 181 Protezione dal rumore nell'edilizia"
   en: SIA 181 Sound insulation in buildings
 publisher: SIA
-jurisdiction: [CH]
+jurisdiction: [ch]
 valid_from: '2020-01-01'
 valid_until: null
 superseded_by: null
@@ -15,7 +15,7 @@ access: licensed
 url: https://shop.sia.ch/
 status: active
 default_for:
-  jurisdictions: [CH]
+  jurisdictions: [ch]
   project_goal_levels:
   - pragmaticbim:project-goal-level/sound-insulation-minimum
   - pragmaticbim:project-goal-level/sound-insulation-increased

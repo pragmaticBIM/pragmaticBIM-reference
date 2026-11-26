@@ -40,7 +40,7 @@ def test_construction_volume_workflow_is_localized_and_active() -> None:
     assert workflow["status"] == "active"
     assert workflow["parent_workflow"] == "pragmaticbim:workflow/des"
     assert workflow["needed_in_domain"] == ["pragmaticbim:domain/architecture"]
-    assert "countries" not in workflow
+    assert "countries" not in workflow and not workflow.get("jurisdiction")
     for field in ("name", "description"):
         assert all(str(workflow[field].get(lang) or "").strip() for lang in LANGS)
 

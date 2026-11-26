@@ -1,4 +1,6 @@
 id: pragmaticbim:phase/aia
+jurisdiction:
+- us
 name:
   de: AIA Phasen
   fr: Phases AIA

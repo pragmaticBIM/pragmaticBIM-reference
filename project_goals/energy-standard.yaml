@@ -39,6 +39,8 @@ levels:
     it: Requisiti secondo la legge cantonale sull'energia (MoPEC) e SIA 380/1, verificati con la prova energetica della domanda di costruzione.
     en: Requirements under cantonal energy law (MuKEn) and SIA 380/1, verified with the energy certificate for the permit application.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/des-abstractbim-building-performance-simulation
   performance_targets:
@@ -68,6 +70,8 @@ levels:
     it: Involucro ben isolato, ricambio d'aria controllato e produzione di calore rinnovabile. I valori degli elementi d'involucro vengono fissati e verificati in un concetto di fisica della costruzione.
     en: A well-insulated envelope, controlled air exchange, and renewable heat generation. The values of envelope components are set and checked in a building physics concept.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/des-abstractbim-building-performance-simulation
   - pragmaticbim:workflow/des-building-physics-concept
@@ -99,6 +103,8 @@ levels:
     it: Fabbisogno termico per il riscaldamento molto basso con involucro particolarmente ermetico. Ponti termici e tenuta all'aria vengono verificati per ogni elemento d'involucro.
     en: Very low heating demand with a particularly airtight envelope. Thermal bridges and airtightness are verified for every envelope component.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/des-abstractbim-building-performance-simulation
   - pragmaticbim:workflow/des-building-physics-concept
@@ -130,6 +136,8 @@ levels:
     it: Nell'arco dell'anno l'edificio produce almeno tanta energia quanta ne consuma. Tetto e facciata vengono inoltre progettati per la produzione di elettricità.
     en: Over the year, the building generates at least as much energy as it uses. Roof and facade are also designed for electricity generation.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/des-abstractbim-building-performance-simulation
   - pragmaticbim:workflow/des-building-physics-concept
