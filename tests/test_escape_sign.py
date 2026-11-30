@@ -148,7 +148,7 @@ SHACL_RULES = {
 
 def test_vkf_17_15_checkable_rules_are_shacl_defined() -> None:
     """Rules 009–011 are SHACL; the rest stay text-only until more contract facts exist."""
-    for path in sorted((REPO_ROOT / "rules").glob("vkf-17-15-*.yaml")):
+    for path in sorted((REPO_ROOT / "requirements").glob("vkf-17-15-*.yaml")):
         rule = yaml.safe_load(path.read_text(encoding="utf-8"))
         expected = "shacl_defined" if path.name in SHACL_RULES else "reviewed"
         assert rule["rule_status"] == expected, path.name

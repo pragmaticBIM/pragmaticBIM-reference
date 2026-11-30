@@ -14,7 +14,7 @@ REGULATION_ID = "pragmaticbim:regulation/vkf-25-15-2015"
 def _rules() -> list[tuple[Path, dict]]:
     return [
         (path, yaml.safe_load(path.read_text(encoding="utf-8")))
-        for path in sorted((REPO_ROOT / "rules").glob("vkf-25-15-*.yaml"))
+        for path in sorted((REPO_ROOT / "requirements").glob("vkf-25-15-*.yaml"))
     ]
 
 
@@ -103,7 +103,7 @@ def test_codes_and_sort_orders_are_unique_across_rules() -> None:
     assert len(codes) == len(set(codes))
     others = {
         yaml.safe_load(p.read_text(encoding="utf-8")).get("sort_order")
-        for p in (REPO_ROOT / "rules").glob("vkf-*.yaml")
+        for p in (REPO_ROOT / "requirements").glob("vkf-*.yaml")
         if not p.name.startswith("vkf-25-15-")
     }
     seen: set[int] = set()

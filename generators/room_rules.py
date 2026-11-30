@@ -71,8 +71,81 @@ def room_types() -> dict[str, dict[str, Any]]:
     return _load_dir("room_types")
 
 
+def requirements() -> dict[str, dict[str, Any]]:
+    """Catalog Requirement records (placement + norm), keyed by id."""
+    return _load_dir("requirements")
+
+
 def component(component_id: str) -> dict[str, Any]:
     return _load_dir("components")[component_id]
+
+
+_SEVERITY_FROM_REQ = {"violation": "required", "warning": "preferred", "required": "required", "preferred": "preferred"}
+
+
+def _requirement_as_placement_rule(req: dict[str, Any]) -> dict[str, Any] | None:
+    """Map a spatial Requirement with ``target.placement_*`` back to the generator rule shape."""
+    target = req.get("target") if isinstance(req.get("target"), dict) else {}
+    relation = target.get("placement_relation")
+    if not relation:
+        return None
+    rule: dict[str, Any] = {
+        "id": req["id"],
+        "relation": relation,
+        "severity": _SEVERITY_FROM_REQ.get(str(req.get("severity") or "violation").lower(), "required"),
+    }
+    if target.get("placement_target") is not None:
+        rule["target"] = target["placement_target"]
+    if target.get("placement_side") is not None:
+        rule["side"] = target["placement_side"]
+    if target.get("placement_distance") is not None:
+        rule["distance"] = target["placement_distance"]
+    if target.get("placement_value") is not None:
+        rule["value"] = target["placement_value"]
+    if target.get("placement_quantifier") is not None:
+        rule["scope"] = target["placement_quantifier"]
+    if target.get("placement_outside") is True:
+        rule["room_side"] = "outside"
+    if req.get("source") is not None:
+        rule["source"] = req["source"]
+    if req.get("comment") is not None:
+        rule["comment"] = req["comment"]
+    variants = target.get("placement_variants")
+    if isinstance(variants, list) and variants:
+        mapped = []
+        for variant in variants:
+            if not isinstance(variant, dict):
+                continue
+            body = {key: variant[key] for key in ("relation", "target", "side", "distance", "value", "comment") if key in variant}
+            if variant.get("quantifier") is not None:
+                body["scope"] = variant["quantifier"]
+            if variant.get("outside") is True:
+                body["room_side"] = "outside"
+            mapped.append(body)
+        if mapped:
+            rule["variants"] = mapped
+    return rule
+
+
+def entry_placement_rules(entry: dict[str, Any]) -> list[dict[str, Any]]:
+    """Placement rules for one equipment/opening row, from linked Requirement ids.
+
+    Catalog YAML stores links only. Synthetic in-memory configs used by unit tests
+    may still pass ``placement_rules`` directly when ``requirements`` is absent.
+    """
+    req_ids = entry.get("requirements") or []
+    if req_ids:
+        catalog = requirements()
+        out: list[dict[str, Any]] = []
+        for req_id in req_ids:
+            req = catalog.get(str(req_id))
+            if not isinstance(req, dict):
+                continue
+            rule = _requirement_as_placement_rule(req)
+            if rule is not None:
+                out.append(rule)
+        return out
+    return list(entry.get("placement_rules") or [])
 
 
 def element_ifc_class(component_data: dict[str, Any]) -> str:
@@ -670,7 +743,7 @@ def evaluate_layout(
     """Evaluate every placement rule of a room-type configuration against a layout."""
     results: list[RuleResult] = []
     for kind, entry in configuration_entries(config):
-        rules = entry.get("placement_rules") or []
+        rules = entry_placement_rules(entry)
         if not rules:
             continue
         subjects = [item for item in layout.items if item.kind == kind and item.entry_id == entry["id"]]

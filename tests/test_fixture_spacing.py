@@ -9,7 +9,7 @@ import pytest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-MATRIX = ROOT / "rules" / "fixture_spacing.yaml"
+MATRIX = ROOT / "requirements" / "fixture_spacing.yaml"
 SCHEMA = ROOT / "schema" / "fixture-spacing.schema.json"
 
 

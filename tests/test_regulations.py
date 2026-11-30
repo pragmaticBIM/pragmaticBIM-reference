@@ -83,7 +83,7 @@ def test_superseded_by_and_rule_regulations_resolve() -> None:
         if superseded:
             assert superseded in ids, f"{item['_path']}: unknown superseded_by {superseded}"
 
-    for path in sorted((REPO_ROOT / "rules").glob("*.yaml")):
+    for path in sorted((REPO_ROOT / "requirements").glob("*.yaml")):
         rule = yaml.safe_load(path.read_text(encoding="utf-8"))
         assert isinstance(rule, dict), path
         source = rule.get("rule_source") or {}
@@ -109,7 +109,7 @@ def test_vkf_and_sia181_rules_link_their_regulation() -> None:
         "vkf-21-15": "pragmaticbim:regulation/vkf-21-15-2015",
         "sia-181": "pragmaticbim:regulation/sia-181-2020",
     }
-    for path in sorted((REPO_ROOT / "rules").glob("*.yaml")):
+    for path in sorted((REPO_ROOT / "requirements").glob("*.yaml")):
         stem = path.stem
         regulation_id = next(
             (rid for prefix, rid in expected.items() if stem.startswith(prefix)),
@@ -122,7 +122,7 @@ def test_vkf_and_sia181_rules_link_their_regulation() -> None:
 
 
 def test_vkf_23_15_lift_rules_are_localized_and_cite_clauses() -> None:
-    rule_paths = sorted((REPO_ROOT / "rules").glob("vkf-23-15-*.yaml"))
+    rule_paths = sorted((REPO_ROOT / "requirements").glob("vkf-23-15-*.yaml"))
     assert len(rule_paths) >= 3
     for path in rule_paths:
         rule = yaml.safe_load(path.read_text(encoding="utf-8"))

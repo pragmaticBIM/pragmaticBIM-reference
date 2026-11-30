@@ -15,7 +15,7 @@ FIRST_NEW = 10
 
 def _remainder_rules() -> list[tuple[Path, dict]]:
     rules = []
-    for path in sorted((REPO_ROOT / "rules").glob("vkf-16-15-*.yaml")):
+    for path in sorted((REPO_ROOT / "requirements").glob("vkf-16-15-*.yaml")):
         number = int(re.match(r"vkf-16-15-(\d{3})-", path.name).group(1))
         if number >= FIRST_NEW:
             rules.append((path, yaml.safe_load(path.read_text(encoding="utf-8"))))
@@ -73,7 +73,7 @@ def test_remainder_codes_and_sort_orders_are_unique() -> None:
     assert len(codes) == len(set(codes))
     orders = {
         yaml.safe_load(p.read_text(encoding="utf-8"))["sort_order"]
-        for p in (REPO_ROOT / "rules").glob("vkf-*.yaml")
+        for p in (REPO_ROOT / "requirements").glob("vkf-*.yaml")
         if not p.name.startswith("vkf-16-15-0") or int(p.name[10:13]) < FIRST_NEW
     }
     for _, rule in _remainder_rules():
@@ -91,7 +91,7 @@ def test_remainder_rules_apply_to_existing_elements() -> None:
 def test_existing_rules_001_to_009_are_untouched_in_status() -> None:
     first = {
         path.name: yaml.safe_load(path.read_text(encoding="utf-8"))
-        for path in (REPO_ROOT / "rules").glob("vkf-16-15-00*.yaml")
+        for path in (REPO_ROOT / "requirements").glob("vkf-16-15-00*.yaml")
     }
     assert len(first) == 9
     for name, rule in first.items():

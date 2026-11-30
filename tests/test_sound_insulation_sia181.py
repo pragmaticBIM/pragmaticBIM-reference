@@ -90,7 +90,7 @@ def test_separating_and_exterior_elements_pair_airborne_target_and_value() -> No
 
 def test_rules_are_localized_and_carry_shacl() -> None:
     for slug in RULES:
-        rule = _load(f"rules/{slug}.yaml")
+        rule = _load(f"requirements/{slug}.yaml")
         assert rule["id"] == f"pragmaticbim:rule/{slug}"
         assert rule["rule_status"] == "shacl_defined"
         assert rule["domain"] == "pragmaticbim:domain/building-physics"

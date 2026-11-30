@@ -1,0 +1,26 @@
+id: pragmaticbim:requirement/radioaktivabfallraum-default-lichtschalter-hoehe
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: violation
+source:
+  jurisdiction:
+  - ch
+  kind: norm
+  reference: SIA 500:2009, 7.4
+  note: Höhe Bedienelemente
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/radioaktivabfallraum
+  configuration: 
+    pragmaticbim:room-type-configuration/radioaktivabfallraum-default
+  equipment_functions:
+  - light_switch
+target:
+  placement_relation: elevation
+  placement_value:
+    min: 0.9
+    max: 1.1
+jurisdiction:
+- general

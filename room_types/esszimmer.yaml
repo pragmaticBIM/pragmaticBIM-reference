@@ -139,22 +139,9 @@ configurations:
         divisor: 10
     comment: Anzahl aus der Raumfläche.
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/esszimmer-default-steckdose-hoehe
-      relation: elevation
-      value:
-        min: 0.3
-        max: 0.3
-      severity: preferred
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/esszimmer-default-steckdose-tuer-frei
-      relation: not_in_clearance_of
-      target:
-        opening_function: access
-      severity: required
-      source:
-        kind: default
+    requirements:
+    - pragmaticbim:requirement/esszimmer-default-steckdose-hoehe
+    - pragmaticbim:requirement/esszimmer-default-steckdose-tuer-frei
   - id: pragmaticbim:room-type-equipment/esszimmer-default-lichtschalter
     sort_order: 3
     function: light_switch
@@ -162,38 +149,9 @@ configurations:
     - pragmaticbim:component/light-switch
     quantity: 1
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/esszimmer-default-lichtschalter-tuer
-      relation: next_to
-      target:
-        opening_function: access
-      side: latch_side
-      distance:
-        max: 0.3
-      severity: required
-      source:
-        kind: default
-      variants:
-      - relation: next_to
-        target:
-          opening_function: access
-        side: latch_side
-        distance:
-          max: 0.3
-        room_side: outside
-        comment: Schalter ausserhalb des Raums neben der Tür.
-    - id: pragmaticbim:placement-rule/esszimmer-default-lichtschalter-hoehe
-      relation: elevation
-      value:
-        min: 0.9
-        max: 1.1
-      severity: required
-      source:
-        jurisdiction:
-        - ch
-        kind: norm
-        reference: SIA 500:2009, 7.4
-        note: Höhe Bedienelemente
+    requirements:
+    - pragmaticbim:requirement/esszimmer-default-lichtschalter-tuer
+    - pragmaticbim:requirement/esszimmer-default-lichtschalter-hoehe
   openings:
   - id: pragmaticbim:room-type-opening/esszimmer-default-zugang
     sort_order: 1
@@ -217,6 +175,7 @@ configurations:
       min: 1
       default: 1
     glazing_to_floor_ratio_min: 0.1
-    comment: Mindestanteil Glasfläche nach kantonalem Recht, häufig 1/10 der Bodenfläche; projektbezogen prüfen.
+    comment: Mindestanteil Glasfläche nach kantonalem Recht, häufig 1/10 der Bodenfläche; 
+      projektbezogen prüfen.
     status: active
   status: active

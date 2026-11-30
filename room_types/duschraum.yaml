@@ -149,47 +149,12 @@ configurations:
         divisor: 10
     comment: Anzahl aus der Raumfläche.
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/duschraum-default-steckdose-hoehe
-      relation: elevation
-      value:
-        min: 0.3
-        max: 0.3
-      severity: preferred
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/duschraum-default-steckdose-tuer-frei
-      relation: not_in_clearance_of
-      target:
-        opening_function: access
-      severity: required
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/duschraum-default-steckdose-nicht-baden
-      relation: not_in_clearance_of
-      target:
-        equipment_function: bathing
-      severity: required
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/duschraum-default-steckdose-washbasin
-      relation: next_to
-      target:
-        equipment_function: washbasin
-      distance:
-        max: 0.6
-      scope: each_target
-      severity: preferred
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/duschraum-default-steckdose-washbasin-hoehe
-      relation: elevation
-      value:
-        min: 1.1
-        max: 1.1
-      severity: preferred
-      source:
-        kind: default
+    requirements:
+    - pragmaticbim:requirement/duschraum-default-steckdose-hoehe
+    - pragmaticbim:requirement/duschraum-default-steckdose-tuer-frei
+    - pragmaticbim:requirement/duschraum-default-steckdose-nicht-baden
+    - pragmaticbim:requirement/duschraum-default-steckdose-washbasin
+    - pragmaticbim:requirement/duschraum-default-steckdose-washbasin-hoehe
   - id: pragmaticbim:room-type-equipment/duschraum-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -197,38 +162,9 @@ configurations:
     - pragmaticbim:component/light-switch
     quantity: 1
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/duschraum-default-lichtschalter-tuer
-      relation: next_to
-      target:
-        opening_function: access
-      side: latch_side
-      distance:
-        max: 0.3
-      severity: required
-      source:
-        kind: default
-      variants:
-      - relation: next_to
-        target:
-          opening_function: access
-        side: latch_side
-        distance:
-          max: 0.3
-        room_side: outside
-        comment: Schalter ausserhalb des Raums neben der Tür.
-    - id: pragmaticbim:placement-rule/duschraum-default-lichtschalter-hoehe
-      relation: elevation
-      value:
-        min: 0.9
-        max: 1.1
-      severity: required
-      source:
-        jurisdiction:
-        - ch
-        kind: norm
-        reference: SIA 500:2009, 7.4
-        note: Höhe Bedienelemente
+    requirements:
+    - pragmaticbim:requirement/duschraum-default-lichtschalter-tuer
+    - pragmaticbim:requirement/duschraum-default-lichtschalter-hoehe
   openings:
   - id: pragmaticbim:room-type-opening/duschraum-default-zugang
     sort_order: 1

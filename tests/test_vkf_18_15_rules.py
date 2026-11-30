@@ -15,7 +15,7 @@ PREFIX = "vkf-18-15-"
 def _rules() -> list[tuple[Path, dict]]:
     return [
         (path, yaml.safe_load(path.read_text(encoding="utf-8")))
-        for path in sorted((REPO_ROOT / "rules").glob(PREFIX + "*.yaml"))
+        for path in sorted((REPO_ROOT / "requirements").glob(PREFIX + "*.yaml"))
     ]
 
 
@@ -81,7 +81,7 @@ def test_codes_and_sort_orders_are_unique_across_rules() -> None:
     assert len(codes) == len(set(codes))
     others = {
         yaml.safe_load(p.read_text(encoding="utf-8")).get("sort_order")
-        for p in (REPO_ROOT / "rules").glob("*.yaml")
+        for p in (REPO_ROOT / "requirements").glob("*.yaml")
         if not p.name.startswith(PREFIX)
     }
     seen: set[int] = set()

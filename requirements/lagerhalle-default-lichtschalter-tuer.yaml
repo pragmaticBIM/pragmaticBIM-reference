@@ -1,0 +1,32 @@
+id: pragmaticbim:requirement/lagerhalle-default-lichtschalter-tuer
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: violation
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/lagerhalle
+  configuration: pragmaticbim:room-type-configuration/lagerhalle-default
+  equipment_functions:
+  - light_switch
+target:
+  placement_relation: next_to
+  placement_target:
+    opening_function: access
+  placement_side: latch_side
+  placement_distance:
+    max: 0.3
+  placement_variants:
+  - relation: next_to
+    target:
+      opening_function: access
+    side: latch_side
+    distance:
+      max: 0.3
+    comment: Schalter ausserhalb des Raums neben der Tür.
+    outside: true
+jurisdiction:
+- general

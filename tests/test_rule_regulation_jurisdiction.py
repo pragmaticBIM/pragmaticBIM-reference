@@ -23,7 +23,7 @@ def test_rule_jurisdiction_subset_of_regulation() -> None:
         if str(rid or "").startswith("pragmaticbim:regulation/"):
             regulations[rid] = data
 
-    for path in sorted((REPO / "rules").glob("*.yaml")):
+    for path in sorted((REPO / "requirements").glob("*.yaml")):
         if path.name == "fixture_spacing.yaml":
             continue
         rule = yaml.safe_load(path.read_text(encoding="utf-8"))

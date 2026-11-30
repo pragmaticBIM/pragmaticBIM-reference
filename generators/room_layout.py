@@ -121,7 +121,7 @@ def _max_count(quantity: Any) -> int | None:
 
 def _dependencies(entry: dict[str, Any]) -> set[str]:
     functions: set[str] = set()
-    for rule in entry.get("placement_rules") or []:
+    for rule in rr.entry_placement_rules(entry):
         for body in [rule, *(rule.get("variants") or [])]:
             function = (body.get("target") or {}).get("equipment_function")
             if function and function != entry["function"]:
@@ -133,7 +133,7 @@ def _anchors(entry: dict[str, Any]) -> int:
     """Required rules that tie an item to an opening or a wall; these leave few positions."""
     return sum(
         1
-        for rule in entry.get("placement_rules") or []
+        for rule in rr.entry_placement_rules(entry)
         if rule["severity"] == "required"
         and rule["relation"] in rr.POSITIVE_RELATIONS
         and "equipment_function" not in (rule.get("target") or {})
@@ -239,7 +239,7 @@ def _template(entry: dict[str, Any], wall_height: float) -> _Template:
         raise ValueError(f"{component['id']}: equipment needs width and depth parameters")
     height = params.get("height", DEFAULT_HEIGHT)
     elevation = rr.resolve_length(component["placement"].get("elevation", 0.0), params)
-    for rule in entry.get("placement_rules") or []:
+    for rule in rr.entry_placement_rules(entry):
         if rule["relation"] != "elevation":
             continue
         bounds = rule["value"]
@@ -398,7 +398,7 @@ def _place_entry(
     unplaced: list[Unplaced],
 ) -> None:
     entry = template.entry
-    rules = entry.get("placement_rules") or []
+    rules = rr.entry_placement_rules(entry)
     item_rules = [(rule, None) for rule in rules if rule.get("scope") != "each_target"]
     target_rules = [rule for rule in rules if rule.get("scope") == "each_target"]
     limit = _max_count(entry["quantity"])

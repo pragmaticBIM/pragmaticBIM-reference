@@ -82,7 +82,7 @@ python -m generators.component_geometry.preview --all --attach
 ## Room layout and placement rules
 
 Equipment and openings of a room-type configuration may carry
-`placement_rules` (schema: `schema/room-type-equipment.schema.json`). The same
+`requirements` links to spatial Requirement records (schema: `schema/room-type-equipment.schema.json`). The same
 rules drive `generators/room_layout.py` (place equipment in a room) and
 `checks/placement_rules.py` (check a delivered IFC). All geometry and rule
 evaluation lives in `generators/room_rules.py`; generator and checker only
@@ -104,14 +104,14 @@ translate their input into its `Layout`.
 - `severity`: `required` rules are hard constraints for the generator, `preferred` rules are scored. The checker reports both.
 - `scope: each_target`: every target needs at least one item that meets the rule (one outlet next to each workplace). Default `each_item`: every item meets it.
 - `variants` list accepted alternatives; `room_side: outside` lets an item stand in the neighbouring room behind the target opening.
-- Rule ids follow `pragmaticbim:placement-rule/<entry-slug>-<name>`. The checker reports each violation with rule id, element GlobalId, severity and measured value.
+- Requirement ids follow `pragmaticbim:requirement/<entry-slug>-<name>`. The checker reports each violation with rule id, element GlobalId, severity and measured value.
 
 Example (`room_types/buero.yaml`, light switch):
 
 ```yaml
-placement_rules:
-- id: pragmaticbim:placement-rule/buero-default-lichtschalter-tuer
-  relation: next_to
+requirements:
+- pragmaticbim:requirement/buero-default-lichtschalter-tuer
+# Requirement target.placement_relation: next_to
   target:
     opening_function: access
   side: latch_side

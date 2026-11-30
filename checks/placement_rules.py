@@ -305,7 +305,7 @@ def check_placement_rules(
         if data is None:
             continue
         config = rr.configuration(data, (configurations or {}).get(space.GlobalId))
-        if not any(entry.get("placement_rules") for _, entry in rr.configuration_entries(config)):
+        if not any(rr.entry_placement_rules(entry) for _, entry in rr.configuration_entries(config)):
             continue
         layout = extract_layout(ifc_file, space, config, geometry)
         if layout is not None:

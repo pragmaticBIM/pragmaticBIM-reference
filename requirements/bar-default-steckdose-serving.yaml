@@ -1,0 +1,23 @@
+id: pragmaticbim:requirement/bar-default-steckdose-serving
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/bar
+  configuration: pragmaticbim:room-type-configuration/bar-default
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: serving
+  placement_distance:
+    max: 1.0
+  placement_quantifier: each_target
+jurisdiction:
+- general

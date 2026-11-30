@@ -15,7 +15,7 @@ FIRST_NEW = 11
 
 def _remainder_rules() -> list[tuple[Path, dict]]:
     rules = []
-    for path in sorted((REPO_ROOT / "rules").glob("vkf-15-15-*.yaml")):
+    for path in sorted((REPO_ROOT / "requirements").glob("vkf-15-15-*.yaml")):
         number = int(re.match(r"vkf-15-15-(\d{3})-", path.name).group(1))
         if number >= FIRST_NEW:
             rules.append((path, yaml.safe_load(path.read_text(encoding="utf-8"))))

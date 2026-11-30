@@ -146,32 +146,10 @@ configurations:
         divisor: 10
     comment: Anzahl aus der Raumfläche.
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/empfang-default-steckdose-hoehe
-      relation: elevation
-      value:
-        min: 0.3
-        max: 0.3
-      severity: preferred
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/empfang-default-steckdose-tuer-frei
-      relation: not_in_clearance_of
-      target:
-        opening_function: access
-      severity: required
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/empfang-default-steckdose-serving
-      relation: next_to
-      target:
-        equipment_function: serving
-      distance:
-        max: 1.0
-      scope: each_target
-      severity: preferred
-      source:
-        kind: default
+    requirements:
+    - pragmaticbim:requirement/empfang-default-steckdose-hoehe
+    - pragmaticbim:requirement/empfang-default-steckdose-tuer-frei
+    - pragmaticbim:requirement/empfang-default-steckdose-serving
   - id: pragmaticbim:room-type-equipment/empfang-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -179,38 +157,9 @@ configurations:
     - pragmaticbim:component/light-switch
     quantity: 1
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/empfang-default-lichtschalter-tuer
-      relation: next_to
-      target:
-        opening_function: access
-      side: latch_side
-      distance:
-        max: 0.3
-      severity: required
-      source:
-        kind: default
-      variants:
-      - relation: next_to
-        target:
-          opening_function: access
-        side: latch_side
-        distance:
-          max: 0.3
-        room_side: outside
-        comment: Schalter ausserhalb des Raums neben der Tür.
-    - id: pragmaticbim:placement-rule/empfang-default-lichtschalter-hoehe
-      relation: elevation
-      value:
-        min: 0.9
-        max: 1.1
-      severity: required
-      source:
-        jurisdiction:
-        - ch
-        kind: norm
-        reference: SIA 500:2009, 7.4
-        note: Höhe Bedienelemente
+    requirements:
+    - pragmaticbim:requirement/empfang-default-lichtschalter-tuer
+    - pragmaticbim:requirement/empfang-default-lichtschalter-hoehe
   openings:
   - id: pragmaticbim:room-type-opening/empfang-default-zugang
     sort_order: 1
