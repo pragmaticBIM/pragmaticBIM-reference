@@ -47,6 +47,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/hotel-room
     to_room_type: pragmaticbim:room-type/living-room
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hotel-room
   target: pragmaticbim:room-type/hotel-unit
   adds:
   - pragmaticbim:room-type/hotel-room

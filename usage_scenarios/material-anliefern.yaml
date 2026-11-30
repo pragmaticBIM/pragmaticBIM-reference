@@ -43,6 +43,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/loading-dock
     to_room_type: pragmaticbim:room-type/unloading-storage
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/loading-dock
   adds:
   - pragmaticbim:room-type/loading-dock
   - pragmaticbim:room-type/unloading-storage
@@ -65,6 +67,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/loading-dock
     to_room_type: pragmaticbim:room-type/hazardous-materials-store
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/loading-dock
   adds:
   - pragmaticbim:room-type/loading-dock
   - pragmaticbim:room-type/hazardous-materials-store

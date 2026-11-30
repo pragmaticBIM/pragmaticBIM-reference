@@ -34,6 +34,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/warehouse
     to_room_type: pragmaticbim:room-type/packaging-area
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/warehouse
   adds:
   - pragmaticbim:room-type/warehouse
   - pragmaticbim:room-type/packaging-area
@@ -47,6 +49,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/quality-control-room
     to_room_type: pragmaticbim:room-type/packaging-area
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/quality-control-room
   adds:
   - pragmaticbim:room-type/packaging-area
   - pragmaticbim:room-type/quality-control-room

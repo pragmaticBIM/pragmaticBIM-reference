@@ -47,6 +47,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/waiting-room
     to_room_type: pragmaticbim:room-type/platform
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/waiting-room
   adds:
   - pragmaticbim:room-type/waiting-room
   - pragmaticbim:room-type/platform

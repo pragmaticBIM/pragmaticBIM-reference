@@ -60,6 +60,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/patient-room
     to_room_type: pragmaticbim:room-type/bathroom
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/patient-room
   target: pragmaticbim:room-type/healthcare-unit
   adds:
   - pragmaticbim:room-type/patient-room

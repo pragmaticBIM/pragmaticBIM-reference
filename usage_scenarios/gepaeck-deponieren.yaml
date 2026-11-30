@@ -46,6 +46,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/ticket-hall
     to_room_type: pragmaticbim:room-type/general-storage
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/ticket-hall
   adds:
   - pragmaticbim:room-type/ticket-hall
   - pragmaticbim:room-type/general-storage

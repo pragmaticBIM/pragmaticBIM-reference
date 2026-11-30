@@ -34,6 +34,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/retail-space
     to_room_type: pragmaticbim:room-type/break-room
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/break-room
   target: pragmaticbim:room-type/shop
   adds:
   - pragmaticbim:room-type/break-room

@@ -34,6 +34,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/sports-hall
     to_room_type: pragmaticbim:room-type/equipment-storage
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/sports-hall
   adds:
   - pragmaticbim:room-type/sports-hall
   - pragmaticbim:room-type/equipment-storage

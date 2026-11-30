@@ -34,6 +34,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/chiller-room
     to_room_type: pragmaticbim:room-type/server-room
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/chiller-room
   adds:
   - pragmaticbim:room-type/chiller-room
   - pragmaticbim:room-type/server-room
@@ -47,6 +49,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/chiller-room
     to_room_type: pragmaticbim:room-type/hvac-plant-room
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/chiller-room
   adds:
   - pragmaticbim:room-type/chiller-room
   - pragmaticbim:room-type/hvac-plant-room
