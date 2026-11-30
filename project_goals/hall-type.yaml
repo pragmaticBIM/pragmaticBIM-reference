@@ -42,6 +42,8 @@ levels:
     en: One hall unit for school and club sport.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/sports-unit
 - id: pragmaticbim:project-goal-level/hall-type-double
   code: HAT-02
   sort_order: 2
@@ -57,6 +59,8 @@ levels:
     en: Two hall units, divisible by a curtain.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/sports-unit
 - id: pragmaticbim:project-goal-level/hall-type-triple
   code: HAT-03
   sort_order: 3
@@ -72,6 +76,8 @@ levels:
     en: Three hall units, also for competitions with spectators.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/sports-unit
 quantities:
 - id: pragmaticbim:quantity/hall-type-water-area
   code: HAT-Q02

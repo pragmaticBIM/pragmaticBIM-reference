@@ -32,6 +32,8 @@ options:
     it: Lavanderia
     en: Laundry room
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation
@@ -69,6 +71,8 @@ options:
     it: Balcone
     en: Balcony
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation

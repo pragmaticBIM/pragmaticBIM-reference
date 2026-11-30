@@ -31,6 +31,7 @@ options:
     fr: Hall des guichets
     it: Atrio biglietteria
     en: Ticket hall
+  target: pragmaticbim:room-type/transit-unit
   adds:
   - pragmaticbim:room-type/ticket-hall
   room_relationships:
@@ -43,6 +44,7 @@ options:
     fr: Vente de billets au kiosque
     it: Vendita di biglietti al chiosco
     en: Tickets at the kiosk
+  target: pragmaticbim:room-type/transit-unit
   adds:
   - pragmaticbim:room-type/kiosk
   room_relationships:

@@ -31,6 +31,7 @@ options:
     fr: Atelier
     it: Officina
     en: Workshop
+  target: pragmaticbim:room-type/production-unit
   adds:
   - pragmaticbim:room-type/workshop
   room_relationships:
@@ -43,6 +44,7 @@ options:
     fr: Halle de production
     it: Capannone di produzione
     en: Production hall
+  target: pragmaticbim:room-type/production-unit
   adds:
   - pragmaticbim:room-type/production-hall
   room_relationships:
@@ -60,6 +62,7 @@ options:
     to_room_type: pragmaticbim:room-type/assembly-area
   - from_room_type: pragmaticbim:room-type/semi-public-circulation
     to_room_type: pragmaticbim:room-type/production-hall
+  target: pragmaticbim:room-type/production-unit
   adds:
   - pragmaticbim:room-type/production-hall
   - pragmaticbim:room-type/assembly-area

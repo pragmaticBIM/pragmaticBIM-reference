@@ -31,6 +31,7 @@ options:
     fr: Salle d'étude
     it: Aula studio
     en: Study room
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/study-room
   room_relationships:
@@ -43,6 +44,7 @@ options:
     fr: Bibliothèque
     it: Biblioteca
     en: Library
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/library-room
   room_relationships:

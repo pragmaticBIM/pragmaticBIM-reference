@@ -31,6 +31,7 @@ options:
     fr: Aula
     it: Aula magna
     en: Assembly hall
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/assembly-hall
   room_relationships:

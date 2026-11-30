@@ -31,6 +31,7 @@ options:
     fr: Salle de contrôle sur place
     it: Sala di controllo in loco
     en: On-site control room
+  target: pragmaticbim:room-type/data-centre-unit
   adds:
   - pragmaticbim:room-type/control-room
   room_relationships:

@@ -36,6 +36,8 @@ options:
     it: Vita quotidiana con assistenza
     en: Supported daily living
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation
@@ -63,6 +65,8 @@ options:
     it: Visita di cure a domicilio
     en: Home-care visit
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation

@@ -1,0 +1,44 @@
+id: pragmaticbim:room-type/data-centre-unit
+code: UT-RZ-01
+sort_order: 29
+name:
+  de: Rechenzentrumseinheit
+  fr: Unité de centre de données
+  it: Unità di centro dati
+  en: Data centre unit
+definition:
+  de: Bruttovolumen einer Rechenzentrumseinheit mit Server-, Verteil- und Leitstellenräumen.
+  fr: Volume brut d'une unité de centre de données avec locaux serveurs, locaux de distribution et poste de conduite.
+  it: Volume lordo di un'unità di centro dati con locali server, locali di distribuzione e sala di controllo.
+  en: Gross volume of a data centre unit with server, communications, and control rooms.
+room_type_kind: container
+uses:
+- pragmaticbim:use/rechenzentrum
+contains:
+- room_type: pragmaticbim:room-type/server-room
+- room_type: pragmaticbim:room-type/communications-room
+- room_type: pragmaticbim:room-type/control-room
+- room_type: pragmaticbim:room-type/supply-room
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/data-centre-unit-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: PredefinedType
+    value: GFA
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: ObjectType
+    value:
+      de: Bruttovolumen
+      fr: Volume brut
+      it: Volume lordo
+      en: Gross volume
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: LongName
+    value:
+      de: Rechenzentrumseinheit
+      fr: Unité de centre de données
+      it: Unità di centro dati
+      en: Data centre unit
+  status: active

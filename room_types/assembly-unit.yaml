@@ -1,0 +1,44 @@
+id: pragmaticbim:room-type/assembly-unit
+code: UT-VS-01
+sort_order: 32
+name:
+  de: Versammlungseinheit
+  fr: Unité de rassemblement
+  it: Unità di riunione
+  en: Assembly unit
+definition:
+  de: Bruttovolumen einer Versammlungseinheit mit Saal, Bühne, Ausstellungsfläche und Garderoben.
+  fr: Volume brut d'une unité de rassemblement avec salle, scène, espace d'exposition et vestiaires.
+  it: Volume lordo di un'unità di riunione con sala, palcoscenico, spazio espositivo e spogliatoi.
+  en: Gross volume of an assembly unit with hall, stage, exhibition space, and changing rooms.
+room_type_kind: container
+uses:
+- pragmaticbim:use/versammlung
+contains:
+- room_type: pragmaticbim:room-type/assembly-hall
+- room_type: pragmaticbim:room-type/stage
+- room_type: pragmaticbim:room-type/exhibition-space
+- room_type: pragmaticbim:room-type/changing-room
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/assembly-unit-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: PredefinedType
+    value: GFA
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: ObjectType
+    value:
+      de: Bruttovolumen
+      fr: Volume brut
+      it: Volume lordo
+      en: Gross volume
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: LongName
+    value:
+      de: Versammlungseinheit
+      fr: Unité de rassemblement
+      it: Unità di riunione
+      en: Assembly unit
+  status: active

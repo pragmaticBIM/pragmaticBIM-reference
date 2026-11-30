@@ -31,6 +31,7 @@ options:
     fr: Casiers
     it: Armadietti
     en: Lockers
+  target: pragmaticbim:room-type/transit-unit
   adds:
   - pragmaticbim:room-type/locker-room
   room_relationships:
@@ -48,6 +49,7 @@ options:
     to_room_type: pragmaticbim:room-type/general-storage
   - from_room_type: pragmaticbim:room-type/semi-public-circulation
     to_room_type: pragmaticbim:room-type/ticket-hall
+  target: pragmaticbim:room-type/transit-unit
   adds:
   - pragmaticbim:room-type/ticket-hall
   - pragmaticbim:room-type/general-storage

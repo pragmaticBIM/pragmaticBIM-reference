@@ -31,6 +31,7 @@ options:
     fr: Salle de classe
     it: Aula scolastica
     en: Classroom
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/classroom
   room_relationships:
@@ -43,6 +44,7 @@ options:
     fr: Salle de séminaire
     it: Aula seminari
     en: Seminar room
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/seminar-room
   room_relationships:
@@ -55,6 +57,7 @@ options:
     fr: Auditoire
     it: Aula magna
     en: Lecture hall
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/lecture-hall
   room_relationships:
