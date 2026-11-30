@@ -79,5 +79,5 @@ def test_sort_orders_stay_unique(element: str) -> None:
 
 def test_vkf_16_15_width_rules_are_shacl_defined() -> None:
     for code in ("005", "006", "007", "008", "009"):
-        path = next((ROOT / "rules").glob(f"vkf-16-15-{code}-*.yaml"))
+        path = next((ROOT / "requirements").glob(f"vkf-16-15-{code}-*.yaml"))
         assert _load(str(path.relative_to(ROOT)))["rule_status"] == "shacl_defined"

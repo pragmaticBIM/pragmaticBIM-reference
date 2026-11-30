@@ -28,7 +28,7 @@ def buero():
 
 def _rule_ids(config: dict) -> set[str]:
     return {
-        rule["id"] for _, entry in rr.configuration_entries(config) for rule in entry.get("placement_rules") or []
+        rule["id"] for _, entry in rr.configuration_entries(config) for rule in rr.entry_placement_rules(entry)
     }
 
 

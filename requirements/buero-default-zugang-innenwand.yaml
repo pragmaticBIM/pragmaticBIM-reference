@@ -1,0 +1,20 @@
+id: pragmaticbim:requirement/buero-default-zugang-innenwand
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: violation
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/buero
+  configuration: pragmaticbim:room-type-configuration/buero-default
+  opening_functions:
+  - access
+target:
+  placement_relation: not_on_wall_with
+  placement_target:
+    edge_kind: exterior
+jurisdiction:
+- general

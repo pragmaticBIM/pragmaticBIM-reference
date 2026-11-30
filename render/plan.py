@@ -101,7 +101,7 @@ def _rule_index(config: dict[str, Any]) -> dict[str, tuple[dict[str, Any], dict[
     return {
         rule["id"]: (rule, entry)
         for _, entry in rr.configuration_entries(config)
-        for rule in entry.get("placement_rules") or []
+        for rule in rr.entry_placement_rules(entry)
     }
 
 

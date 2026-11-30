@@ -19,7 +19,7 @@ BUERO = "pragmaticbim:room-type/buero"
 SWITCH_ENTRY = "pragmaticbim:room-type-equipment/buero-default-lichtschalter"
 OUTLET_ENTRY = "pragmaticbim:room-type-equipment/buero-default-steckdose"
 WORKPLACE_ENTRY = "pragmaticbim:room-type-equipment/buero-default-arbeitsplatz"
-RULE = "pragmaticbim:placement-rule/"
+RULE = "pragmaticbim:requirement/"
 
 
 # ── Data ─────────────────────────────────────────────────────────────────────
@@ -36,7 +36,7 @@ def test_placement_rule_ids_are_unique_and_named_after_their_entry() -> None:
     for _, config in _configurations():
         for _, entry in rr.configuration_entries(config):
             slug = entry["id"].split("/")[-1]
-            for rule in entry.get("placement_rules") or []:
+            for rule in rr.entry_placement_rules(entry):
                 assert rule["id"].startswith(f"{RULE}{slug}-"), rule["id"]
                 assert rule["id"] not in seen, f"duplicate rule id {rule['id']}"
                 seen.add(rule["id"])
@@ -49,7 +49,7 @@ def test_placement_rule_targets_exist_in_their_configuration() -> None:
             "opening_function": {e["function"] for e in config.get("openings") or []},
         }
         for _, entry in rr.configuration_entries(config):
-            for rule in entry.get("placement_rules") or []:
+            for rule in rr.entry_placement_rules(entry):
                 for body in [rule, *(rule.get("variants") or [])]:
                     for key, value in (body.get("target") or {}).items():
                         if key in functions:
@@ -72,13 +72,13 @@ def test_buero_has_rules_on_every_entry() -> None:
     functions = {entry["function"] for _, entry in entries}
     assert {"power_outlet", "light_switch"} <= functions
     for _, entry in entries:
-        assert entry.get("placement_rules"), f"{entry['id']} has no placement rules"
+        assert rr.entry_placement_rules(entry), f"{entry['id']} has no placement rules"
 
 
 def test_every_placement_rule_has_a_source() -> None:
     for _, config in _configurations():
         for _, entry in rr.configuration_entries(config):
-            for rule in entry.get("placement_rules") or []:
+            for rule in rr.entry_placement_rules(entry):
                 source = rule.get("source")
                 assert isinstance(source, dict), rule["id"]
                 assert source.get("kind") in {"norm", "owner", "project", "default"}, rule["id"]
@@ -89,7 +89,7 @@ def test_every_placement_rule_has_a_source() -> None:
 def test_buero_switch_height_is_norm_sia_500() -> None:
     config = rr.configuration(rr.room_type(BUERO))
     switch = next(e for _, e in rr.configuration_entries(config) if e["id"] == SWITCH_ENTRY)
-    height = next(r for r in switch["placement_rules"] if r["id"].endswith("lichtschalter-hoehe"))
+    height = next(r for r in rr.entry_placement_rules(switch) if r["id"].endswith("lichtschalter-hoehe"))
     assert height["source"]["kind"] == "norm"
     assert "SIA 500" in height["source"]["reference"]
 
@@ -341,7 +341,7 @@ def test_round_trip_has_no_required_violations(buero) -> None:
     assert [r for r in results if not r.ok and r.severity == "required"] == []
     evaluated = {r.rule_id for r in results}
     config = rr.configuration(rr.room_type(BUERO))
-    expected = {rule["id"] for _, e in rr.configuration_entries(config) for rule in e.get("placement_rules") or []}
+    expected = {rule["id"] for _, e in rr.configuration_entries(config) for rule in rr.entry_placement_rules(e)}
     assert evaluated == expected
 
 

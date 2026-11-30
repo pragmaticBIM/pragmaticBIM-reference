@@ -10,7 +10,7 @@ from pyshacl import validate
 from rdflib import Graph, Namespace, URIRef
 
 ROOT = Path(__file__).resolve().parents[1]
-RULES_DIR = ROOT / "rules"
+RULES_DIR = ROOT / "requirements"
 FIXTURES_DIR = ROOT / "tests" / "fixtures" / "rules"
 
 PBS = Namespace("https://schema.pragmaticbim.ch/")

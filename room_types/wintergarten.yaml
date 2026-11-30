@@ -130,15 +130,8 @@ configurations:
         divisor: 10
     comment: Anzahl aus der Raumfläche.
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/wintergarten-default-steckdose-aussen-hoehe
-      relation: elevation
-      value:
-        min: 0.3
-        max: 0.3
-      severity: preferred
-      source:
-        kind: default
+    requirements:
+    - pragmaticbim:requirement/wintergarten-default-steckdose-aussen-hoehe
   - id: pragmaticbim:room-type-equipment/wintergarten-default-lichtschalter
     sort_order: 2
     function: light_switch
@@ -146,19 +139,8 @@ configurations:
     - pragmaticbim:component/light-switch
     quantity: 1
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/wintergarten-default-lichtschalter-hoehe
-      relation: elevation
-      value:
-        min: 0.9
-        max: 1.1
-      severity: required
-      source:
-        jurisdiction:
-        - ch
-        kind: norm
-        reference: SIA 500:2009, 7.4
-        note: Höhe Bedienelemente
+    requirements:
+    - pragmaticbim:requirement/wintergarten-default-lichtschalter-hoehe
   openings:
   - id: pragmaticbim:room-type-opening/wintergarten-default-zugang
     sort_order: 1

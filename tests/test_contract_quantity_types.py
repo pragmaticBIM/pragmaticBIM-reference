@@ -34,7 +34,7 @@ def unknown_quantity_types(used: set[str], pinned: dict[str, str]) -> set[str]:
 
 def _rule_usages() -> list[tuple[str, str]]:
     usages = []
-    for path in sorted((REPO_ROOT / "rules").glob("*.yaml")):
+    for path in sorted((REPO_ROOT / "requirements").glob("*.yaml")):
         shacl = _load(path).get("shacl") or ""
         usages += [(path.stem, qt) for qt in sorted(set(QUANTITY_TYPE.findall(shacl)))]
     return usages

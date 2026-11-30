@@ -1,4 +1,4 @@
-"""Minimum distances between fixtures from ``rules/fixture_spacing.yaml``."""
+"""Minimum distances between fixtures from ``requirements/fixture_spacing.yaml``."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import Any
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-MATRIX_PATH = ROOT / "rules" / "fixture_spacing.yaml"
+MATRIX_PATH = ROOT / "requirements" / "fixture_spacing.yaml"
 
 
 @dataclass(frozen=True)

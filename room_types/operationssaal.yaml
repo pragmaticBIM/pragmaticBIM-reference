@@ -161,32 +161,10 @@ configurations:
         divisor: 10
     comment: Anzahl aus der Raumfläche.
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/operationssaal-default-steckdose-hoehe
-      relation: elevation
-      value:
-        min: 0.3
-        max: 0.3
-      severity: preferred
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/operationssaal-default-steckdose-tuer-frei
-      relation: not_in_clearance_of
-      target:
-        opening_function: access
-      severity: required
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/operationssaal-default-steckdose-working
-      relation: next_to
-      target:
-        equipment_function: working
-      distance:
-        max: 0.5
-      scope: each_target
-      severity: preferred
-      source:
-        kind: default
+    requirements:
+    - pragmaticbim:requirement/operationssaal-default-steckdose-hoehe
+    - pragmaticbim:requirement/operationssaal-default-steckdose-tuer-frei
+    - pragmaticbim:requirement/operationssaal-default-steckdose-working
   - id: pragmaticbim:room-type-equipment/operationssaal-default-lichtschalter
     sort_order: 5
     function: light_switch
@@ -194,38 +172,9 @@ configurations:
     - pragmaticbim:component/light-switch
     quantity: 1
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/operationssaal-default-lichtschalter-tuer
-      relation: next_to
-      target:
-        opening_function: access
-      side: latch_side
-      distance:
-        max: 0.3
-      severity: required
-      source:
-        kind: default
-      variants:
-      - relation: next_to
-        target:
-          opening_function: access
-        side: latch_side
-        distance:
-          max: 0.3
-        room_side: outside
-        comment: Schalter ausserhalb des Raums neben der Tür.
-    - id: pragmaticbim:placement-rule/operationssaal-default-lichtschalter-hoehe
-      relation: elevation
-      value:
-        min: 0.9
-        max: 1.1
-      severity: required
-      source:
-        jurisdiction:
-        - ch
-        kind: norm
-        reference: SIA 500:2009, 7.4
-        note: Höhe Bedienelemente
+    requirements:
+    - pragmaticbim:requirement/operationssaal-default-lichtschalter-tuer
+    - pragmaticbim:requirement/operationssaal-default-lichtschalter-hoehe
   openings:
   - id: pragmaticbim:room-type-opening/operationssaal-default-zugang
     sort_order: 1

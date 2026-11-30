@@ -1,0 +1,21 @@
+id: pragmaticbim:requirement/kueche-default-steckdose-kitchen-hoehe
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/kueche
+  configuration: pragmaticbim:room-type-configuration/kueche-default
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: elevation
+  placement_value:
+    min: 1.1
+    max: 1.1
+jurisdiction:
+- general

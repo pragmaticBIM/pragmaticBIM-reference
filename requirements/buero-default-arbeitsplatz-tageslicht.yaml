@@ -1,0 +1,22 @@
+id: pragmaticbim:requirement/buero-default-arbeitsplatz-tageslicht
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/buero
+  configuration: pragmaticbim:room-type-configuration/buero-default
+  equipment_functions:
+  - working
+target:
+  placement_relation: distance_to
+  placement_target:
+    opening_function: daylight
+  placement_distance:
+    max: 3.0
+jurisdiction:
+- general

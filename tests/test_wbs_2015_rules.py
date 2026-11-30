@@ -26,7 +26,7 @@ RULE_SLUGS = (
 
 
 def _load(slug: str) -> dict[str, Any]:
-    path = REPO_ROOT / "rules" / f"{slug}.yaml"
+    path = REPO_ROOT / "requirements" / f"{slug}.yaml"
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     assert isinstance(data, dict)
     return data

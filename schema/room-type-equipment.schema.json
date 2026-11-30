@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://schema.pragmaticbim.ch/elementplan/room-type-equipment.schema.json",
   "title": "Room type equipment and openings",
-  "description": "Extension of a room type configuration. equipment lists what a room of this type contains, openings how it connects to neighbouring rooms and the exterior. Both reference components; optional placement_rules state where an item belongs relative to walls, openings and other equipment.",
+  "description": "Extension of a room type configuration. equipment lists what a room of this type contains, openings how it connects to neighbouring rooms and the exterior. Both reference components; optional requirements link spatial Requirement records that state where an item belongs relative to walls, openings and other equipment.",
   "type": "object",
   "properties": {
     "equipment": {
@@ -181,8 +181,11 @@
         "unless": {
           "$ref": "#/$defs/condition"
         },
-        "placement_rules": {
-          "$ref": "#/$defs/placementRules"
+        "requirements": {
+          "type": "array",
+          "description": "Ids of spatial Requirement records (placement_* targets) this row must satisfy.",
+          "items": {"type": "string"},
+          "uniqueItems": true
         },
         "comment": {
           "type": "string"
@@ -302,8 +305,11 @@
         "unless": {
           "$ref": "#/$defs/condition"
         },
-        "placement_rules": {
-          "$ref": "#/$defs/placementRules"
+        "requirements": {
+          "type": "array",
+          "description": "Ids of spatial Requirement records (placement_* targets) this row must satisfy.",
+          "items": {"type": "string"},
+          "uniqueItems": true
         },
         "comment": {
           "type": "string"

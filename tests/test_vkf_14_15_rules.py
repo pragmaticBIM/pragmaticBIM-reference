@@ -14,7 +14,7 @@ REGULATION_ID = "pragmaticbim:regulation/vkf-14-15-2015"
 def _rules() -> list[tuple[Path, dict]]:
     return [
         (path, yaml.safe_load(path.read_text(encoding="utf-8")))
-        for path in sorted((REPO_ROOT / "rules").glob("vkf-14-15-*.yaml"))
+        for path in sorted((REPO_ROOT / "requirements").glob("vkf-14-15-*.yaml"))
     ]
 
 

@@ -138,32 +138,10 @@ configurations:
         divisor: 10
     comment: Anzahl aus der Raumfläche.
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/lernraum-default-steckdose-hoehe
-      relation: elevation
-      value:
-        min: 0.3
-        max: 0.3
-      severity: preferred
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/lernraum-default-steckdose-tuer-frei
-      relation: not_in_clearance_of
-      target:
-        opening_function: access
-      severity: required
-      source:
-        kind: default
-    - id: pragmaticbim:placement-rule/lernraum-default-steckdose-arbeitsplatz
-      relation: next_to
-      target:
-        equipment_function: working
-      distance:
-        max: 0.5
-      scope: each_target
-      severity: preferred
-      source:
-        kind: default
+    requirements:
+    - pragmaticbim:requirement/lernraum-default-steckdose-hoehe
+    - pragmaticbim:requirement/lernraum-default-steckdose-tuer-frei
+    - pragmaticbim:requirement/lernraum-default-steckdose-arbeitsplatz
   - id: pragmaticbim:room-type-equipment/lernraum-default-lichtschalter
     sort_order: 3
     function: light_switch
@@ -171,38 +149,9 @@ configurations:
     - pragmaticbim:component/light-switch
     quantity: 1
     status: active
-    placement_rules:
-    - id: pragmaticbim:placement-rule/lernraum-default-lichtschalter-tuer
-      relation: next_to
-      target:
-        opening_function: access
-      side: latch_side
-      distance:
-        max: 0.3
-      severity: required
-      source:
-        kind: default
-      variants:
-      - relation: next_to
-        target:
-          opening_function: access
-        side: latch_side
-        distance:
-          max: 0.3
-        room_side: outside
-        comment: Schalter ausserhalb des Raums neben der Tür.
-    - id: pragmaticbim:placement-rule/lernraum-default-lichtschalter-hoehe
-      relation: elevation
-      value:
-        min: 0.9
-        max: 1.1
-      severity: required
-      source:
-        jurisdiction:
-        - ch
-        kind: norm
-        reference: SIA 500:2009, 7.4
-        note: Höhe Bedienelemente
+    requirements:
+    - pragmaticbim:requirement/lernraum-default-lichtschalter-tuer
+    - pragmaticbim:requirement/lernraum-default-lichtschalter-hoehe
   openings:
   - id: pragmaticbim:room-type-opening/lernraum-default-zugang
     sort_order: 1
@@ -228,6 +177,7 @@ configurations:
       min: 1
       default: 1
     glazing_to_floor_ratio_min: 0.1
-    comment: Mindestanteil Glasfläche nach kantonalem Recht und Arbeitsgesetz; projektbezogen prüfen.
+    comment: Mindestanteil Glasfläche nach kantonalem Recht und Arbeitsgesetz; projektbezogen 
+      prüfen.
     status: active
   status: active
