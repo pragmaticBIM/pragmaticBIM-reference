@@ -118,28 +118,28 @@ configurations:
     sort_order: 1
     function: examination
     components:
-    - pragmaticbim:component/untersuchungsliege
+    - pragmaticbim:component/couch-examination
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/eingriffsraum-default-arbeitsflaeche
     sort_order: 2
     function: working
     components:
-    - pragmaticbim:component/arbeitsflaeche
+    - pragmaticbim:component/worktop
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/eingriffsraum-default-waschtisch
     sort_order: 3
     function: washbasin
     components:
-    - pragmaticbim:component/waschtisch
+    - pragmaticbim:component/washbasin
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/eingriffsraum-default-medizingeraet
     sort_order: 4
     function: device
     components:
-    - pragmaticbim:component/geraeteplatz-medizingeraet
+    - pragmaticbim:component/device-space-medical
     quantity:
       min: 0
       max: 2
@@ -149,7 +149,7 @@ configurations:
     sort_order: 5
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -197,7 +197,7 @@ configurations:
     sort_order: 6
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -227,6 +227,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -235,7 +237,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-doppelfluegel-innen
+    - pragmaticbim:component/door-double-interior
     connects_to:
       room_types:
       - pragmaticbim:room-type/flur

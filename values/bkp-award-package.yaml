@@ -13,6 +13,8 @@ description:
 year: 2026
 norm_reference: BKP CRB
 status: active
+jurisdiction:
+- ch
 values:
   de:
     - '101'

@@ -118,7 +118,7 @@ configurations:
     sort_order: 1
     function: teaching
     components:
-    - pragmaticbim:component/schuelertisch
+    - pragmaticbim:component/desk-pupil
     quantity:
       min: 4
       per:
@@ -130,7 +130,7 @@ configurations:
     sort_order: 2
     function: working
     components:
-    - pragmaticbim:component/arbeitsplatz-buero
+    - pragmaticbim:component/workstation-office
     quantity: 1
     params:
       width:
@@ -140,14 +140,14 @@ configurations:
     sort_order: 3
     function: teaching
     components:
-    - pragmaticbim:component/wandtafel
+    - pragmaticbim:component/board-wall
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/klassenzimmer-default-regal
     sort_order: 4
     function: storage
     components:
-    - pragmaticbim:component/regal
+    - pragmaticbim:component/shelf
     quantity:
       min: 0
       max: 4
@@ -157,7 +157,7 @@ configurations:
     sort_order: 5
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -205,7 +205,7 @@ configurations:
     sort_order: 6
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -235,6 +235,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -243,7 +245,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
+    - pragmaticbim:component/door-swing-interior
     connects_to:
       room_types:
       - pragmaticbim:room-type/flur
@@ -255,7 +257,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

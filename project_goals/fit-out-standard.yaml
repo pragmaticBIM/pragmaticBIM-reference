@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/fit-out-standard
 sort_order: 20
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-02
 name:
   de: Nutzung & Ausbaustandard

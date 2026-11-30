@@ -1,0 +1,84 @@
+id: pragmaticbim:project-goal/storage-type
+sort_order: 1101
+group: boundary_condition
+code: PG-26
+name:
+  de: Lagerart
+  fr: Type d'entrepôt
+  it: Tipo di deposito
+  en: Storage type
+tag:
+  de: Lager
+  fr: Entrepôt
+  it: Deposito
+  en: Storage
+description:
+  de: |-
+    Die Lagerart und die Zahl der Palettenstellplätze bestimmen Hallenhöhe, Regale, Rampen und Fördertechnik.
+  fr: |-
+    Le type d'entrepôt et le nombre d'emplacements de palettes déterminent la hauteur de la halle, les rayonnages, les quais et la manutention.
+  it: |-
+    Il tipo di deposito e il numero di posti pallet determinano altezza del capannone, scaffalature, rampe e sistemi di movimentazione.
+  en: |-
+    The storage type and the number of pallet places determine hall height, racking, docks, and conveyor systems.
+status: active
+uses:
+- pragmaticbim:use/logistik
+is_boundary_condition: true
+comment: ''
+levels:
+- id: pragmaticbim:project-goal-level/storage-type-high-bay
+  code: LGA-01
+  sort_order: 1
+  name:
+    de: Hochregallager
+    fr: Entrepôt à hauts rayonnages
+    it: Magazzino a scaffalature alte
+    en: High-bay warehouse
+  description:
+    de: Hohe Regale, oft automatisch bedient.
+    fr: Rayonnages hauts, souvent automatisés.
+    it: Scaffalature alte, spesso automatizzate.
+    en: Tall racking, often automated.
+  status: active
+  comment: ''
+- id: pragmaticbim:project-goal-level/storage-type-order-picking
+  code: LGA-02
+  sort_order: 2
+  name:
+    de: Kommissionierlager
+    fr: Entrepôt de préparation
+    it: Magazzino di picking
+    en: Order-picking warehouse
+  description:
+    de: Waren werden für Bestellungen zusammengestellt.
+    fr: Les marchandises sont préparées pour les commandes.
+    it: Le merci vengono preparate per gli ordini.
+    en: Goods are picked for orders.
+  status: active
+  comment: ''
+- id: pragmaticbim:project-goal-level/storage-type-cold-store
+  code: LGA-03
+  sort_order: 3
+  name:
+    de: Kühllager
+    fr: Entrepôt frigorifique
+    it: Magazzino refrigerato
+    en: Cold store
+  description:
+    de: Gekühlte oder tiefgekühlte Lagerung mit Kühlkette.
+    fr: Stockage réfrigéré ou surgelé avec chaîne du froid.
+    it: Deposito refrigerato o surgelato con catena del freddo.
+    en: Chilled or frozen storage with a cold chain.
+  status: active
+  comment: ''
+quantities:
+- id: pragmaticbim:quantity/storage-type-throughput
+  code: LGA-Q02
+  sort_order: 1
+  name:
+    de: Umschlag pro Tag
+    fr: Transbordement par jour
+    it: Movimentazione al giorno
+    en: Throughput per day
+  status: active

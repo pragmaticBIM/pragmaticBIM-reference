@@ -1,0 +1,74 @@
+id: pragmaticbim:project-goal/seating
+sort_order: 1072
+group: boundary_condition
+code: PG-23
+name:
+  de: Bestuhlung
+  fr: Disposition des sièges
+  it: Disposizione dei posti
+  en: Seating
+tag:
+  de: Bestuhlung
+  fr: Sièges
+  it: Posti
+  en: Seating
+description:
+  de: |-
+    Die Bestuhlung entscheidet über Saalform, Stuhllager, Fluchtwegbreiten und wie schnell der Saal umgebaut wird.
+  fr: |-
+    La disposition des sièges détermine la forme de la salle, le stockage des chaises, la largeur des voies d'évacuation et la rapidité de transformation de la salle.
+  it: |-
+    La disposizione dei posti determina forma della sala, deposito sedie, larghezza delle vie di fuga e rapidità di riallestimento.
+  en: |-
+    The seating decides hall shape, chair storage, escape route widths, and how quickly the hall is reset.
+status: active
+uses:
+- pragmaticbim:use/versammlung
+is_boundary_condition: true
+comment: ''
+levels:
+- id: pragmaticbim:project-goal-level/seating-fixed
+  code: BST-01
+  sort_order: 1
+  name:
+    de: Feste Bestuhlung
+    fr: Sièges fixes
+    it: Posti fissi
+    en: Fixed seating
+  description:
+    de: Fest montierte Sitzreihen, oft ansteigend.
+    fr: Rangées de sièges fixes, souvent en gradins.
+    it: File di posti fissi, spesso a gradinata.
+    en: Fixed rows of seats, often raked.
+  status: active
+  comment: ''
+- id: pragmaticbim:project-goal-level/seating-flexible
+  code: BST-02
+  sort_order: 2
+  name:
+    de: Variable Bestuhlung
+    fr: Sièges mobiles
+    it: Posti mobili
+    en: Flexible seating
+  description:
+    de: Mobile Stühle und Tische für Reihen-, Bankett- oder Seminarbestuhlung.
+    fr: Chaises et tables mobiles pour une disposition en rangées, banquet ou séminaire.
+    it: Sedie e tavoli mobili per disposizione a file, banchetto o seminario.
+    en: Movable chairs and tables for row, banquet, or seminar layouts.
+  status: active
+  comment: ''
+- id: pragmaticbim:project-goal-level/seating-standing
+  code: BST-03
+  sort_order: 3
+  name:
+    de: Stehplätze
+    fr: Places debout
+    it: Posti in piedi
+    en: Standing room
+  description:
+    de: Ohne Bestuhlung, etwa für Konzerte und Empfänge.
+    fr: Sans sièges, par exemple pour concerts et réceptions.
+    it: Senza posti a sedere, ad esempio per concerti e ricevimenti.
+    en: No seating, such as for concerts and receptions.
+  status: active
+  comment: ''

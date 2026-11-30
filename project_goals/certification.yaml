@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/certification
 sort_order: 60
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-36
 name:
   de: Zertifizierung
@@ -56,6 +56,8 @@ levels:
     it: Minergie con requisiti supplementari di salute ed ecologia della costruzione. Fissa almeno Minergie, il valore indicativo SIA 390/1 e un isolamento acustico elevato.
     en: Minergie with additional requirements for health and building ecology. Sets at least Minergie, the SIA 390/1 guide value, and increased sound insulation.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows: []
   implied_levels:
   - pragmaticbim:project-goal-level/energy-standard-minergie
@@ -75,6 +77,8 @@ levels:
     it: Standard Costruzione sostenibile Svizzera con criteri relativi a società, economia e ambiente. Fissa almeno il valore indicativo SIA 390/1.
     en: Swiss Sustainable Building Standard with criteria for society, economy, and environment. Sets at least the SIA 390/1 guide value.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows: []
   implied_levels:
   - pragmaticbim:project-goal-level/ghg-target-sia-390-1
@@ -92,6 +96,8 @@ levels:
     it: Label internazionale di sostenibilità nella versione svizzera della SGNI. Fissa almeno il valore indicativo SIA 390/1.
     en: International sustainability label in the Swiss version of the SGNI. Sets at least the SIA 390/1 guide value.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows: []
   implied_levels:
   - pragmaticbim:project-goal-level/ghg-target-sia-390-1

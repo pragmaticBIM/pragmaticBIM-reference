@@ -118,7 +118,7 @@ configurations:
     sort_order: 1
     function: patient_care
     components:
-    - pragmaticbim:component/pflegebett
+    - pragmaticbim:component/bed-care
     quantity:
       min: 1
       max: 4
@@ -128,7 +128,7 @@ configurations:
     sort_order: 2
     function: wardrobe
     components:
-    - pragmaticbim:component/einbauschrank
+    - pragmaticbim:component/wardrobe-built-in
     quantity:
       min: 1
       max: 4
@@ -141,7 +141,7 @@ configurations:
     sort_order: 3
     function: dining
     components:
-    - pragmaticbim:component/esstisch
+    - pragmaticbim:component/table-dining
     quantity:
       min: 0
       max: 1
@@ -154,7 +154,7 @@ configurations:
     sort_order: 4
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -192,7 +192,7 @@ configurations:
     sort_order: 5
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -222,6 +222,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -230,7 +232,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-doppelfluegel-innen
+    - pragmaticbim:component/door-double-interior
     connects_to:
       room_types:
       - pragmaticbim:room-type/flur
@@ -246,7 +248,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

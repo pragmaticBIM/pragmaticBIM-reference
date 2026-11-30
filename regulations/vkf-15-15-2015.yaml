@@ -9,7 +9,7 @@ name:
     compartimenti
   en: Fire protection directive 15-15 Fire safety distances, load-bearing structures, fire compartments
 publisher: VKF
-jurisdiction: [CH]
+jurisdiction: [ch]
 valid_from: '2015-01-01'
 valid_until: null
 superseded_by: null
@@ -17,5 +17,5 @@ access: free
 url: https://www.bsvonline.ch/de/brandschutzvorschriften/archiv-bsv-2015
 status: active
 default_for:
-  jurisdictions: [CH]
+  jurisdictions: [ch]
   domains: [pragmaticbim:domain/fire-protection]

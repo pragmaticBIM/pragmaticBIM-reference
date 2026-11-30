@@ -36,7 +36,9 @@ Keep requirements lean: no requirement without a benefit, as little as possible,
 | `documents/` | Project deliverables (plans, schedules, contracts) |
 | `regulations/` | Norms and directives by edition; rules link via `rule_source.regulation` |
 
-One file per regulation edition under `regulations/`. Fields: `id`, `code`, `edition`, multilingual `name`, `publisher`, `jurisdiction`, `valid_from`, `valid_until`, `superseded_by`, `access` (`free` or `licensed`), `url`, optional `default_for` (jurisdictions, project goal levels, domains). Do not copy norm text; paraphrase requirements in rules and cite the clause.
+One file per regulation edition under `regulations/`. Fields: `id`, `code`, `edition`, multilingual `name`, `publisher`, `jurisdiction`, `valid_from`, `valid_until`, `superseded_by`, `access` (`free` or `licensed`), `url`, optional `default_for` (jurisdictions, project goal levels, domains). `jurisdiction` and `default_for.jurisdictions` use lowercase ISO 3166-1 codes (e.g. `ch`); empty/`[]` means international. Do not copy norm text; paraphrase requirements in rules and cite the clause.
+
+Workflows use the same `jurisdiction` field (not `countries`). Omit it for Allgemein; Swiss-norm workflows use `jurisdiction: [ch]`.
 
 ## SHACL rules
 

@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/flexibility-service-life
 sort_order: 30
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-40
 name:
   de: Flexibilität / Nutzungsdauer

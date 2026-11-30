@@ -328,9 +328,9 @@ def test_rooms_have_outlet_and_light_switch() -> None:
         assert "power_outlet" in functions, f"{configuration['id']}: no power_outlet"
         assert "light_switch" in functions, f"{configuration['id']}: no light_switch"
         outlet = (
-            "pragmaticbim:component/steckdose-aussen"
+            "pragmaticbim:component/socket-outlet-outdoor"
             if _is_outdoor(room_type, configuration)
-            else "pragmaticbim:component/steckdose"
+            else "pragmaticbim:component/socket-outlet"
         )
         assert outlet in functions["power_outlet"]["components"], f"{configuration['id']}: expected {outlet}"
 
@@ -412,8 +412,8 @@ def test_component_media_links_are_optional() -> None:
     base = _clean(next(iter(_components().values())))
     with_links = {
         **base,
-        "picture_link": "wc-wandhaengend-plan.svg",
-        "attachment_link": "wc-wandhaengend.ifc",
+        "picture_link": "wc-wall-hung-plan.svg",
+        "attachment_link": "wc-wall-hung.ifc",
     }
     errors = sorted(validator.iter_errors(with_links), key=lambda e: list(e.path))
     assert not errors, errors[0].message

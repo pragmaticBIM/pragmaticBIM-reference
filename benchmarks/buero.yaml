@@ -1,4 +1,6 @@
 id: pragmaticbim:benchmark/buero
+jurisdiction:
+- ch
 use: pragmaticbim:use/arbeit
 name:
   de: Richtwerte Büro

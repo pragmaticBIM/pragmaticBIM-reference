@@ -45,7 +45,7 @@ def test_workflow_is_localized_and_activated_by_the_goal() -> None:
     assert workflow["id"] == WORKFLOW_ID
     assert workflow["code"] == "DES-SOUND-SIA181"
     assert workflow["status"] == "active"
-    assert workflow["countries"] == ["CH"]
+    assert workflow.get("jurisdiction") == ["ch"]
     assert workflow["parent_workflow"] == "pragmaticbim:workflow/des"
     for field in ("name", "description"):
         assert all(str(workflow[field].get(lang) or "").strip() for lang in LANGS)

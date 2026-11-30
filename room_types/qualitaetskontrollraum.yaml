@@ -98,7 +98,7 @@ configurations:
     sort_order: 1
     function: working
     components:
-    - pragmaticbim:component/arbeitstisch
+    - pragmaticbim:component/table-work
     quantity:
       min: 1
       per:
@@ -110,14 +110,14 @@ configurations:
     sort_order: 2
     function: working
     components:
-    - pragmaticbim:component/arbeitsplatz-buero
+    - pragmaticbim:component/workstation-office
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/qualitaetskontrollraum-default-steckdose
     sort_order: 3
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -155,7 +155,7 @@ configurations:
     sort_order: 4
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -185,6 +185,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -193,8 +195,8 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-doppelfluegel-innen
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
     connects_to:
       relationships: incoming
     quantity: 1
@@ -203,7 +205,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

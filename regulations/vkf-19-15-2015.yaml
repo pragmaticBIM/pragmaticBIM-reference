@@ -8,7 +8,7 @@ name:
   en: Fire protection directive 19-15 Sprinkler systems
 publisher: VKF
 jurisdiction:
-- CH
+- ch
 valid_from: '2015-01-01'
 valid_until: null
 superseded_by: null
@@ -17,6 +17,6 @@ url: https://www.bsvonline.ch/de/brandschutzvorschriften/archiv-bsv-2015
 status: active
 default_for:
   jurisdictions:
-  - CH
+  - ch
   domains:
   - pragmaticbim:domain/fire-protection

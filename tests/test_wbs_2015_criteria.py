@@ -66,8 +66,8 @@ def test_wbs_2015_grundausstattung_and_furniture_crosswalk() -> None:
 
     crosswalk = data["component_furniture_crosswalk"]["items"]
     by_component = {item["component"]: item for item in crosswalk}
-    assert by_component["pragmaticbim:component/bett-einzel"]["parameters_default_m"]["width"] == 1.0
-    assert by_component["pragmaticbim:component/kuechenzeile-einzeilig"]["match"] == "aligned"
+    assert by_component["pragmaticbim:component/bed-single"]["parameters_default_m"]["width"] == 1.0
+    assert by_component["pragmaticbim:component/kitchen-single-row"]["match"] == "aligned"
     for item in crosswalk:
         if item["match"] == "not_applicable":
             continue

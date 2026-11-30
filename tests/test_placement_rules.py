@@ -117,7 +117,7 @@ def test_norm_source_without_reference_fails_schema() -> None:
 # ── Shared evaluation: one positive and one negative case per relation ───────
 
 ROOM = rr.Room([(0, 0), (4, 0), (4, 3), (0, 3)], ["interior", "interior", "exterior", "interior"])
-DOOR_COMPONENT = rr.component("pragmaticbim:component/tuer-dreh-innen")
+DOOR_COMPONENT = rr.component("pragmaticbim:component/door-swing-interior")
 
 
 def _rule(relation: str, target: dict[str, str] | None = None, **fields: Any) -> dict[str, Any]:

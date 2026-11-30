@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/accessibility
 sort_order: 40
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-39
 name:
   de: Hindernisfreiheit
@@ -39,6 +39,8 @@ levels:
     it: Le aree accessibili al pubblico e la distribuzione rispettano i requisiti di base secondo SIA 500 e il diritto cantonale.
     en: Publicly accessible areas and circulation meet the basic requirements under SIA 500 and cantonal law.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/qas-accessibility-sia500-verification
 - id: pragmaticbim:project-goal-level/accessibility-adaptable

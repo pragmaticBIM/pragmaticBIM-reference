@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/facility-management
 sort_order: 150
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-04
 name:
   de: Bewirtschaftung

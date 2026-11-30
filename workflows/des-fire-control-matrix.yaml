@@ -88,8 +88,8 @@ workflow_group: arbeitsvorbereitung
 parent_workflow: pragmaticbim:workflow/des
 picture_link: null
 status: active
-countries:
-  - CH
+jurisdiction:
+- ch
 needed_in_domain:
 - pragmaticbim:domain/mep
 comment: Produces BSM. Distinct from DES-FIRE-CONCEPT (architecture fire concept vs MEP safety matrix).

@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/indoor-climate
 sort_order: 50
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-37
 name:
   de: Raumklima

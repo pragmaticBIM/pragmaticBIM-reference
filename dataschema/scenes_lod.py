@@ -13,7 +13,6 @@ from typing import Sequence
 import ifcopenshell
 
 from generators.mep_parts import box_solid, duct_solid, pipe_solid, vertical_cylinder_solid
-from generators.parts import create_oriented_extruded_solid
 
 from dataschema.geometry import frustum, prism, profile_x, profile_y
 from dataschema.render import Card
@@ -75,27 +74,30 @@ WALL = "wand"
 
 
 def walls(level: str) -> Scene:
-    """hoch: profiled sweeps, V joint and door; mitte: plain solid wall only; tief: flat slab."""
+    """hoch: profiled sweeps and V joint; mitte: rectangular ledge; tief: flat slab."""
     s = Scene.new("Waende")
     f = s.ifc_file
     length, t, h = 5.0, 0.25, 2.8
-    d0, d1, dh = 3.3, 4.3, 2.1
     _floor(s, -0.6, -0.6, length + 0.6, 2.0)
     if level == TIEF:
         s.add("IfcWall", "Wand", [box_solid(f, 0.0, 0.0, 0.0, length, t, h)], keys=(WALL,), predefined_type="SOLIDWALL")
         return s
-    if level == MITTE:
-        # Detailstufe 1: only the wall body — no door, skirting or cornice.
-        s.add("IfcWall", "Wand", [box_solid(f, 0.0, 0.0, 0.0, length, t, h)], keys=(WALL,), predefined_type="SOLIDWALL")
-        return s
     joint = 1.7
+    if level == MITTE:
+        # Detailstufe 1: profilings >5 cm as simplified rectangular profiles (Gesims / Leiste).
+        depth = 0.08
+        skirting = [(t, 0.0), (t + depth, 0.0), (t + depth, 0.12), (t, 0.12)]
+        cornice = [(t, h - 0.15), (t + depth, h - 0.15), (t + depth, h), (t, h)]
+        body = box_solid(f, 0.0, 0.0, 0.0, length, t, h)
+        sweeps = [profile_x(f, skirting, 0.0, length), profile_x(f, cornice, 0.0, length)]
+        _add(s, "IfcWall", "Wand", [body, *sweeps], keys=(WALL,), predefined_type="SOLIDWALL")
+        return s
     groove = [(joint - 0.045, t + 0.01), (joint, t - 0.04), (joint + 0.045, t + 0.01)]
     skirting = [(t, 0.0), (t + 0.03, 0.0), (t + 0.03, 0.08), (t + 0.012, 0.13), (t, 0.13)]
     cornice = [(t, h - 0.2), (t + 0.02, h - 0.17), (t + 0.04, h - 0.1), (t + 0.07, h - 0.06), (t + 0.07, h), (t, h)]
-    body = _cut(f, box_solid(f, 0.0, 0.0, 0.0, length, t, h), box_solid(f, d0, -0.1, -0.1, d1, t + 0.1, dh), prism(f, groove, -0.1, h + 0.1))
-    sweeps = [profile_x(f, skirting, 0.0, d0), profile_x(f, skirting, d1, length), profile_x(f, cornice, 0.0, length)]
+    body = _cut(f, box_solid(f, 0.0, 0.0, 0.0, length, t, h), prism(f, groove, -0.1, h + 0.1))
+    sweeps = [profile_x(f, skirting, 0.0, length), profile_x(f, cornice, 0.0, length)]
     _add(s, "IfcWall", "Wand", [body, *sweeps], keys=(WALL,), predefined_type="SOLIDWALL")
-    s.add("IfcDoor", "Tuer", [box_solid(f, d0 + 0.03, t / 2 - 0.02, 0.0, d1 - 0.03, t / 2 + 0.02, dh - 0.03)], predefined_type="DOOR")
     return s
 
 
@@ -178,61 +180,206 @@ def doors(level: str) -> Scene:
 
 FACADE = "fassade"
 _BAYS = (0.0, 1.5, 3.0, 4.5, 6.0)
-_ROWS = (0.0, 0.9, 2.7, 3.4)
+# Relative row heights within one storey (spandrel / glass / head), scaled per floor.
+_ROW_RATIOS = (0.0, 0.9 / 3.4, 2.7 / 3.4, 1.0)
 _DOOR_BAY = 2
+_STOREY_H = 3.4
+_FACADE_SEAM = 0.02  # hairline joint at the storey border
+
+
+def _facade_rows(z0: float, z1: float) -> tuple[float, float, float, float]:
+    h = z1 - z0
+    r0, r1, r2, r3 = _ROW_RATIOS
+    return (z0 + r0 * h, z0 + r1 * h, z0 + r2 * h, z0 + r3 * h)
 
 
 def facade(level: str) -> Scene:
-    """hoch: profiled mullions with cover caps; mitte: rectangular grid; tief: opaque and transparent fields only."""
+    """hoch: profiled mullions with cover caps; mitte/tief: opaque vs transparent fields only (no profiles).
+
+    mitte: entrance as a separate white IfcDoor; tief: door bay as transparent field only.
+    Context: Geschossdecke stops at the façade inner face. Both storeys show the same coloured
+    façade detail, separated only by a thin joint at the storey border (no large gap / wall stub).
+    """
     s = Scene.new("Fassade")
     f = s.ifc_file
-    top = _ROWS[-1]
-    _floor(s, -0.4, -3.0, _BAYS[-1] + 0.4, 0.0)
-    _floor(s, -0.4, -3.0, _BAYS[-1] + 0.4, 0.0, top + 0.25, dotted=True, name="Decke")
-    cells = []
-    for i in range(len(_BAYS) - 1):
-        for j in range(len(_ROWS) - 1):
-            if i == _DOOR_BAY and j == 0:
-                cells.append((_BAYS[i], _ROWS[0], _BAYS[i + 1], _ROWS[2], "door"))
-            elif not (i == _DOOR_BAY and j == 1):
-                cells.append((_BAYS[i], _ROWS[j], _BAYS[i + 1], _ROWS[j + 1], "glass" if j == 1 else "opaque"))
+    facade_inner = 0.02
+    eg_bot, eg_top = 0.0, _STOREY_H
+    og_bot = _STOREY_H + _FACADE_SEAM
+    og_top = og_bot + _STOREY_H
+    # Slab stops at the façade inner face; its edge reads as the thin storey joint.
+    _floor(s, -0.4, -3.0, _BAYS[-1] + 0.4, facade_inner)
+    _floor(s, -0.4, -3.0, _BAYS[-1] + 0.4, facade_inner, _STOREY_H + 0.25, name="Decke")
+
     wall: list[ifcopenshell.entity_instance] = []
     glass: list[ifcopenshell.entity_instance] = []
     door: list[ifcopenshell.entity_instance] = []
-    if level == TIEF:
-        for x0, z0, x1, z1, kind in cells:
-            if kind == "opaque":
-                wall.append(box_solid(f, x0, 0.04, z0, x1, 0.12, z1))
+
+    def fields(z0: float, z1: float, *, with_door: bool) -> None:
+        rows = _facade_rows(z0, z1)
+        if level != HOCH:
+            # Detailstufe 1 / Tief: continuous opaque vs transparent — no profiles, no bay grid.
+            x0, x1 = _BAYS[0], _BAYS[-1]
+            if with_door:
+                xd0, xd1 = _BAYS[_DOOR_BAY], _BAYS[_DOOR_BAY + 1]
+                wall.extend(
+                    [
+                        box_solid(f, x0, 0.04, rows[0], xd0, 0.12, rows[1]),
+                        box_solid(f, xd1, 0.04, rows[0], x1, 0.12, rows[1]),
+                        box_solid(f, x0, 0.04, rows[2], x1, 0.12, rows[3]),
+                    ]
+                )
+                # Glass only beside the door bay (not in the opening).
+                glass.extend(
+                    [
+                        box_solid(f, x0, 0.07, rows[1], xd0, 0.09, rows[2]),
+                        box_solid(f, xd1, 0.07, rows[1], x1, 0.09, rows[2]),
+                    ]
+                )
+                if level == MITTE:
+                    # Separate white IfcDoor (not accented) — same idea as Wandsystem innen.
+                    fw = 0.08
+                    dh = rows[2]
+                    door.extend(
+                        [
+                            _frame(f, xd0, xd1, dh, fw, 0.04, 0.12),
+                            box_solid(f, xd0 + fw, 0.06, 0.005, xd1 - fw, 0.10, dh - fw),
+                        ]
+                    )
+                else:
+                    # Tief: door bay as transparent field only (no separate door element).
+                    glass.append(box_solid(f, xd0, 0.07, rows[0], xd1, 0.09, rows[2]))
             else:
-                glass.append(box_solid(f, x0, 0.07, z0, x1, 0.09, z1))
-    else:
-        m = 0.06 if level == HOCH else 0.05
-        for x in _BAYS:
-            wall.append(box_solid(f, x - m / 2, 0.02, -m / 2, x + m / 2, 0.14, top + m / 2))
-            if level == HOCH:
-                wall.append(box_solid(f, x - 0.025, 0.14, -m / 2, x + 0.025, 0.18, top + m / 2))
+                wall.extend(
+                    [
+                        box_solid(f, x0, 0.04, rows[0], x1, 0.12, rows[1]),
+                        box_solid(f, x0, 0.04, rows[2], x1, 0.12, rows[3]),
+                    ]
+                )
+                glass.append(box_solid(f, x0, 0.07, rows[1], x1, 0.09, rows[2]))
+            return
+
+        m = 0.06
+        cells: list[tuple[float, float, float, float, str]] = []
         for i in range(len(_BAYS) - 1):
-            for z in _ROWS:
-                if i == _DOOR_BAY and z == _ROWS[1]:
+            for j in range(len(rows) - 1):
+                if with_door and i == _DOOR_BAY and j == 0:
+                    cells.append((_BAYS[i], rows[0], _BAYS[i + 1], rows[2], "door"))
+                elif not (with_door and i == _DOOR_BAY and j == 1):
+                    cells.append((_BAYS[i], rows[j], _BAYS[i + 1], rows[j + 1], "glass" if j == 1 else "opaque"))
+        for x in _BAYS:
+            wall.append(box_solid(f, x - m / 2, 0.02, z0 - m / 2, x + m / 2, 0.14, z1 + m / 2))
+            wall.append(box_solid(f, x - 0.025, 0.14, z0 - m / 2, x + 0.025, 0.18, z1 + m / 2))
+        for i in range(len(_BAYS) - 1):
+            for z in rows:
+                if with_door and i == _DOOR_BAY and abs(z - rows[1]) < 1e-9:
                     continue
                 xa, xb = _BAYS[i] + m / 2, _BAYS[i + 1] - m / 2
                 wall.append(box_solid(f, xa, 0.02, z - m / 2, xb, 0.14, z + m / 2))
-                if level == HOCH:
-                    wall.append(box_solid(f, xa, 0.14, z - 0.025, xb, 0.18, z + 0.025))
-        for x0, z0, x1, z1, kind in cells:
-            xa, za, xb, zb = x0 + m / 2, z0 + m / 2, x1 - m / 2, z1 - m / 2
+                wall.append(box_solid(f, xa, 0.14, z - 0.025, xb, 0.18, z + 0.025))
+        for x0, z_lo, x1, z_hi, kind in cells:
+            xa, za, xb, zb = x0 + m / 2, z_lo + m / 2, x1 - m / 2, z_hi - m / 2
             if kind == "opaque":
                 wall.append(box_solid(f, xa, 0.06, za, xb, 0.1, zb))
             elif kind == "glass":
                 glass.append(box_solid(f, xa, 0.075, za, xb, 0.085, zb))
             else:
+                # Door only on the ground storey (z0 == 0).
                 xm = (xa + xb) / 2
-                door += [_frame(f, xa, xb, zb, 0.08, 0.04, 0.12), box_solid(f, xm - 0.03, 0.04, 0.0, xm + 0.03, 0.12, zb)]
-                glass += [box_solid(f, a, 0.075, 0.08, b, 0.085, zb - 0.08) for a, b in ((xa + 0.08, xm - 0.03), (xm + 0.03, xb - 0.08))]
+                door.extend(
+                    [
+                        _frame(f, xa, xb, zb, 0.08, 0.04, 0.12),
+                        box_solid(f, xm - 0.03, 0.04, 0.0, xm + 0.03, 0.12, zb),
+                    ]
+                )
+                glass.extend(
+                    box_solid(f, a, 0.075, 0.08, b, 0.085, zb - 0.08)
+                    for a, b in ((xa + 0.08, xm - 0.03), (xm + 0.03, xb - 0.08))
+                )
+
+    fields(eg_bot, eg_top, with_door=True)
+    fields(og_bot, og_top, with_door=False)
     _add(s, "IfcCurtainWall", "Fassade", wall, keys=(FACADE,))
     if door:
         _add(s, "IfcDoor", "Eingang", door, predefined_type="DOOR")
     for i, pane in enumerate(glass):
+        s.add("IfcPlate", f"Glas-{i + 1}", [pane], predefined_type="CURTAIN_PANEL")
+    return s
+
+
+WALL_SYSTEM = "wandsystem-innen"
+# Interior partition: same overall envelope at every level; door bay on the right.
+_WS_BAYS = (0.0, 1.2, 2.4, 3.3, 4.2)  # door bay = index 2 (2.4–3.3)
+_WS_ROWS = (0.0, 2.1, 2.8)  # door head / ceiling
+_WS_DOOR_BAY = 2
+_WS_Y0, _WS_Y1 = 1.8, 1.9  # partition plane (thickness 0.1)
+
+
+def wall_system_interior(level: str) -> Scene:
+    """Interior curtain-wall partition in a room.
+
+    mitte/tief: one wall of overall thickness + door (no profiles / divisions).
+    hoch: posts, rails and individual plates + door. Same envelope and door bay.
+    """
+    s = Scene.new("Wandsystem innen")
+    f = s.ifc_file
+    room_w, room_d, h = _WS_BAYS[-1] + 0.3, 3.6, _WS_ROWS[-1]
+    xd0, xd1 = _WS_BAYS[_WS_DOOR_BAY], _WS_BAYS[_WS_DOOR_BAY + 1]
+    dh = _WS_ROWS[1]
+    y0, y1 = _WS_Y0, _WS_Y1
+    _floor(s, -0.2, -0.2, room_w, room_d)
+    _back_walls(s, room_w, room_d, h)
+
+    wall: list[ifcopenshell.entity_instance] = []
+    door: list[ifcopenshell.entity_instance] = []
+    plates: list[ifcopenshell.entity_instance] = []
+
+    # Door leaf + frame (not accented) — same at every level.
+    fw = 0.05
+    door.extend(
+        [
+            _frame(f, xd0, xd1, dh, fw, y0 - 0.01, y1 + 0.01),
+            box_solid(f, xd0 + fw, y0 + 0.02, 0.005, xd1 - fw, y1 - 0.02, dh - fw),
+        ]
+    )
+
+    if level != HOCH:
+        # Detailstufe 1: one continuous wall; door opening cut out.
+        body = _cut(
+            f,
+            box_solid(f, _WS_BAYS[0], y0, 0.0, _WS_BAYS[-1], y1, h),
+            box_solid(f, xd0, y0 - 0.05, -0.05, xd1, y1 + 0.05, dh),
+        )
+        wall.append(body)
+    else:
+        # Detailstufe 2: posts, rails, opaque / glass plates.
+        m = 0.05
+        for x in _WS_BAYS:
+            wall.append(box_solid(f, x - m / 2, y0, -m / 2, x + m / 2, y1, h + m / 2))
+        for i in range(len(_WS_BAYS) - 1):
+            for z in _WS_ROWS:
+                if i == _WS_DOOR_BAY and z < dh - 1e-9:
+                    continue  # no rail through the door opening
+                xa, xb = _WS_BAYS[i] + m / 2, _WS_BAYS[i + 1] - m / 2
+                wall.append(box_solid(f, xa, y0, z - m / 2, xb, y1, z + m / 2))
+        for i in range(len(_WS_BAYS) - 1):
+            for j in range(len(_WS_ROWS) - 1):
+                if i == _WS_DOOR_BAY and j == 0:
+                    continue
+                xa = _WS_BAYS[i] + m / 2
+                xb = _WS_BAYS[i + 1] - m / 2
+                za = _WS_ROWS[j] + m / 2
+                zb = _WS_ROWS[j + 1] - m / 2
+                if j == 0:
+                    # Opaque lower panels belong to the curtain wall.
+                    wall.append(box_solid(f, xa, y0 + 0.02, za, xb, y1 - 0.02, zb))
+                else:
+                    # Upper glass fields as plates.
+                    ym = (y0 + y1) / 2
+                    plates.append(box_solid(f, xa, ym - 0.005, za, xb, ym + 0.005, zb))
+
+    _add(s, "IfcCurtainWall", "Wandsystem", wall, keys=(WALL_SYSTEM,))
+    _add(s, "IfcDoor", "Tuer", door, predefined_type="DOOR")
+    for i, pane in enumerate(plates):
         s.add("IfcPlate", f"Glas-{i + 1}", [pane], predefined_type="CURTAIN_PANEL")
     return s
 
@@ -259,32 +406,12 @@ def _slope_band(y0: float, y1: float, o0: float, o1: float) -> list[tuple[float,
     return [(y0, _roof_z(y0) + o0), (y1, _roof_z(y1) + o0), (y1, _roof_z(y1) + o1), (y0, _roof_z(y0) + o1)]
 
 
-def _i_rafter(f: ifcopenshell.file, x: float, y0: float, y1: float, height: float = 0.32) -> ifcopenshell.entity_instance:
-    """I-profile rafter hanging under the roof plane from ``y0`` to ``y1`` (one slope), round openings in the web."""
-    run = y1 - y0
-    slope = -_PITCH if y0 >= _YM else _PITCH
-    norm = (1.0 + _PITCH**2) ** 0.5
-    axis = (0.0, 1.0 / norm, slope / norm)
-    normal = (0.0, -axis[2], axis[1])  # profile Y, perpendicular to the slope and pointing up
-    origin = (x, y0, _roof_z(y0))
-    length = run * norm
-    section = [(-u, n) for u, n in _i_section(0.0, -height, 0.1, height, 0.012, 0.025)]
-    rafter = create_oriented_extruded_solid(f, section, length, origin=origin, axis=axis, ref_direction=(-1.0, 0.0, 0.0))
-    holes = []
-    for i in range(int((length - 0.7) / 0.45)):
-        s = 0.45 + 0.45 * i
-        cy, cz = (origin[k] + axis[k] * s - normal[k] * height / 2 for k in (1, 2))
-        # 32 facets stay below the 15° crease angle, so the openings read round.
-        holes.append(pipe_solid(f, (x - 0.05, cy, cz), (x + 0.05, cy, cz), 0.1, segments=32))
-    return _cut(f, rafter, *holes)
-
-
 def roofs(level: str) -> Scene:
     """The front slope is cut away at the near gable to show the build-up.
 
-    hoch: three layers stepped back at the cut, I-profile rafters with web openings, eave and barge boards, ridge cap,
-    roof window and detailed chimney; mitte: one layer on regular rafters, openings for roof window and chimney;
-    tief: one solid layer only.
+    hoch: structural + insulation (two layers) stepped back at the cut, same rectangular rafters as mitte,
+    eave and barge boards, ridge cap, roof window and detailed chimney; mitte: one layer on regular rafters,
+    openings for roof window and chimney; tief: one solid layer only.
     """
     s = Scene.new("Dach")
     f = s.ifc_file
@@ -301,7 +428,8 @@ def roofs(level: str) -> Scene:
 
     holes = [box_solid(f, xa, ya, 0.0, xb, yb, 10.0) for xa, xb, ya, yb in (win, chimney)] if level != TIEF else []
     if level == HOCH:
-        layers = [(0.0, 0.16, ov, cut_x), (0.16, 0.21, ov, cut_x - 0.15), (0.21, t, ov + 0.05, cut_x - 0.3)]
+        # Two layers: structural (lower) + insulation (upper, follows the roof slope).
+        layers = [(0.0, 0.14, ov, cut_x), (0.14, t, ov + 0.05, cut_x - 0.25)]
     else:
         layers = [(0.0, t, ov, cut_x)]
     roof = [_cut(f, profile_x(f, _gable(-o, d + o, o0, o1), -o, w + o), *holes, opening(x0)) for o0, o1, o, x0 in layers]
@@ -309,22 +437,15 @@ def roofs(level: str) -> Scene:
         eave = d + ov
         cap_z = _RIDGE + t - _PITCH * 0.12
         roof += [
-            _cut(f, box_solid(f, -ov, eave, _roof_z(eave) - 0.12, w + ov, eave + 0.03, _roof_z(eave) + 0.21), opening(cut_x - 0.3)),
-            _cut(f, profile_x(f, _gable(-ov, d + ov, -0.12, 0.21), w + ov, w + ov + 0.03), opening(cut_x - 0.3)),
-            _cut(f, profile_x(f, [(_YM - 0.12, cap_z), (_YM + 0.12, cap_z), (_YM, _RIDGE + t + 0.08)], -ov - 0.05, w + ov + 0.05), opening(cut_x - 0.3)),
+            _cut(f, box_solid(f, -ov, eave, _roof_z(eave) - 0.12, w + ov, eave + 0.03, _roof_z(eave) + 0.21), opening(cut_x - 0.25)),
+            _cut(f, profile_x(f, _gable(-ov, d + ov, -0.12, 0.21), w + ov, w + ov + 0.03), opening(cut_x - 0.25)),
+            _cut(f, profile_x(f, [(_YM - 0.12, cap_z), (_YM + 0.12, cap_z), (_YM, _RIDGE + t + 0.08)], -ov - 0.05, w + ov + 0.05), opening(cut_x - 0.25)),
         ]
     _add(s, "IfcRoof", "Dach", roof, keys=(ROOF,), predefined_type="GABLE_ROOF")
     if level != TIEF:
         xs = [0.5 + 0.6 * i for i in range(9)]
-        if level == MITTE:
-            rafters = [_cut(f, profile_x(f, _gable(-ov + 0.02, d + ov - 0.02, -0.2, 0.0), x - 0.06, x + 0.06), *holes) for x in xs]
-        else:
-            rafters = [
-                _i_rafter(f, x, y0, y1)
-                for x in xs
-                if not any(xa - 0.1 < x < xb + 0.1 for xa, xb, _, _ in (win, chimney))
-                for y0, y1 in ((-ov + 0.02, _YM), (_YM, d + ov - 0.02))
-            ]
+        # Rectangular rafters for mitte and hoch (no steel I-profiles; Tragwerk is Unter-/Überzüge).
+        rafters = [_cut(f, profile_x(f, _gable(-ov + 0.02, d + ov - 0.02, -0.2, 0.0), x - 0.06, x + 0.06), *holes) for x in xs]
         _add(s, "IfcMember", "Sparren", rafters, keys=(ROOF,), predefined_type="RAFTER")
     if level == TIEF:
         return s
@@ -347,24 +468,170 @@ def roofs(level: str) -> Scene:
 # Structure
 # ---------------------------------------------------------------------------
 
-SLAB = "decke"
+SLAB = "decken-flachdacher"
+BASE_SLAB = "bodenplatte"
+FLOOR_SLAB = "decke"
+FLAT_ROOF = "flachdach"
+BALCONY = "balkone"
+_SLAB_KEYS = (BASE_SLAB, FLOOR_SLAB, FLAT_ROOF, BALCONY)
 
 
 def slabs(level: str) -> Scene:
-    """hoch: concrete plus floor finish with a shaft opening; mitte: one layer with the opening; tief: flat plate."""
+    """Separate IfcSlab kinds in one vignette: Bodenplatte, Geschossdecke, Balkon, Flachdach.
+
+    Each kind has its own accent key so Detailstufe-1 cards can highlight one element.
+    mitte/tief: one layer each; hoch: structural slab + covering/Aufbau as context (not accented),
+    roof covering tapered for drainage. Near corner is cut open so the layer edges read in isometric.
+    """
     s = Scene.new("Decken")
     f = s.ifc_file
     w, d = 5.0, 4.0
-    s.add("IfcWall", "Wand-Front", [box_solid(f, 0.0, d - 0.25, -1.6, w, d, -0.25)], predefined_type="SOLIDWALL")
-    s.add("IfcWall", "Wand-Seite", [box_solid(f, w - 0.25, 0.0, -1.6, w, d - 0.25, -0.25)], predefined_type="SOLIDWALL")
-    shaft = box_solid(f, 3.0, 0.7, -1.0, 3.8, 1.5, 1.0)
+    z_base, z_floor, z_roof = 0.0, 2.9, 5.8
+    t_one = 0.32
+    t_struct, t_cover = 0.30, 0.18
+    # Back and far-side walls only — near corner stays open for the cutaway.
+    s.add("IfcWall", "Wand-Rueck", [box_solid(f, 0.0, d - 0.25, z_base, w, d, z_roof + 0.55)], predefined_type="SOLIDWALL")
+    s.add("IfcWall", "Wand-Seite", [box_solid(f, w - 0.25, 0.0, z_base, w, d - 0.25, z_roof + 0.55)], predefined_type="SOLIDWALL")
+    # Rectangular bite from the near corner so layer edges are visible in isometric.
+    cut = 1.6
+    bite = box_solid(f, -0.5, -0.5, z_base - 1.0, cut, cut, z_roof + 1.0)
+    shaft = box_solid(f, 3.0, 0.7, z_floor - 0.5, 3.8, 1.5, z_floor + 1.0)
+    # Balcony cantilever on the open near edge (external floor slab), clear of the cutaway.
+    bx0, bx1, by0, by1 = 1.8, 3.6, -1.4, 0.05
+
     if level == HOCH:
-        slab = [_cut(f, box_solid(f, 0.0, 0.0, -0.25, w, d, 0.0), shaft), _cut(f, box_solid(f, 0.0, 0.0, 0.0, w, d, 0.08), shaft)]
-    elif level == MITTE:
-        slab = [_cut(f, box_solid(f, 0.0, 0.0, -0.25, w, d, 0.08), shaft)]
-    else:
-        slab = [box_solid(f, 0.0, 0.0, -0.25, w, d, 0.08)]
-    _add(s, "IfcSlab", "Decke", slab, keys=(SLAB,), predefined_type="FLOOR")
+        gap = 0.06  # air gap so structural slab and covering read as two bodies
+
+        def add_pair(
+            name: str,
+            predefined: str,
+            key: str,
+            z0: float,
+            *,
+            hole: ifcopenshell.entity_instance | None = None,
+            tapered: bool = False,
+            solid=None,
+            covering_type: str = "FLOORING",
+        ):
+            z1 = z0 + t_struct
+            z_cover0 = z1 + gap
+            body = solid if solid is not None else box_solid(f, 0.0, 0.0, z0, w, d, z1)
+            struct = _cut(f, body, bite, *([hole] if hole else []))
+            if tapered:
+                # Drainage slope: thick at near edge, thin at far edge.
+                cover = _cut(
+                    f,
+                    profile_x(
+                        f,
+                        [(0.0, z_cover0), (d, z_cover0), (d, z_cover0 + 0.05), (0.0, z_cover0 + 0.35)],
+                        0.0,
+                        w,
+                    ),
+                    bite,
+                )
+            else:
+                if solid is not None:
+                    cover = box_solid(f, bx0, by0, z_cover0, bx1, by1, z_cover0 + t_cover)
+                else:
+                    cover = _cut(f, box_solid(f, 0.0, 0.0, z_cover0, w, d, z_cover0 + t_cover), bite, *([hole] if hole else []))
+            # Only the Rohplatte/Rohdecke is the slab element; Aufbau is Bodenaufbauten / Dachaufbau.
+            _add(s, "IfcSlab", f"{name}-Tragwerk", [struct], keys=(key,), predefined_type=predefined)
+            _add(s, "IfcCovering", f"{name}-Aufbau", [cover], predefined_type=covering_type)
+
+        add_pair("Bodenplatte", "BASESLAB", BASE_SLAB, z_base - t_struct)
+        add_pair("Decke", "FLOOR", FLOOR_SLAB, z_floor - t_struct, hole=shaft)
+        add_pair(
+            "Balkon",
+            "FLOOR",
+            BALCONY,
+            z_floor - t_struct,
+            solid=box_solid(f, bx0, by0, z_floor - t_struct, bx1, by1, z_floor),
+        )
+        add_pair("Flachdach", "ROOF", FLAT_ROOF, z_roof, tapered=True, covering_type="ROOFING")
+        return s
+
+    # One layer per slab kind.
+    t = t_one
+
+    def one(z0: float, z1: float, *, hole: ifcopenshell.entity_instance | None = None, x0=0.0, y0=0.0, x1=None, y1=None):
+        x1 = w if x1 is None else x1
+        y1 = d if y1 is None else y1
+        solid = box_solid(f, x0, y0, z0, x1, y1, z1)
+        cutters = []
+        # Only the main building footprint gets the corner bite.
+        if level == MITTE and x0 == 0.0 and y0 == 0.0 and x1 == w and y1 == d:
+            cutters.append(bite)
+        if hole is not None:
+            cutters.append(hole)
+        return [_cut(f, solid, *cutters)] if cutters else [solid]
+
+    _add(s, "IfcSlab", "Bodenplatte", one(z_base - t, z_base), keys=(BASE_SLAB,), predefined_type="BASESLAB")
+    _add(
+        s,
+        "IfcSlab",
+        "Decke",
+        one(z_floor - t, z_floor, hole=shaft if level == MITTE else None),
+        keys=(FLOOR_SLAB,),
+        predefined_type="FLOOR",
+    )
+    _add(
+        s,
+        "IfcSlab",
+        "Balkon",
+        one(z_floor - t, z_floor, x0=bx0, y0=by0, x1=bx1, y1=by1),
+        keys=(BALCONY,),
+        predefined_type="FLOOR",
+    )
+    _add(s, "IfcSlab", "Flachdach", one(z_roof, z_roof + t), keys=(FLAT_ROOF,), predefined_type="ROOF")
+    return s
+
+
+def slab_catalog(level: str) -> Scene:
+    """Exploded stack for single-kind Detailstufe cards (Bodenplatte / Decke / Balkon / Flachdach).
+
+    Inspired by pragmaticBIM ARC-SLAB-* vignettes: separated plates, no enclosing walls.
+    mitte/tief: one layer; hoch: structural slab accented, covering/Aufbau as unaccented context
+    (roof covering tapered for drainage).
+    """
+    s = Scene.new("Platten")
+    f = s.ifc_file
+    t = 0.32
+    t_struct, t_cover, gap = 0.28, 0.16, 0.05
+    # Footprints: Bodenplatte and Flachdach match the floor slab; balcony cantilevers from the floor.
+    floor = (0.6, 0.6, 5.4, 4.4)
+    base = floor
+    roof = floor
+    balcony = (5.4, 1.4, 6.8, 3.6)
+    z_base, z_floor, z_roof = 0.0, 2.2, 4.4
+
+    def plate(
+        name: str,
+        key: str,
+        predefined: str,
+        bb: tuple[float, float, float, float],
+        z0: float,
+        *,
+        tapered: bool = False,
+        covering_type: str = "FLOORING",
+    ):
+        x0, y0, x1, y1 = bb
+        if level == HOCH:
+            z1 = z0 + t_struct
+            z_cover0 = z1 + gap
+            _add(s, "IfcSlab", f"{name}-Tragwerk", [box_solid(f, x0, y0, z0, x1, y1, z1)], keys=(key,), predefined_type=predefined)
+            if tapered:
+                cover = profile_x(f, [(y0, z_cover0), (y1, z_cover0), (y1, z_cover0 + 0.04), (y0, z_cover0 + 0.28)], x0, x1)
+            else:
+                cover = box_solid(f, x0, y0, z_cover0, x1, y1, z_cover0 + t_cover)
+            # Aufbau belongs to Bodenaufbauten / Dachaufbau — show as context, do not accent.
+            _add(s, "IfcCovering", f"{name}-Aufbau", [cover], predefined_type=covering_type)
+        else:
+            _add(s, "IfcSlab", name, [box_solid(f, x0, y0, z0, x1, y1, z0 + t)], keys=(key,), predefined_type=predefined)
+
+    plate("Bodenplatte", BASE_SLAB, "BASESLAB", base, z_base)
+    plate("Decke", FLOOR_SLAB, "FLOOR", floor, z_floor)
+    plate("Balkon", BALCONY, "FLOOR", balcony, z_floor)
+    plate("Flachdach", FLAT_ROOF, "ROOF", roof, z_roof, tapered=True, covering_type="ROOFING")
     return s
 
 
@@ -373,7 +640,7 @@ COLUMN = "stuetze"
 
 def columns(level: str) -> Scene:
     """Steel and concrete column. hoch: HEB with plates, chamfered concrete with plinth and capital;
-    mitte: plain I-profile and square column; tief: rectangular boxes."""
+    mitte: plain I-profile and square column with box capital; tief: rectangular boxes."""
     s = Scene.new("Stuetzen")
     f = s.ifc_file
     h = 3.0
@@ -386,8 +653,13 @@ def columns(level: str) -> Scene:
         steel = [box_solid(f, sx - b / 2, sy - b / 2, 0.0, sx + b / 2, sy + b / 2, h)]
         concrete = [box_solid(f, cx - c / 2, cy - c / 2, 0.0, cx + c / 2, cy + c / 2, h)]
     elif level == MITTE:
+        # Square shaft with Stützenkopf abstracted as a wider box on top.
+        kh, kw = 0.22, 0.28
         steel = [prism(f, i_plan, 0.0, h)]
-        concrete = [box_solid(f, cx - c / 2, cy - c / 2, 0.0, cx + c / 2, cy + c / 2, h)]
+        concrete = [
+            box_solid(f, cx - c / 2, cy - c / 2, 0.0, cx + c / 2, cy + c / 2, h - kh),
+            box_solid(f, cx - kw, cy - kw, h - kh, cx + kw, cy + kw, h),
+        ]
     else:
         steel = [
             box_solid(f, sx - 0.2, sy - 0.2, 0.0, sx + 0.2, sy + 0.2, 0.03),
@@ -510,13 +782,17 @@ RAILING = "gelaender"
 
 
 def railings(level: str) -> Scene:
-    """hoch: as mitte, plus base plates screwed to the slab under the posts;
-    mitte: handrail, bottom rail, posts and balusters at exact spacing; tief: one closed body from the slab to the handrail."""
+    """hoch: posts with base plates (no screws), short leg plate fill, long leg balusters;
+    mitte: corner posts only, short leg plate fill, long leg balusters;
+    tief: one closed body from the slab to the handrail."""
     s = Scene.new("Gelaender")
     f = s.ifc_file
     w, d, h = 5.0, 3.0, 1.0
     _floor(s, 0.0, 0.0, w, d, name="Galerie")
-    runs = (((0.0, d - 0.1), (w - 0.1, d - 0.1)), ((w - 0.1, d - 0.1), (w - 0.1, 0.0)))
+    # Long run along the back edge; short run along the right edge.
+    long_run = ((0.0, d - 0.1), (w - 0.1, d - 0.1))
+    short_run = ((w - 0.1, d - 0.1), (w - 0.1, 0.0))
+    runs = (long_run, short_run)
     if level == TIEF:
         a, b = d - 0.1, w - 0.1
         t = 0.025
@@ -533,22 +809,28 @@ def railings(level: str) -> Scene:
 
     parts = rail(h - 0.025, 0.05) + rail(0.12, 0.03)
     spacing, size = 0.12, 0.018
+    # Short side = plate fill; long side = balusters (both Detailstufe 1 and 2).
     balusters = set()
-    for (ax, ay), (bx, by) in runs:
+    for (ax, ay), (bx, by) in (long_run,):
         length = abs(bx - ax) + abs(by - ay)
         for k in range(int(length / spacing) + 1):
             u = min(k * spacing, length) / length
             balusters.add((round(ax + (bx - ax) * u, 3), round(ay + (by - ay) * u, 3)))
     for x, y in sorted(balusters):
         parts.append(box_solid(f, x - size / 2, y - size / 2, 0.135, x + size / 2, y + size / 2, h - 0.05))
-    plate, half, screw = 0.015, 0.075, 0.05
+    # Solid plate fill on the short corner leg (between bottom rail and handrail).
+    pt = 0.012
+    parts.append(box_solid(f, w - 0.1 - pt / 2, 0.08, 0.15, w - 0.1 + pt / 2, d - 0.18, h - 0.05))
+    plate, half = 0.015, 0.075
     base = plate if level == HOCH else 0.0
+    # Detailstufe 1: corner posts only. Detailstufe 2: posts at real spacing.
+    corner_posts = ((half, d - 0.1), (w - 0.1, d - 0.1), (w - 0.1, half))
+    all_posts = ((half, d - 0.1), (1.6, d - 0.1), (3.3, d - 0.1), (w - 0.1, d - 0.1), (w - 0.1, 1.5), (w - 0.1, half))
     # End posts sit inside the slab edge so the base plates do not overhang.
-    for x, y in ((half, d - 0.1), (1.6, d - 0.1), (3.3, d - 0.1), (w - 0.1, d - 0.1), (w - 0.1, 1.5), (w - 0.1, half)):
+    for x, y in (all_posts if level == HOCH else corner_posts):
         parts.append(box_solid(f, x - 0.025, y - 0.025, base, x + 0.025, y + 0.025, h - 0.05))
         if level == HOCH:
             parts.append(box_solid(f, x - half, y - half, 0.0, x + half, y + half, plate))
-            parts += [vertical_cylinder_solid(f, x + dx, y + dy, plate, 0.011, 0.01, segments=8) for dx in (-screw, screw) for dy in (-screw, screw)]
     s.add("IfcRailing", "Gelaender", parts, keys=(RAILING,), predefined_type="GUARDRAIL")
     return s
 
@@ -557,9 +839,9 @@ RAMP = "rampe"
 
 
 def ramps(level: str) -> Scene:
-    """mitte: variable slope with exact thickness on a continuous floor; hoch: vertical heel on its own
-    footing behind a rinne, separate Bodenplatte, end block resting on a wall; tief: wedge.
-    All hoch parts share one Y range so the side view reads as a single section."""
+    """mitte/hoch: vertical heel on its own footing behind a rinne, Bodenplatte at the low end,
+    Auflagerwand and a horizontal Fahrbahn slab continuing the road at the top; tief: wedge.
+    All detailed parts share one Y range so the side view reads as a single section."""
     s = Scene.new("Rampe")
     f = s.ifc_file
     length, width, rise = 6.0, 1.5, 1.2
@@ -567,10 +849,11 @@ def ramps(level: str) -> Scene:
     y0, y1 = 0.0, width
     s.add("IfcWall", "Wand", [box_solid(f, -1.2, y0 - 0.25, 0.0, length + 1.4, y0 - 0.05, rise + 1.0)], predefined_type="SOLIDWALL")
     top = [(length, 0.0), (4.0, 0.45), (2.8, 0.45), (0.0, rise)]
-    if level == HOCH:
+    if level != TIEF:
         slab_t, heel_w, wall_t = 0.25, 0.2, 0.25
         rinne_w, rinne_d = 0.16, 0.12
         fund_over, fund_t = 0.17, 0.25
+        road_len = 1.4
         x_heel = length - heel_w
         soffit = [(x, z - t) for x, z in top]
         z_heel = soffit[0][1] + (soffit[1][1] - soffit[0][1]) * heel_w / (length - soffit[1][0])
@@ -594,12 +877,13 @@ def ramps(level: str) -> Scene:
             predefined_type="STRIP_FOOTING",
         )
         s.add("IfcWall", "Auflagerwand", [box_solid(f, -wall_t, y0, -slab_t, 0.0, y1, rise - t)], predefined_type="SOLIDWALL")
-    elif level == MITTE:
-        soffit = [(x, z - t) for x, z in top]
-        section = [soffit[0], *top, *reversed(soffit[1:])]
-        body = profile_y(f, section, y0, y1)
-        s.add("IfcSlab", "Podest", [box_solid(f, -1.2, y0, 0.0, 0.0, y1, rise)], predefined_type="LANDING")
-        _floor(s, -1.2, y0 - 0.2, length + 0.6, y1 + 0.2)
+        # White horizontal slab continuing the upper road beyond the ramp head.
+        s.add(
+            "IfcSlab",
+            "Fahrbahn",
+            [box_solid(f, -wall_t - road_len, y0, rise - slab_t, -wall_t, y1, rise)],
+            predefined_type="FLOOR",
+        )
     else:
         start = length - 0.25 * length / rise
         section = [(length, 0.0), (start, 0.0), (0.0, rise - 0.25), (0.0, rise)]
@@ -614,7 +898,7 @@ FOOTING = "fundament"
 
 
 def footings(level: str) -> Scene:
-    """hoch: stepped strip and pad footings; mitte: simple boxes; tief: not modelled (ghost). Base slab dotted."""
+    """mitte/hoch: stepped strip and pad footings; tief: not modelled (ghost). Base slab dotted."""
     s = Scene.new("Fundamente")
     f = s.ifc_file
     w, d = 6.0, 4.0
@@ -630,10 +914,7 @@ def footings(level: str) -> Scene:
     def pad(half: float, z0: float, z1: float) -> ifcopenshell.entity_instance:
         return box_solid(f, 3.0 - half, 2.0 - half, z0, 3.0 + half, 2.0 + half, z1)
 
-    if level == HOCH:
-        parts = [strip(0.9, -0.9, -0.6), strip(0.55, -0.6, -0.3), pad(0.7, -0.9, -0.6), pad(0.45, -0.6, -0.3)]
-    else:
-        parts = [strip(0.6, -0.8, -0.3), pad(0.6, -0.8, -0.3)]
+    parts = [strip(0.9, -0.9, -0.6), strip(0.55, -0.6, -0.3), pad(0.7, -0.9, -0.6), pad(0.45, -0.6, -0.3)]
     s.add("IfcFooting", "Fundamente", parts, keys=(FOOTING,), predefined_type="STRIP_FOOTING")
     if level == TIEF:
         s.volume(FOOTING)
@@ -648,7 +929,7 @@ CEILING = "abgehaengte-decke"
 
 
 def ceilings(level: str) -> Scene:
-    """hoch: grid tiles with luminaires and hangers; mitte: one plate; tief: not modelled (ghost). Raw slab dotted."""
+    """hoch: grid tiles with luminaires; mitte: one plate; tief: not modelled (ghost). Raw slab dotted."""
     s = Scene.new("Abgehaengte Decke")
     f = s.ifc_file
     w, d, zc = 5.0, 4.0, 2.6
@@ -665,7 +946,6 @@ def ceilings(level: str) -> Scene:
             for j in range(ny)
             if (i, j) not in lights
         ]
-        parts += [pipe_solid(f, (x, y, zc + 0.03), (x, y, 3.0), 0.008, segments=6) for x in (1.25, 2.5, 3.75) for y in (1.0, 2.0, 3.0)]
         for i, j in lights:
             s.add("IfcLightFixture", f"Leuchte-{i}-{j}", [box_solid(f, i * tx + gap, j * ty + gap, zc - 0.02, (i + 1) * tx - gap, (j + 1) * ty - gap, zc + 0.08)], predefined_type="DIRECTIONSOURCE")
     else:
@@ -680,26 +960,103 @@ FURNITURE = "moebel"
 
 
 def furniture(level: str) -> Scene:
-    """hoch: built-in wardrobe plus bunk bed; mitte: built-in wardrobe; tief: not modelled (ghost)."""
+    """Built-in wardrobe as 120 cm + 60 cm + 60 cm Hüllkörper modules; tief: ghost."""
     s = Scene.new("Moebel")
     f = s.ifc_file
     w, d = 5.0, 4.0
     _floor(s, -0.2, -0.2, w, d)
     _back_walls(s, w, d, 2.6)
-    wardrobe = [box_solid(f, 0.0, 0.0, 0.0, 2.4, 0.55, 0.1), box_solid(f, 0.0, 0.0, 0.1, 2.4, 0.6, 2.3)]
-    wardrobe += [box_solid(f, i * 0.6 + 0.004, 0.6, 0.11, (i + 1) * 0.6 - 0.004, 0.62, 2.29) for i in range(4)]
-    s.add("IfcFurniture", "Einbauschrank", wardrobe, keys=(FURNITURE,), predefined_type="USERDEFINED", object_type="Einbaumoebel")
-    if level == HOCH:
-        x0, x1, y0, y1 = 3.0, 4.0, 0.1, 2.1
-        bed = [box_solid(f, x - 0.025, y - 0.025, 0.0, x + 0.025, y + 0.025, 1.75) for x in (x0, x1) for y in (y0, y1)]
-        for z in (0.3, 1.3):
-            bed += [box_solid(f, x0, y0, z, x1, y1, z + 0.12), box_solid(f, x0 + 0.03, y0 + 0.03, z + 0.12, x1 - 0.03, y1 - 0.03, z + 0.26)]
-        bed.append(box_solid(f, x1 - 0.02, y0 + 0.6, 1.62, x1 + 0.0, y1, 1.7))
-        bed += [box_solid(f, x1, y, 0.0, x1 + 0.03, y + 0.03, 1.75) for y in (1.4, 1.8)]
-        bed += [box_solid(f, x1, 1.43, z, x1 + 0.03, 1.8, z + 0.025) for z in (0.6, 0.9, 1.15, 1.5)]
-        s.add("IfcFurniture", "Etagenbett", bed, keys=(FURNITURE,), predefined_type="BED")
+    # Module widths 1.20 / 0.60 / 0.60 m — plain boxes, no fronts or shelves.
+    depth, height, gap = 0.6, 2.4, 0.02
+    modules = []
+    x = 0.0
+    for width in (1.2, 0.6, 0.6):
+        modules.append(box_solid(f, x, 0.0, 0.0, x + width, depth, height))
+        x += width + gap
+    s.add(
+        "IfcFurniture",
+        "Einbauschrank",
+        modules,
+        keys=(FURNITURE,),
+        predefined_type="USERDEFINED",
+        object_type="Einbaumoebel",
+    )
     if level == TIEF:
         s.volume(FURNITURE)
+    return s
+
+
+SANITARY = "sanitareinrichtung"
+
+
+def sanitary_fixtures(level: str) -> Scene:
+    """Bathroom corner: WC (cistern + bowl + seat), washbasin with tap, shower tray/glass/head.
+
+    Library-style boxes in real proportions — no flush plate. ``level`` unused (one modelling level).
+    """
+    s = Scene.new("Sanitaer")
+    f = s.ifc_file
+    w, d = 3.6, 2.4
+    _floor(s, -0.2, -0.2, w, d)
+    _back_walls(s, w, d, 2.4)
+    key = (SANITARY,)
+
+    # Wall-hung WC (left): thin cistern on the wall, bowl clear of the floor, thin seat — no Betätigungsplatte.
+    cx, cistern_w, cistern_d = 0.55, 0.50, 0.14
+    bowl_w, bowl_d, bowl_h, seat_h = 0.36, 0.50, 0.38, 0.05
+    z_bowl = 0.40
+    cistern_z0, cistern_z1 = z_bowl - 0.02, z_bowl + 0.55
+    cx0, cx1 = cx - cistern_w / 2, cx + cistern_w / 2
+    bx0, bx1 = cx - bowl_w / 2, cx + bowl_w / 2
+    s.add(
+        "IfcSanitaryTerminal",
+        "WC",
+        [
+            box_solid(f, cx0, 0.0, cistern_z0, cx1, cistern_d, cistern_z1),
+            box_solid(f, bx0, cistern_d, z_bowl, bx1, cistern_d + bowl_d, z_bowl + bowl_h),
+            box_solid(f, bx0, cistern_d, z_bowl + bowl_h, bx1, cistern_d + bowl_d - 0.05, z_bowl + bowl_h + seat_h),
+        ],
+        keys=key,
+        predefined_type="TOILETPAN",
+    )
+
+    # Washbasin on the back wall with a simplified L-tap.
+    bx, by, bz = 1.35, 0.0, 0.82
+    bw, bd, bh = 0.55, 0.42, 0.12
+    s.add(
+        "IfcSanitaryTerminal",
+        "Lavabo",
+        [
+            box_solid(f, bx, by, bz, bx + bw, by + bd, bz + bh),
+            box_solid(f, bx + bw * 0.42, by, bz + bh, bx + bw * 0.58, by + 0.06, bz + bh + 0.14),
+            box_solid(f, bx + bw * 0.42, by, bz + bh + 0.12, bx + bw * 0.58, by + 0.18, bz + bh + 0.16),
+        ],
+        keys=key,
+        predefined_type="WASHHANDBASIN",
+    )
+
+    # Shower on the right: tray, glass screen (white context proxy), wall arm + head.
+    sx0, sy0, tray = 2.35, 0.0, 0.05
+    sx1, sy1 = 3.4, 1.05
+    s.add(
+        "IfcSanitaryTerminal",
+        "Dusche",
+        [
+            box_solid(f, sx0, sy0, 0.0, sx1, sy1, tray),
+            box_solid(f, sx0 + 0.08, sy0, 1.85, sx0 + 0.14, sy0 + 0.45, 1.95),
+            box_solid(f, sx0 + 0.08, sy0, 1.90, sx0 + 0.22, sy0 + 0.08, 1.98),
+        ],
+        keys=key,
+        predefined_type="SHOWER",
+    )
+    # Not IfcPlate (catalog glass renders solid black) — thin white screen as context.
+    s.add(
+        "IfcBuildingElementProxy",
+        "Duschabtrennung",
+        [box_solid(f, sx0, sy1 - 0.02, tray, sx1, sy1, 1.9)],
+        object_type="Duschabtrennung",
+        thin=True,
+    )
     return s
 
 
@@ -782,8 +1139,13 @@ _FAMILIES = {
     "fenster-oberlichter": (windows, WINDOW),
     "tur-tor-revisionsoffnung": (doors, DOOR),
     "fassade": (facade, FACADE),
+    "wandsystem-innen": (wall_system_interior, WALL_SYSTEM),
     "dach": (roofs, ROOF),
-    "decken-flachdacher": (slabs, SLAB),
+    "decken-flachdacher": (slabs, _SLAB_KEYS),
+    "bodenplatte": (slab_catalog, BASE_SLAB),
+    "decke": (slab_catalog, FLOOR_SLAB),
+    "flachdach": (slab_catalog, FLAT_ROOF),
+    "balkone": (slab_catalog, BALCONY),
     "stutzen": (columns, COLUMN),
     "unter-uberzuge": (beams, BEAM),
     "treppe": (stairs, STAIR),
@@ -792,13 +1154,20 @@ _FAMILIES = {
     "fundamente": (footings, FOOTING),
     "abgehangte-decke": (ceilings, CEILING),
     "mobel": (furniture, FURNITURE),
+    "sanitareinrichtung": (sanitary_fixtures, SANITARY),
     "bodenaufbauten": (floor_buildups, FLOOR_BUILDUP),
     "innenraum": (rooms, ROOM),
     "luftraum": (air_spaces, AIR_SPACE),
 }
 
 # Families framed from the side so their section profile (or beam web) reads.
-_CAMERA_DIRECTIONS = {"rampe": (0.3, 1.0, 0.2), "unter-uberzuge": (0.45, 1.0, 0.3), "treppe": (0.35, 1.0, 0.25)}
+_CAMERA_DIRECTIONS = {
+    "rampe": (0.3, 1.0, 0.2),
+    "unter-uberzuge": (0.45, 1.0, 0.3),
+    "treppe": (0.35, 1.0, 0.25),
+    # Look onto the partition face from inside the room.
+    "wandsystem-innen": (0.55, 1.0, 0.25),
+}
 
 LOD_CARDS: dict[str, Card] = {
     f"{family}-{level}": Card(build, key, {"level": level}, camera_padding=1.3, camera_direction=_CAMERA_DIRECTIONS.get(family))

@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/permit-certainty
 sort_order: 50
-group: ziele
+group: goals
 code: PG-09
 name:
   de: Bewilligungssicherheit
@@ -62,10 +62,10 @@ levels:
     it: Medio
     en: Medium
   description:
-    de: Parkplatznachweis, Überprüfung der Vorgaben aus dem Verkehrsgutachten, Nachweise der Hindernisfreiheit nach SIA 500 und der natürlichen Belichtung, städtebauliche Beurteilung mit Augmented Reality, Nachbarschafts- und Stakeholderdialog, digitale Anwohnerinformation sowie Erstellung des Baugesuchs.
-    fr: Justificatif de stationnement, contrôle des prescriptions de l'étude de trafic, justificatifs d'accessibilité selon la norme SIA 500 et d'éclairage naturel, appréciation urbanistique en réalité augmentée, dialogue de voisinage et avec les parties prenantes, information numérique aux riverains, ainsi qu'établissement de la demande d'autorisation.
-    it: Verifica dei posteggi, controllo delle prescrizioni dello studio del traffico, verifiche dell'accessibilità secondo la norma SIA 500 e dell'illuminazione naturale, valutazione urbanistica in realtà aumentata, dialogo di vicinato e con gli stakeholder, informazione digitale ai residenti, nonché redazione della domanda di costruzione.
-    en: Parking verification, verification of traffic-study requirements, accessibility verification according to SIA 500, daylight verification, an urban assessment with augmented reality, neighbourhood and stakeholder dialogue, digital resident information, and preparation of the building permit application.
+    de: Parkplatznachweis, Überprüfung der Vorgaben aus dem Verkehrsgutachten, Nachweise der Hindernisfreiheit und der natürlichen Belichtung, städtebauliche Beurteilung mit Augmented Reality, Nachbarschafts- und Stakeholderdialog, digitale Anwohnerinformation sowie Erstellung des Baugesuchs.
+    fr: Justificatif de stationnement, contrôle des prescriptions de l'étude de trafic, justificatifs d'accessibilité et d'éclairage naturel, appréciation urbanistique en réalité augmentée, dialogue de voisinage et avec les parties prenantes, information numérique aux riverains, ainsi qu'établissement de la demande d'autorisation.
+    it: Verifica dei posteggi, controllo delle prescrizioni dello studio del traffico, verifiche dell'accessibilità e dell'illuminazione naturale, valutazione urbanistica in realtà aumentata, dialogo di vicinato e con gli stakeholder, informazione digitale ai residenti, nonché redazione della domanda di costruzione.
+    en: Parking verification, verification of traffic-study requirements, accessibility verification, daylight verification, an urban assessment with augmented reality, neighbourhood and stakeholder dialogue, digital resident information, and preparation of the building permit application.
   status: active
   activated_workflows:
   - pragmaticbim:workflow/des-parking-verification

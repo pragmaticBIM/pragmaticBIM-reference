@@ -118,7 +118,7 @@ configurations:
     sort_order: 1
     function: storage
     components:
-    - pragmaticbim:component/einbauschrank
+    - pragmaticbim:component/wardrobe-built-in
     quantity:
       min: 0
       max: 2
@@ -128,7 +128,7 @@ configurations:
     sort_order: 2
     function: manoeuvring
     components:
-    - pragmaticbim:component/manoevrierflaeche
+    - pragmaticbim:component/manoeuvring-area
     quantity: 1
     when:
       project_goal_levels:
@@ -138,7 +138,7 @@ configurations:
     sort_order: 3
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -166,7 +166,7 @@ configurations:
     sort_order: 4
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -189,6 +189,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -197,9 +199,9 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/durchgang
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-schiebe-innen
+    - pragmaticbim:component/passage
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-sliding-interior
     connects_to:
       relationships: incoming
     quantity: 1

@@ -118,7 +118,7 @@ configurations:
     sort_order: 1
     function: display
     components:
-    - pragmaticbim:component/regal-freistehend
+    - pragmaticbim:component/shelf-free-standing
     quantity:
       min: 0
       per:
@@ -130,7 +130,7 @@ configurations:
     sort_order: 2
     function: display
     components:
-    - pragmaticbim:component/regal
+    - pragmaticbim:component/shelf
     quantity:
       min: 0
       per:
@@ -141,14 +141,14 @@ configurations:
     sort_order: 3
     function: serving
     components:
-    - pragmaticbim:component/kassentheke
+    - pragmaticbim:component/counter-checkout
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/verkaufsraum-default-steckdose
     sort_order: 4
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -186,7 +186,7 @@ configurations:
     sort_order: 5
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -216,6 +216,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -224,9 +226,9 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-aussen
-    - pragmaticbim:component/tuer-doppelfluegel-innen
-    - pragmaticbim:component/durchgang
+    - pragmaticbim:component/door-exterior
+    - pragmaticbim:component/door-double-interior
+    - pragmaticbim:component/passage
     connects_to:
       room_types:
       - pragmaticbim:room-type/flur
@@ -238,7 +240,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

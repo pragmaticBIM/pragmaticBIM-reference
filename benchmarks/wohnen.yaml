@@ -1,4 +1,6 @@
 id: pragmaticbim:benchmark/wohnen
+jurisdiction:
+- ch
 use: pragmaticbim:use/wohnen
 name:
   de: Richtwerte Wohnen

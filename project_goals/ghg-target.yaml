@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/ghg-target
 sort_order: 80
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-35
 name:
   de: Treibhausgasziel
@@ -55,6 +55,8 @@ levels:
     it: Le emissioni di gas serra della costruzione rispettano il valore indicativo del percorso climatico secondo SIA 390/1. Volume di costruzione e bilancio ecologico vengono calcolati dal modello.
     en: Greenhouse gas emissions from construction stay within the climate path guide value under SIA 390/1. Construction volume and life-cycle assessment are calculated from the model.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/des-construction-volume
   - pragmaticbim:workflow/des-full-life-cycle-calculation

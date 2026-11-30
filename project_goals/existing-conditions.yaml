@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/existing-conditions
 sort_order: 10
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-06
 name:
   de: Umgang mit Bestand

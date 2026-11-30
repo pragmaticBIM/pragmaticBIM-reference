@@ -118,22 +118,22 @@ configurations:
     sort_order: 1
     function: sleeping
     components:
-    - pragmaticbim:component/bett-doppel
-    - pragmaticbim:component/bett-einzel
+    - pragmaticbim:component/bed-double
+    - pragmaticbim:component/bed-single
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/hotelzimmer-default-schreibtisch
     sort_order: 2
     function: working
     components:
-    - pragmaticbim:component/schreibtisch
+    - pragmaticbim:component/desk
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/hotelzimmer-default-schrank
     sort_order: 3
     function: wardrobe
     components:
-    - pragmaticbim:component/einbauschrank
+    - pragmaticbim:component/wardrobe-built-in
     quantity: 1
     params:
       width:
@@ -143,7 +143,7 @@ configurations:
     sort_order: 4
     function: turning
     components:
-    - pragmaticbim:component/wendeflaeche
+    - pragmaticbim:component/turning-area
     quantity: 1
     when:
       project_goal_levels:
@@ -153,7 +153,7 @@ configurations:
     sort_order: 5
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -201,7 +201,7 @@ configurations:
     sort_order: 6
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -231,6 +231,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -239,7 +241,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
+    - pragmaticbim:component/door-swing-interior
     connects_to:
       room_types:
       - pragmaticbim:room-type/flur
@@ -249,7 +251,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

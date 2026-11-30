@@ -42,13 +42,13 @@ Use one **Lieferergebnis** section only. Do not keep separate **Ergebnis** or **
 Optional metadata on the workflow (shown under the title in the book):
 
 ```yaml
-countries:
-  - CH   # optional; omit for Allgemein. Also: DE, AT
+jurisdiction:
+  - ch   # optional; omit for Allgemein. Lowercase ISO 3166-1 (also: de, at)
 needed_in_domain:
   - pragmaticbim:domain/architecture
 ```
 
-`countries` defaults to Allgemein when omitted.
+`jurisdiction` defaults to Allgemein when omitted. Do not mix `general` with country codes.
 
 English headers: Starting point, Goal & benefit, Process, Deliverable.
 French: Situation de départ, Objectif et bénéfice, Déroulement, Livrable.

@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/sound-insulation
 sort_order: 90
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-38
 name:
   de: Schallschutz
@@ -39,6 +39,8 @@ levels:
     it: L'isolamento dai rumori aerei e da calpestio rispetta i requisiti minimi secondo SIA 181 per la relativa sensibilità al rumore.
     en: Airborne and impact sound insulation meet the SIA 181 minimum requirements for the relevant noise sensitivity.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/des-building-physics-concept
   - pragmaticbim:workflow/des-sound-insulation-sia181
@@ -74,6 +76,8 @@ levels:
     it: Valgono i requisiti elevati secondo SIA 181, come d'uso nella proprietà per piani. Ogni parete e soletta tra unità riceve un profilo dei requisiti.
     en: The increased SIA 181 requirements apply, as is usual for condominiums. Every wall and slab between units gets a requirement profile.
   status: active
+  jurisdiction:
+  - ch
   activated_workflows:
   - pragmaticbim:workflow/des-building-physics-concept
   - pragmaticbim:workflow/des-sound-insulation-sia181

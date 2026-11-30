@@ -70,7 +70,7 @@ configurations:
     sort_order: 1
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose-aussen
+    - pragmaticbim:component/socket-outlet-outdoor
     quantity:
       min: 1
       per:
@@ -91,7 +91,7 @@ configurations:
     sort_order: 2
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -102,6 +102,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -110,7 +112,7 @@ configurations:
     sort_order: 1
     function: outdoor_access
     components:
-    - pragmaticbim:component/fenstertuer
+    - pragmaticbim:component/french-window
     connects_to:
       relationships: incoming
     quantity:

@@ -98,7 +98,7 @@ configurations:
     sort_order: 1
     function: plant
     components:
-    - pragmaticbim:component/kaeltemaschine
+    - pragmaticbim:component/chiller
     quantity:
       min: 1
       max: 3
@@ -108,7 +108,7 @@ configurations:
     sort_order: 2
     function: plant
     components:
-    - pragmaticbim:component/pumpe
+    - pragmaticbim:component/pump
     quantity:
       min: 1
       max: 4
@@ -118,7 +118,7 @@ configurations:
     sort_order: 3
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -155,7 +155,7 @@ configurations:
     sort_order: 4
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -185,6 +185,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -193,9 +195,9 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-doppelfluegel-innen
-    - pragmaticbim:component/tuer-aussen
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
+    - pragmaticbim:component/door-exterior
     connects_to:
       room_types:
       - pragmaticbim:room-type/flur

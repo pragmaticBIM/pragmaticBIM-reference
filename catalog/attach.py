@@ -1,4 +1,4 @@
-"""Attach generated PNG/IFC previews to Elementplan element YAML + media folders."""
+"""Attach generated PNG/IFC previews to element and product YAML + media folders."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 ELEMENTS_DIR = REPO_ROOT / "elements"
+PRODUCTS_DIR = REPO_ROOT / "products"
 MEDIA_IMAGES_DIR = REPO_ROOT / "media" / "images"
 MEDIA_ATTACHMENTS_DIR = REPO_ROOT / "media" / "attachments"
 
@@ -92,3 +93,41 @@ def attach_preview_to_element(
     element_yaml.write_text(text, encoding="utf-8")
 
     return result
+
+
+def attach_preview_to_product(
+    *,
+    code: str,
+    png_path: Path,
+    print_path: Path,
+) -> dict[str, Path]:
+    """Copy a product build-up picture into media/images and link it on ``products/<code>.yaml``.
+
+    - PNG        → ``media/images/product-{code}.png``       (``picture_link``)
+    - print TIFF → ``media/images/product-{code}-print.tif`` (``picture_print_link``)
+    """
+    sheet = PRODUCTS_DIR / f"{code.lower()}.yaml"
+    if not sheet.is_file():
+        raise FileNotFoundError(f"product sheet not found: {sheet}")
+    for path in (png_path, print_path):
+        if not path.is_file():
+            raise FileNotFoundError(f"picture not found: {path}")
+
+    MEDIA_IMAGES_DIR.mkdir(parents=True, exist_ok=True)
+    picture_dest = MEDIA_IMAGES_DIR / f"product-{code.lower()}.png"
+    print_dest = MEDIA_IMAGES_DIR / f"product-{code.lower()}-print.tif"
+    if png_path.resolve() != picture_dest.resolve():
+        shutil.copy2(png_path, picture_dest)
+    if print_path.resolve() != print_dest.resolve():
+        shutil.copy2(print_path, print_dest)
+
+    text = sheet.read_text(encoding="utf-8")
+    # Sheets end with nested multilingual blocks, so new top-level keys go at the end.
+    for key, filename in (("picture_link", picture_dest.name), ("picture_print_link", print_dest.name)):
+        pattern = re.compile(rf"^({re.escape(key)}\s*:\s*).*$", re.MULTILINE)
+        if pattern.search(text):
+            text = pattern.sub(rf"\g<1>{filename}", text, count=1)
+        else:
+            text = text.rstrip("\n") + f"\n{key}: {filename}\n"
+    sheet.write_text(text, encoding="utf-8")
+    return {"picture": picture_dest, "picture_print": print_dest, "yaml": sheet}

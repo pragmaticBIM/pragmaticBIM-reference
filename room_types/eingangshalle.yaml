@@ -118,14 +118,14 @@ configurations:
     sort_order: 1
     function: manoeuvring
     components:
-    - pragmaticbim:component/manoevrierflaeche
+    - pragmaticbim:component/manoeuvring-area
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/eingangshalle-default-steckdose
     sort_order: 2
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -153,7 +153,7 @@ configurations:
     sort_order: 3
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -176,6 +176,8 @@ configurations:
         max: 1.1
       severity: required
       source:
+        jurisdiction:
+        - ch
         kind: norm
         reference: SIA 500:2009, 7.4
         note: Höhe Bedienelemente
@@ -184,7 +186,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-aussen
+    - pragmaticbim:component/door-exterior
     connects_to:
       exterior: true
     quantity:
@@ -196,7 +198,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

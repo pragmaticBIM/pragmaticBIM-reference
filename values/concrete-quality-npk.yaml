@@ -13,6 +13,8 @@ description:
 year: 2026
 norm_reference: SN EN 206:2013+A2:2021
 status: active
+jurisdiction:
+- ch
 values:
   de:
     - '0'

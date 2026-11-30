@@ -89,7 +89,7 @@ def test_unknown_symbol_falls_back_to_box() -> None:
 
 
 def test_door_clear_width_scales_plan() -> None:
-    component = yaml.safe_load((REPO_ROOT / "components" / "tuer-dreh-innen.yaml").read_text(encoding="utf-8"))
+    component = yaml.safe_load((REPO_ROOT / "components" / "door-swing-interior.yaml").read_text(encoding="utf-8"))
     narrow = component_plan_svg(
         {
             **component,
@@ -136,14 +136,14 @@ def test_kitchen_layout_plan_svg() -> None:
 
 
 def test_placement_api_get_and_list() -> None:
-    component = get_component("wc-wandhaengend")
-    assert component["id"] == "pragmaticbim:component/wc-wandhaengend"
+    component = get_component("wc-wall-hung")
+    assert component["id"] == "pragmaticbim:component/wc-wall-hung"
     rows = list_components(category="sanitary")
     assert any(r["id"] == component["id"] for r in rows)
 
 
 def test_placement_api_preview_and_place() -> None:
-    preview = preview_component("wc-wandhaengend")
+    preview = preview_component("wc-wall-hung")
     assert preview["svg"].startswith("<?xml")
     assert preview["ifc_bytes"].startswith(b"ISO-10303") or b"IFC" in preview["ifc_bytes"][:200]
     placed = place_room_layout(

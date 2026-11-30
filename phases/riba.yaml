@@ -1,4 +1,6 @@
 id: pragmaticbim:phase/riba
+jurisdiction:
+- gb
 name:
   de: RIBA Plan of Work
   fr: RIBA Plan of Work

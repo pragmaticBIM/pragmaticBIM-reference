@@ -93,5 +93,5 @@ needed_in_domain:
 - pragmaticbim:domain/architecture
 - pragmaticbim:domain/structural
 comment: SIA 260 Nutzungsvereinbarung Tragwerk – agreed design loads and vibration criteria are held in ePset_SpaceRequirement for coloured plan/visualization output. Verified values are held separately in ePset_Space and used by QAS-USAGE-AGREEMENT. The stable workflow id and code are retained for compatibility.
-countries:
-- CH
+jurisdiction:
+- ch

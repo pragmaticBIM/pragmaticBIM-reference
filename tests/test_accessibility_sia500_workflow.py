@@ -31,7 +31,7 @@ def test_accessibility_workflow_is_localized_and_active() -> None:
     assert workflow["id"] == WORKFLOW_ID
     assert workflow["code"] == "QAS-ACCESS-SIA500"
     assert workflow["status"] == "active"
-    assert workflow["countries"] == ["CH"]
+    assert workflow.get("jurisdiction") == ["ch"]
     assert workflow["parent_workflow"] == "pragmaticbim:workflow/qas"
     assert workflow["workflow_group"] == "fachpruefung"
     assert workflow["needed_in_domain"] == [
@@ -104,10 +104,10 @@ def test_permit_goal_activates_accessibility_verification() -> None:
 
     assert WORKFLOW_ID in medium["activated_workflows"]
     expected_terms = {
-        "de": "SIA 500",
-        "fr": "SIA 500",
-        "it": "SIA 500",
-        "en": "SIA 500",
+        "de": "Hindernisfreiheit",
+        "fr": "accessibilité",
+        "it": "accessibilità",
+        "en": "accessibility",
     }
     for lang, term in expected_terms.items():
         assert term in medium["description"][lang]

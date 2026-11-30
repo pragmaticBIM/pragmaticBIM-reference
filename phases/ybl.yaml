@@ -1,4 +1,6 @@
 id: pragmaticbim:phase/ybl
+jurisdiction:
+- hu
 name:
   de: YBL Phasen
   fr: Phases YBL
