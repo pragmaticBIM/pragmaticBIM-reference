@@ -344,42 +344,42 @@ component_furniture_crosswalk:
     en: Alignment after #109; component comments cite WBS K18/K19/K21 and Grundausstattung.
   wbs_reference: WBS 2015 Beilagen (Bett-, Tisch-, Schrankmodul); BWO Kriterienkatalog.
   items:
-    - component: pragmaticbim:component/bett-doppel
+    - component: pragmaticbim:component/bed-double
       wbs_module: Bettmodul K18 (Doppelbettstellung; seitliche Zugänge 60 cm)
       parameters_default_m: {width: 1.8, depth: 2.0}
       clearance_default_m: {sides: 0.6}
       match: aligned
       remark:
         en: Mattress footprint 1.80 × 2.00 m with 0.60 m side clearances for WBS bed-placement checks.
-    - component: pragmaticbim:component/bett-einzel
+    - component: pragmaticbim:component/bed-single
       wbs_module: Bettmodul K18 (Einzelbettstellung)
       parameters_default_m: {width: 1.0, depth: 2.0}
       clearance_default_m: {side: 0.6}
       match: aligned
       remark:
         en: Default width 1.00 m matches the single-bed planning band; one side clearance (mirror convention).
-    - component: pragmaticbim:component/einbauschrank
+    - component: pragmaticbim:component/wardrobe-built-in
       wbs_module: Schrankmodul K21 (60 × 60 × 180 cm, 90 cm Bedienfläche)
       parameters_default_m: {width: 1.8, depth: 0.6, height: 2.3}
       clearance_default_m: {front: 0.9}
       match: aligned
       remark:
         en: Depth 0.60 m and front clearance 0.90 m match one Schrankmodul; default width 1.80 m equals three modules; height 2.30 m is full-height above the 1.80 m exemplar.
-    - component: pragmaticbim:component/garderobe
+    - component: pragmaticbim:component/wardrobe-entrance
       wbs_module: Schrankmodul K21 / entrance storage (K10)
       parameters_default_m: {width: 1.2, depth: 0.6, height: 2.3}
       clearance_default_m: {front: 0.9}
       match: aligned
       remark:
         en: Depth aligned to the 0.60 m Schrankmodul grid; front clearance 0.90 m.
-    - component: pragmaticbim:component/kuechenzeile-einzeilig
+    - component: pragmaticbim:component/kitchen-single-row
       wbs_module: Kochbereich Grundausstattung (0.60 m pro Modul; Bedienfläche 1.20 m)
       parameters_default_m: {width: 3.3, depth: 0.6}
       clearance_default_m: {front: 1.2, manoeuvre: 1.4}
       match: aligned
       remark:
         en: Length follows kitchen_modules × 0.60 m from Grundausstattung; front clearance 1.20 m is the kitchen operating band.
-    - component: pragmaticbim:component/esstisch
+    - component: pragmaticbim:component/table-dining
       wbs_module: Tischmodul K19 (Essbereich inkl. Stuhlzone, grössenabhängig)
       parameters_default_m: {width: 1.6, depth: 0.9}
       clearance_default_m: {front: 0.8, back: 0.8}

@@ -1,0 +1,74 @@
+id: pragmaticbim:project-goal/vehicle-mix
+sort_order: 1151
+group: boundary_condition
+code: PG-32
+name:
+  de: Fahrzeugmix
+  fr: Répartition des véhicules
+  it: Composizione dei veicoli
+  en: Vehicle mix
+tag:
+  de: Fahrzeuge
+  fr: Véhicules
+  it: Veicoli
+  en: Vehicles
+description:
+  de: |-
+    Der Fahrzeugmix und die Zahl der Parkplätze bestimmen Rampen, Fahrgassen, Ladeinfrastruktur und Brandschutz.
+  fr: |-
+    La répartition des véhicules et le nombre de places déterminent les rampes, les voies de circulation, l'infrastructure de recharge et la protection incendie.
+  it: |-
+    La composizione dei veicoli e il numero di posteggi determinano rampe, corsie, infrastruttura di ricarica e protezione antincendio.
+  en: |-
+    The vehicle mix and the number of parking spaces determine ramps, aisles, charging infrastructure, and fire protection.
+status: active
+uses:
+- pragmaticbim:use/parkierung
+is_boundary_condition: true
+comment: ''
+levels:
+- id: pragmaticbim:project-goal-level/vehicle-mix-car
+  code: FZM-01
+  sort_order: 1
+  name:
+    de: Auto
+    fr: Voiture
+    it: Auto
+    en: Car
+  description:
+    de: Parkplätze für Personenwagen.
+    fr: Places pour voitures de tourisme.
+    it: Posteggi per automobili.
+    en: Parking for cars.
+  status: active
+  comment: ''
+- id: pragmaticbim:project-goal-level/vehicle-mix-bicycle
+  code: FZM-02
+  sort_order: 2
+  name:
+    de: Velo
+    fr: Vélo
+    it: Bicicletta
+    en: Bicycle
+  description:
+    de: Abstellplätze für Velos und Cargo-Velos.
+    fr: Places pour vélos et vélos-cargos.
+    it: Posteggi per biciclette e bici cargo.
+    en: Parking for bicycles and cargo bikes.
+  status: active
+  comment: ''
+- id: pragmaticbim:project-goal-level/vehicle-mix-ev-charging
+  code: FZM-03
+  sort_order: 3
+  name:
+    de: E-Ladung
+    fr: Recharge électrique
+    it: Ricarica elettrica
+    en: EV charging
+  description:
+    de: Parkplätze mit Ladestationen für Elektrofahrzeuge.
+    fr: Places avec bornes de recharge pour véhicules électriques.
+    it: Posteggi con stazioni di ricarica per veicoli elettrici.
+    en: Parking with charging points for electric vehicles.
+  status: active
+  comment: ''

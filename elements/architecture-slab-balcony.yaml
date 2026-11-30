@@ -69,7 +69,7 @@ picture_link: architecture-slab-balcony.png
 picture_print_link: architecture-slab-balcony-print.tif
 attachment_link: architecture-slab-balcony.ifc
 model_link: architecture-slab-balcony.ifc
-applicability: entity_ifc4=IfcSlab AND PredefinedType=FLOOR AND IsExternal=TRUE AND LoadBearing=TRUE
+applicability: entity_ifc4=IfcSlab AND PredefinedType=FLOOR AND IsExternal=TRUE
 attributes:
 - name: Name
   pset: null
@@ -170,27 +170,31 @@ attributes:
   pset: Pset_SlabCommon
   definition:
     de: |-
-      Kennzeichnet das Element als tragendes Bauteil im Architekturmodell.
+      Kennzeichnet, ob die Balkonplatte tragend ist.
 
       **Zulässige Werte**
       - `TRUE` — tragendes Bauteil
+      - `FALSE` — nichttragendes Bauteil
     fr: |-
-      Identifie l'élément comme composant porteur dans le modèle d'architecture.
+      Indique si la dalle de balcon est porteuse.
 
       **Valeurs admises**
       - `TRUE` — élément porteur
+      - `FALSE` — élément non porteur
     it: |-
-      Identifica l'elemento come componente portante nel modello di architettura.
+      Indica se la soletta del balcone è portante.
 
       **Valori ammessi**
       - `TRUE` — elemento portante
+      - `FALSE` — elemento non portante
     en: |-
-      Marks the element as a load-bearing component in the architecture model.
+      Marks whether the balcony slab is load-bearing.
 
       **Allowed values**
       - `TRUE` — load-bearing component
+      - `FALSE` — non-load-bearing component
   datatype: IfcBoolean
-  allowed_values: pragmaticbim:value/boolean-true
+  allowed_values: pragmaticbim:value/boolean
   needed_in_phases: ['31', '32', '33', '41', '51', '52', '53', '61', '62']
   ifc_versions: [ifc2x3, ifc4, ifc4x3]
   needed_for_workflows:
@@ -199,7 +203,7 @@ attributes:
   - pragmaticbim:workflow/bes-existing-building-mep-model-procurement
   - pragmaticbim:workflow/bes-existing-structure-model-procurement
   - pragmaticbim:workflow/qas-arch-structural-adoption
-  is_applicability: true
+  is_applicability: false
   status: active
   sort_order: 4
 - name: Status

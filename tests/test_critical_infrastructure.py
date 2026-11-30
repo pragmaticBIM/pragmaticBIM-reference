@@ -26,7 +26,7 @@ def test_critical_infrastructure_goal_metadata() -> None:
 
     assert goal["id"] == GOAL_ID
     assert goal["code"] == "PG-12"
-    assert goal["group"] == "rahmenbedingungen"
+    assert goal["group"] == "boundary_condition"
     assert goal["status"] == "active"
     assert set(goal["name"]) == LANGUAGES
     assert set(goal["tag"]) == LANGUAGES

@@ -98,7 +98,7 @@ configurations:
     sort_order: 1
     function: plant
     components:
-    - pragmaticbim:component/lueftungsgeraet
+    - pragmaticbim:component/air-handling-unit
     quantity:
       min: 1
       per:
@@ -110,7 +110,7 @@ configurations:
     sort_order: 2
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -147,7 +147,7 @@ configurations:
     sort_order: 3
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -187,9 +187,9 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-doppelfluegel-innen
-    - pragmaticbim:component/tuer-aussen
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
+    - pragmaticbim:component/door-exterior
     connects_to:
       relationships: incoming
     quantity: 1

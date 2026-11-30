@@ -14,9 +14,15 @@ from __future__ import annotations
 
 BESTAND_SOURCES: dict[str, str] = {
     "luftraum": "luftraum",
+    "aufzug": "i-007-aufzuge",
     "aussenraum-2": "aussenraum",
     "d01-11-007-evakuationsanlage": "i-025-evakuationsanlage",
     "innenraum-hoch": "innenraum",
     "innenraum-mitte": "innenraum",
     "innenraum-tief": "innenraum",
+    "fundamente-detailstufe-1": "fundamente-mitte",
+    "rampe-detailstufe-1": "rampe-mitte",
+    "wandsystem-innen-detailstufe-1": "wandsystem-innen-mitte",
+    "wandsystem-innen-detailstufe-2": "wandsystem-innen-hoch",
+    "sanitareinrichtung": "sanitareinrichtung-mitte",
 }

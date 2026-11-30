@@ -1,0 +1,77 @@
+id: pragmaticbim:project-goal/workplace-model
+sort_order: 1021
+group: boundary_condition
+code: PG-16
+name:
+  de: Arbeitsplatzmodell
+  fr: Modèle de poste de travail
+  it: Modello di postazione
+  en: Workplace model
+tag:
+  de: Arbeitsplatz
+  fr: Poste
+  it: Postazione
+  en: Workplace
+description:
+  de: |-
+    Das Arbeitsplatzmodell und die Zahl der Arbeitsplätze bestimmen die Bürofläche, die Desk-Sharing-Quote und den Bedarf an Rückzugs- und Besprechungsräumen.
+  fr: |-
+    Le modèle de poste de travail et le nombre de postes déterminent la surface de bureau, le taux de desk sharing et le besoin en espaces de retrait et de réunion.
+  it: |-
+    Il modello di postazione e il numero di postazioni determinano la superficie d'ufficio, la quota di desk sharing e il fabbisogno di spazi di concentrazione e riunione.
+  en: |-
+    The workplace model and the number of workstations determine the office area, the desk-sharing ratio, and the need for retreat and meeting rooms.
+status: active
+uses:
+- pragmaticbim:use/arbeit
+is_boundary_condition: true
+comment: ''
+levels:
+- id: pragmaticbim:project-goal-level/workplace-model-cellular-office
+  code: APM-01
+  sort_order: 1
+  name:
+    de: Zellenbüro
+    fr: Bureau cloisonné
+    it: Ufficio singolo
+    en: Cellular office
+  description:
+    de: Einzel- und Gruppenbüros entlang der Fassade.
+    fr: Bureaux individuels et collectifs le long de la façade.
+    it: Uffici singoli e di gruppo lungo la facciata.
+    en: Single and group offices along the façade.
+  status: active
+  comment: ''
+- id: pragmaticbim:project-goal-level/workplace-model-open-space
+  code: APM-02
+  sort_order: 2
+  name:
+    de: Open Space
+    fr: Open space
+    it: Open space
+    en: Open space
+  description:
+    de: Offene Bürofläche mit Zonen für Rückzug und Besprechung.
+    fr: Surface de bureau ouverte avec des zones de retrait et de réunion.
+    it: Superficie d'ufficio aperta con zone di concentrazione e riunione.
+    en: Open-plan office with zones for retreat and meetings.
+  status: active
+  comment: ''
+quantities:
+- id: pragmaticbim:quantity/workplace-model-desk-sharing
+  code: APM-Q02
+  sort_order: 1
+  name:
+    de: Desk-Sharing-Quote
+    fr: Taux de desk sharing
+    it: Quota di desk sharing
+    en: Desk-sharing ratio
+  description:
+    de: Anteil der Arbeitsplätze, die mehrere Personen teilen. Bei 0 % hat jede Person einen eigenen Arbeitsplatz
+      (1:1).
+    fr: Part des postes partagés par plusieurs personnes. À 0 %, chaque personne a son propre poste (1:1).
+    it: Quota di postazioni condivise da più persone. Con lo 0 % ogni persona ha la propria postazione
+      (1:1).
+    en: Share of desks used by several people. At 0 %, every person has their own desk (1:1).
+  unit: '%'
+  status: active

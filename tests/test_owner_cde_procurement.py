@@ -49,7 +49,7 @@ def test_owner_cde_belongs_to_procurement_strategy() -> None:
     procurement = _load_yaml(REPO_ROOT / "project_goals" / "procurement-strategy.yaml")
     planning = _load_yaml(REPO_ROOT / "project_goals" / "planning-certainty.yaml")
 
-    assert procurement["group"] == "rahmenbedingungen"
+    assert procurement["group"] == "boundary_condition"
     for level in procurement["levels"]:
         assert WORKFLOW_ID in level["activated_workflows"]
     for level in planning["levels"]:

@@ -613,9 +613,11 @@ placeholders. Ceilings use `view: below`.
 
 Gotchas: palette values above about 0.8 render white; keep greys spread.
 Sheets thinner than `MIN_DRAWN_SHEET` (2 cm) are drawn at that thickness, and
-`render_isometric(tight_edges=True)` keeps abutting parts on one seam and hidden
-edges behind thin layers. No engraving (no white context host), watermark only.
-On slabs, run ribs and beams `along: u` so the step does not leave one loose member.
+`render_isometric(tight_edges=True, orthographic=True)` keeps abutting parts on
+one seam, hidden edges behind thin layers, and parallel edges parallel so the
+pictures sit next to each other without perspective foreshortening. No engraving
+(no white context host), watermark only. On slabs, run ribs and beams `along: u`
+so the step does not leave one loose member.
 
 ## Brand engraving (per picture)
 

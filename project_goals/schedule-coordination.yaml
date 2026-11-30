@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/schedule-coordination
 sort_order: 40
-group: ziele
+group: goals
 code: PG-05
 name:
   de: Terminsicherheit

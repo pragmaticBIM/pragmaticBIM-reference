@@ -118,21 +118,21 @@ configurations:
     sort_order: 1
     function: toilet
     components:
-    - pragmaticbim:component/wc-wandhaengend
+    - pragmaticbim:component/wc-wall-hung
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/allgemeines-wc-default-waschtisch
     sort_order: 2
     function: washbasin
     components:
-    - pragmaticbim:component/waschtisch
+    - pragmaticbim:component/washbasin
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/allgemeines-wc-default-steckdose
     sort_order: 3
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -178,7 +178,7 @@ configurations:
     sort_order: 4
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -218,8 +218,8 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-schiebe-innen
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-sliding-interior
     connects_to:
       relationships: incoming
     quantity: 1

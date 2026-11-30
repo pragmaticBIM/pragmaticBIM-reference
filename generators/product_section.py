@@ -60,11 +60,11 @@ CIRCLE_SEGMENTS = 32
 # The concrete of a composite deck stops short so the profiled sheet shows.
 DECK_SETBACK = 0.25
 
-KINDS = {"layer", "blocks", "studs", "grid", "brackets", "gap", "vault", "deck", "seams"}
+KINDS = {"layer", "blocks", "studs", "grid", "brackets", "gap", "vault", "deck", "seams", "piles"}
 ORIENTATIONS = {"vertical", "horizontal"}
 VIEWS = {"above", "below"}
 DEFINING = {True, "members", "infill"}
-PROFILES = {"solid", "c", "box"}
+PROFILES = {"solid", "c", "box", "i"}
 REQUIRED_KEYS = {
     "layer": ("thickness",),
     "blocks": ("thickness", "unit_length", "unit_height", "joint"),
@@ -72,41 +72,51 @@ REQUIRED_KEYS = {
     "grid": ("thickness", "width", "spacing", "rail_spacing"),
     "brackets": ("thickness", "width", "spacing"),
     "gap": ("thickness",),
-    "vault": ("thickness", "width", "spacing", "shell", "rise"),
+    "vault": ("thickness", "width", "spacing", "rise"),
     "deck": ("thickness", "pitch", "rib_depth", "rib_width"),
     "seams": ("thickness", "pitch"),
+    "piles": ("thickness", "diameter", "spacing"),
 }
 # Roles that stay grey even when the whole part is defining.
-SECONDARY_ROLES = {"fill", "pipe", "context"}
+SECONDARY_ROLES = {"pipe", "context"}
 # Eye offsets for render_isometric; "below" looks up at ceilings.
 CAMERA_DIRECTIONS = {"above": None, "below": (1.0, 1.0, -0.8)}
 
 
 @dataclass
 class Shape:
-    """Profile in the (``axis``, w) plane, extruded along the other face axis from ``c0`` to ``c1``."""
+    """Extruded profile.
 
-    axis: str  # u | v
+    ``axis`` ``u`` / ``v``: polygon in the (axis, w) plane, extruded along the
+    other face axis from ``c0`` to ``c1``. ``axis`` ``w``: polygon in the (u, v)
+    plane, extruded along w from ``c0`` to ``c1`` (piles into the ground).
+    """
+
+    axis: str  # u | v | w
     polygon: list[tuple[float, float]]
     c0: float
     c1: float
 
     def turned(self) -> Shape:
+        if self.axis == "w":
+            return Shape("w", [(v, u) for u, v in self.polygon], self.c0, self.c1)
         return Shape("v" if self.axis == "u" else "u", self.polygon, self.c0, self.c1)
 
     def bounds(self) -> tuple[float, float, float, float, float, float]:
         a = [p[0] for p in self.polygon]
-        w = [p[1] for p in self.polygon]
+        b = [p[1] for p in self.polygon]
+        if self.axis == "w":
+            return (min(a), max(a), min(b), max(b), self.c0, self.c1)
         if self.axis == "u":
-            return (min(a), max(a), self.c0, self.c1, min(w), max(w))
-        return (self.c0, self.c1, min(a), max(a), min(w), max(w))
+            return (min(a), max(a), self.c0, self.c1, min(b), max(b))
+        return (self.c0, self.c1, min(a), max(a), min(b), max(b))
 
 
 @dataclass
 class Piece:
     guid: str
     part_index: int  # -1 for context outside the build-up (room wall, skirting)
-    role: str  # sheet | unit | member | infill | fill | pipe | context
+    role: str  # sheet | unit | member | infill | pipe | context
     box: tuple[float, float, float, float, float, float]  # local u0, u1, v0, v1, w0, w1
     shape: Shape | None = None  # non-box pieces; ``box`` is then their bounding box
 
@@ -158,11 +168,17 @@ def _validate_recipe(code: str, recipe: dict, palette: dict) -> None:
         kind = part.get("kind")
         if kind not in KINDS:
             raise ValueError(f"{where}: kind must be one of {sorted(KINDS)}")
-        for key in ("material", "infill", "beams", "fill"):
+        for key in ("material", "infill", "beams"):
             if key in part and part[key] not in palette:
                 raise ValueError(f"{where}: {key} {part[key]!r} is not in the palette")
         if part.get("profile", "solid") not in PROFILES:
             raise ValueError(f"{where}: profile must be one of {sorted(PROFILES)}")
+        if part.get("profile") == "i":
+            if part.get("pair") or "infill" in part:
+                raise ValueError(f"{where}: I-beam studs cannot be paired or take infill")
+            flange = float(part.get("sheet", max(MIN_DRAWN_SHEET, float(part["thickness"]) * 0.15)))
+            if 2 * flange >= float(part["thickness"]):
+                raise ValueError(f"{where}: I-beam flange thickness must leave room for the web")
         if "pipes" in part:
             pipes = part["pipes"]
             if pipes.get("material") not in palette:
@@ -171,10 +187,17 @@ def _validate_recipe(code: str, recipe: dict, palette: dict) -> None:
                 raise ValueError(f"{where}: pipes diameter must be positive and within thickness")
             if float(pipes.get("spacing", 0)) <= float(pipes["diameter"]):
                 raise ValueError(f"{where}: pipes spacing must exceed the diameter")
-        if kind == "vault" and float(part["shell"]) + float(part["rise"]) >= float(part["thickness"]):
-            raise ValueError(f"{where}: shell plus rise must stay within thickness")
+        if kind == "vault" and float(part["rise"]) + float(part.get("spring", 0.02)) >= float(part["thickness"]):
+            raise ValueError(f"{where}: rise must stay within thickness")
         if kind == "deck" and float(part["rib_depth"]) >= float(part["thickness"]):
             raise ValueError(f"{where}: rib_depth must stay within thickness")
+        if kind == "piles":
+            if float(part["spacing"]) <= float(part["diameter"]):
+                raise ValueError(f"{where}: piles spacing must exceed the diameter")
+            if "spacing_v" in part and float(part["spacing_v"]) <= float(part["diameter"]):
+                raise ValueError(f"{where}: piles spacing_v must exceed the diameter")
+            if "infill" in part:
+                raise ValueError(f"{where}: piles cannot take infill")
         if kind == "gap":
             if "material" in part or part.get("defining"):
                 raise ValueError(f"{where}: a gap has no material and cannot be defining")
@@ -195,6 +218,26 @@ def _validate_recipe(code: str, recipe: dict, palette: dict) -> None:
         if kind == "grid" and "infill" in part:
             if not 0 < float(part.get("infill_thickness", 0)) <= float(part["thickness"]):
                 raise ValueError(f"{where}: infill_thickness must be positive and within thickness")
+        if "lift" in part:
+            if kind != "blocks":
+                raise ValueError(f"{where}: lift is only valid on blocks")
+            lift = part["lift"]
+            if float(lift.get("height", 0)) <= 0:
+                raise ValueError(f"{where}: lift height must be positive")
+            if "u" not in lift or "v" not in lift:
+                raise ValueError(f"{where}: lift needs u and v")
+        if "opening" in part:
+            if kind != "layer":
+                raise ValueError(f"{where}: opening is only valid on layers")
+            if "boards" in part or "plies" in part or "pipes" in part:
+                raise ValueError(f"{where}: opening cannot combine with boards, plies or pipes")
+            opening = part["opening"]
+            if float(opening.get("size", 0)) <= 0:
+                raise ValueError(f"{where}: opening size must be positive")
+            if "u" not in opening or "v" not in opening:
+                raise ValueError(f"{where}: opening needs u and v")
+            if "cover_lift" in opening and float(opening["cover_lift"]) <= 0:
+                raise ValueError(f"{where}: cover_lift must be positive")
 
 
 def drawn_thickness(part: dict) -> float:
@@ -222,6 +265,32 @@ def _circle(center_a: float, center_w: float, radius: float) -> list[tuple[float
     ]
 
 
+def _opening_sheet_boxes(
+    u_max: float, v_max: float, w0: float, w1: float, opening: dict
+) -> list[tuple]:
+    """Continuous sheet with a square hole; optional cover raised toward the camera."""
+    half = float(opening["size"]) / 2.0
+    ou0 = max(0.0, float(opening["u"]) - half)
+    ou1 = min(u_max, float(opening["u"]) + half)
+    ov0 = max(0.0, float(opening["v"]) - half)
+    ov1 = min(v_max, float(opening["v"]) + half)
+    if ou1 - ou0 < MIN_PIECE or ov1 - ov0 < MIN_PIECE:
+        return [("sheet", (0.0, u_max, 0.0, v_max, w0, w1))]
+    pieces: list[tuple] = []
+    for u0, u1, v0, v1 in (
+        (0.0, u_max, 0.0, ov0),
+        (0.0, u_max, ov1, v_max),
+        (0.0, ou0, ov0, ov1),
+        (ou1, u_max, ov0, ov1),
+    ):
+        if u1 - u0 > MIN_PIECE and v1 - v0 > MIN_PIECE:
+            pieces.append(("sheet", (u0, u1, v0, v1, w0, w1)))
+    cover_lift = float(opening.get("cover_lift", 0.0))
+    if cover_lift > 0:
+        pieces.append(("unit", (ou0, ou1, ov0, ov1, w0 - cover_lift, w1 - cover_lift)))
+    return pieces
+
+
 def _layer_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
     """Sheets; ``boards`` splits each ply into boards turning 90 degrees from ply to ply."""
     plies = int(part.get("plies", 1))
@@ -230,6 +299,9 @@ def _layer_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tup
     pieces: list[tuple] = []
     for i in range(plies):
         b0, b1 = w0 + i * ply, w0 + (i + 1) * ply
+        if "opening" in part:
+            pieces.extend(_opening_sheet_boxes(u_max, v_max, b0, b1, part["opening"]))
+            continue
         if not board:
             pieces.append(("sheet", (0.0, u_max, 0.0, v_max, b0, b1)))
             continue
@@ -265,16 +337,26 @@ def _pipe_pieces(pipes: dict, u_max: float, v_max: float, w1: float) -> list[tup
 def _block_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple[str, tuple]]:
     length, height, joint = (float(part[k]) for k in ("unit_length", "unit_height", "joint"))
     w1 = w0 + float(part["thickness"])
+    lift = part.get("lift")
+    stagger = part.get("stagger", True)
     pieces = []
     course = 0
     v = 0.0
     while v < v_max - MIN_PIECE:
         v_range = _clip(v, v + height - joint, v_max)
-        u = -(length / 2.0) * (course % 2)
+        u = -(length / 2.0) * (course % 2) if stagger else 0.0
         while v_range and u < u_max - MIN_PIECE:
             u_range = _clip(u, u + length - joint, u_max)
             if u_range:
-                pieces.append(("unit", (*u_range, *v_range, w0, w1)))
+                bw0, bw1 = w0, w1
+                if (
+                    lift
+                    and u_range[0] <= float(lift["u"]) < u_range[1]
+                    and v_range[0] <= float(lift["v"]) < v_range[1]
+                ):
+                    rise = float(lift["height"])
+                    bw0, bw1 = w0 - rise, w1 - rise
+                pieces.append(("unit", (*u_range, *v_range, bw0, bw1)))
             u += length
         v += height
         course += 1
@@ -296,6 +378,17 @@ def _profile_boxes(u: float, width: float, w0: float, w1: float, t: float, profi
     web = (u + width - t, u + width) if web_right else (u, u + t)
     flanges = (u, u + width - t) if web_right else (u + t, u + width)
     return [(*web, w0, w1), (*flanges, w0, w0 + t), (*flanges, w1 - t, w1)]
+
+
+def _i_profile_boxes(u: float, width: float, w0: float, w1: float, flange: float, web: float) -> list[tuple]:
+    """I-beam flanges and web in the (u, w) plane as (u0, u1, w0, w1)."""
+    mid = u + width / 2.0
+    half = web / 2.0
+    return [
+        (u, u + width, w0, w0 + flange),
+        (mid - half, mid + half, w0 + flange, w1 - flange),
+        (u, u + width, w1 - flange, w1),
+    ]
 
 
 def _hollow_stud_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
@@ -334,8 +427,34 @@ def _hollow_stud_pieces(part: dict, u_max: float, v_max: float, w0: float) -> li
     return pieces
 
 
+def _i_beam_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
+    """Solid I-section beams; ``sheet`` is flange thickness, web is a quarter of ``width``."""
+    width, spacing = float(part["width"]), float(part["spacing"])
+    w1 = w0 + float(part["thickness"])
+    flange = float(part.get("sheet", max(MIN_DRAWN_SHEET, float(part["thickness"]) * 0.15)))
+    web = float(part.get("web", max(MIN_DRAWN_SHEET, width * 0.25)))
+    if 2 * flange >= float(part["thickness"]):
+        raise ValueError("I-beam flange thickness must leave room for the web")
+    if web >= width:
+        raise ValueError("I-beam web must be narrower than the flange width")
+    pieces: list[tuple] = []
+    u = float(part.get("offset", 0.0))
+    while u - spacing > -width:
+        u -= spacing
+    while u < u_max - MIN_PIECE:
+        for u0, u1, b0, b1 in _i_profile_boxes(u, width, w0, w1, flange, web):
+            span = _clip(u0, u1, u_max)
+            if span:
+                pieces.append(("member", (*span, 0.0, v_max, b0, b1)))
+        u += spacing
+    return pieces
+
+
 def _stud_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
-    if part.get("profile", "solid") != "solid":
+    profile = part.get("profile", "solid")
+    if profile == "i":
+        return _i_beam_pieces(part, u_max, v_max, w0)
+    if profile != "solid":
         return _hollow_stud_pieces(part, u_max, v_max, w0)
     width, spacing = float(part["width"]), float(part["spacing"])
     w1 = w0 + float(part["thickness"])
@@ -424,9 +543,8 @@ def _arc(a0: float, a1: float, w_spring: float, rise: float) -> list[tuple[float
 
 
 def _vault_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
-    """Beams every ``spacing`` with a ``material`` vault between them and ``fill`` on top."""
-    width, spacing = float(part["width"]), float(part["spacing"])
-    shell, rise = float(part["shell"]), float(part["rise"])
+    """Beams every ``spacing`` with ``material`` between them: flat on top, vaulted underneath."""
+    width, spacing, rise = float(part["width"]), float(part["spacing"]), float(part["rise"])
     w1 = w0 + float(part["thickness"])
     w_spring = w1 - float(part.get("spring", 0.02))
     pieces: list[tuple] = []
@@ -436,14 +554,10 @@ def _vault_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tup
         if beam:
             pieces.append(("member", (*beam, 0.0, v_max, w0, w1)))
         a0, a1 = u + width, min(u + spacing, u_max)
-        if a1 - a0 > 4 * shell:
+        if a1 - a0 > 0.05:
             intrados = _arc(a0, a1, w_spring, rise * (a1 - a0) / (spacing - width))
-            extrados = [(a, w - shell) for a, w in intrados]
-            vault = Shape("u", extrados + intrados[::-1], 0.0, v_max)
+            vault = Shape("u", [(a0, w0), (a1, w0)] + intrados[::-1], 0.0, v_max)
             pieces.append(("unit", vault.bounds(), vault))
-            if "fill" in part:
-                fill = Shape("u", [(a0, w0), (a1, w0)] + extrados[::-1], 0.0, v_max)
-                pieces.append(("fill", fill.bounds(), fill))
         u += spacing
     return pieces
 
@@ -454,7 +568,8 @@ def _outline(polygon: Polygon) -> list[tuple[float, float]]:
 
 def _deck_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
     """Trapezoidal steel sheet (``material``) under ``infill`` concrete; ribs run along v."""
-    sheet = float(part.get("sheet", DEFAULT_SHEET))
+    # Catalog size collapses a real sheet gauge into one black line; draw at least MIN_DRAWN_SHEET.
+    sheet = max(float(part.get("sheet", DEFAULT_SHEET)), MIN_DRAWN_SHEET)
     pitch, rib_width = float(part["pitch"]), float(part["rib_width"])
     top_width = float(part.get("top_width", rib_width))
     slope = (pitch - top_width - rib_width) / 2.0
@@ -493,6 +608,41 @@ def _seam_pan(a: float, b: float, w1: float, height: float, t: float, seam: bool
     ]
 
 
+def _pile_centres(limit: float, diameter: float, spacing: float, offset: float) -> list[float]:
+    radius = diameter / 2.0
+    centres: list[float] = []
+    a = float(offset) + spacing / 2.0
+    while a - spacing > -radius:
+        a -= spacing
+    while a < limit + radius:
+        if 0.0 < a < limit:
+            centres.append(a)
+        a += spacing
+    return centres
+
+
+def _pile_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
+    """Round piles extruded along depth (w). No ground infill: a polygon with holes
+    would fill the shafts again when only the exterior ring is extruded."""
+    diameter, spacing = float(part["diameter"]), float(part["spacing"])
+    spacing_v = float(part.get("spacing_v", 0.0))
+    radius = diameter / 2.0
+    w1 = w0 + float(part["thickness"])
+    offset = float(part.get("offset", 0.0))
+    u_centres = _pile_centres(u_max, diameter, spacing, offset)
+    v_centres = (
+        _pile_centres(v_max, diameter, spacing_v, float(part.get("offset_v", 0.0)))
+        if spacing_v > 0
+        else [v_max / 2.0]
+    )
+    pieces: list[tuple] = []
+    for u in u_centres:
+        for v in v_centres:
+            shape = Shape("w", _circle(u, v, radius), w0, w1)
+            pieces.append(("member", shape.bounds(), shape))
+    return pieces
+
+
 def _seam_pieces(part: dict, u_max: float, v_max: float, w0: float) -> list[tuple]:
     """Standing-seam sheets ``pitch`` wide, each folded over its neighbour's upstand."""
     pitch = float(part["pitch"])
@@ -520,6 +670,7 @@ _PIECE_BUILDERS = {
     "vault": _vault_pieces,
     "deck": _deck_pieces,
     "seams": _seam_pieces,
+    "piles": _pile_pieces,
 }
 
 
@@ -550,8 +701,6 @@ def _is_defining(part: dict, role: str) -> bool:
 def _role_material(part: dict, role: str) -> str:
     if role == "infill":
         return part["infill"]
-    if role == "fill":
-        return part["fill"]
     if role == "pipe":
         return part["pipes"]["material"]
     if role == "member" and "beams" in part:
@@ -570,14 +719,22 @@ def _local_to_world(orientation: str, view: str, depth: float):
 
 def _add_shape_proxy(ifc_file, *, name: str, body_context, storey, shape: Shape, world) -> ifcopenshell.entity_instance:
     offset, axes = world  # rows of ``axes``: world directions of local u, v, w
-    a_index, c_index = (0, 1) if shape.axis == "u" else (1, 0)
-    local_origin = np.zeros(3)
-    local_origin[c_index] = shape.c0
-    ref, axis = axes[a_index], axes[c_index]
-    sign = float(np.dot(axes[2], np.cross(axis, ref)))
+    if shape.axis == "w":
+        local_origin = np.array([0.0, 0.0, shape.c0])
+        ref, axis = axes[0], axes[2]
+        # Profile (u, v): keep right-handed with extrusion along w.
+        sign = float(np.dot(axes[1], np.cross(axis, ref)))
+        polyline = [(u, sign * v) for u, v in shape.polygon]
+    else:
+        a_index, c_index = (0, 1) if shape.axis == "u" else (1, 0)
+        local_origin = np.zeros(3)
+        local_origin[c_index] = shape.c0
+        ref, axis = axes[a_index], axes[c_index]
+        sign = float(np.dot(axes[2], np.cross(axis, ref)))
+        polyline = [(a, sign * w) for a, w in shape.polygon]
     solid = create_oriented_extruded_solid(
         ifc_file,
-        [(a, sign * w) for a, w in shape.polygon],
+        polyline,
         shape.c1 - shape.c0,
         origin=tuple(offset + local_origin @ axes),
         axis=tuple(axis),
@@ -685,6 +842,7 @@ def render_product_section(section: ProductSection, png_path: Path, print_path: 
         primary_colors=section.colors,
         color_flooring=False,
         tight_edges=True,
+        orthographic=True,
         camera_direction=section.camera_direction,
     )
     render_isometric(section.ifc_file, png_path, engrave=False, watermark=True, **kwargs)

@@ -118,7 +118,7 @@ configurations:
     sort_order: 1
     function: seating
     components:
-    - pragmaticbim:component/stuhlreihe
+    - pragmaticbim:component/chair-row
     quantity:
       min: 4
       per:
@@ -130,7 +130,7 @@ configurations:
     sort_order: 2
     function: manoeuvring
     components:
-    - pragmaticbim:component/manoevrierflaeche
+    - pragmaticbim:component/manoeuvring-area
     quantity:
       min: 1
       max: 6
@@ -140,7 +140,7 @@ configurations:
     sort_order: 3
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -168,7 +168,7 @@ configurations:
     sort_order: 4
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -208,7 +208,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-doppelfluegel-innen
+    - pragmaticbim:component/door-double-interior
     connects_to:
       relationships: incoming
     quantity:
@@ -220,7 +220,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

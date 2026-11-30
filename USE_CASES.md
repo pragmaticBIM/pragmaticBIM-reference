@@ -110,7 +110,7 @@ All 137 use cases from `workflows/`, grouped by the 6 top-level categories of th
 | QAS-BUILD-SEC | Verify building security measures | Gebäudesicherheitsmassnahmen prüfen | [`qas-building-security-verification.yaml`](workflows/qas-building-security-verification.yaml) |
 | QAS-FUNCTIONAL-ACCEPTANCE | Verify building functions at handover | Funktionserfüllung des Gebäudes abnehmen | [`qas-functional-building-acceptance.yaml`](workflows/qas-functional-building-acceptance.yaml) |
 
-### rahmenbedingungen
+### boundary_condition
 
 | Code | English | Deutsch | File |
 | --- | --- | --- | --- |

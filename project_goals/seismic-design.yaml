@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/seismic-design
 sort_order: 100
-group: rahmenbedingungen
+group: boundary_condition
 code: PG-33
 name:
   de: Erdbeben

@@ -121,7 +121,7 @@ configurations:
     sort_order: 1
     function: laundry
     components:
-    - pragmaticbim:component/geraeteplatz-waschmaschine
+    - pragmaticbim:component/device-space-washing-machine
     quantity:
       min: 1
       default: 2
@@ -131,7 +131,7 @@ configurations:
     sort_order: 2
     function: laundry
     components:
-    - pragmaticbim:component/geraeteplatz-tumbler
+    - pragmaticbim:component/device-space-tumble-dryer
     quantity:
       min: 1
       default: 2
@@ -141,14 +141,14 @@ configurations:
     sort_order: 3
     function: utility_sink
     components:
-    - pragmaticbim:component/waschtrog
+    - pragmaticbim:component/sink-utility
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/gemeinschaftswaschkueche-default-steckdose
     sort_order: 4
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -186,7 +186,7 @@ configurations:
     sort_order: 5
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -226,7 +226,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
+    - pragmaticbim:component/door-swing-interior
     connects_to:
       room_types:
       - pragmaticbim:room-type/flur
@@ -236,7 +236,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

@@ -118,7 +118,7 @@ configurations:
     sort_order: 1
     function: serving
     components:
-    - pragmaticbim:component/ausgabetheke
+    - pragmaticbim:component/counter-service
     quantity: 1
     params:
       width:
@@ -128,7 +128,7 @@ configurations:
     sort_order: 2
     function: wardrobe
     components:
-    - pragmaticbim:component/garderobe
+    - pragmaticbim:component/wardrobe-entrance
     quantity:
       min: 1
       per:
@@ -139,7 +139,7 @@ configurations:
     sort_order: 3
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -177,7 +177,7 @@ configurations:
     sort_order: 4
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -217,9 +217,9 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/durchgang
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-doppelfluegel-innen
+    - pragmaticbim:component/passage
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
     connects_to:
       relationships: incoming
     quantity: 1

@@ -1,4 +1,4 @@
-"""Guard the level texts of the project goals (group ziele): neutral and cumulative."""
+"""Guard the level texts of the project goals (group goals): neutral and cumulative."""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ def _goals() -> list[tuple[str, dict[str, Any]]]:
     goals = []
     for path in sorted((ROOT / "project_goals").glob("*.yaml")):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
-        if data.get("group") == "ziele":
+        if data.get("group") == "goals":
             goals.append((path.name, data))
     return goals
 

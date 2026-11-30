@@ -123,8 +123,8 @@ configurations:
     sort_order: 1
     function: kitchen
     components:
-    - pragmaticbim:component/kuechenzeile-l
-    - pragmaticbim:component/kuechenzeile-einzeilig
+    - pragmaticbim:component/kitchen-l-shaped
+    - pragmaticbim:component/kitchen-single-row
     quantity: 1
     params:
       width:
@@ -136,7 +136,7 @@ configurations:
     sort_order: 2
     function: kitchen
     components:
-    - pragmaticbim:component/kochinsel
+    - pragmaticbim:component/kitchen-island
     quantity:
       min: 0
       max: 1
@@ -149,7 +149,7 @@ configurations:
     sort_order: 3
     function: manoeuvring
     components:
-    - pragmaticbim:component/manoevrierflaeche
+    - pragmaticbim:component/manoeuvring-area
     quantity: 1
     when:
       project_goal_levels:
@@ -159,7 +159,7 @@ configurations:
     sort_order: 4
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -205,7 +205,7 @@ configurations:
     sort_order: 5
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -245,9 +245,9 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/durchgang
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-schiebe-innen
+    - pragmaticbim:component/passage
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-sliding-interior
     connects_to:
       relationships: incoming
     quantity: 1
@@ -256,7 +256,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:
@@ -373,7 +373,7 @@ configurations:
     sort_order: 1
     function: kitchen
     components:
-    - pragmaticbim:component/kuechenzeile-einzeilig
+    - pragmaticbim:component/kitchen-single-row
     quantity: 1
     params:
       width:
@@ -386,7 +386,7 @@ configurations:
     sort_order: 2
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -432,7 +432,7 @@ configurations:
     sort_order: 3
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -472,9 +472,9 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/durchgang
-    - pragmaticbim:component/tuer-dreh-innen
-    - pragmaticbim:component/tuer-schiebe-innen
+    - pragmaticbim:component/passage
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-sliding-interior
     connects_to:
       relationships: incoming
     quantity: 1
@@ -483,7 +483,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:

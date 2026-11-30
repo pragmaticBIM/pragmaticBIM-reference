@@ -29,6 +29,8 @@ def _as_shape(piece: ps.Piece, axis: str) -> ps.Shape:
     if piece.shape is not None:
         return piece.shape
     u0, u1, v0, v1, w0, w1 = piece.box
+    if axis == "w":
+        return ps.Shape("w", [(u0, v0), (u1, v0), (u1, v1), (u0, v1)], w0, w1)
     if axis == "u":
         return ps.Shape("u", [(u0, w0), (u1, w0), (u1, w1), (u0, w1)], v0, v1)
     return ps.Shape("v", [(v0, w0), (v1, w0), (v1, w1), (v0, w1)], u0, u1)
@@ -55,10 +57,30 @@ def test_recipe_belongs_to_a_sheet(code):
 
 
 def test_every_build_up_product_except_placeholders_has_a_recipe():
-    families = ("swp", "ssp", "rcp", "fcp", "ccp", "wcp", "facp")
-    sheets = {p.stem.upper() for family in families for p in (REPO_ROOT / "products").glob(f"{family}-*.yaml")}
-    missing = sheets - {code.upper() for code in DATA["build_ups"]}
-    assert missing == {"SWP-OTH", "SSP-OTH", "RCP-OTH", "FCP-OTH", "CCP-OTH", "WCP-OTH", "FACP-OTHER"}
+    families = ("swp", "ssp", "rcp", "fcp", "ccp", "wcp", "facp", "fdp")
+    active: set[str] = set()
+    deprecated: set[str] = set()
+    for family in families:
+        for path in (REPO_ROOT / "products").glob(f"{family}-*.yaml"):
+            sheet = yaml.safe_load(path.read_text(encoding="utf-8"))
+            code = path.stem.upper()
+            if sheet.get("status") == "deprecated":
+                deprecated.add(code)
+            else:
+                active.add(code)
+    recipes = {code.upper() for code in DATA["build_ups"]}
+    missing = active - recipes
+    assert missing == {
+        "SWP-OTH",
+        "SSP-OTH",
+        "RCP-OTH",
+        "FCP-OTH",
+        "CCP-OTH",
+        "WCP-OTH",
+        "FACP-OTHER",
+        "FDP-OTH",
+    }
+    assert not (recipes & deprecated), f"deprecated family classes still have recipes: {sorted(recipes & deprecated)}"
 
 
 @pytest.mark.parametrize(
@@ -115,7 +137,12 @@ def test_parts_stack_without_overlap(code):
     for index, part in enumerate(parts):
         w1 = w0 + ps.drawn_thickness(part)
         for piece in (p for p in section.pieces if p.part_index == index):
-            assert w0 - 1e-9 <= piece.box[4] < piece.box[5] <= w1 + 1e-9
+            assert piece.box[4] < piece.box[5] <= w1 + 1e-9
+            # Lifted panels / revision covers sit toward the camera of this part.
+            if piece.box[4] < w0 - 1e-9:
+                assert piece.role == "unit"
+            else:
+                assert piece.box[4] >= w0 - 1e-9
         w0 = w1
     solid = [p for p in section.pieces if p.role != "pipe"]  # pipes lie inside their screed
     for a, b in combinations(solid, 2):
@@ -179,11 +206,14 @@ def test_hollow_profiles_are_sheet_walls_with_infill_inside(profile, pair, walls
         assert len(infill) == 2 + 3  # one hollow per stud plus the three bays
 
 
-def test_vault_beams_and_shell_are_defining_fill_is_not():
+def test_vault_is_beams_and_one_clay_body():
     section = SECTIONS["SSP-HOLZ-LEHM"]
     vault = next(i for i, part in enumerate(DATA["build_ups"]["SSP-HOLZ-LEHM"]["parts"]) if part["kind"] == "vault")
     roles = {p.role: p.guid in section.defining for p in section.pieces if p.part_index == vault}
-    assert roles == {"member": True, "unit": True, "fill": False}
+    assert roles == {"member": True, "unit": True}
+    clay = [p for p in section.pieces if p.part_index == vault and p.role == "unit"]
+    beams = [p for p in section.pieces if p.part_index == vault and p.role == "member"]
+    assert all(c.box[4] == pytest.approx(beams[0].box[4]) for c in clay)
 
 
 def test_deck_concrete_stops_short_of_the_sheet():
@@ -192,6 +222,32 @@ def test_deck_concrete_stops_short_of_the_sheet():
     concrete = next(p for p in section.pieces if p.role == "infill")
     assert sheet.box[1] - concrete.box[1] == pytest.approx(ps.DECK_SETBACK)
     assert sheet.guid in section.defining and concrete.guid not in section.defining
+
+
+def test_deck_sheet_is_drawn_at_least_minimum_thickness():
+    section = SECTIONS["SSP-COMPOSITE-DECK"]
+    sheet = next(p for p in section.pieces if p.role == "member")
+    # Drawn sheet wall thickness shows as the orange band height span of the profile path.
+    assert Polygon(sheet.shape.polygon).area > 0
+    # Rib valleys sit at least MIN_DRAWN_SHEET below the top of the part.
+    ws = [w for _, w in sheet.shape.polygon]
+    assert max(ws) - min(ws) >= ps.MIN_DRAWN_SHEET + 0.14 - 1e-9
+
+
+def test_i_beam_studs_have_three_parts_per_member():
+    part = {
+        "kind": "studs", "material": "steel", "thickness": 0.28, "width": 0.16,
+        "spacing": 0.7, "offset": 0.2, "profile": "i", "defining": True,
+    }
+    section = _single_part(part, orientation="horizontal")
+    members = [p for p in section.pieces if p.role == "member"]
+    # Two beams in PIECE_LENGTH_HORIZONTAL=1.6 with spacing 0.7 from offset 0.2 → at 0.2 and 0.9
+    assert len(members) == 6  # 3 boxes × 2 beams
+    flanges = [m for m in members if m.box[1] - m.box[0] == pytest.approx(0.16)]
+    webs = [m for m in members if m.box[1] - m.box[0] < 0.16 - 1e-9]
+    assert len(flanges) == 4 and len(webs) == 2
+    assert all(w.box[4] > 0 and w.box[5] < 0.28 for w in webs)
+    assert all(p.guid in section.defining for p in members)
 
 
 def test_heating_pipes_lie_in_the_screed_and_stick_out():
@@ -220,6 +276,31 @@ def test_floor_coverings_get_a_room_wall_with_skirting():
     assert len(context) == 2 and not any(p.guid in section.defining for p in context)
     wall, skirting = sorted(context, key=lambda p: p.box[2])
     assert wall.box[3] == pytest.approx(0.0) and skirting.box[5] == pytest.approx(0.0)
+
+
+def test_access_floor_lifts_one_panel():
+    section = SECTIONS["FCP-ACCESS-FLOOR"]
+    panels = [p for p in section.pieces if p.part_index == 0]
+    tops = {round(p.box[4], 6) for p in panels}
+    assert len(tops) == 2
+    assert min(tops) < 0
+    assert sum(1 for p in panels if p.box[4] < 0) == 1
+
+
+def test_cavity_floor_has_revision_opening_with_cover():
+    section = SECTIONS["FCP-CAVITY-FLOOR"]
+    deck = [p for p in section.pieces if p.part_index == 0]
+    sheets = [p for p in deck if p.role == "sheet"]
+    covers = [p for p in deck if p.role == "unit"]
+    assert len(sheets) == 4 and len(covers) == 1
+    cover = covers[0]
+    assert cover.box[4] < 0
+    hole = (cover.box[0], cover.box[1], cover.box[2], cover.box[3])
+    for sheet in sheets:
+        assert not (
+            min(sheet.box[1], hole[1]) - max(sheet.box[0], hole[0]) > 1e-9
+            and min(sheet.box[3], hole[3]) - max(sheet.box[2], hole[2]) > 1e-9
+        )
 
 
 def test_room_wall_needs_a_floor_seen_from_above(tmp_path):

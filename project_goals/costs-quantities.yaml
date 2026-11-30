@@ -1,6 +1,6 @@
 id: pragmaticbim:project-goal/costs-quantities
 sort_order: 30
-group: ziele
+group: goals
 code: PG-01
 name:
   de: Kostensicherheit

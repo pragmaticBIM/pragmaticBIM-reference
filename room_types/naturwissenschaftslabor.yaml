@@ -118,8 +118,8 @@ configurations:
     sort_order: 1
     function: lab_work
     components:
-    - pragmaticbim:component/laborbank-mittel
-    - pragmaticbim:component/laborbank
+    - pragmaticbim:component/lab-bench-island
+    - pragmaticbim:component/lab-bench-wall
     quantity:
       min: 1
       per:
@@ -131,21 +131,21 @@ configurations:
     sort_order: 2
     function: lab_work
     components:
-    - pragmaticbim:component/laborabzug
+    - pragmaticbim:component/fume-cupboard
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/naturwissenschaftslabor-default-wandtafel
     sort_order: 3
     function: teaching
     components:
-    - pragmaticbim:component/wandtafel
+    - pragmaticbim:component/board-wall
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-equipment/naturwissenschaftslabor-default-sicherheitsschrank
     sort_order: 4
     function: hazardous_storage
     components:
-    - pragmaticbim:component/sicherheitsschrank
+    - pragmaticbim:component/cabinet-safety
     quantity:
       min: 0
       max: 2
@@ -155,7 +155,7 @@ configurations:
     sort_order: 5
     function: power_outlet
     components:
-    - pragmaticbim:component/steckdose
+    - pragmaticbim:component/socket-outlet
     quantity:
       min: 1
       per:
@@ -193,7 +193,7 @@ configurations:
     sort_order: 6
     function: light_switch
     components:
-    - pragmaticbim:component/lichtschalter
+    - pragmaticbim:component/light-switch
     quantity: 1
     status: active
     placement_rules:
@@ -233,7 +233,7 @@ configurations:
     sort_order: 1
     function: access
     components:
-    - pragmaticbim:component/tuer-dreh-innen
+    - pragmaticbim:component/door-swing-interior
     connects_to:
       relationships: incoming
     quantity: 1
@@ -242,7 +242,7 @@ configurations:
     sort_order: 2
     function: daylight
     components:
-    - pragmaticbim:component/fenster
+    - pragmaticbim:component/window
     connects_to:
       exterior: true
     quantity:
