@@ -131,7 +131,7 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/winter-garden-default-power-outlet-exterior-height
+    - pragmaticbim:requirement/power-outlet-height
   - id: pragmaticbim:room-type-equipment/winter-garden-default-lichtschalter
     sort_order: 2
     function: light_switch
@@ -140,7 +140,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/winter-garden-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/winter-garden-default-zugang
     sort_order: 1

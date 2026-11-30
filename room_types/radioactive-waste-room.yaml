@@ -111,9 +111,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/radioactive-waste-room-default-power-outlet-height
-    - pragmaticbim:requirement/radioactive-waste-room-default-power-outlet-door-clear
-    - pragmaticbim:requirement/radioactive-waste-room-default-power-outlet-access
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-access
   - id: pragmaticbim:room-type-equipment/radioactive-waste-room-default-lichtschalter
     sort_order: 2
     function: light_switch
@@ -122,8 +122,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/radioactive-waste-room-default-light-switch-door
-    - pragmaticbim:requirement/radioactive-waste-room-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/radioactive-waste-room-default-zugang
     sort_order: 1

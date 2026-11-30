@@ -84,7 +84,7 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/balcony-default-power-outlet-exterior-height
+    - pragmaticbim:requirement/power-outlet-height
   - id: pragmaticbim:room-type-equipment/balcony-default-lichtschalter
     sort_order: 2
     function: light_switch
@@ -93,7 +93,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/balcony-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/balcony-default-zugang
     sort_order: 1
@@ -174,7 +174,7 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/balcony-medium-power-outlet-exterior-height
+    - pragmaticbim:requirement/power-outlet-height
   - id: pragmaticbim:room-type-equipment/balcony-medium-lichtschalter
     sort_order: 2
     function: light_switch
@@ -183,7 +183,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/balcony-medium-light-switch-height
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/balcony-medium-zugang
     sort_order: 1
@@ -264,7 +264,7 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/balcony-large-power-outlet-exterior-height
+    - pragmaticbim:requirement/power-outlet-height
   - id: pragmaticbim:room-type-equipment/balcony-large-lichtschalter
     sort_order: 2
     function: light_switch
@@ -273,7 +273,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/balcony-large-light-switch-height
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/balcony-large-zugang
     sort_order: 1

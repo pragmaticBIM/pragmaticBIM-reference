@@ -217,11 +217,11 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/bathroom-default-power-outlet-height
-    - pragmaticbim:requirement/bathroom-default-power-outlet-door-clear
-    - pragmaticbim:requirement/bathroom-default-power-outlet-not-bathing
-    - pragmaticbim:requirement/bathroom-default-power-outlet-washbasin
-    - pragmaticbim:requirement/bathroom-default-power-outlet-washbasin-height
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-not-bathing
+    - pragmaticbim:requirement/power-outlet-washbasin
+    - pragmaticbim:requirement/power-outlet-washbasin-height
   - id: pragmaticbim:room-type-equipment/bathroom-default-lichtschalter
     sort_order: 10
     function: light_switch
@@ -230,8 +230,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/bathroom-default-light-switch-door
-    - pragmaticbim:requirement/bathroom-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/bathroom-default-zugang
     sort_order: 1

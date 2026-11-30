@@ -1,0 +1,24 @@
+id: pragmaticbim:requirement/workplace-daylight
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/office
+  equipment_functions:
+  - working
+target:
+  placement_relation: distance_to
+  placement_target:
+    opening_function: daylight
+  placement_distance:
+    max: 3.0
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/office-default-workplace-daylight

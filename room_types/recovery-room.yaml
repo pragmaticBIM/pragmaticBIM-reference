@@ -164,10 +164,10 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/recovery-room-default-power-outlet-height
-    - pragmaticbim:requirement/recovery-room-default-power-outlet-door-clear
-    - pragmaticbim:requirement/recovery-room-default-power-outlet-patient-care
-    - pragmaticbim:requirement/recovery-room-default-power-outlet-working
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-patient-care
+    - pragmaticbim:requirement/power-outlet-workplace
   - id: pragmaticbim:room-type-equipment/recovery-room-default-lichtschalter
     sort_order: 6
     function: light_switch
@@ -176,8 +176,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/recovery-room-default-light-switch-door
-    - pragmaticbim:requirement/recovery-room-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/recovery-room-default-zugang
     sort_order: 1

@@ -47,6 +47,7 @@
             "norm",
             "owner",
             "project",
+            "bestpractice",
             "default"
           ]
         },

@@ -557,7 +557,7 @@
       ]
     },
     "placementRuleSource": {
-      "description": "Where a placement rule comes from: norm, owner standard, project decision, or common-practice default.",
+      "description": "Where a placement rule comes from: norm, owner standard, project decision, Reference best practice, or common-practice default.",
       "type": "object",
       "required": [
         "kind"
@@ -570,6 +570,7 @@
             "norm",
             "owner",
             "project",
+            "bestpractice",
             "default"
           ]
         },

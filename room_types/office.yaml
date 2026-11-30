@@ -127,8 +127,8 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/office-default-workplace-daylight
-    - pragmaticbim:requirement/office-default-workplace-door-clear
+    - pragmaticbim:requirement/workplace-daylight
+    - pragmaticbim:requirement/workplace-door-clear
   - id: pragmaticbim:room-type-equipment/office-default-aktenschrank
     sort_order: 2
     function: storage
@@ -140,7 +140,7 @@ configurations:
       default: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/office-default-filing-cabinet-not-window-wall
+    - pragmaticbim:requirement/filing-cabinet-not-window-wall
   - id: pragmaticbim:room-type-equipment/office-default-steckdose
     sort_order: 3
     function: power_outlet
@@ -154,9 +154,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/office-default-power-outlet-height
-    - pragmaticbim:requirement/office-default-power-outlet-door-clear
-    - pragmaticbim:requirement/office-default-power-outlet-workplace
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-workplace
   - id: pragmaticbim:room-type-equipment/office-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -165,8 +165,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/office-default-light-switch-door
-    - pragmaticbim:requirement/office-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/office-default-zugang
     sort_order: 1
@@ -182,7 +182,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/office-default-access-interior-wall
+    - pragmaticbim:requirement/access-interior-wall
   - id: pragmaticbim:room-type-opening/office-default-fenster
     sort_order: 2
     function: daylight
@@ -198,7 +198,7 @@ configurations:
       prüfen.
     status: active
     requirements:
-    - pragmaticbim:requirement/office-default-window-exterior-wall
+    - pragmaticbim:requirement/window-exterior-wall
   status: active
 legacy_ids:
 - pragmaticbim:room-type/buero

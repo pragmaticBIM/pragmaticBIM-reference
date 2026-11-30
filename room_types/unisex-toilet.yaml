@@ -141,10 +141,10 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/unisex-toilet-default-power-outlet-height
-    - pragmaticbim:requirement/unisex-toilet-default-power-outlet-door-clear
-    - pragmaticbim:requirement/unisex-toilet-default-power-outlet-washbasin
-    - pragmaticbim:requirement/unisex-toilet-default-power-outlet-washbasin-height
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-washbasin
+    - pragmaticbim:requirement/power-outlet-washbasin-height
   - id: pragmaticbim:room-type-equipment/unisex-toilet-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -153,8 +153,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/unisex-toilet-default-light-switch-door
-    - pragmaticbim:requirement/unisex-toilet-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/unisex-toilet-default-zugang
     sort_order: 1

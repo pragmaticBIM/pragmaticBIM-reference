@@ -169,9 +169,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/lecture-hall-default-power-outlet-height
-    - pragmaticbim:requirement/lecture-hall-default-power-outlet-door-clear
-    - pragmaticbim:requirement/lecture-hall-default-power-outlet-teaching
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-teaching-wall
   - id: pragmaticbim:room-type-equipment/lecture-hall-default-lichtschalter
     sort_order: 6
     function: light_switch
@@ -180,8 +180,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/lecture-hall-default-light-switch-door
-    - pragmaticbim:requirement/lecture-hall-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/lecture-hall-default-zugang
     sort_order: 1

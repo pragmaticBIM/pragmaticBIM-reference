@@ -1,0 +1,35 @@
+id: pragmaticbim:requirement/light-switch-door-each-target
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/airlock
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/residential-entry
+  equipment_functions:
+  - light_switch
+target:
+  placement_relation: next_to
+  placement_target:
+    opening_function: access
+  placement_side: latch_side
+  placement_distance:
+    max: 0.3
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/airlock-default-light-switch-door
+- pragmaticbim:requirement/hallway-default-light-switch-door
+- pragmaticbim:requirement/lobby-default-light-switch-door
+- pragmaticbim:requirement/residential-entry-default-light-switch-door
+description:
+  de: Schalter an jedem Zugang; Bewegungsmelder als Variante.
+  en: Schalter an jedem Zugang; Bewegungsmelder als Variante.

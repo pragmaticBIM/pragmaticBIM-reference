@@ -80,7 +80,7 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/exterior-mailbox-and-parcel-locker-area-default-power-outlet-exterior-height
+    - pragmaticbim:requirement/power-outlet-height
   - id: 
       pragmaticbim:room-type-equipment/exterior-mailbox-and-parcel-locker-area-default-lichtschalter
     sort_order: 2
@@ -90,7 +90,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/exterior-mailbox-and-parcel-locker-area-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-height-sia500
   status: active
 legacy_ids:
 - pragmaticbim:room-type/briefkasten-paketfachanlage-aussen

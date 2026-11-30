@@ -167,9 +167,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/medical-laboratory-default-power-outlet-height
-    - pragmaticbim:requirement/medical-laboratory-default-power-outlet-door-clear
-    - pragmaticbim:requirement/medical-laboratory-default-power-outlet-lab-work
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-lab-work
   - id: pragmaticbim:room-type-equipment/medical-laboratory-default-lichtschalter
     sort_order: 6
     function: light_switch
@@ -178,8 +178,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/medical-laboratory-default-light-switch-door
-    - pragmaticbim:requirement/medical-laboratory-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/medical-laboratory-default-zugang
     sort_order: 1

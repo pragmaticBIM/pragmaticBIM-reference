@@ -1,0 +1,27 @@
+id: pragmaticbim:requirement/power-outlet-patient-care
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/patient-room
+  - pragmaticbim:room-type/recovery-room
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: patient_care
+  placement_distance:
+    max: 0.3
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/patient-room-default-power-outlet-patient-care
+- pragmaticbim:requirement/recovery-room-default-power-outlet-patient-care

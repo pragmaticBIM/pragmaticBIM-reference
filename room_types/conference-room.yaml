@@ -148,10 +148,10 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/conference-room-default-power-outlet-height
-    - pragmaticbim:requirement/conference-room-default-power-outlet-door-clear
-    - pragmaticbim:requirement/conference-room-default-power-outlet-meeting
-    - pragmaticbim:requirement/conference-room-default-power-outlet-teaching-wall
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-meeting
+    - pragmaticbim:requirement/power-outlet-teaching-wall
   - id: pragmaticbim:room-type-equipment/conference-room-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -160,8 +160,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/conference-room-default-light-switch-door
-    - pragmaticbim:requirement/conference-room-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/conference-room-default-zugang
     sort_order: 1

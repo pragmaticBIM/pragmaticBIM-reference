@@ -118,8 +118,8 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/cold-storage-default-power-outlet-height
-    - pragmaticbim:requirement/cold-storage-default-power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
   - id: pragmaticbim:room-type-equipment/cold-storage-default-lichtschalter
     sort_order: 3
     function: light_switch
@@ -128,8 +128,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/cold-storage-default-light-switch-door
-    - pragmaticbim:requirement/cold-storage-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/cold-storage-default-zugang
     sort_order: 1

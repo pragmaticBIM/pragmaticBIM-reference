@@ -41,7 +41,7 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/interior-truck-parking-default-power-outlet-height
+    - pragmaticbim:requirement/power-outlet-height
   - id: pragmaticbim:room-type-equipment/interior-truck-parking-default-lichtschalter
     sort_order: 2
     function: light_switch
@@ -50,7 +50,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/interior-truck-parking-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-height-sia500
   status: active
 legacy_ids:
 - pragmaticbim:room-type/parkplatz-lkw-innen

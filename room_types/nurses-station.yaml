@@ -153,9 +153,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/nurses-station-default-power-outlet-height
-    - pragmaticbim:requirement/nurses-station-default-power-outlet-door-clear
-    - pragmaticbim:requirement/nurses-station-default-power-outlet-workplace
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-workplace
   - id: pragmaticbim:room-type-equipment/nurses-station-default-lichtschalter
     sort_order: 5
     function: light_switch
@@ -164,8 +164,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/nurses-station-default-light-switch-door
-    - pragmaticbim:requirement/nurses-station-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/nurses-station-default-zugang
     sort_order: 1

@@ -1,0 +1,241 @@
+id: pragmaticbim:requirement/power-outlet-door-clear
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: violation
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/accessible-toilet
+  - pragmaticbim:room-type/airlock
+  - pragmaticbim:room-type/archive-room
+  - pragmaticbim:room-type/art-studio
+  - pragmaticbim:room-type/assembly-area
+  - pragmaticbim:room-type/assembly-hall
+  - pragmaticbim:room-type/bar
+  - pragmaticbim:room-type/bathroom
+  - pragmaticbim:room-type/bedroom
+  - pragmaticbim:room-type/biological-waste-room
+  - pragmaticbim:room-type/boiler-room
+  - pragmaticbim:room-type/break-room
+  - pragmaticbim:room-type/cafeteria
+  - pragmaticbim:room-type/caretaker-s-cupboard
+  - pragmaticbim:room-type/caretaker-s-room
+  - pragmaticbim:room-type/cellar-compartment
+  - pragmaticbim:room-type/changing-room
+  - pragmaticbim:room-type/chemical-store
+  - pragmaticbim:room-type/chemical-waste-room
+  - pragmaticbim:room-type/children-s-room
+  - pragmaticbim:room-type/chiller-room
+  - pragmaticbim:room-type/classroom
+  - pragmaticbim:room-type/clean-room
+  - pragmaticbim:room-type/cloakroom
+  - pragmaticbim:room-type/cold-storage
+  - pragmaticbim:room-type/commercial-kitchen
+  - pragmaticbim:room-type/communal-laundry
+  - pragmaticbim:room-type/communications-room
+  - pragmaticbim:room-type/community-office
+  - pragmaticbim:room-type/computer-room
+  - pragmaticbim:room-type/conference-room
+  - pragmaticbim:room-type/control-room
+  - pragmaticbim:room-type/copy-room
+  - pragmaticbim:room-type/customer-service-area
+  - pragmaticbim:room-type/dining-room
+  - pragmaticbim:room-type/dishwashing-area
+  - pragmaticbim:room-type/drying-room
+  - pragmaticbim:room-type/electrical-room
+  - pragmaticbim:room-type/equipment-storage
+  - pragmaticbim:room-type/examination-room
+  - pragmaticbim:room-type/exhibition-space
+  - pragmaticbim:room-type/female-toilet
+  - pragmaticbim:room-type/food-court
+  - pragmaticbim:room-type/general-storage
+  - pragmaticbim:room-type/generator-room
+  - pragmaticbim:room-type/guest-room
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/hazardous-materials-store
+  - pragmaticbim:room-type/home-study
+  - pragmaticbim:room-type/hotel-room
+  - pragmaticbim:room-type/hvac-plant-room
+  - pragmaticbim:room-type/imaging-room
+  - pragmaticbim:room-type/kiosk
+  - pragmaticbim:room-type/kitchen
+  - pragmaticbim:room-type/laboratory-store
+  - pragmaticbim:room-type/laundry-room
+  - pragmaticbim:room-type/lecture-hall
+  - pragmaticbim:room-type/library-room
+  - pragmaticbim:room-type/living-room
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/locker-room
+  - pragmaticbim:room-type/mail-room
+  - pragmaticbim:room-type/maintenance-bay
+  - pragmaticbim:room-type/male-toilet
+  - pragmaticbim:room-type/medical-laboratory
+  - pragmaticbim:room-type/meeting-room
+  - pragmaticbim:room-type/meter-room
+  - pragmaticbim:room-type/nurses-station
+  - pragmaticbim:room-type/office
+  - pragmaticbim:room-type/open-plan-office
+  - pragmaticbim:room-type/operating-theatre
+  - pragmaticbim:room-type/packaging-area
+  - pragmaticbim:room-type/parcel-room
+  - pragmaticbim:room-type/patient-room
+  - pragmaticbim:room-type/phone-booth
+  - pragmaticbim:room-type/pickup-point
+  - pragmaticbim:room-type/procedure-room
+  - pragmaticbim:room-type/production-hall
+  - pragmaticbim:room-type/pump-room
+  - pragmaticbim:room-type/quality-control-room
+  - pragmaticbim:room-type/radioactive-waste-room
+  - pragmaticbim:room-type/reception
+  - pragmaticbim:room-type/recovery-room
+  - pragmaticbim:room-type/residential-closet
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/restaurant
+  - pragmaticbim:room-type/retail-space
+  - pragmaticbim:room-type/sales-floor
+  - pragmaticbim:room-type/sample-storage
+  - pragmaticbim:room-type/science-laboratory
+  - pragmaticbim:room-type/seminar-room
+  - pragmaticbim:room-type/server-room
+  - pragmaticbim:room-type/shower-room
+  - pragmaticbim:room-type/spectator-stand
+  - pragmaticbim:room-type/sports-hall
+  - pragmaticbim:room-type/sprinkler-room
+  - pragmaticbim:room-type/stage
+  - pragmaticbim:room-type/stroller-room
+  - pragmaticbim:room-type/study-room
+  - pragmaticbim:room-type/supply-room
+  - pragmaticbim:room-type/training-workshop
+  - pragmaticbim:room-type/transformer-room
+  - pragmaticbim:room-type/treatment-room
+  - pragmaticbim:room-type/unisex-toilet
+  - pragmaticbim:room-type/unloading-storage
+  - pragmaticbim:room-type/utility-room
+  - pragmaticbim:room-type/waiting-room
+  - pragmaticbim:room-type/warehouse
+  - pragmaticbim:room-type/waste-room
+  - pragmaticbim:room-type/workshop
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: not_in_clearance_of
+  placement_target:
+    opening_function: access
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/accessible-toilet-default-power-outlet-door-clear
+- pragmaticbim:requirement/airlock-default-power-outlet-door-clear
+- pragmaticbim:requirement/archive-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/art-studio-default-power-outlet-door-clear
+- pragmaticbim:requirement/assembly-area-default-power-outlet-door-clear
+- pragmaticbim:requirement/assembly-hall-default-power-outlet-door-clear
+- pragmaticbim:requirement/bar-default-power-outlet-door-clear
+- pragmaticbim:requirement/bathroom-default-power-outlet-door-clear
+- pragmaticbim:requirement/bedroom-default-power-outlet-door-clear
+- pragmaticbim:requirement/biological-waste-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/boiler-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/break-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/cafeteria-default-power-outlet-door-clear
+- pragmaticbim:requirement/caretaker-s-cupboard-default-power-outlet-door-clear
+- pragmaticbim:requirement/caretaker-s-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/cellar-compartment-default-power-outlet-door-clear
+- pragmaticbim:requirement/changing-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/chemical-store-default-power-outlet-door-clear
+- pragmaticbim:requirement/chemical-waste-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/children-s-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/chiller-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/classroom-default-power-outlet-door-clear
+- pragmaticbim:requirement/clean-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/cloakroom-default-power-outlet-door-clear
+- pragmaticbim:requirement/cold-storage-default-power-outlet-door-clear
+- pragmaticbim:requirement/commercial-kitchen-default-power-outlet-door-clear
+- pragmaticbim:requirement/communal-laundry-default-power-outlet-door-clear
+- pragmaticbim:requirement/communications-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/community-office-default-power-outlet-door-clear
+- pragmaticbim:requirement/computer-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/conference-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/control-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/copy-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/customer-service-area-default-power-outlet-door-clear
+- pragmaticbim:requirement/dining-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/dishwashing-area-default-power-outlet-door-clear
+- pragmaticbim:requirement/drying-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/electrical-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/equipment-storage-default-power-outlet-door-clear
+- pragmaticbim:requirement/examination-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/exhibition-space-default-power-outlet-door-clear
+- pragmaticbim:requirement/female-toilet-default-power-outlet-door-clear
+- pragmaticbim:requirement/food-court-default-power-outlet-door-clear
+- pragmaticbim:requirement/general-storage-default-power-outlet-door-clear
+- pragmaticbim:requirement/generator-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/guest-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/hallway-default-power-outlet-door-clear
+- pragmaticbim:requirement/hazardous-materials-store-default-power-outlet-door-clear
+- pragmaticbim:requirement/home-study-default-power-outlet-door-clear
+- pragmaticbim:requirement/hotel-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/hvac-plant-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/imaging-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/kiosk-default-power-outlet-door-clear
+- pragmaticbim:requirement/kitchen-default-power-outlet-door-clear
+- pragmaticbim:requirement/kitchen-small-power-outlet-door-clear
+- pragmaticbim:requirement/laboratory-store-default-power-outlet-door-clear
+- pragmaticbim:requirement/laundry-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/lecture-hall-default-power-outlet-door-clear
+- pragmaticbim:requirement/library-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/living-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/lobby-default-power-outlet-door-clear
+- pragmaticbim:requirement/locker-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/mail-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/maintenance-bay-default-power-outlet-door-clear
+- pragmaticbim:requirement/male-toilet-default-power-outlet-door-clear
+- pragmaticbim:requirement/medical-laboratory-default-power-outlet-door-clear
+- pragmaticbim:requirement/meeting-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/meter-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/nurses-station-default-power-outlet-door-clear
+- pragmaticbim:requirement/office-default-power-outlet-door-clear
+- pragmaticbim:requirement/open-plan-office-default-power-outlet-door-clear
+- pragmaticbim:requirement/operating-theatre-default-power-outlet-door-clear
+- pragmaticbim:requirement/packaging-area-default-power-outlet-door-clear
+- pragmaticbim:requirement/parcel-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/patient-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/phone-booth-default-power-outlet-door-clear
+- pragmaticbim:requirement/pickup-point-default-power-outlet-door-clear
+- pragmaticbim:requirement/procedure-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/production-hall-default-power-outlet-door-clear
+- pragmaticbim:requirement/pump-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/quality-control-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/radioactive-waste-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/reception-default-power-outlet-door-clear
+- pragmaticbim:requirement/recovery-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/residential-closet-default-power-outlet-door-clear
+- pragmaticbim:requirement/residential-entry-default-power-outlet-door-clear
+- pragmaticbim:requirement/restaurant-default-power-outlet-door-clear
+- pragmaticbim:requirement/retail-space-default-power-outlet-door-clear
+- pragmaticbim:requirement/sales-floor-default-power-outlet-door-clear
+- pragmaticbim:requirement/sample-storage-default-power-outlet-door-clear
+- pragmaticbim:requirement/science-laboratory-default-power-outlet-door-clear
+- pragmaticbim:requirement/seminar-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/server-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/shower-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/spectator-stand-default-power-outlet-exterior-door-clear
+- pragmaticbim:requirement/sports-hall-default-power-outlet-door-clear
+- pragmaticbim:requirement/sprinkler-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/stage-default-power-outlet-door-clear
+- pragmaticbim:requirement/stroller-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/study-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/supply-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/training-workshop-default-power-outlet-door-clear
+- pragmaticbim:requirement/transformer-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/treatment-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/unisex-toilet-default-power-outlet-door-clear
+- pragmaticbim:requirement/unloading-storage-default-power-outlet-door-clear
+- pragmaticbim:requirement/utility-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/waiting-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/warehouse-default-power-outlet-door-clear
+- pragmaticbim:requirement/waste-room-default-power-outlet-door-clear
+- pragmaticbim:requirement/workshop-default-power-outlet-door-clear

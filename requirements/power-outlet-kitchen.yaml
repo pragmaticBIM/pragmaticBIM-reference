@@ -1,0 +1,30 @@
+id: pragmaticbim:requirement/power-outlet-kitchen
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/break-room
+  - pragmaticbim:room-type/commercial-kitchen
+  - pragmaticbim:room-type/kitchen
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: kitchen
+  placement_distance:
+    max: 1.0
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/break-room-default-power-outlet-kitchen
+- pragmaticbim:requirement/commercial-kitchen-default-power-outlet-kitchen
+- pragmaticbim:requirement/kitchen-default-power-outlet-kitchen
+- pragmaticbim:requirement/kitchen-small-power-outlet-kitchen

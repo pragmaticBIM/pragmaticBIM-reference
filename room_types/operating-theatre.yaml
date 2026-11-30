@@ -162,9 +162,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/operating-theatre-default-power-outlet-height
-    - pragmaticbim:requirement/operating-theatre-default-power-outlet-door-clear
-    - pragmaticbim:requirement/operating-theatre-default-power-outlet-working
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-workplace
   - id: pragmaticbim:room-type-equipment/operating-theatre-default-lichtschalter
     sort_order: 5
     function: light_switch
@@ -173,8 +173,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/operating-theatre-default-light-switch-door
-    - pragmaticbim:requirement/operating-theatre-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/operating-theatre-default-zugang
     sort_order: 1

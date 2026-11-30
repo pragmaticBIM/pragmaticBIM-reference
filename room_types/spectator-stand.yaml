@@ -101,9 +101,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/spectator-stand-default-power-outlet-exterior-height
-    - pragmaticbim:requirement/spectator-stand-default-power-outlet-exterior-door-clear
-    - pragmaticbim:requirement/spectator-stand-default-power-outlet-exterior-access
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-access
   - id: pragmaticbim:room-type-equipment/spectator-stand-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -112,8 +112,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/spectator-stand-default-light-switch-door
-    - pragmaticbim:requirement/spectator-stand-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/spectator-stand-default-zugang
     sort_order: 1

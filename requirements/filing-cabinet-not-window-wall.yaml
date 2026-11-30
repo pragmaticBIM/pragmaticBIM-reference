@@ -1,0 +1,22 @@
+id: pragmaticbim:requirement/filing-cabinet-not-window-wall
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/office
+  equipment_functions:
+  - storage
+target:
+  placement_relation: not_on_wall_with
+  placement_target:
+    opening_function: daylight
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/office-default-filing-cabinet-not-window-wall
