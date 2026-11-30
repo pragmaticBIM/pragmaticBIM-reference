@@ -39,6 +39,8 @@ options:
     it: Camera dei bambini separata
     en: Separate children's room
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation
@@ -58,6 +60,8 @@ options:
     it: Zona gioco nel soggiorno
     en: Play area in the living room
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation

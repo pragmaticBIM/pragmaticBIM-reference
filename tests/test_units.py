@@ -50,9 +50,16 @@ VARIANTS_BY_PARENT = {
 SIZED_IDS = {room_id for sizes in SIZES_BY_PARENT.values() for room_id in sizes}
 # One unit per use, without sizes or variants.
 SINGLE_UNIT_IDS = {
+    "pragmaticbim:room-type/assembly-unit",
+    "pragmaticbim:room-type/data-centre-unit",
+    "pragmaticbim:room-type/education-unit",
     "pragmaticbim:room-type/food-service-unit",
     "pragmaticbim:room-type/healthcare-unit",
     "pragmaticbim:room-type/laboratory-unit",
+    "pragmaticbim:room-type/logistics-unit",
+    "pragmaticbim:room-type/production-unit",
+    "pragmaticbim:room-type/sports-unit",
+    "pragmaticbim:room-type/transit-unit",
 }
 # Containers added after the unit-type migration carry no legacy unit-type id.
 NEW_CONTAINER_IDS = {

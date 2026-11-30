@@ -49,6 +49,7 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/lobby
     to_room_type: pragmaticbim:room-type/swimming-hall
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/lobby
   - pragmaticbim:room-type/swimming-hall
@@ -59,6 +60,7 @@ options:
     fr: Bassin pour enfants
     it: Vasca per bambini
     en: Children's pool
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/children-s-pool
   room_relationships:

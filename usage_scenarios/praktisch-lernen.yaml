@@ -31,6 +31,7 @@ options:
     fr: Laboratoire scientifique
     it: Laboratorio scientifico
     en: Science laboratory
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/science-laboratory
   room_relationships:
@@ -43,6 +44,7 @@ options:
     fr: Atelier de formation
     it: Officina didattica
     en: Training workshop
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/training-workshop
   room_relationships:
@@ -55,6 +57,7 @@ options:
     fr: Salle informatique
     it: Aula informatica
     en: Computer room
+  target: pragmaticbim:room-type/education-unit
   adds:
   - pragmaticbim:room-type/computer-room
   room_relationships:

@@ -42,6 +42,8 @@ levels:
     en: Railway station with platforms and access.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/transit-unit
 - id: pragmaticbim:project-goal-level/mode-of-transport-bus
   code: VKM-02
   sort_order: 2
@@ -57,6 +59,8 @@ levels:
     en: Bus terminal with bus bays.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/transit-unit
 - id: pragmaticbim:project-goal-level/mode-of-transport-air
   code: VKM-03
   sort_order: 3
@@ -72,3 +76,5 @@ levels:
     en: Airport with checks and gates.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/transit-unit

@@ -42,6 +42,8 @@ levels:
     en: Play and learning spaces for children aged four to six.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/education-unit
 - id: pragmaticbim:project-goal-level/school-levels-primary
   code: STU-02
   sort_order: 2
@@ -57,6 +59,8 @@ levels:
     en: Classrooms with group rooms for primary school.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/education-unit
 - id: pragmaticbim:project-goal-level/school-levels-lower-secondary
   code: STU-03
   sort_order: 3
@@ -72,6 +76,8 @@ levels:
     en: Classrooms and subject rooms for lower secondary school.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/education-unit
 - id: pragmaticbim:project-goal-level/school-levels-upper-secondary
   code: STU-04
   sort_order: 4
@@ -87,6 +93,8 @@ levels:
     en: Grammar school and vocational school with subject rooms and workshops.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/education-unit
 - id: pragmaticbim:project-goal-level/school-levels-tertiary
   code: STU-05
   sort_order: 5
@@ -102,6 +110,8 @@ levels:
     en: University with lecture halls, seminar rooms, and learning landscapes.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/education-unit
 quantities:
 - id: pragmaticbim:quantity/school-levels-classes
   code: STU-Q02

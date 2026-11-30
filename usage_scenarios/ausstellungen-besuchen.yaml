@@ -31,6 +31,7 @@ options:
     fr: Salle d'exposition
     it: Sala espositiva
     en: Exhibition space
+  target: pragmaticbim:room-type/assembly-unit
   adds:
   - pragmaticbim:room-type/exhibition-space
   room_relationships:
@@ -48,6 +49,7 @@ options:
     to_room_type: pragmaticbim:room-type/exhibition-space
   - from_room_type: pragmaticbim:room-type/semi-public-circulation
     to_room_type: pragmaticbim:room-type/archive-room
+  target: pragmaticbim:room-type/assembly-unit
   adds:
   - pragmaticbim:room-type/exhibition-space
   - pragmaticbim:room-type/archive-room

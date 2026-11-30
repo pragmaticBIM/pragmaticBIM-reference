@@ -31,6 +31,7 @@ options:
     fr: Salle de sport
     it: Palestra
     en: Sports hall
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/sports-hall
   room_relationships:
@@ -43,6 +44,7 @@ options:
     fr: Salle polyvalente
     it: Sala polivalente
     en: Multipurpose hall
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/assembly-hall
   room_relationships:

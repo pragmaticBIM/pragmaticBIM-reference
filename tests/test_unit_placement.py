@@ -103,3 +103,17 @@ def test_unit_scenario_options_target_a_unit() -> None:
             assert not option.get("target"), f"{option['id']}: remove it from UNIT_OPTIONS_WITHOUT_TARGET"
             continue
         assert option.get("target"), f"{option['id']}: a unit scenario places its rooms in a unit; set target"
+
+
+def test_every_non_technik_use_has_a_unit_container() -> None:
+    uses = _load_dir("uses")
+    containers_by_use: dict[str, list[str]] = {}
+    for room_type in _room_types().values():
+        if room_type.get("room_type_kind") != "container":
+            continue
+        for use_id in room_type.get("uses") or []:
+            containers_by_use.setdefault(use_id, []).append(room_type["id"])
+    for use in uses:
+        if use.get("status") == "deprecated" or use["id"] == "pragmaticbim:use/technik":
+            continue
+        assert containers_by_use.get(use["id"]), f"{use['id']}: missing container room type"

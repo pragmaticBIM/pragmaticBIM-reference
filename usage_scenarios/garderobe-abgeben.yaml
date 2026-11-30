@@ -62,6 +62,7 @@ options:
       it: Numero di armadietti
       en: Number of lockers
     status: active
+  target: pragmaticbim:room-type/assembly-unit
   adds:
   - pragmaticbim:room-type/locker-room
   room_relationships:

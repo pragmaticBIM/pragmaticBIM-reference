@@ -210,6 +210,25 @@ def test_zur_einheit_uses_semi_public_with_concrete_children() -> None:
         assert halb not in adds, option["id"]
 
 
+def test_residential_entry_connects_from_semi_public_circulation() -> None:
+    entry = ROOM + "residential-entry"
+    semi_public = ROOM + "semi-public-circulation"
+    forbidden_sources = {ROOM + "public-circulation", ROOM + "private-circulation"}
+    for scenario in _scenarios().values():
+        for option in scenario.get("options") or []:
+            rels = option.get("room_relationships") or []
+            for rel in rels:
+                if rel["to_room_type"] == entry:
+                    assert rel["from_room_type"] not in forbidden_sources, (
+                        f"{option['id']}: {rel['from_room_type']} must not lead into {entry}"
+                    )
+            if entry in (option.get("adds") or []):
+                pairs = {(r["from_room_type"], r["to_room_type"]) for r in rels}
+                assert (semi_public, entry) in pairs, (
+                    f"{option['id']}: missing {semi_public} → {entry}"
+                )
+
+
 _ENGLISH_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
 
 

@@ -35,6 +35,8 @@ options:
     it: Ripostiglio del corridoio
     en: Closet off the hallway
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation
@@ -54,6 +56,8 @@ options:
     it: Ripostiglio della cucina
     en: Closet off the kitchen
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/private-circulation
   - from_room_type: pragmaticbim:room-type/private-circulation
@@ -78,11 +82,11 @@ options:
     it: Comparto cantina
     en: Cellar compartment
   room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
   - from_room_type: pragmaticbim:room-type/residential-entry
     to_room_type: pragmaticbim:room-type/cellar-compartment
     max_distance: 40
-  - from_room_type: pragmaticbim:room-type/private-circulation
-    to_room_type: pragmaticbim:room-type/residential-entry
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/residential-entry

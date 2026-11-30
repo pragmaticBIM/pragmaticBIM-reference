@@ -32,6 +32,7 @@ options:
     fr: Quai
     it: Marciapiede
     en: Platform
+  target: pragmaticbim:room-type/transit-unit
   adds:
   - pragmaticbim:room-type/platform
   room_relationships:
@@ -49,6 +50,7 @@ options:
     to_room_type: pragmaticbim:room-type/platform
   - from_room_type: pragmaticbim:room-type/public-circulation
     to_room_type: pragmaticbim:room-type/waiting-room
+  target: pragmaticbim:room-type/transit-unit
   adds:
   - pragmaticbim:room-type/waiting-room
   - pragmaticbim:room-type/platform

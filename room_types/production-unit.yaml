@@ -1,0 +1,44 @@
+id: pragmaticbim:room-type/production-unit
+code: UT-PR-01
+sort_order: 28
+name:
+  de: Produktionseinheit
+  fr: Unité de production
+  it: Unità di produzione
+  en: Production unit
+definition:
+  de: Bruttovolumen einer Produktionseinheit mit Fertigung, Montage, Qualitätsprüfung und Verpackung.
+  fr: Volume brut d'une unité de production avec fabrication, montage, contrôle qualité et emballage.
+  it: Volume lordo di un'unità di produzione con fabbricazione, montaggio, controllo qualità e imballaggio.
+  en: Gross volume of a production unit with manufacturing, assembly, quality control, and packaging.
+room_type_kind: container
+uses:
+- pragmaticbim:use/produktion
+contains:
+- room_type: pragmaticbim:room-type/production-hall
+- room_type: pragmaticbim:room-type/assembly-area
+- room_type: pragmaticbim:room-type/packaging-area
+- room_type: pragmaticbim:room-type/quality-control-room
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/production-unit-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: PredefinedType
+    value: GFA
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: ObjectType
+    value:
+      de: Bruttovolumen
+      fr: Volume brut
+      it: Volume lordo
+      en: Gross volume
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: LongName
+    value:
+      de: Produktionseinheit
+      fr: Unité de production
+      it: Unità di produzione
+      en: Production unit
+  status: active

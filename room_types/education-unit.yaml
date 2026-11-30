@@ -1,0 +1,44 @@
+id: pragmaticbim:room-type/education-unit
+code: UT-BI-01
+sort_order: 26
+name:
+  de: Bildungseinheit
+  fr: Unité de formation
+  it: Unità formativa
+  en: Education unit
+definition:
+  de: Bruttovolumen einer Bildungseinheit mit Unterrichts-, Gruppen- und Vorbereitungsräumen.
+  fr: Volume brut d'une unité de formation avec salles d'enseignement, salles de groupe et locaux de préparation.
+  it: Volume lordo di un'unità formativa con aule didattiche, locali di gruppo e locali di preparazione.
+  en: Gross volume of an education unit with teaching, group, and preparation rooms.
+room_type_kind: container
+uses:
+- pragmaticbim:use/bildung
+contains:
+- room_type: pragmaticbim:room-type/classroom
+- room_type: pragmaticbim:room-type/seminar-room
+- room_type: pragmaticbim:room-type/study-room
+- room_type: pragmaticbim:room-type/break-room
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/education-unit-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: PredefinedType
+    value: GFA
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: ObjectType
+    value:
+      de: Bruttovolumen
+      fr: Volume brut
+      it: Volume lordo
+      en: Gross volume
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: LongName
+    value:
+      de: Bildungseinheit
+      fr: Unité de formation
+      it: Unità formativa
+      en: Education unit
+  status: active

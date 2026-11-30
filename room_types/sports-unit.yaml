@@ -1,0 +1,44 @@
+id: pragmaticbim:room-type/sports-unit
+code: UT-SP-01
+sort_order: 30
+name:
+  de: Sporteinheit
+  fr: Unité de sport
+  it: Unità sportiva
+  en: Sports unit
+definition:
+  de: Bruttovolumen einer Sporteinheit mit Halle, Geräteraum, Garderoben und Duschen.
+  fr: Volume brut d'une unité de sport avec salle, local d'agrès, vestiaires et douches.
+  it: Volume lordo di un'unità sportiva con palestra, deposito attrezzi, spogliatoi e docce.
+  en: Gross volume of a sports unit with hall, equipment storage, changing rooms, and showers.
+room_type_kind: container
+uses:
+- pragmaticbim:use/sport
+contains:
+- room_type: pragmaticbim:room-type/sports-hall
+- room_type: pragmaticbim:room-type/equipment-storage
+- room_type: pragmaticbim:room-type/changing-room
+- room_type: pragmaticbim:room-type/shower-room
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/sports-unit-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: PredefinedType
+    value: GFA
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: ObjectType
+    value:
+      de: Bruttovolumen
+      fr: Volume brut
+      it: Volume lordo
+      en: Gross volume
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: LongName
+    value:
+      de: Sporteinheit
+      fr: Unité de sport
+      it: Unità sportiva
+      en: Sports unit
+  status: active

@@ -36,6 +36,7 @@ options:
     to_room_type: pragmaticbim:room-type/equipment-storage
   - from_room_type: pragmaticbim:room-type/semi-public-circulation
     to_room_type: pragmaticbim:room-type/sports-hall
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/sports-hall
   - pragmaticbim:room-type/equipment-storage
@@ -46,6 +47,7 @@ options:
     fr: Local de matériel séparé
     it: Locale materiale separato
     en: Separate supply room
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/supply-room
   room_relationships:

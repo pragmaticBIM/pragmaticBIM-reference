@@ -31,6 +31,7 @@ options:
     fr: Entrepôt
     it: Magazzino
     en: Warehouse
+  target: pragmaticbim:room-type/logistics-unit
   adds:
   - pragmaticbim:room-type/warehouse
   room_relationships:
@@ -43,6 +44,7 @@ options:
     fr: Entrepôt frigorifique
     it: Magazzino refrigerato
     en: Cold store
+  target: pragmaticbim:room-type/logistics-unit
   adds:
   - pragmaticbim:room-type/cold-storage
   room_relationships:
@@ -55,6 +57,7 @@ options:
     fr: Entrepôt de matières dangereuses
     it: Deposito sostanze pericolose
     en: Hazardous materials store
+  target: pragmaticbim:room-type/logistics-unit
   adds:
   - pragmaticbim:room-type/hazardous-materials-store
   room_relationships:

@@ -1,0 +1,43 @@
+id: pragmaticbim:room-type/logistics-unit
+code: UT-LO-01
+sort_order: 27
+name:
+  de: Logistikeinheit
+  fr: Unité logistique
+  it: Unità logistica
+  en: Logistics unit
+definition:
+  de: Bruttovolumen einer Logistikeinheit mit Lager-, Kommissionier- und Verpackungsflächen.
+  fr: Volume brut d'une unité logistique avec surfaces de stockage, de préparation et d'emballage.
+  it: Volume lordo di un'unità logistica con superfici di deposito, preparazione e imballaggio.
+  en: Gross volume of a logistics unit with storage, order-picking, and packaging areas.
+room_type_kind: container
+uses:
+- pragmaticbim:use/logistik
+contains:
+- room_type: pragmaticbim:room-type/warehouse
+- room_type: pragmaticbim:room-type/packaging-area
+- room_type: pragmaticbim:room-type/unloading-storage
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/logistics-unit-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: PredefinedType
+    value: GFA
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: ObjectType
+    value:
+      de: Bruttovolumen
+      fr: Volume brut
+      it: Volume lordo
+      en: Gross volume
+  - element: pragmaticbim:element/spaces-gross-volume
+    name: LongName
+    value:
+      de: Logistikeinheit
+      fr: Unité logistique
+      it: Unità logistica
+      en: Logistics unit
+  status: active

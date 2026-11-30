@@ -40,6 +40,7 @@ options:
       it: Numero di posti guardaroba
       en: Number of cloakroom places
     status: active
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/changing-room
   room_relationships:
@@ -66,6 +67,7 @@ options:
     to_room_type: pragmaticbim:room-type/shower-room
   - from_room_type: pragmaticbim:room-type/semi-public-circulation
     to_room_type: pragmaticbim:room-type/changing-room
+  target: pragmaticbim:room-type/sports-unit
   adds:
   - pragmaticbim:room-type/changing-room
   - pragmaticbim:room-type/shower-room

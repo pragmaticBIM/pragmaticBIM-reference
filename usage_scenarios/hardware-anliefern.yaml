@@ -46,6 +46,7 @@ options:
     fr: Local de matériel
     it: Locale materiale
     en: Supply room
+  target: pragmaticbim:room-type/data-centre-unit
   adds:
   - pragmaticbim:room-type/supply-room
   room_relationships:

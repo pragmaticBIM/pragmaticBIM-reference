@@ -42,6 +42,8 @@ levels:
     en: Low availability, without redundancy.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/data-centre-unit
 - id: pragmaticbim:project-goal-level/availability-class-2
   code: VFK-02
   sort_order: 2
@@ -57,6 +59,8 @@ levels:
     en: Medium availability, redundant components.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/data-centre-unit
 - id: pragmaticbim:project-goal-level/availability-class-3
   code: VFK-03
   sort_order: 3
@@ -72,6 +76,8 @@ levels:
     en: High availability, maintenance without interruption.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/data-centre-unit
 - id: pragmaticbim:project-goal-level/availability-class-4
   code: VFK-04
   sort_order: 4
@@ -87,3 +93,5 @@ levels:
     en: Very high availability, fault tolerant.
   status: active
   comment: ''
+  activated_room_types:
+  - pragmaticbim:room-type/data-centre-unit
