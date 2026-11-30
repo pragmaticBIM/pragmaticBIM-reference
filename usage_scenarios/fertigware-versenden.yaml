@@ -7,14 +7,14 @@ name:
   it: Imballare e spedire i prodotti finiti
   en: Packing and shipping finished goods
 description:
-  de: Fertige Produkte werden verpackt, bereitgestellt und abgeholt. Der Versand entscheidet über Pufferflächen
-    und die Trennung von Anlieferung und Auslieferung.
-  fr: Les produits finis sont emballés, préparés et enlevés. L'expédition détermine les surfaces tampons
-    et la séparation entre réception et expédition.
-  it: I prodotti finiti vengono imballati, preparati e ritirati. La spedizione determina superfici di
-    transito e separazione tra arrivi e partenze.
-  en: Finished products are packed, staged, and collected. Shipping determines buffer areas and the separation
-    of inbound and outbound goods.
+  de: Fertige Produkte werden verpackt, bereitgestellt und abgeholt. Der Versand entscheidet über 
+    Pufferflächen und die Trennung von Anlieferung und Auslieferung.
+  fr: Les produits finis sont emballés, préparés et enlevés. L'expédition détermine les surfaces 
+    tampons et la séparation entre réception et expédition.
+  it: I prodotti finiti vengono imballati, preparati e ritirati. La spedizione determina superfici 
+    di transito e separazione tra arrivi e partenze.
+  en: Finished products are packed, staged, and collected. Shipping determines buffer areas and the 
+    separation of inbound and outbound goods.
 scope: use
 uses:
 - pragmaticbim:use/produktion
@@ -32,11 +32,11 @@ options:
     it: Imballaggio alla rampa
     en: Packing at the dock
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/verpackungsbereich
-    to_room_type: pragmaticbim:room-type/laderampe
+  - from_room_type: pragmaticbim:room-type/packaging-area
+    to_room_type: pragmaticbim:room-type/loading-dock
   adds:
-  - pragmaticbim:room-type/verpackungsbereich
-  - pragmaticbim:room-type/laderampe
+  - pragmaticbim:room-type/packaging-area
+  - pragmaticbim:room-type/loading-dock
 - id: pragmaticbim:scenario-option/fertigware-versenden-warehouse
   sort_order: 2
   name:
@@ -45,8 +45,8 @@ options:
     it: Imballaggio con magazzino prodotti finiti
     en: Packing with finished-goods store
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/verpackungsbereich
-    to_room_type: pragmaticbim:room-type/lagerhalle
+  - from_room_type: pragmaticbim:room-type/packaging-area
+    to_room_type: pragmaticbim:room-type/warehouse
   adds:
-  - pragmaticbim:room-type/verpackungsbereich
-  - pragmaticbim:room-type/lagerhalle
+  - pragmaticbim:room-type/packaging-area
+  - pragmaticbim:room-type/warehouse

@@ -7,14 +7,14 @@ name:
   it: Consegnare la posta
   en: Delivering mail
 description:
-  de: Post wird täglich zugestellt und abgeholt. Der Ort entscheidet, wo sie geschützt
-    liegt und wie weit der Weg von der Wohnung ist.
-  fr: Le courrier est distribué et relevé chaque jour. L'emplacement décide où il
-    est à l'abri et de la distance depuis le logement.
-  it: La posta viene consegnata e ritirata ogni giorno. Il posto decide dove resta
-    al riparo e quanto dista dall'alloggio.
-  en: Mail is delivered and collected daily. The place decides where it is kept safe
-    and how far it is from the dwelling.
+  de: Post wird täglich zugestellt und abgeholt. Der Ort entscheidet, wo sie geschützt liegt und wie
+    weit der Weg von der Wohnung ist.
+  fr: Le courrier est distribué et relevé chaque jour. L'emplacement décide où il est à l'abri et de
+    la distance depuis le logement.
+  it: La posta viene consegnata e ritirata ogni giorno. Il posto decide dove resta al riparo e 
+    quanto dista dall'alloggio.
+  en: Mail is delivered and collected daily. The place decides where it is kept safe and how far it 
+    is from the dwelling.
 scope: use
 uses:
 - pragmaticbim:use/wohnen
@@ -32,13 +32,13 @@ options:
     it: Locale posta interno
     en: Interior mail room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/postraum
-  - from_room_type: pragmaticbim:room-type/postraum
-    to_room_type: pragmaticbim:room-type/eingangshalle
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/mail-room
+  - from_room_type: pragmaticbim:room-type/mail-room
+    to_room_type: pragmaticbim:room-type/lobby
   adds:
-  - pragmaticbim:room-type/postraum
-  - pragmaticbim:room-type/eingangshalle
+  - pragmaticbim:room-type/mail-room
+  - pragmaticbim:room-type/lobby
 - id: pragmaticbim:scenario-option/post-anlieferung-exterior
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-standard
@@ -49,7 +49,7 @@ options:
     it: Cassette postali e armadietti per pacchi esterni
     en: Exterior mailboxes and parcel lockers
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/briefkasten-paketfachanlage-aussen
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/exterior-mailbox-and-parcel-locker-area
   adds:
-  - pragmaticbim:room-type/briefkasten-paketfachanlage-aussen
+  - pragmaticbim:room-type/exterior-mailbox-and-parcel-locker-area

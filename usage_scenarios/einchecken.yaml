@@ -7,14 +7,14 @@ name:
   it: Fare il check-in
   en: Checking in
 description:
-  de: Gäste kommen an und erhalten Zugang zu ihrer Unterkunft. Das Verfahren entscheidet über Empfangsfläche,
-    Personal und Orientierung.
-  fr: Les hôtes arrivent et obtiennent l'accès à leur hébergement. La procédure détermine la surface d'accueil,
-    le personnel et l'orientation.
-  it: Gli ospiti arrivano e ottengono accesso all'alloggio. La procedura determina superficie di accoglienza,
-    personale e orientamento.
-  en: Guests arrive and gain access to their accommodation. The process determines reception area, staffing,
-    and wayfinding.
+  de: Gäste kommen an und erhalten Zugang zu ihrer Unterkunft. Das Verfahren entscheidet über 
+    Empfangsfläche, Personal und Orientierung.
+  fr: Les hôtes arrivent et obtiennent l'accès à leur hébergement. La procédure détermine la surface
+    d'accueil, le personnel et l'orientation.
+  it: Gli ospiti arrivano e ottengono accesso all'alloggio. La procedura determina superficie di 
+    accoglienza, personale e orientamento.
+  en: Guests arrive and gain access to their accommodation. The process determines reception area, 
+    staffing, and wayfinding.
 scope: use
 uses:
 - pragmaticbim:use/beherbergung
@@ -32,7 +32,10 @@ options:
     it: Ricezione presidiata
     en: Staffed reception
   adds:
-  - pragmaticbim:room-type/empfang
+  - pragmaticbim:room-type/reception
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/reception
 - id: pragmaticbim:scenario-option/einchecken-self-service
   sort_order: 2
   name:
@@ -40,6 +43,9 @@ options:
     fr: Enregistrement autonome direct
     it: Check-in autonomo diretto
     en: Direct self check-in
-  target: pragmaticbim:room-type/hoteleinheit
+  target: pragmaticbim:room-type/hotel-unit
   adds:
-  - pragmaticbim:room-type/hotelzimmer
+  - pragmaticbim:room-type/hotel-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/hotel-room

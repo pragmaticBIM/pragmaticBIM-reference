@@ -7,14 +7,14 @@ name:
   it: Ospiti che pernottano
   en: Overnight guests
 description:
-  de: Besuch übernachtet gelegentlich. Ein eigener Schlafplatz entscheidet, ob Gäste
-    getrennt vom Haushalt schlafen.
-  fr: Des visiteurs passent parfois la nuit. Un couchage à part décide si les hôtes
-    dorment à l'écart du ménage.
-  it: Ogni tanto gli ospiti pernottano. Un posto letto proprio decide se dormono separati
-    dal nucleo domestico.
-  en: Visitors stay overnight now and then. A bed of their own decides whether guests
-    sleep apart from the household.
+  de: Besuch übernachtet gelegentlich. Ein eigener Schlafplatz entscheidet, ob Gäste getrennt vom 
+    Haushalt schlafen.
+  fr: Des visiteurs passent parfois la nuit. Un couchage à part décide si les hôtes dorment à 
+    l'écart du ménage.
+  it: Ogni tanto gli ospiti pernottano. Un posto letto proprio decide se dormono separati dal nucleo
+    domestico.
+  en: Visitors stay overnight now and then. A bed of their own decides whether guests sleep apart 
+    from the household.
 scope: unit
 uses:
 - pragmaticbim:use/wohnen
@@ -34,18 +34,20 @@ options:
     it: Camera ospiti
     en: Guest room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/gaestezimmer
-  - from_room_type: pragmaticbim:room-type/gaestezimmer
-    to_room_type: pragmaticbim:room-type/badezimmer
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/guest-room
+  - from_room_type: pragmaticbim:room-type/guest-room
+    to_room_type: pragmaticbim:room-type/bathroom
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/badezimmer
-  - pragmaticbim:room-type/gaestezimmer
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/bathroom
+  - pragmaticbim:room-type/guest-room
 - id: pragmaticbim:scenario-option/gaeste-uebernachten-living-room
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-standard
@@ -56,16 +58,20 @@ options:
     it: Soggiorno
     en: Living room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/wohnzimmer
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/bathroom
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/badezimmer
-  - pragmaticbim:room-type/wohnzimmer
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/bathroom
+  - pragmaticbim:room-type/living-room
 - id: pragmaticbim:scenario-option/gaeste-uebernachten-none
   sort_order: 3
   name:

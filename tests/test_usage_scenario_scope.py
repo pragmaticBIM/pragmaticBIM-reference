@@ -17,15 +17,15 @@ ROOM_SCOPES = {"site", "building", "dwelling"}
 UNIT_SCENARIO_EXCEPTIONS: dict[str, set[str]] = {
     # The variant offers a shared office in the building instead of a room in the unit.
     "pragmaticbim:scenario-option/arbeiten-von-zuhause-community-office": {
-        "pragmaticbim:room-type/eingangshalle",
-        "pragmaticbim:room-type/gemeinschaftsbuero",
+        "pragmaticbim:room-type/lobby",
+        "pragmaticbim:room-type/community-office",
     },
     # Hotelzimmer is the main room of every Beherbergung unit type.
     "pragmaticbim:scenario-option/in-der-beherbergung-uebernachten-room": {
-        "pragmaticbim:room-type/hotelzimmer",
+        "pragmaticbim:room-type/hotel-room",
     },
     "pragmaticbim:scenario-option/in-der-beherbergung-uebernachten-living": {
-        "pragmaticbim:room-type/hotelzimmer",
+        "pragmaticbim:room-type/hotel-room",
     },
 }
 

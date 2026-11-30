@@ -11,14 +11,14 @@ name:
   it: Raggiungere l'unità
   en: Reaching the unit
 description:
-  de: Nutzende gelangen vom Gebäudeeingang zu ihrer Einheit. Die Erschliessung
-    entscheidet über Wege, Hindernisfreiheit und Flächenbedarf.
-  fr: Les usagers vont de l'entrée du bâtiment à leur unité. La desserte détermine
-    les parcours, l'accès sans obstacle et la surface nécessaire.
-  it: Gli utenti vanno dall'ingresso dell'edificio alla propria unità. L'accesso
-    determina percorsi, assenza di ostacoli e fabbisogno di superficie.
-  en: Users travel from the building entrance to their unit. The access arrangement
-    determines routes, step-free access, and area demand.
+  de: Nutzende gelangen vom Gebäudeeingang zu ihrer Einheit. Die Erschliessung entscheidet über 
+    Wege, Hindernisfreiheit und Flächenbedarf.
+  fr: Les usagers vont de l'entrée du bâtiment à leur unité. La desserte détermine les parcours, 
+    l'accès sans obstacle et la surface nécessaire.
+  it: Gli utenti vanno dall'ingresso dell'edificio alla propria unità. L'accesso determina percorsi,
+    assenza di ostacoli e fabbisogno di superficie.
+  en: Users travel from the building entrance to their unit. The access arrangement determines 
+    routes, step-free access, and area demand.
 scope: project
 uses:
 - pragmaticbim:use/wohnen
@@ -53,14 +53,16 @@ options:
     it: Vano scale
     en: Stairwell
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
-  - from_room_type: pragmaticbim:room-type/treppenhaus
-    to_room_type: pragmaticbim:room-type/flur
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/corridor
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
-  - pragmaticbim:room-type/flur
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
+  - pragmaticbim:room-type/corridor
 - id: pragmaticbim:scenario-option/zur-einheit-gelangen-stair-elevator
   legacy_ids:
   - pragmaticbim:scenario-option/zum-arbeitsplatz-gelangen-stair-elevator
@@ -75,16 +77,16 @@ options:
     it: Vano scale e ascensore
     en: Stairwell and elevator
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
-  - from_room_type: pragmaticbim:room-type/treppenhaus
-    to_room_type: pragmaticbim:room-type/flur
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/aufzugszone
-  - from_room_type: pragmaticbim:room-type/aufzugszone
-    to_room_type: pragmaticbim:room-type/flur
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/elevator-lobby
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/corridor
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
-  - pragmaticbim:room-type/aufzugszone
-  - pragmaticbim:room-type/flur
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
+  - pragmaticbim:room-type/elevator-lobby
+  - pragmaticbim:room-type/corridor

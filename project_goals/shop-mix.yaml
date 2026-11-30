@@ -43,8 +43,8 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/ladenlokal-klein
-  - pragmaticbim:room-type/ladenlokal-mittel
+  - pragmaticbim:room-type/small-shop
+  - pragmaticbim:room-type/medium-shop
 - id: pragmaticbim:project-goal-level/shop-mix-mixed
   code: LMX-02
   sort_order: 2
@@ -61,9 +61,9 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/ladenlokal-klein
-  - pragmaticbim:room-type/ladenlokal-mittel
-  - pragmaticbim:room-type/ladenlokal-gross
+  - pragmaticbim:room-type/small-shop
+  - pragmaticbim:room-type/medium-shop
+  - pragmaticbim:room-type/large-shop
 - id: pragmaticbim:project-goal-level/shop-mix-large
   code: LMX-03
   sort_order: 3
@@ -80,4 +80,4 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/ladenlokal-gross
+  - pragmaticbim:room-type/large-shop

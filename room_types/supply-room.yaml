@@ -1,0 +1,146 @@
+id: pragmaticbim:room-type/supply-room
+code: RT-ST-02
+sort_order: 106
+name:
+  de: Materialraum
+  fr: Local à matériel
+  it: Locale materiali
+  en: Supply room
+definition:
+  de: Raum für Verbrauchsmaterial.
+  fr: Local pour les consommables.
+  it: Locale per il materiale di consumo.
+  en: Room for consumable supplies.
+room_type_kind: room
+room_name: RN-10-10-02
+activity: S-STO-GEN
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/supply-room-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Materialraum
+      fr: Local à matériel
+      it: Locale materiali
+      en: Supply room
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: NNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 15
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton roh
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Sonstige / unbekannte Deckenbekleidung
+      fr: Other / unknown ceiling covering
+      it: Other / unknown ceiling covering
+      en: Other / unknown ceiling covering
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Eingeschränkt
+      fr: Restreint
+      it: Ristretto
+      en: Restricted
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 1
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 1
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 30
+  equipment:
+  - id: pragmaticbim:room-type-equipment/supply-room-default-regal
+    sort_order: 1
+    function: storage
+    components:
+    - pragmaticbim:component/shelf
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 5
+    status: active
+  - id: pragmaticbim:room-type-equipment/supply-room-default-steckdose
+    sort_order: 2
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/supply-room-default-power-outlet-height
+    - pragmaticbim:requirement/supply-room-default-power-outlet-door-clear
+  - id: pragmaticbim:room-type-equipment/supply-room-default-lichtschalter
+    sort_order: 3
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/supply-room-default-light-switch-door
+    - pragmaticbim:requirement/supply-room-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/supply-room-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
+    connects_to:
+      relationships: incoming
+    quantity: 1
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/materialraum

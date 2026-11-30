@@ -7,14 +7,14 @@ name:
   it: Arrivare
   en: Arriving home
 description:
-  de: Bewohnende und Besuch melden sich am Gebäudeeingang an. Die Art des Empfangs
-    entscheidet über persönlichen Kontakt, Sichtverbindung und Zutrittskontrolle.
-  fr: Les habitants et les visiteurs s'annoncent à l'entrée du bâtiment. Le type
-    d'accueil détermine le contact personnel, le contrôle visuel et le contrôle d'accès.
-  it: Abitanti e visitatori si annunciano all'ingresso dell'edificio. Il tipo di
-    accoglienza determina contatto personale, controllo visivo e controllo degli accessi.
-  en: Residents and visitors announce themselves at the building entrance. The reception
-    method determines personal contact, visual confirmation, and access control.
+  de: Bewohnende und Besuch melden sich am Gebäudeeingang an. Die Art des Empfangs entscheidet über 
+    persönlichen Kontakt, Sichtverbindung und Zutrittskontrolle.
+  fr: Les habitants et les visiteurs s'annoncent à l'entrée du bâtiment. Le type d'accueil détermine
+    le contact personnel, le contrôle visuel et le contrôle d'accès.
+  it: Abitanti e visitatori si annunciano all'ingresso dell'edificio. Il tipo di accoglienza 
+    determina contatto personale, controllo visivo e controllo degli accessi.
+  en: Residents and visitors announce themselves at the building entrance. The reception method 
+    determines personal contact, visual confirmation, and access control.
 scope: use
 uses:
 - pragmaticbim:use/wohnen
@@ -32,10 +32,10 @@ options:
     it: Campanello
     en: Doorbell
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/eingangshalle
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/lobby
   adds:
-  - pragmaticbim:room-type/eingangshalle
+  - pragmaticbim:room-type/lobby
 - id: pragmaticbim:scenario-option/ankommen-concierge
   sort_order: 2
   name:
@@ -44,13 +44,13 @@ options:
     it: Portineria
     en: Concierge
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/empfang
-  - from_room_type: pragmaticbim:room-type/empfang
-    to_room_type: pragmaticbim:room-type/eingangshalle
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/reception
+  - from_room_type: pragmaticbim:room-type/reception
+    to_room_type: pragmaticbim:room-type/lobby
   adds:
-  - pragmaticbim:room-type/empfang
-  - pragmaticbim:room-type/eingangshalle
+  - pragmaticbim:room-type/reception
+  - pragmaticbim:room-type/lobby
 - id: pragmaticbim:scenario-option/ankommen-video
   sort_order: 3
   name:
@@ -59,7 +59,7 @@ options:
     it: Videocitofono
     en: Video intercom
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/eingangshalle
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/lobby
   adds:
-  - pragmaticbim:room-type/eingangshalle
+  - pragmaticbim:room-type/lobby

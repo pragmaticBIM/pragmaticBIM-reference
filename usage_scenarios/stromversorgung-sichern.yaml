@@ -7,14 +7,14 @@ name:
   it: Garantire l'alimentazione elettrica
   en: Securing power supply
 description:
-  de: Die Server brauchen Strom ohne Unterbruch. Das Versorgungskonzept entscheidet über Redundanz, Technikfläche
-    und Brandabschnitte.
-  fr: Les serveurs ont besoin d'un courant sans interruption. Le concept d'alimentation détermine la redondance,
-    la surface technique et les compartiments coupe-feu.
-  it: I server necessitano di corrente senza interruzioni. Il concetto di alimentazione determina ridondanza,
-    superficie tecnica e compartimenti antincendio.
-  en: Servers need uninterrupted power. The supply concept determines redundancy, plant area, and fire
-    compartments.
+  de: Die Server brauchen Strom ohne Unterbruch. Das Versorgungskonzept entscheidet über Redundanz, 
+    Technikfläche und Brandabschnitte.
+  fr: Les serveurs ont besoin d'un courant sans interruption. Le concept d'alimentation détermine la
+    redondance, la surface technique et les compartiments coupe-feu.
+  it: I server necessitano di corrente senza interruzioni. Il concetto di alimentazione determina 
+    ridondanza, superficie tecnica e compartimenti antincendio.
+  en: Servers need uninterrupted power. The supply concept determines redundancy, plant area, and 
+    fire compartments.
 scope: use
 uses:
 - pragmaticbim:use/rechenzentrum
@@ -32,11 +32,11 @@ options:
     it: Allacciamento con trasformatore
     en: Grid connection with transformer
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/transformatorenraum
-    to_room_type: pragmaticbim:room-type/elektroraum
+  - from_room_type: pragmaticbim:room-type/transformer-room
+    to_room_type: pragmaticbim:room-type/electrical-room
   adds:
-  - pragmaticbim:room-type/transformatorenraum
-  - pragmaticbim:room-type/elektroraum
+  - pragmaticbim:room-type/transformer-room
+  - pragmaticbim:room-type/electrical-room
 - id: pragmaticbim:scenario-option/stromversorgung-sichern-backup
   sort_order: 2
   name:
@@ -45,8 +45,8 @@ options:
     it: Con gruppo elettrogeno
     en: With backup generator
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/generatorraum
-    to_room_type: pragmaticbim:room-type/elektroraum
+  - from_room_type: pragmaticbim:room-type/generator-room
+    to_room_type: pragmaticbim:room-type/electrical-room
   adds:
-  - pragmaticbim:room-type/generatorraum
-  - pragmaticbim:room-type/elektroraum
+  - pragmaticbim:room-type/generator-room
+  - pragmaticbim:room-type/electrical-room

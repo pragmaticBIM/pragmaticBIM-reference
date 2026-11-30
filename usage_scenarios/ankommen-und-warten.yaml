@@ -7,14 +7,14 @@ name:
   it: Arrivare e attendere
   en: Arriving and waiting
 description:
-  de: Patientinnen, Patienten und Begleitpersonen kommen an und warten auf ihre Versorgung. Das Aufrufsystem
-    entscheidet über Wartefläche, Wege und Privatheit.
-  fr: Les patients et leurs accompagnants arrivent et attendent leur prise en charge. Le système d'appel
-    détermine l'attente, les trajets et l'intimité.
-  it: Pazienti e accompagnatori arrivano e attendono la presa in carico. Il sistema di chiamata determina
-    attesa, percorsi e riservatezza.
-  en: Patients and accompanying people arrive and wait for care. The calling system determines waiting
-    area, travel, and privacy.
+  de: Patientinnen, Patienten und Begleitpersonen kommen an und warten auf ihre Versorgung. Das 
+    Aufrufsystem entscheidet über Wartefläche, Wege und Privatheit.
+  fr: Les patients et leurs accompagnants arrivent et attendent leur prise en charge. Le système 
+    d'appel détermine l'attente, les trajets et l'intimité.
+  it: Pazienti e accompagnatori arrivano e attendono la presa in carico. Il sistema di chiamata 
+    determina attesa, percorsi e riservatezza.
+  en: Patients and accompanying people arrive and wait for care. The calling system determines 
+    waiting area, travel, and privacy.
 scope: use
 uses:
 - pragmaticbim:use/gesundheit
@@ -31,9 +31,12 @@ options:
     fr: Salle d'attente
     it: Sala d'attesa
     en: Waiting room
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/wartezimmer
+  - pragmaticbim:room-type/waiting-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/waiting-room
 - id: pragmaticbim:scenario-option/ankommen-und-warten-direct
   sort_order: 2
   name:
@@ -41,6 +44,9 @@ options:
     fr: Appel direct en salle de traitement
     it: Chiamata diretta nel locale di trattamento
     en: Direct rooming
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/behandlungsraum
+  - pragmaticbim:room-type/treatment-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/treatment-room

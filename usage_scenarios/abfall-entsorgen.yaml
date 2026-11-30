@@ -21,13 +21,13 @@ name:
   it: Conferire i rifiuti
   en: Disposing of waste
 description:
-  de: Nutzende und der Betrieb bringen ihren Abfall regelmässig weg. Der Sammelort und die
+  de: Nutzende und der Betrieb bringen ihren Abfall regelmässig weg. Der Sammelort und die 
     getrennten Arten entscheiden über Weglänge, Fläche und Lüftung.
-  fr: Les usagers et l'exploitation évacuent régulièrement leurs déchets. Le point de collecte et
+  fr: Les usagers et l'exploitation évacuent régulièrement leurs déchets. Le point de collecte et 
     les fractions séparées déterminent la longueur du trajet, la surface et la ventilation.
   it: Gli utenti e l'esercizio conferiscono regolarmente i propri rifiuti. Il punto di raccolta e le
     frazioni separate determinano lunghezza del percorso, superficie e ventilazione.
-  en: Users and the operation take their waste away regularly. The collection point and the
+  en: Users and the operation take their waste away regularly. The collection point and the 
     separated fractions determine walking distance, area, and ventilation.
 scope: project
 uses:
@@ -62,12 +62,11 @@ options:
   uses:
   - pragmaticbim:use/wohnen
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/abfallraum
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waste-room
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/abfallraum
+  - pragmaticbim:room-type/waste-room
 - id: pragmaticbim:scenario-option/abfall-entsorgen-abfallschacht
   sort_order: 2
   name:
@@ -78,12 +77,11 @@ options:
   uses:
   - pragmaticbim:use/wohnen
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/abfallschacht
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waste-chute
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/abfallschacht
+  - pragmaticbim:room-type/waste-chute
 - id: pragmaticbim:scenario-option/abfall-entsorgen-abfallsammelplatz-aussen
   sort_order: 3
   name:
@@ -94,12 +92,11 @@ options:
   uses:
   - pragmaticbim:use/wohnen
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/abfallsammelplatz-aussen
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/exterior-waste-collection-area
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/abfallsammelplatz-aussen
+  - pragmaticbim:room-type/exterior-waste-collection-area
 - id: pragmaticbim:scenario-option/abfall-entsorgen-unterflurcontainer
   sort_order: 4
   name:
@@ -110,12 +107,11 @@ options:
   uses:
   - pragmaticbim:use/wohnen
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/unterflurcontainer
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/underground-waste-container
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/unterflurcontainer
+  - pragmaticbim:room-type/underground-waste-container
 - id: pragmaticbim:scenario-option/abfall-entsorgen-kehricht
   legacy_ids:
   - pragmaticbim:scenario-option/abfall-entsorgen-arbeit-kehricht
@@ -152,7 +148,11 @@ options:
   - pragmaticbim:use/verkehr
   - pragmaticbim:use/versammlung
   adds:
-  - pragmaticbim:room-type/abfallraum
+  - pragmaticbim:room-type/waste-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waste-room
+    max_distance: 30
 - id: pragmaticbim:scenario-option/abfall-entsorgen-papier
   legacy_ids:
   - pragmaticbim:scenario-option/abfall-entsorgen-arbeit-papier
@@ -189,7 +189,11 @@ options:
   - pragmaticbim:use/verkehr
   - pragmaticbim:use/versammlung
   adds:
-  - pragmaticbim:room-type/abfallraum
+  - pragmaticbim:room-type/waste-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waste-room
+    max_distance: 30
 - id: pragmaticbim:scenario-option/abfall-entsorgen-glas
   legacy_ids:
   - pragmaticbim:scenario-option/abfall-entsorgen-arbeit-glas
@@ -226,7 +230,11 @@ options:
   - pragmaticbim:use/verkehr
   - pragmaticbim:use/versammlung
   adds:
-  - pragmaticbim:room-type/abfallraum
+  - pragmaticbim:room-type/waste-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waste-room
+    max_distance: 30
 - id: pragmaticbim:scenario-option/abfall-entsorgen-pet
   legacy_ids:
   - pragmaticbim:scenario-option/abfall-entsorgen-arbeit-pet
@@ -263,4 +271,8 @@ options:
   - pragmaticbim:use/verkehr
   - pragmaticbim:use/versammlung
   adds:
-  - pragmaticbim:room-type/abfallraum
+  - pragmaticbim:room-type/waste-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waste-room
+    max_distance: 30

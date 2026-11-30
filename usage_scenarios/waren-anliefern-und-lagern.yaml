@@ -7,14 +7,14 @@ name:
   it: Consegnare e stoccare le merci
   en: Delivering and storing goods
 description:
-  de: Waren werden regelmässig angeliefert und bis zur Verarbeitung gelagert. Die Logistik entscheidet
-    über Lieferwege, Lagerfläche und die Trennung von Gästen.
-  fr: Les marchandises sont régulièrement livrées et stockées avant transformation. La logistique détermine
-    les chemins de livraison, le stockage et la séparation des clients.
-  it: Le merci vengono consegnate regolarmente e stoccate prima della lavorazione. La logistica determina
-    percorsi, deposito e separazione dagli ospiti.
-  en: Goods are regularly delivered and stored before processing. Logistics determine delivery routes,
-    storage area, and separation from guests.
+  de: Waren werden regelmässig angeliefert und bis zur Verarbeitung gelagert. Die Logistik 
+    entscheidet über Lieferwege, Lagerfläche und die Trennung von Gästen.
+  fr: Les marchandises sont régulièrement livrées et stockées avant transformation. La logistique 
+    détermine les chemins de livraison, le stockage et la séparation des clients.
+  it: Le merci vengono consegnate regolarmente e stoccate prima della lavorazione. La logistica 
+    determina percorsi, deposito e separazione dagli ospiti.
+  en: Goods are regularly delivered and stored before processing. Logistics determine delivery 
+    routes, storage area, and separation from guests.
 scope: use
 uses:
 - pragmaticbim:use/gastronomie
@@ -32,11 +32,11 @@ options:
     it: Ricezione e deposito
     en: Receiving and storage
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/annahmelager
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/unloading-storage
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/annahmelager
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/unloading-storage
 - id: pragmaticbim:scenario-option/waren-anliefern-und-lagern-cold-store
   sort_order: 2
   name:
@@ -45,9 +45,9 @@ options:
     it: Ricezione e cella frigorifera
     en: Receiving and cold store
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/annahmelager
-    to_room_type: pragmaticbim:room-type/kuehlraum
-  target: pragmaticbim:room-type/gastronomiebetrieb
+  - from_room_type: pragmaticbim:room-type/unloading-storage
+    to_room_type: pragmaticbim:room-type/cold-storage
+  target: pragmaticbim:room-type/food-service-unit
   adds:
-  - pragmaticbim:room-type/annahmelager
-  - pragmaticbim:room-type/kuehlraum
+  - pragmaticbim:room-type/unloading-storage
+  - pragmaticbim:room-type/cold-storage

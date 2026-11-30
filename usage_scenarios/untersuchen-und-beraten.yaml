@@ -7,13 +7,14 @@ name:
   it: Esaminare e consigliare
   en: Examining and consulting
 description:
-  de: Fachpersonen untersuchen und beraten Patientinnen und Patienten. Die Raumaufteilung entscheidet
-    über Wechsel, Privatheit und Auslastung.
-  fr: Les professionnels examinent et conseillent les patients. La répartition des locaux détermine les
-    changements, l'intimité et l'utilisation.
-  it: I professionisti esaminano e consigliano i pazienti. La distribuzione dei locali determina cambi,
-    riservatezza e utilizzo.
-  en: Professionals examine and consult patients. Room allocation determines transfers, privacy, and utilization.
+  de: Fachpersonen untersuchen und beraten Patientinnen und Patienten. Die Raumaufteilung 
+    entscheidet über Wechsel, Privatheit und Auslastung.
+  fr: Les professionnels examinent et conseillent les patients. La répartition des locaux détermine 
+    les changements, l'intimité et l'utilisation.
+  it: I professionisti esaminano e consigliano i pazienti. La distribuzione dei locali determina 
+    cambi, riservatezza e utilizzo.
+  en: Professionals examine and consult patients. Room allocation determines transfers, privacy, and
+    utilization.
 scope: use
 uses:
 - pragmaticbim:use/gesundheit
@@ -30,9 +31,12 @@ options:
     fr: Salle d'examen
     it: Locale visite
     en: Examination room
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/untersuchungsraum
+  - pragmaticbim:room-type/examination-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/examination-room
 - id: pragmaticbim:scenario-option/untersuchen-und-beraten-universal
   sort_order: 2
   name:
@@ -40,6 +44,9 @@ options:
     fr: Salle de traitement universelle
     it: Locale di trattamento universale
     en: Universal treatment room
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/behandlungsraum
+  - pragmaticbim:room-type/treatment-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/treatment-room

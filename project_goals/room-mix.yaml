@@ -43,8 +43,8 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/hotel-einzelzimmer
-  - pragmaticbim:room-type/hotel-doppelzimmer
+  - pragmaticbim:room-type/single-room
+  - pragmaticbim:room-type/double-room
 - id: pragmaticbim:project-goal-level/room-mix-double
   code: ZMX-02
   sort_order: 2
@@ -61,7 +61,7 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/hotel-doppelzimmer
+  - pragmaticbim:room-type/double-room
 - id: pragmaticbim:project-goal-level/room-mix-suites
   code: ZMX-03
   sort_order: 3
@@ -78,8 +78,8 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/hotel-doppelzimmer
-  - pragmaticbim:room-type/hotel-suite
+  - pragmaticbim:room-type/double-room
+  - pragmaticbim:room-type/suite
 quantities:
 - id: pragmaticbim:quantity/room-mix-beds
   code: ZMX-Q02

@@ -150,9 +150,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/food-court-default-steckdose-hoehe
-    - pragmaticbim:requirement/food-court-default-steckdose-tuer-frei
-    - pragmaticbim:requirement/food-court-default-steckdose-serving
+    - pragmaticbim:requirement/food-court-default-power-outlet-height
+    - pragmaticbim:requirement/food-court-default-power-outlet-door-clear
+    - pragmaticbim:requirement/food-court-default-power-outlet-serving
   - id: pragmaticbim:room-type-equipment/food-court-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -161,8 +161,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/food-court-default-lichtschalter-tuer
-    - pragmaticbim:requirement/food-court-default-lichtschalter-hoehe
+    - pragmaticbim:requirement/food-court-default-light-switch-door
+    - pragmaticbim:requirement/food-court-default-light-switch-height
   openings:
   - id: pragmaticbim:room-type-opening/food-court-default-zugang
     sort_order: 1
@@ -173,9 +173,9 @@ configurations:
     - pragmaticbim:component/door-double-interior
     connects_to:
       room_types:
-      - pragmaticbim:room-type/flur
-      - pragmaticbim:room-type/eingangshalle
-      - pragmaticbim:room-type/vorraum
+      - pragmaticbim:room-type/corridor
+      - pragmaticbim:room-type/lobby
+      - pragmaticbim:room-type/vestibule
     quantity:
       min: 1
       max: 4

@@ -7,14 +7,14 @@ name:
   it: Condurre esperimenti
   en: Running experiments
 description:
-  de: Forschende führen Versuche, Messungen und Analysen durch. Der Labortyp entscheidet über Lüftung,
-    Medienversorgung und Sicherheitsstufe.
-  fr: Les chercheurs réalisent des essais, mesures et analyses. Le type de laboratoire détermine la ventilation,
-    l'alimentation en fluides et le niveau de sécurité.
-  it: I ricercatori eseguono prove, misurazioni e analisi. Il tipo di laboratorio determina ventilazione,
-    fornitura di fluidi e livello di sicurezza.
-  en: Researchers carry out tests, measurements, and analyses. The laboratory type determines ventilation,
-    media supply, and safety level.
+  de: Forschende führen Versuche, Messungen und Analysen durch. Der Labortyp entscheidet über 
+    Lüftung, Medienversorgung und Sicherheitsstufe.
+  fr: Les chercheurs réalisent des essais, mesures et analyses. Le type de laboratoire détermine la 
+    ventilation, l'alimentation en fluides et le niveau de sécurité.
+  it: I ricercatori eseguono prove, misurazioni e analisi. Il tipo di laboratorio determina 
+    ventilazione, fornitura di fluidi e livello di sicurezza.
+  en: Researchers carry out tests, measurements, and analyses. The laboratory type determines 
+    ventilation, media supply, and safety level.
 scope: use
 uses:
 - pragmaticbim:use/labor
@@ -31,9 +31,12 @@ options:
     fr: Laboratoire de chimie ou de physique
     it: Laboratorio di chimica o fisica
     en: Chemistry or physics lab
-  target: pragmaticbim:room-type/laboreinheit
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/naturwissenschaftslabor
+  - pragmaticbim:room-type/science-laboratory
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/science-laboratory
 - id: pragmaticbim:scenario-option/experimente-durchfuehren-medical
   sort_order: 2
   name:
@@ -41,9 +44,12 @@ options:
     fr: Laboratoire médical
     it: Laboratorio medico
     en: Medical laboratory
-  target: pragmaticbim:room-type/laboreinheit
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/medizinisches-labor
+  - pragmaticbim:room-type/medical-laboratory
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/medical-laboratory
 - id: pragmaticbim:scenario-option/experimente-durchfuehren-clean-room
   sort_order: 3
   name:
@@ -52,9 +58,9 @@ options:
     it: Laboratorio in camera bianca
     en: Clean-room laboratory
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/schleuse
-    to_room_type: pragmaticbim:room-type/reinraum
-  target: pragmaticbim:room-type/laboreinheit
+  - from_room_type: pragmaticbim:room-type/airlock
+    to_room_type: pragmaticbim:room-type/clean-room
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/schleuse
-  - pragmaticbim:room-type/reinraum
+  - pragmaticbim:room-type/airlock
+  - pragmaticbim:room-type/clean-room

@@ -1,0 +1,94 @@
+id: pragmaticbim:room-type/covered-yard
+code: RT-IN-10
+sort_order: 93
+name:
+  de: Überdachter Hof
+  fr: Cour couverte
+  it: Cortile coperto
+  en: Covered yard
+definition:
+  de: Überdachter Aussenarbeits- oder Lagerhof.
+  fr: Cour de travail ou de stockage extérieure couverte.
+  it: Corte di lavoro o di deposito esterna coperta.
+  en: Covered exterior work or storage yard.
+room_type_kind: room
+room_name: RN-08-30-01
+activity: M-WRK-PRD
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/covered-yard-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-exterior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-exterior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: true
+  - element: pragmaticbim:element/spaces-exterior
+    name: LongName
+    value:
+      de: Überdachter Hof
+      fr: Cour couverte
+      it: Cortile coperto
+      en: Covered yard
+  - element: pragmaticbim:element/spaces-exterior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: ANF
+  - element: pragmaticbim:element/spaces-exterior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 100
+  - element: pragmaticbim:element/spaces-exterior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Beton
+      fr: Concrete
+      it: Concrete
+      en: Concrete
+  - element: pragmaticbim:element/spaces-exterior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-exterior
+    name: InteriorOrExteriorSpace
+    value: EXTERNAL
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  equipment:
+  - id: pragmaticbim:room-type-equipment/covered-yard-default-steckdose-aussen
+    sort_order: 1
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet-outdoor
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/covered-yard-default-power-outlet-exterior-height
+  - id: pragmaticbim:room-type-equipment/covered-yard-default-lichtschalter
+    sort_order: 2
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/covered-yard-default-light-switch-height
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/ueberdachter-hof

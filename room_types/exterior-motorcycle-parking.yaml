@@ -1,0 +1,56 @@
+id: pragmaticbim:room-type/exterior-motorcycle-parking
+code: RT-PK-04
+sort_order: 131
+name:
+  de: Parkplatz Motorrad Aussen
+  fr: Place moto extérieure
+  it: Posto moto esterno
+  en: Exterior motorcycle parking
+definition:
+  de: Aussenparkplatz für Motorräder.
+  fr: Place extérieure pour les motos.
+  it: Posto esterno per motociclette.
+  en: Exterior parking space for motorcycles.
+room_type_kind: room
+room_name: RN-13-20-04
+activity: S-PRK-EXT
+default_scope: site
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/exterior-motorcycle-parking-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-parking
+    name: PredefinedType
+    value: PARKING
+  - element: pragmaticbim:element/spaces-parking
+    name: ParkingUse
+    pset: Pset_SpaceParking
+    value: MOTORCYCLE
+  equipment:
+  - id: pragmaticbim:room-type-equipment/exterior-motorcycle-parking-default-steckdose-aussen
+    sort_order: 1
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet-outdoor
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/exterior-motorcycle-parking-default-power-outlet-exterior-height
+  - id: pragmaticbim:room-type-equipment/exterior-motorcycle-parking-default-lichtschalter
+    sort_order: 2
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/exterior-motorcycle-parking-default-light-switch-height
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/parkplatz-motorrad-aussen

@@ -7,14 +7,14 @@ name:
   it: Gestire le camere
   en: Servicing rooms
 description:
-  de: Zimmer werden regelmässig gereinigt und mit Verbrauchsmaterial versorgt. Der Stützpunkt entscheidet
-    über Wege, Lagerfläche und Betriebsabläufe.
-  fr: Les chambres sont régulièrement nettoyées et approvisionnées. Le point de service détermine les
-    trajets, le stockage et l'exploitation.
-  it: Le camere vengono pulite e rifornite regolarmente. Il punto di servizio determina percorsi, deposito
-    e gestione.
-  en: Rooms are regularly cleaned and supplied with consumables. The service point determines travel,
-    storage, and operations.
+  de: Zimmer werden regelmässig gereinigt und mit Verbrauchsmaterial versorgt. Der Stützpunkt 
+    entscheidet über Wege, Lagerfläche und Betriebsabläufe.
+  fr: Les chambres sont régulièrement nettoyées et approvisionnées. Le point de service détermine 
+    les trajets, le stockage et l'exploitation.
+  it: Le camere vengono pulite e rifornite regolarmente. Il punto di servizio determina percorsi, 
+    deposito e gestione.
+  en: Rooms are regularly cleaned and supplied with consumables. The service point determines 
+    travel, storage, and operations.
 scope: use
 uses:
 - pragmaticbim:use/beherbergung
@@ -32,7 +32,10 @@ options:
     it: Locale materiali
     en: Supply room
   adds:
-  - pragmaticbim:room-type/materialraum
+  - pragmaticbim:room-type/supply-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/supply-room
 - id: pragmaticbim:scenario-option/zimmer-bewirtschaften-caretaker-closet
   sort_order: 2
   name:
@@ -41,7 +44,10 @@ options:
     it: Locale del custode
     en: "Caretaker's cupboard"
   adds:
-  - pragmaticbim:room-type/hauswarteschrank
+  - pragmaticbim:room-type/caretaker-s-cupboard
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/caretaker-s-cupboard
 - id: pragmaticbim:scenario-option/zimmer-bewirtschaften-external
   sort_order: 3
   name:

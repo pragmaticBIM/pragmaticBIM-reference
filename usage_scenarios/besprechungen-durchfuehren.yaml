@@ -7,13 +7,14 @@ name:
   it: Svolgere riunioni
   en: Holding meetings
 description:
-  de: Mitarbeitende und Gäste treffen sich zu geplanten Besprechungen. Die Gruppengrösse entscheidet über
-    Art und Anzahl der Räume.
-  fr: Le personnel et les visiteurs se réunissent pour des séances planifiées. La taille du groupe détermine
-    le type et le nombre de salles.
-  it: Il personale e gli ospiti si incontrano per riunioni programmate. La dimensione del gruppo determina
-    il tipo e il numero dei locali.
-  en: Staff and visitors meet for planned discussions. Group size determines the type and number of rooms.
+  de: Mitarbeitende und Gäste treffen sich zu geplanten Besprechungen. Die Gruppengrösse entscheidet
+    über Art und Anzahl der Räume.
+  fr: Le personnel et les visiteurs se réunissent pour des séances planifiées. La taille du groupe 
+    détermine le type et le nombre de salles.
+  it: Il personale e gli ospiti si incontrano per riunioni programmate. La dimensione del gruppo 
+    determina il tipo e il numero dei locali.
+  en: Staff and visitors meet for planned discussions. Group size determines the type and number of 
+    rooms.
 scope: use
 uses:
 - pragmaticbim:use/arbeit
@@ -30,9 +31,12 @@ options:
     fr: Salle de réunion
     it: Sala riunioni
     en: Meeting room
-  target: pragmaticbim:room-type/bueroeinheit
+  target: pragmaticbim:room-type/office-suite
   adds:
-  - pragmaticbim:room-type/besprechungsraum
+  - pragmaticbim:room-type/meeting-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/meeting-room
 - id: pragmaticbim:scenario-option/besprechungen-durchfuehren-conference-room
   sort_order: 2
   name:
@@ -41,7 +45,10 @@ options:
     it: Sala conferenze
     en: Conference room
   adds:
-  - pragmaticbim:room-type/konferenzraum
+  - pragmaticbim:room-type/conference-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/conference-room
 - id: pragmaticbim:scenario-option/besprechungen-durchfuehren-phone-booth
   sort_order: 3
   name:
@@ -49,6 +56,9 @@ options:
     fr: Cabine téléphonique pour réunions en ligne
     it: Cabina telefonica per riunioni online
     en: Phone booth for online meetings
-  target: pragmaticbim:room-type/bueroeinheit
+  target: pragmaticbim:room-type/office-suite
   adds:
-  - pragmaticbim:room-type/telefonkabine
+  - pragmaticbim:room-type/phone-booth
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/phone-booth

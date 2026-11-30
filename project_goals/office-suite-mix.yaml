@@ -43,8 +43,8 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/bueroeinheit-klein
-  - pragmaticbim:room-type/bueroeinheit-mittel
+  - pragmaticbim:room-type/small-office-suite
+  - pragmaticbim:room-type/medium-office-suite
 - id: pragmaticbim:project-goal-level/office-suite-mix-mixed
   code: BMX-02
   sort_order: 2
@@ -61,9 +61,9 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/bueroeinheit-klein
-  - pragmaticbim:room-type/bueroeinheit-mittel
-  - pragmaticbim:room-type/bueroeinheit-gross
+  - pragmaticbim:room-type/small-office-suite
+  - pragmaticbim:room-type/medium-office-suite
+  - pragmaticbim:room-type/large-office-suite
 - id: pragmaticbim:project-goal-level/office-suite-mix-large
   code: BMX-03
   sort_order: 3
@@ -80,5 +80,5 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/bueroeinheit-mittel
-  - pragmaticbim:room-type/bueroeinheit-gross
+  - pragmaticbim:room-type/medium-office-suite
+  - pragmaticbim:room-type/large-office-suite

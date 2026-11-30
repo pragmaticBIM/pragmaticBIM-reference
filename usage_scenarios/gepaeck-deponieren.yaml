@@ -7,13 +7,14 @@ name:
   it: Depositare i bagagli
   en: Leaving luggage
 description:
-  de: Reisende lassen Gepäck für einige Stunden zurück. Das Aufbewahrungsangebot entscheidet über Sicherheit,
-    Fläche und Personalbedarf.
-  fr: Les voyageurs laissent leurs bagages pour quelques heures. L'offre de consigne détermine la sécurité,
-    la surface et les besoins en personnel.
-  it: I viaggiatori lasciano i bagagli per alcune ore. L'offerta di deposito determina sicurezza, superficie
-    e fabbisogno di personale.
-  en: Passengers leave luggage for a few hours. The storage offer determines security, area, and staffing.
+  de: Reisende lassen Gepäck für einige Stunden zurück. Das Aufbewahrungsangebot entscheidet über 
+    Sicherheit, Fläche und Personalbedarf.
+  fr: Les voyageurs laissent leurs bagages pour quelques heures. L'offre de consigne détermine la 
+    sécurité, la surface et les besoins en personnel.
+  it: I viaggiatori lasciano i bagagli per alcune ore. L'offerta di deposito determina sicurezza, 
+    superficie e fabbisogno di personale.
+  en: Passengers leave luggage for a few hours. The storage offer determines security, area, and 
+    staffing.
 scope: use
 uses:
 - pragmaticbim:use/verkehr
@@ -31,7 +32,10 @@ options:
     it: Armadietti
     en: Lockers
   adds:
-  - pragmaticbim:room-type/schliessfachraum
+  - pragmaticbim:room-type/locker-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/locker-room
 - id: pragmaticbim:scenario-option/gepaeck-deponieren-staffed
   sort_order: 2
   name:
@@ -40,8 +44,8 @@ options:
     it: Deposito bagagli presidiato
     en: Staffed left-luggage office
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/schalterhalle
-    to_room_type: pragmaticbim:room-type/allgemeiner-lagerraum
+  - from_room_type: pragmaticbim:room-type/ticket-hall
+    to_room_type: pragmaticbim:room-type/general-storage
   adds:
-  - pragmaticbim:room-type/schalterhalle
-  - pragmaticbim:room-type/allgemeiner-lagerraum
+  - pragmaticbim:room-type/ticket-hall
+  - pragmaticbim:room-type/general-storage

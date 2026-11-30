@@ -7,14 +7,14 @@ name:
   it: Preparare e imballare gli ordini
   en: Picking and packing
 description:
-  de: Bestellungen werden zusammengestellt und versandfertig gemacht. Die Kommissionierung entscheidet
-    über Wege, Arbeitsplätze und Pufferflächen.
-  fr: Les commandes sont préparées et conditionnées pour l'expédition. La préparation détermine les chemins,
-    les postes de travail et les surfaces tampons.
-  it: Gli ordini vengono preparati e resi pronti per la spedizione. La preparazione determina percorsi,
-    postazioni e superfici di transito.
-  en: Orders are picked and made ready for shipping. Picking determines routes, workstations, and buffer
-    areas.
+  de: Bestellungen werden zusammengestellt und versandfertig gemacht. Die Kommissionierung 
+    entscheidet über Wege, Arbeitsplätze und Pufferflächen.
+  fr: Les commandes sont préparées et conditionnées pour l'expédition. La préparation détermine les 
+    chemins, les postes de travail et les surfaces tampons.
+  it: Gli ordini vengono preparati e resi pronti per la spedizione. La preparazione determina 
+    percorsi, postazioni e superfici di transito.
+  en: Orders are picked and made ready for shipping. Picking determines routes, workstations, and 
+    buffer areas.
 scope: use
 uses:
 - pragmaticbim:use/logistik
@@ -32,11 +32,11 @@ options:
     it: Imballaggio nel magazzino
     en: Packing in the warehouse
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/lagerhalle
-    to_room_type: pragmaticbim:room-type/verpackungsbereich
+  - from_room_type: pragmaticbim:room-type/warehouse
+    to_room_type: pragmaticbim:room-type/packaging-area
   adds:
-  - pragmaticbim:room-type/lagerhalle
-  - pragmaticbim:room-type/verpackungsbereich
+  - pragmaticbim:room-type/warehouse
+  - pragmaticbim:room-type/packaging-area
 - id: pragmaticbim:scenario-option/kommissionieren-und-verpacken-with-qc
   sort_order: 2
   name:
@@ -45,8 +45,8 @@ options:
     it: Imballaggio con controllo merci
     en: Packing with goods inspection
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/qualitaetskontrollraum
-    to_room_type: pragmaticbim:room-type/verpackungsbereich
+  - from_room_type: pragmaticbim:room-type/quality-control-room
+    to_room_type: pragmaticbim:room-type/packaging-area
   adds:
-  - pragmaticbim:room-type/verpackungsbereich
-  - pragmaticbim:room-type/qualitaetskontrollraum
+  - pragmaticbim:room-type/packaging-area
+  - pragmaticbim:room-type/quality-control-room

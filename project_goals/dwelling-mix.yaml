@@ -43,8 +43,8 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/wohnung-1-5
-  - pragmaticbim:room-type/wohnung-2-5
+  - pragmaticbim:room-type/1-5-room-dwelling
+  - pragmaticbim:room-type/2-5-room-dwelling
 - id: pragmaticbim:project-goal-level/dwelling-mix-mixed
   code: MIX-02
   sort_order: 2
@@ -61,9 +61,9 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/wohnung-2-5
-  - pragmaticbim:room-type/wohnung-3-5
-  - pragmaticbim:room-type/wohnung-4-5
+  - pragmaticbim:room-type/2-5-room-dwelling
+  - pragmaticbim:room-type/3-5-room-dwelling
+  - pragmaticbim:room-type/4-5-room-dwelling
 - id: pragmaticbim:project-goal-level/dwelling-mix-families
   code: MIX-03
   sort_order: 3
@@ -80,6 +80,6 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/wohnung-3-5
-  - pragmaticbim:room-type/wohnung-4-5
-  - pragmaticbim:room-type/wohnung-5-5
+  - pragmaticbim:room-type/3-5-room-dwelling
+  - pragmaticbim:room-type/4-5-room-dwelling
+  - pragmaticbim:room-type/5-5-room-dwelling

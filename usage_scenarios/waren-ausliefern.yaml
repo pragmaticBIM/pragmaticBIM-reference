@@ -7,14 +7,14 @@ name:
   it: Spedire le merci
   en: Dispatching goods
 description:
-  de: Lastwagen holen kommissionierte Ware ab und stehen bis zur Abfahrt bereit. Die Abstellplätze entscheiden
-    über Hoffläche, Witterungsschutz und Lärm.
-  fr: Les camions enlèvent les commandes préparées et attendent le départ. Les places de stationnement
-    déterminent la surface de cour, la protection contre les intempéries et le bruit.
-  it: I camion ritirano la merce preparata e attendono la partenza. I posteggi determinano superficie
-    del piazzale, protezione dalle intemperie e rumore.
-  en: Trucks collect picked goods and wait until departure. Truck bays determine yard area, weather protection,
-    and noise.
+  de: Lastwagen holen kommissionierte Ware ab und stehen bis zur Abfahrt bereit. Die Abstellplätze 
+    entscheiden über Hoffläche, Witterungsschutz und Lärm.
+  fr: Les camions enlèvent les commandes préparées et attendent le départ. Les places de 
+    stationnement déterminent la surface de cour, la protection contre les intempéries et le bruit.
+  it: I camion ritirano la merce preparata e attendono la partenza. I posteggi determinano 
+    superficie del piazzale, protezione dalle intemperie e rumore.
+  en: Trucks collect picked goods and wait until departure. Truck bays determine yard area, weather 
+    protection, and noise.
 scope: use
 uses:
 - pragmaticbim:use/logistik
@@ -32,7 +32,10 @@ options:
     it: Posto camion interno
     en: Indoor truck bay
   adds:
-  - pragmaticbim:room-type/parkplatz-lkw-innen
+  - pragmaticbim:room-type/interior-truck-parking
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/interior-truck-parking
 - id: pragmaticbim:scenario-option/waren-ausliefern-outdoor
   sort_order: 2
   name:
@@ -41,4 +44,7 @@ options:
     it: Posto camion esterno
     en: Outdoor truck bay
   adds:
-  - pragmaticbim:room-type/parkplatz-lkw-aussen
+  - pragmaticbim:room-type/exterior-truck-parking
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/exterior-truck-parking

@@ -284,30 +284,30 @@ def test_room_type_equipment() -> None:
 
 NO_ELECTRICAL_POINTS = {
     # shafts and voids
-    "schacht",
-    "steigzone",
-    "abfallschacht",
-    "luftraum",
-    "technikhohlraum",
-    "installationszwischenraum",
+    "shaft",
+    "riser",
+    "waste-chute",
+    "air-space",
+    "mechanical-void",
+    "plenum",
     # elevators
-    "aufzugszone",
-    "bettenaufzug",
-    "warenaufzug",
+    "elevator-lobby",
+    "bed-lift",
+    "service-lift",
     # roofs and green areas
-    "gruendach",
-    "retentionsflaeche",
-    "wartungsdach",
+    "green-roof",
+    "retention-area",
+    "maintenance-roof",
     # open site areas
-    "strasse",
-    "gartenflaeche",
+    "street",
+    "garden-area",
 }
-OUTDOOR_WITHOUT_IS_EXTERNAL = {"wintergarten"}
+OUTDOOR_WITHOUT_IS_EXTERNAL = {"winter-garden"}
 
 
 def _is_outdoor(room_type: dict[str, Any], configuration: dict[str, Any]) -> bool:
     slug = room_type["id"].split("/")[-1]
-    if slug in OUTDOOR_WITHOUT_IS_EXTERNAL or slug.endswith("-aussen"):
+    if slug in OUTDOOR_WITHOUT_IS_EXTERNAL or slug.endswith("-exterior") or slug.startswith("exterior-"):
         return True
     return any(
         preset.get("name") == "IsExternal" and preset.get("value") is True

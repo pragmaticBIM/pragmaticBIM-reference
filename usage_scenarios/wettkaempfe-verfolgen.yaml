@@ -7,14 +7,14 @@ name:
   it: Seguire le gare
   en: Watching competitions
 description:
-  de: Zuschauende verfolgen Spiele und Wettkämpfe vor Ort. Eine Tribüne entscheidet über Zuschauerzahl,
-    Fluchtwege und Hallenvolumen.
-  fr: Les spectateurs suivent les matchs et compétitions sur place. Une tribune détermine le nombre de
-    spectateurs, les voies d'évacuation et le volume de la salle.
-  it: Gli spettatori seguono partite e gare sul posto. Una tribuna determina numero di spettatori, vie
-    di fuga e volume della palestra.
-  en: Spectators watch games and competitions on site. A stand determines spectator numbers, escape routes,
-    and hall volume.
+  de: Zuschauende verfolgen Spiele und Wettkämpfe vor Ort. Eine Tribüne entscheidet über 
+    Zuschauerzahl, Fluchtwege und Hallenvolumen.
+  fr: Les spectateurs suivent les matchs et compétitions sur place. Une tribune détermine le nombre 
+    de spectateurs, les voies d'évacuation et le volume de la salle.
+  it: Gli spettatori seguono partite e gare sul posto. Una tribuna determina numero di spettatori, 
+    vie di fuga e volume della palestra.
+  en: Spectators watch games and competitions on site. A stand determines spectator numbers, escape 
+    routes, and hall volume.
 scope: use
 uses:
 - pragmaticbim:use/sport
@@ -32,11 +32,11 @@ options:
     it: Tribuna nella palestra
     en: Stand in the hall
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/tribuene
-    to_room_type: pragmaticbim:room-type/sporthalle
+  - from_room_type: pragmaticbim:room-type/spectator-stand
+    to_room_type: pragmaticbim:room-type/sports-hall
   adds:
-  - pragmaticbim:room-type/tribuene
-  - pragmaticbim:room-type/sporthalle
+  - pragmaticbim:room-type/spectator-stand
+  - pragmaticbim:room-type/sports-hall
 - id: pragmaticbim:scenario-option/wettkaempfe-verfolgen-none
   sort_order: 2
   name:

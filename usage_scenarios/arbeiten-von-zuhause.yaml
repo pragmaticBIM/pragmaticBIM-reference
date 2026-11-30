@@ -7,14 +7,14 @@ name:
   it: Lavoro da casa
   en: Working from home
 description:
-  de: Bewohnende arbeiten zeitweise zu Hause. Ein eigener Raum entscheidet über Ruhe
-    und Fläche und ob kleine Wohnungen dafür taugen.
-  fr: Les habitants travaillent parfois à domicile. Une pièce à soi décide du calme,
-    de la surface et de l'aptitude des petits logements.
-  it: Gli abitanti lavorano a volte da casa. Un locale proprio decide quiete e superficie
-    e se gli alloggi piccoli sono adatti.
-  en: Residents sometimes work from home. A room of its own decides quiet and area,
-    and whether small dwellings are suitable.
+  de: Bewohnende arbeiten zeitweise zu Hause. Ein eigener Raum entscheidet über Ruhe und Fläche und 
+    ob kleine Wohnungen dafür taugen.
+  fr: Les habitants travaillent parfois à domicile. Une pièce à soi décide du calme, de la surface 
+    et de l'aptitude des petits logements.
+  it: Gli abitanti lavorano a volte da casa. Un locale proprio decide quiete e superficie e se gli 
+    alloggi piccoli sono adatti.
+  en: Residents sometimes work from home. A room of its own decides quiet and area, and whether 
+    small dwellings are suitable.
 scope: unit
 uses:
 - pragmaticbim:use/wohnen
@@ -34,15 +34,17 @@ options:
     it: Studio
     en: Home study
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/arbeitszimmer
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/home-study
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/arbeitszimmer
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/home-study
 - id: pragmaticbim:scenario-option/arbeiten-von-zuhause-living-room
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-standard
@@ -53,15 +55,17 @@ options:
     it: Soggiorno
     en: Living room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/wohnzimmer
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/wohnzimmer
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/living-room
 - id: pragmaticbim:scenario-option/arbeiten-von-zuhause-community-office
   sort_order: 3
   name:
@@ -70,12 +74,12 @@ options:
     it: Ufficio comunitario
     en: Community office
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/gemeinschaftsbuero
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/community-office
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/gemeinschaftsbuero
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/community-office
 - id: pragmaticbim:scenario-option/arbeiten-von-zuhause-none
   sort_order: 4
   name:

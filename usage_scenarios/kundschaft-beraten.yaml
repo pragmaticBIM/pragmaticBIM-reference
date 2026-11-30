@@ -7,14 +7,14 @@ name:
   it: Consigliare la clientela
   en: Advising customers
 description:
-  de: Kundschaft braucht Beratung, Service oder eine Reklamation abseits der Kasse. Ein eigener Bereich
-    entscheidet über Diskretion, Wartezeit und Fläche auf der Verkaufsfläche.
-  fr: La clientèle a besoin de conseils, d'un service ou d'une réclamation à l'écart de la caisse. Un
-    espace dédié détermine la discrétion, le temps d'attente et la surface de vente.
-  it: La clientela necessita di consulenza, assistenza o un reclamo lontano dalla cassa. Un'area dedicata
-    determina riservatezza, tempi di attesa e superficie di vendita.
-  en: Customers need advice, service, or a complaint handled away from the checkout. A dedicated area
-    determines discretion, waiting time, and sales floor area.
+  de: Kundschaft braucht Beratung, Service oder eine Reklamation abseits der Kasse. Ein eigener 
+    Bereich entscheidet über Diskretion, Wartezeit und Fläche auf der Verkaufsfläche.
+  fr: La clientèle a besoin de conseils, d'un service ou d'une réclamation à l'écart de la caisse. 
+    Un espace dédié détermine la discrétion, le temps d'attente et la surface de vente.
+  it: La clientela necessita di consulenza, assistenza o un reclamo lontano dalla cassa. Un'area 
+    dedicata determina riservatezza, tempi di attesa e superficie di vendita.
+  en: Customers need advice, service, or a complaint handled away from the checkout. A dedicated 
+    area determines discretion, waiting time, and sales floor area.
 scope: use
 uses:
 - pragmaticbim:use/verkauf
@@ -31,9 +31,12 @@ options:
     fr: Sur la surface de vente
     it: Sulla superficie di vendita
     en: On the sales floor
-  target: pragmaticbim:room-type/ladenlokal
+  target: pragmaticbim:room-type/shop
   adds:
-  - pragmaticbim:room-type/verkaufsflaeche
+  - pragmaticbim:room-type/sales-floor
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/sales-floor
 - id: pragmaticbim:scenario-option/kundschaft-beraten-service-area
   sort_order: 2
   name:
@@ -41,9 +44,12 @@ options:
     fr: Espace service clientèle
     it: Area assistenza clienti
     en: Customer service area
-  target: pragmaticbim:room-type/ladenlokal
+  target: pragmaticbim:room-type/shop
   adds:
-  - pragmaticbim:room-type/kundenbetreuungsbereich
+  - pragmaticbim:room-type/customer-service-area
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/customer-service-area
 - id: pragmaticbim:scenario-option/kundschaft-beraten-meeting-room
   sort_order: 3
   name:
@@ -51,6 +57,9 @@ options:
     fr: Conseil en salle de réunion
     it: Consulenza in sala riunioni
     en: Advice in a meeting room
-  target: pragmaticbim:room-type/ladenlokal
+  target: pragmaticbim:room-type/shop
   adds:
-  - pragmaticbim:room-type/besprechungsraum
+  - pragmaticbim:room-type/meeting-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/meeting-room

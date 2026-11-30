@@ -7,14 +7,14 @@ name:
   it: Eseguire la diagnostica
   en: Performing diagnostics
 description:
-  de: Fachpersonen gewinnen diagnostische Bilder oder analysieren Proben. Das Verfahren entscheidet über
-    Spezialräume, Wege und technische Ausstattung.
-  fr: Les professionnels produisent des images diagnostiques ou analysent des échantillons. La méthode
-    détermine les locaux spécialisés, les trajets et l'équipement.
-  it: I professionisti producono immagini diagnostiche o analizzano campioni. Il metodo determina locali
-    specializzati, percorsi e attrezzature.
-  en: Professionals produce diagnostic images or analyse samples. The method determines specialist rooms,
-    travel, and technical equipment.
+  de: Fachpersonen gewinnen diagnostische Bilder oder analysieren Proben. Das Verfahren entscheidet 
+    über Spezialräume, Wege und technische Ausstattung.
+  fr: Les professionnels produisent des images diagnostiques ou analysent des échantillons. La 
+    méthode détermine les locaux spécialisés, les trajets et l'équipement.
+  it: I professionisti producono immagini diagnostiche o analizzano campioni. Il metodo determina 
+    locali specializzati, percorsi e attrezzature.
+  en: Professionals produce diagnostic images or analyse samples. The method determines specialist 
+    rooms, travel, and technical equipment.
 scope: use
 uses:
 - pragmaticbim:use/gesundheit
@@ -31,9 +31,12 @@ options:
     fr: Imagerie
     it: Diagnostica per immagini
     en: Imaging
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/bildgebungsraum
+  - pragmaticbim:room-type/imaging-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/imaging-room
 - id: pragmaticbim:scenario-option/diagnostik-durchfuehren-laboratory
   sort_order: 2
   name:
@@ -41,9 +44,12 @@ options:
     fr: Laboratoire médical
     it: Laboratorio medico
     en: Medical laboratory
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/medizinisches-labor
+  - pragmaticbim:room-type/medical-laboratory
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/medical-laboratory
 - id: pragmaticbim:scenario-option/diagnostik-durchfuehren-external
   sort_order: 3
   name:

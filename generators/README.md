@@ -110,7 +110,7 @@ Example (`room_types/buero.yaml`, light switch):
 
 ```yaml
 requirements:
-- pragmaticbim:requirement/buero-default-lichtschalter-tuer
+- pragmaticbim:requirement/office-default-light-switch-door
 # Requirement target.placement_relation: next_to
   target:
     opening_function: access

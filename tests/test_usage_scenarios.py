@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from typing import Any
 
@@ -119,3 +120,124 @@ def test_shared_scenarios_replace_per_use_copies() -> None:
                 assert option_map.get(old_option) == f"{OPTION}{slug}-{new_suffix}", old_option
     kompost = OPTION + "bioabfall-entsorgen-wohnen-kompost"
     assert option_map.get(kompost) == OPTION + "bioabfall-entsorgen-kompost", kompost
+
+
+ROOM = "pragmaticbim:room-type/"
+ABSTRACT_HUBS = {
+    ROOM + "public-circulation",
+    ROOM + "semi-public-circulation",
+    ROOM + "private-circulation",
+}
+CONCRETE_CIRCULATION_HUBS = {ROOM + "street", ROOM + "corridor", ROOM + "hallway"}
+
+
+def _room_types() -> dict[str, dict[str, Any]]:
+    out: dict[str, dict[str, Any]] = {}
+    for path in sorted((REPO_ROOT / "room_types").glob("*.yaml")):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        out[data["id"]] = data
+    return out
+
+
+def test_added_rooms_have_relationship_edges() -> None:
+    for scenario in _scenarios().values():
+        for option in scenario.get("options") or []:
+            if option.get("exclusive"):
+                continue
+            adds = option.get("adds") or []
+            if not adds:
+                continue
+            edged: set[str] = set()
+            for rel in option.get("room_relationships") or []:
+                edged.add(rel["from_room_type"])
+                edged.add(rel["to_room_type"])
+            missing = [room for room in adds if room not in edged]
+            assert not missing, f"{option['id']}: adds without edges {missing}"
+
+
+def test_circulation_hubs_are_abstract() -> None:
+    """Amenity/unit edges use abstract Erschliessung, not Strasse/Flur/Gang as from-nodes."""
+    for scenario in _scenarios().values():
+        for option in scenario.get("options") or []:
+            adds = set(option.get("adds") or [])
+            for rel in option.get("room_relationships") or []:
+                fr = rel["from_room_type"]
+                assert fr not in CONCRETE_CIRCULATION_HUBS, (
+                    f"{option['id']}: use abstract Erschliessung instead of {fr}"
+                )
+                to = rel["to_room_type"]
+                # Concrete Flur/Gang/Strasse as destination only when that room is added (access path).
+                if to in CONCRETE_CIRCULATION_HUBS:
+                    assert to in adds, (
+                        f"{option['id']}: {to} as hub destination must be concrete add or abstract"
+                    )
+
+
+def test_abstract_erschliessung_room_types() -> None:
+    rooms = _room_types()
+    for hub_id in sorted(ABSTRACT_HUBS):
+        item = rooms[hub_id]
+        assert item.get("room_type_kind") == "abstract", hub_id
+        assert item.get("realized_by"), hub_id
+        assert not item.get("configurations"), hub_id
+        assert hub_id.split("/")[-1] not in {
+            a.split("/")[-1]
+            for scenario in _scenarios().values()
+            for option in scenario.get("options") or []
+            for a in option.get("adds") or []
+        }, f"{hub_id} must never appear in adds"
+    assert rooms[ROOM + "public-circulation"]["realized_by"] == [ROOM + "street"]
+    assert ROOM + "hallway" in rooms[ROOM + "private-circulation"]["realized_by"]
+    assert ROOM + "corridor" in rooms[ROOM + "semi-public-circulation"]["realized_by"]
+
+
+def test_corridor_has_no_default_net_planned_area() -> None:
+    corridor = _room_types()[ROOM + "corridor"]
+    for configuration in corridor.get("configurations") or []:
+        for preset in configuration.get("attribute_presets") or []:
+            assert preset.get("name") != "NetPlannedArea", "Corridor must not set default NetPlannedArea"
+
+
+def test_zur_einheit_uses_semi_public_with_concrete_children() -> None:
+    scenario = _scenarios()[SCENARIO + "zur-einheit-gelangen"]
+    halb = ROOM + "semi-public-circulation"
+    for option in scenario["options"]:
+        rels = {(r["from_room_type"], r["to_room_type"]) for r in option["room_relationships"]}
+        assert (ROOM + "lobby", halb) in rels, option["id"]
+        adds = set(option["adds"])
+        for child in adds - {ROOM + "lobby"}:
+            assert (halb, child) in rels, f"{option['id']}: missing {halb} → {child}"
+        assert halb not in adds, option["id"]
+
+
+_ENGLISH_SLUG = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+
+def test_active_room_type_slugs_are_english() -> None:
+    for room in _room_types().values():
+        if room.get("status", "active") != "active":
+            continue
+        slug = room["id"].rsplit("/", 1)[-1]
+        assert _ENGLISH_SLUG.fullmatch(slug), room["id"]
+        # Live id must match name.en slugify (allow known already-english stems).
+        en = (room.get("name") or {}).get("en") or ""
+        expected = re.sub(r"-{2,}", "-", re.sub(r"[^a-z0-9]+", "-", en.lower().replace("&", " and ")).strip("-"))
+        assert slug == expected, f"{room['id']}: slug {slug!r} != name.en {en!r} → {expected!r}"
+
+
+def test_room_type_legacy_ids_resolve_once() -> None:
+    rooms = _room_types()
+    live = set(rooms)
+    seen: dict[str, str] = {}
+    for room in rooms.values():
+        for old in room.get("legacy_ids") or []:
+            if not isinstance(old, str) or not old.startswith(ROOM):
+                continue
+            assert old not in live, f"{room['id']}: legacy id {old} is still live"
+            assert old not in seen, f"{old} maps to both {seen[old]} and {room['id']}"
+            seen[old] = room["id"]
+    # Spot-check German → English aliases used before the migration.
+    assert seen[ROOM + "flur"] == ROOM + "corridor"
+    assert seen[ROOM + "abfallraum"] == ROOM + "waste-room"
+    assert seen[ROOM + "buero"] == ROOM + "office"
+    assert seen[ROOM + "oeffentliche-erschliessung"] == ROOM + "public-circulation"

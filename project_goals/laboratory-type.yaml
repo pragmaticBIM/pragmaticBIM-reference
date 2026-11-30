@@ -43,7 +43,7 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/laboreinheit
+  - pragmaticbim:room-type/laboratory-unit
 - id: pragmaticbim:project-goal-level/laboratory-type-dry-lab
   code: LBA-02
   sort_order: 2
@@ -60,4 +60,4 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/laboreinheit
+  - pragmaticbim:room-type/laboratory-unit

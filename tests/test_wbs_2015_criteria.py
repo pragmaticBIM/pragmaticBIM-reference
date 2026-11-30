@@ -59,7 +59,7 @@ def test_wbs_2015_grundausstattung_and_furniture_crosswalk() -> None:
     assert by_rooms[4]["storage_modules"] == 4
 
     mapped = {row["room_type"]: row["wbs_rooms"] for row in fit["dwelling_size_map"]}
-    assert mapped["pragmaticbim:room-type/wohnung-3-5"] == 3
+    assert mapped["pragmaticbim:room-type/3-5-room-dwelling"] == 3
     for room_type in mapped:
         path = REPO_ROOT / "room_types" / f"{room_type.rsplit('/', 1)[-1]}.yaml"
         assert path.is_file(), room_type

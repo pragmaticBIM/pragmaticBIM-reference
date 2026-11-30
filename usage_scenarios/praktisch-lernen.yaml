@@ -7,14 +7,14 @@ name:
   it: Apprendere con la pratica
   en: Practical learning
 description:
-  de: Lernende führen Versuche, gestalterische oder handwerkliche Arbeiten aus. Die Tätigkeit entscheidet
-    über Ausstattung, Sicherheit und Flächenbedarf.
-  fr: Les apprenants réalisent des expériences ou des travaux créatifs et manuels. L'activité détermine
-    l'équipement, la sécurité et la surface nécessaire.
-  it: I discenti svolgono esperimenti o lavori creativi e manuali. L'attività determina attrezzature,
-    sicurezza e fabbisogno di superficie.
-  en: Learners carry out experiments or creative and manual work. The activity determines equipment, safety,
-    and area demand.
+  de: Lernende führen Versuche, gestalterische oder handwerkliche Arbeiten aus. Die Tätigkeit 
+    entscheidet über Ausstattung, Sicherheit und Flächenbedarf.
+  fr: Les apprenants réalisent des expériences ou des travaux créatifs et manuels. L'activité 
+    détermine l'équipement, la sécurité et la surface nécessaire.
+  it: I discenti svolgono esperimenti o lavori creativi e manuali. L'attività determina 
+    attrezzature, sicurezza e fabbisogno di superficie.
+  en: Learners carry out experiments or creative and manual work. The activity determines equipment,
+    safety, and area demand.
 scope: use
 uses:
 - pragmaticbim:use/bildung
@@ -32,7 +32,10 @@ options:
     it: Laboratorio scientifico
     en: Science laboratory
   adds:
-  - pragmaticbim:room-type/naturwissenschaftslabor
+  - pragmaticbim:room-type/science-laboratory
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/science-laboratory
 - id: pragmaticbim:scenario-option/praktisch-lernen-workshop
   sort_order: 2
   name:
@@ -41,7 +44,10 @@ options:
     it: Officina didattica
     en: Training workshop
   adds:
-  - pragmaticbim:room-type/ausbildungswerkstatt
+  - pragmaticbim:room-type/training-workshop
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/training-workshop
 - id: pragmaticbim:scenario-option/praktisch-lernen-computer-room
   sort_order: 3
   name:
@@ -50,4 +56,7 @@ options:
     it: Aula informatica
     en: Computer room
   adds:
-  - pragmaticbim:room-type/computerraum
+  - pragmaticbim:room-type/computer-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/computer-room

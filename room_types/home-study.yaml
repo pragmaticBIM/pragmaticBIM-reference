@@ -1,0 +1,187 @@
+id: pragmaticbim:room-type/home-study
+code: RT-WH-08
+sort_order: 8
+name:
+  de: Arbeitszimmer
+  fr: Bureau à domicile
+  it: Studio
+  en: Home study
+definition:
+  de: Wohnlicher Raum für Arbeit oder Studium.
+  fr: Local d'habitation pour le travail ou l'étude.
+  it: Locale abitativo per il lavoro o lo studio.
+  en: Residential room for study or home office work.
+room_type_kind: room
+room_name: RN-01-10-04
+activity: M-RES
+default_scope: dwelling
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/home-study-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Arbeitszimmer
+      fr: Bureau à domicile
+      it: Studio
+      en: Home study
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: HNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 8
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Parkett
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Anstrich
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Gipskarton-Decke
+      fr: Gypsum board ceiling
+      it: Gypsum board ceiling
+      en: Gypsum board ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Residential (Night)
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Intern
+      fr: Interne
+      it: Interno
+      en: Internal
+  - element: pragmaticbim:element/spaces-interior
+    name: WinterTemperatureMin
+    pset: ePset_SpaceRequirement
+    value: 20
+  - element: pragmaticbim:element/spaces-interior
+    name: WinterTemperatureMax
+    pset: ePset_SpaceRequirement
+    value: 24
+  - element: pragmaticbim:element/spaces-interior
+    name: SummerTemperatureMin
+    pset: ePset_SpaceRequirement
+    value: 22
+  - element: pragmaticbim:element/spaces-interior
+    name: SummerTemperatureMax
+    pset: ePset_SpaceRequirement
+    value: 26
+  - element: pragmaticbim:element/spaces-interior
+    name: RequiredIlluminance
+    pset: ePset_SpaceRequirement
+    value: 500
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 2
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 10
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 60
+  equipment:
+  - id: pragmaticbim:room-type-equipment/home-study-default-schreibtisch
+    sort_order: 1
+    function: working
+    components:
+    - pragmaticbim:component/desk
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/home-study-default-regal
+    sort_order: 2
+    function: storage
+    components:
+    - pragmaticbim:component/shelf
+    quantity:
+      min: 0
+      max: 3
+      default: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/home-study-default-steckdose
+    sort_order: 3
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/home-study-default-power-outlet-height
+    - pragmaticbim:requirement/home-study-default-power-outlet-door-clear
+    - pragmaticbim:requirement/home-study-default-power-outlet-workplace
+  - id: pragmaticbim:room-type-equipment/home-study-default-lichtschalter
+    sort_order: 4
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/home-study-default-light-switch-door
+    - pragmaticbim:requirement/home-study-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/home-study-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-sliding-interior
+    connects_to:
+      relationships: incoming
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-opening/home-study-default-fenster
+    sort_order: 2
+    function: daylight
+    components:
+    - pragmaticbim:component/window
+    connects_to:
+      exterior: true
+    quantity:
+      min: 1
+      default: 1
+    glazing_to_floor_ratio_min: 0.1
+    comment: Mindestanteil Glasfläche nach kantonalem Recht, häufig 1/10 der Bodenfläche; 
+      projektbezogen prüfen.
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/arbeitszimmer

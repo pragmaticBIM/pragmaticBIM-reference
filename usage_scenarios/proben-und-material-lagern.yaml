@@ -7,14 +7,14 @@ name:
   it: Conservare campioni e materiale
   en: Storing samples and supplies
 description:
-  de: Proben, Reagenzien und Verbrauchsmaterial werden bis zur Verwendung aufbewahrt. Die Lagerbedingungen
-    entscheiden über Temperatur, Zugriff und Nachverfolgbarkeit.
-  fr: Échantillons, réactifs et consommables sont conservés jusqu'à leur utilisation. Les conditions de
-    stockage déterminent la température, l'accès et la traçabilité.
-  it: Campioni, reagenti e materiale di consumo vengono conservati fino all'uso. Le condizioni di deposito
-    determinano temperatura, accesso e tracciabilità.
-  en: Samples, reagents, and consumables are kept until use. Storage conditions determine temperature,
-    access, and traceability.
+  de: Proben, Reagenzien und Verbrauchsmaterial werden bis zur Verwendung aufbewahrt. Die 
+    Lagerbedingungen entscheiden über Temperatur, Zugriff und Nachverfolgbarkeit.
+  fr: Échantillons, réactifs et consommables sont conservés jusqu'à leur utilisation. Les conditions
+    de stockage déterminent la température, l'accès et la traçabilité.
+  it: Campioni, reagenti e materiale di consumo vengono conservati fino all'uso. Le condizioni di 
+    deposito determinano temperatura, accesso e tracciabilità.
+  en: Samples, reagents, and consumables are kept until use. Storage conditions determine 
+    temperature, access, and traceability.
 scope: use
 uses:
 - pragmaticbim:use/labor
@@ -31,9 +31,12 @@ options:
     fr: Stock de laboratoire
     it: Deposito di laboratorio
     en: Laboratory store
-  target: pragmaticbim:room-type/laboreinheit
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/laborlager
+  - pragmaticbim:room-type/laboratory-store
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/laboratory-store
 - id: pragmaticbim:scenario-option/proben-und-material-lagern-sample-cold
   sort_order: 2
   name:
@@ -42,9 +45,9 @@ options:
     it: Deposito campioni con cella frigorifera
     en: Sample store with cold room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/probenlager
-    to_room_type: pragmaticbim:room-type/kuehlraum
-  target: pragmaticbim:room-type/laboreinheit
+  - from_room_type: pragmaticbim:room-type/sample-storage
+    to_room_type: pragmaticbim:room-type/cold-storage
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/probenlager
-  - pragmaticbim:room-type/kuehlraum
+  - pragmaticbim:room-type/sample-storage
+  - pragmaticbim:room-type/cold-storage

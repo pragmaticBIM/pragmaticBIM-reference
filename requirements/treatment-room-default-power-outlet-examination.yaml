@@ -1,0 +1,23 @@
+id: pragmaticbim:requirement/treatment-room-default-power-outlet-examination
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/treatment-room
+  configuration: pragmaticbim:room-type-configuration/treatment-room-default
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: examination
+  placement_distance:
+    max: 0.5
+  placement_quantifier: each_target
+jurisdiction:
+- general

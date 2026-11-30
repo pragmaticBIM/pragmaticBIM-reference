@@ -7,14 +7,14 @@ name:
   it: Cambiarsi e fare la doccia
   en: Changing and showering
 description:
-  de: Sporttreibende ziehen sich vor und nach dem Training um. Getrennte Garderoben entscheiden über Belegung,
-    Geschlechtertrennung und Hygiene.
-  fr: Les sportifs se changent avant et après l'entraînement. Des vestiaires séparés déterminent l'occupation,
-    la séparation des sexes et l'hygiène.
-  it: Gli sportivi si cambiano prima e dopo l'allenamento. Spogliatoi separati determinano occupazione,
-    separazione per sesso e igiene.
-  en: Athletes change before and after training. Separate changing rooms determine booking, gender separation,
-    and hygiene.
+  de: Sporttreibende ziehen sich vor und nach dem Training um. Getrennte Garderoben entscheiden über
+    Belegung, Geschlechtertrennung und Hygiene.
+  fr: Les sportifs se changent avant et après l'entraînement. Des vestiaires séparés déterminent 
+    l'occupation, la séparation des sexes et l'hygiène.
+  it: Gli sportivi si cambiano prima e dopo l'allenamento. Spogliatoi separati determinano 
+    occupazione, separazione per sesso e igiene.
+  en: Athletes change before and after training. Separate changing rooms determine booking, gender 
+    separation, and hygiene.
 scope: use
 uses:
 - pragmaticbim:use/sport
@@ -41,7 +41,10 @@ options:
       en: Number of cloakroom places
     status: active
   adds:
-  - pragmaticbim:room-type/umkleideraum
+  - pragmaticbim:room-type/changing-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/changing-room
 - id: pragmaticbim:scenario-option/umziehen-und-duschen-changing-shower
   sort_order: 2
   name:
@@ -59,8 +62,8 @@ options:
       en: Number of cloakroom places
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/umkleideraum
-    to_room_type: pragmaticbim:room-type/duschraum
+  - from_room_type: pragmaticbim:room-type/changing-room
+    to_room_type: pragmaticbim:room-type/shower-room
   adds:
-  - pragmaticbim:room-type/umkleideraum
-  - pragmaticbim:room-type/duschraum
+  - pragmaticbim:room-type/changing-room
+  - pragmaticbim:room-type/shower-room

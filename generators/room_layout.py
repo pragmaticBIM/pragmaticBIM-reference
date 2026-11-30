@@ -528,7 +528,7 @@ def _write_ifc(
 def generate_room_layout(
     outline: Sequence[Sequence[float]],
     openings: Sequence[OpeningSpec | dict[str, Any]],
-    room_type: str = "buero",
+    room_type: str = "office",
     *,
     configuration_id: str | None = None,
     edge_kinds: Sequence[str] | None = None,

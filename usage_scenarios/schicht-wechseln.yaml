@@ -7,14 +7,14 @@ name:
   it: Cambiare turno
   en: Changing shifts
 description:
-  de: Mitarbeitende ziehen vor und nach der Schicht Arbeitskleidung an und aus. Die Garderoben entscheiden
-    über Hygiene, Geschlechtertrennung und Wege zur Fertigung.
-  fr: Le personnel enfile et retire ses vêtements de travail avant et après l'équipe. Les vestiaires déterminent
-    l'hygiène, la séparation des sexes et les chemins vers la fabrication.
-  it: Il personale indossa e toglie gli indumenti da lavoro prima e dopo il turno. Gli spogliatoi determinano
-    igiene, separazione per sesso e percorsi verso la produzione.
-  en: Staff put on and take off work clothes before and after each shift. Changing rooms determine hygiene,
-    gender separation, and routes to production.
+  de: Mitarbeitende ziehen vor und nach der Schicht Arbeitskleidung an und aus. Die Garderoben 
+    entscheiden über Hygiene, Geschlechtertrennung und Wege zur Fertigung.
+  fr: Le personnel enfile et retire ses vêtements de travail avant et après l'équipe. Les vestiaires
+    déterminent l'hygiène, la séparation des sexes et les chemins vers la fabrication.
+  it: Il personale indossa e toglie gli indumenti da lavoro prima e dopo il turno. Gli spogliatoi 
+    determinano igiene, separazione per sesso e percorsi verso la produzione.
+  en: Staff put on and take off work clothes before and after each shift. Changing rooms determine 
+    hygiene, gender separation, and routes to production.
 scope: use
 uses:
 - pragmaticbim:use/produktion
@@ -32,7 +32,10 @@ options:
     it: Spogliatoio
     en: Changing room
   adds:
-  - pragmaticbim:room-type/umkleideraum
+  - pragmaticbim:room-type/changing-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/changing-room
 - id: pragmaticbim:scenario-option/schicht-wechseln-changing-shower
   sort_order: 2
   name:
@@ -41,8 +44,8 @@ options:
     it: Spogliatoio con docce
     en: Changing room with showers
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/umkleideraum
-    to_room_type: pragmaticbim:room-type/duschraum
+  - from_room_type: pragmaticbim:room-type/changing-room
+    to_room_type: pragmaticbim:room-type/shower-room
   adds:
-  - pragmaticbim:room-type/umkleideraum
-  - pragmaticbim:room-type/duschraum
+  - pragmaticbim:room-type/changing-room
+  - pragmaticbim:room-type/shower-room

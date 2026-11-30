@@ -7,14 +7,14 @@ name:
   it: Rifornire gli eventi
   en: Supplying events
 description:
-  de: Technik, Bühnenbau und Catering werden vor jeder Veranstaltung angeliefert und danach abgeholt.
-    Die Anlieferung entscheidet über Aufbauzeiten, Wege hinter der Bühne und Hofflächen.
-  fr: Technique, décors et traiteur sont livrés avant chaque manifestation et repris ensuite. La livraison
-    détermine les temps de montage, les chemins en coulisse et les surfaces de cour.
-  it: Tecnica, scenografie e catering vengono consegnati prima di ogni evento e ritirati dopo. La consegna
-    determina tempi di montaggio, percorsi dietro le quinte e superfici del piazzale.
-  en: Technical equipment, set construction, and catering are delivered before each event and collected
-    afterwards. Delivery determines set-up time, backstage routes, and yard area.
+  de: Technik, Bühnenbau und Catering werden vor jeder Veranstaltung angeliefert und danach 
+    abgeholt. Die Anlieferung entscheidet über Aufbauzeiten, Wege hinter der Bühne und Hofflächen.
+  fr: Technique, décors et traiteur sont livrés avant chaque manifestation et repris ensuite. La 
+    livraison détermine les temps de montage, les chemins en coulisse et les surfaces de cour.
+  it: Tecnica, scenografie e catering vengono consegnati prima di ogni evento e ritirati dopo. La 
+    consegna determina tempi di montaggio, percorsi dietro le quinte e superfici del piazzale.
+  en: Technical equipment, set construction, and catering are delivered before each event and 
+    collected afterwards. Delivery determines set-up time, backstage routes, and yard area.
 scope: use
 uses:
 - pragmaticbim:use/versammlung
@@ -32,11 +32,11 @@ options:
     it: Rampa verso il palco
     en: Loading dock to the stage
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/buehne
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/stage
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/buehne
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/stage
 - id: pragmaticbim:scenario-option/veranstaltungen-beliefern-to-store
   sort_order: 2
   name:
@@ -45,8 +45,8 @@ options:
     it: Rampa con deposito
     en: Loading dock with store
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/allgemeiner-lagerraum
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/general-storage
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/allgemeiner-lagerraum
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/general-storage

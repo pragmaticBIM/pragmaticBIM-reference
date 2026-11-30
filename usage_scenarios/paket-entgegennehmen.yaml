@@ -7,14 +7,14 @@ name:
   it: Ritiro di un pacco
   en: Receiving a parcel
 description:
-  de: Pakete kommen auch an, wenn niemand zu Hause ist. Der Übergabeort entscheidet,
-    ob sie geschützt warten können.
-  fr: Les colis arrivent aussi lorsque personne n'est à la maison. Le lieu de remise
-    décide s'ils peuvent attendre à l'abri.
-  it: I pacchi arrivano anche quando non c'è nessuno in casa. Il punto di consegna
-    decide se possono attendere al riparo.
-  en: Parcels arrive even when no one is home. The handover point decides whether
-    they can wait in a safe place.
+  de: Pakete kommen auch an, wenn niemand zu Hause ist. Der Übergabeort entscheidet, ob sie 
+    geschützt warten können.
+  fr: Les colis arrivent aussi lorsque personne n'est à la maison. Le lieu de remise décide s'ils 
+    peuvent attendre à l'abri.
+  it: I pacchi arrivano anche quando non c'è nessuno in casa. Il punto di consegna decide se possono
+    attendere al riparo.
+  en: Parcels arrive even when no one is home. The handover point decides whether they can wait in a
+    safe place.
 scope: use
 uses:
 - pragmaticbim:use/wohnen
@@ -34,11 +34,11 @@ options:
     it: Ingresso dell'alloggio
     en: Dwelling entry
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/wohnungseingang
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/residential-entry
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
+  - pragmaticbim:room-type/residential-entry
 - id: pragmaticbim:scenario-option/paket-entgegennehmen-locker
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-elevated
@@ -49,13 +49,13 @@ options:
     it: Locale pacchi
     en: Parcel room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/paketraum
-  - from_room_type: pragmaticbim:room-type/paketraum
-    to_room_type: pragmaticbim:room-type/eingangshalle
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/parcel-room
+  - from_room_type: pragmaticbim:room-type/parcel-room
+    to_room_type: pragmaticbim:room-type/lobby
   adds:
-  - pragmaticbim:room-type/paketraum
-  - pragmaticbim:room-type/eingangshalle
+  - pragmaticbim:room-type/parcel-room
+  - pragmaticbim:room-type/lobby
 - id: pragmaticbim:scenario-option/paket-entgegennehmen-external
   sort_order: 3
   name:

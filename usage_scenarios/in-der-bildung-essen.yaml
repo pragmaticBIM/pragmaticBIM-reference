@@ -7,14 +7,14 @@ name:
   it: Mangiare e bere
   en: Eating and drinking
 description:
-  de: Lernende und Mitarbeitende verpflegen sich während des Bildungstags. Das Angebot entscheidet über
-    Wege, Aufenthaltsdauer und zusätzliche Fläche.
-  fr: Les apprenants et le personnel se restaurent pendant la journée. L'offre détermine les trajets,
-    la durée de séjour et la surface supplémentaire.
-  it: Discenti e personale si ristorano durante la giornata. L'offerta determina percorsi, durata della
-    permanenza e superficie aggiuntiva.
-  en: Learners and staff eat during the education day. The provision determines travel, dwell time, and
-    additional area.
+  de: Lernende und Mitarbeitende verpflegen sich während des Bildungstags. Das Angebot entscheidet 
+    über Wege, Aufenthaltsdauer und zusätzliche Fläche.
+  fr: Les apprenants et le personnel se restaurent pendant la journée. L'offre détermine les 
+    trajets, la durée de séjour et la surface supplémentaire.
+  it: Discenti e personale si ristorano durante la giornata. L'offerta determina percorsi, durata 
+    della permanenza e superficie aggiuntiva.
+  en: Learners and staff eat during the education day. The provision determines travel, dwell time, 
+    and additional area.
 scope: use
 uses:
 - pragmaticbim:use/bildung
@@ -33,6 +33,9 @@ options:
     en: Cafeteria
   adds:
   - pragmaticbim:room-type/cafeteria
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/cafeteria
 - id: pragmaticbim:scenario-option/in-der-bildung-essen-external
   sort_order: 2
   name:

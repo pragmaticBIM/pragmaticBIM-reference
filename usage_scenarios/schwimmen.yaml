@@ -7,14 +7,14 @@ name:
   it: Nuotare
   en: Swimming
 description:
-  de: Schwimmende trainieren, lernen schwimmen oder erholen sich im Wasser. Lage und Wassertiefe entscheiden
-    über Hülle, Technikfläche und Aufsicht.
-  fr: Les nageurs s'entraînent, apprennent à nager ou se détendent dans l'eau. L'emplacement et la profondeur
-    de l'eau déterminent l'enveloppe, la surface technique et la surveillance.
-  it: I nuotatori si allenano, imparano a nuotare o si rilassano in acqua. Posizione e profondità dell'acqua
-    determinano involucro, superficie tecnica e sorveglianza.
-  en: Swimmers train, learn to swim, or relax in the water. Location and water depth determine the enclosure,
-    plant area, and supervision.
+  de: Schwimmende trainieren, lernen schwimmen oder erholen sich im Wasser. Lage und Wassertiefe 
+    entscheiden über Hülle, Technikfläche und Aufsicht.
+  fr: Les nageurs s'entraînent, apprennent à nager ou se détendent dans l'eau. L'emplacement et la 
+    profondeur de l'eau déterminent l'enveloppe, la surface technique et la surveillance.
+  it: I nuotatori si allenano, imparano a nuotare o si rilassano in acqua. Posizione e profondità 
+    dell'acqua determinano involucro, superficie tecnica e sorveglianza.
+  en: Swimmers train, learn to swim, or relax in the water. Location and water depth determine the 
+    enclosure, plant area, and supervision.
 scope: use
 uses:
 - pragmaticbim:use/sport
@@ -35,7 +35,10 @@ options:
     it: Esterno
     en: Outdoor
   adds:
-  - pragmaticbim:room-type/beckenflaeche
+  - pragmaticbim:room-type/pool-area
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/pool-area
 - id: pragmaticbim:scenario-option/schwimmen-innen
   sort_order: 2
   name:
@@ -44,11 +47,11 @@ options:
     it: Interno
     en: Indoor
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/schwimmhalle
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/swimming-hall
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/schwimmhalle
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/swimming-hall
 - id: pragmaticbim:scenario-option/schwimmen-kinderbecken
   sort_order: 3
   name:
@@ -57,4 +60,7 @@ options:
     it: Vasca per bambini
     en: Children's pool
   adds:
-  - pragmaticbim:room-type/kinderbecken
+  - pragmaticbim:room-type/children-s-pool
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/children-s-pool

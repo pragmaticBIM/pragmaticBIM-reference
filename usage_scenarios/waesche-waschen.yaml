@@ -7,14 +7,14 @@ name:
   it: Fare il bucato
   en: Doing laundry
 description:
-  de: Haushalte waschen regelmässig Wäsche. Die Wahl entscheidet, ob jede Wohnung
-    eigene Maschinen hat oder der Weg zu einer gemeinsamen Waschküche führt.
-  fr: Les ménages font régulièrement la lessive. Le choix décide si chaque logement
-    a ses propres machines ou si le chemin mène à une buanderie commune.
-  it: Le economie domestiche fanno regolarmente il bucato. La scelta decide se ogni
-    alloggio ha le proprie macchine o se si va in una lavanderia comune.
-  en: Households do laundry regularly. The choice decides whether each dwelling has
-    its own machines or the way leads to a communal laundry.
+  de: Haushalte waschen regelmässig Wäsche. Die Wahl entscheidet, ob jede Wohnung eigene Maschinen 
+    hat oder der Weg zu einer gemeinsamen Waschküche führt.
+  fr: Les ménages font régulièrement la lessive. Le choix décide si chaque logement a ses propres 
+    machines ou si le chemin mène à une buanderie commune.
+  it: Le economie domestiche fanno regolarmente il bucato. La scelta decide se ogni alloggio ha le 
+    proprie macchine o se si va in una lavanderia comune.
+  en: Households do laundry regularly. The choice decides whether each dwelling has its own machines
+    or the way leads to a communal laundry.
 scope: use
 uses:
 - pragmaticbim:use/wohnen
@@ -34,15 +34,17 @@ options:
     it: Lavanderia
     en: Laundry room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/waschkueche
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/laundry-room
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/waschkueche
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/laundry-room
 - id: pragmaticbim:scenario-option/waesche-waschen-communal
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-standard
@@ -53,12 +55,12 @@ options:
     it: Lavanderia comune
     en: Communal laundry
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/gemeinschaftswaschkueche
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/communal-laundry
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/gemeinschaftswaschkueche
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/communal-laundry
 - id: pragmaticbim:scenario-option/waesche-waschen-utility
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-premium
@@ -69,12 +71,14 @@ options:
     it: Locale di servizio
     en: Utility room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/hauswirtschaftsraum
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/utility-room
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/hauswirtschaftsraum
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/utility-room

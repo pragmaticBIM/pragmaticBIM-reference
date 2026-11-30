@@ -7,14 +7,14 @@ name:
   it: Ospitare i server
   en: Housing servers
 description:
-  de: Das Unternehmen betreibt eigene Server und Netzwerktechnik. Der Standort der IT entscheidet über
-    Technikfläche, Kühlung und Ausfallsicherheit.
-  fr: L'entreprise exploite ses propres serveurs et équipements réseau. L'emplacement de l'informatique
-    détermine la surface technique, le refroidissement et la disponibilité.
-  it: L'azienda gestisce server e apparecchiature di rete propri. L'ubicazione dell'IT determina superficie
-    tecnica, raffreddamento e disponibilità.
-  en: The organization runs its own servers and network equipment. The location of IT determines plant
-    area, cooling, and availability.
+  de: Das Unternehmen betreibt eigene Server und Netzwerktechnik. Der Standort der IT entscheidet 
+    über Technikfläche, Kühlung und Ausfallsicherheit.
+  fr: L'entreprise exploite ses propres serveurs et équipements réseau. L'emplacement de 
+    l'informatique détermine la surface technique, le refroidissement et la disponibilité.
+  it: L'azienda gestisce server e apparecchiature di rete propri. L'ubicazione dell'IT determina 
+    superficie tecnica, raffreddamento e disponibilità.
+  en: The organization runs its own servers and network equipment. The location of IT determines 
+    plant area, cooling, and availability.
 scope: use
 uses:
 - pragmaticbim:use/arbeit
@@ -32,7 +32,10 @@ options:
     it: Sala server centrale
     en: Central server room
   adds:
-  - pragmaticbim:room-type/serverraum
+  - pragmaticbim:room-type/server-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/server-room
 - id: pragmaticbim:scenario-option/server-unterbringen-per-floor
   sort_order: 2
   name:
@@ -41,7 +44,10 @@ options:
     it: Locale comunicazioni per piano
     en: Communications room per floor
   adds:
-  - pragmaticbim:room-type/kommunikationsraum
+  - pragmaticbim:room-type/communications-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/communications-room
 - id: pragmaticbim:scenario-option/server-unterbringen-external
   sort_order: 3
   name:

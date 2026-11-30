@@ -7,14 +7,16 @@ name:
   it: Raggiungere la superficie di vendita
   en: Reaching the sales floor
 description:
-  de: Kundschaft gelangt mit Taschen oder Einkaufswagen zur Verkaufsfläche, Ware muss ins Lager. Die Erschliessung
-    entscheidet über Hindernisfreiheit und die Trennung von Kunden- und Warenwegen.
-  fr: La clientèle accède à la surface de vente avec sacs ou chariots, la marchandise doit rejoindre le
-    stock. La desserte détermine l'accès sans obstacle et la séparation des parcours clients et marchandises.
-  it: La clientela raggiunge la superficie di vendita con borse o carrelli, la merce deve arrivare al
-    magazzino. L'accesso determina assenza di ostacoli e separazione dei percorsi clienti e merci.
-  en: Customers reach the sales floor with bags or trolleys, and stock must reach the store room. The
-    access arrangement determines step-free access and separation of customer and goods routes.
+  de: Kundschaft gelangt mit Taschen oder Einkaufswagen zur Verkaufsfläche, Ware muss ins Lager. Die
+    Erschliessung entscheidet über Hindernisfreiheit und die Trennung von Kunden- und Warenwegen.
+  fr: La clientèle accède à la surface de vente avec sacs ou chariots, la marchandise doit rejoindre
+    le stock. La desserte détermine l'accès sans obstacle et la séparation des parcours clients et 
+    marchandises.
+  it: La clientela raggiunge la superficie di vendita con borse o carrelli, la merce deve arrivare 
+    al magazzino. L'accesso determina assenza di ostacoli e separazione dei percorsi clienti e 
+    merci.
+  en: Customers reach the sales floor with bags or trolleys, and stock must reach the store room. 
+    The access arrangement determines step-free access and separation of customer and goods routes.
 scope: use
 uses:
 - pragmaticbim:use/verkauf
@@ -32,11 +34,13 @@ options:
     it: Vano scale
     en: Stairwell
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
 - id: pragmaticbim:scenario-option/zur-verkaufsflaeche-gelangen-stair-elevator
   sort_order: 2
   name:
@@ -45,14 +49,16 @@ options:
     it: Vano scale e ascensore
     en: Stairwell and elevator
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/aufzugszone
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/elevator-lobby
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
-  - pragmaticbim:room-type/aufzugszone
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
+  - pragmaticbim:room-type/elevator-lobby
 - id: pragmaticbim:scenario-option/zur-verkaufsflaeche-gelangen-service-lift
   sort_order: 3
   name:
@@ -61,14 +67,16 @@ options:
     it: Vano scale, ascensore e montacarichi
     en: Stairwell, elevator, and service lift
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/aufzugszone
-  - from_room_type: pragmaticbim:room-type/treppenhaus
-    to_room_type: pragmaticbim:room-type/warenaufzug
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/elevator-lobby
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/service-lift
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
-  - pragmaticbim:room-type/aufzugszone
-  - pragmaticbim:room-type/warenaufzug
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
+  - pragmaticbim:room-type/elevator-lobby
+  - pragmaticbim:room-type/service-lift

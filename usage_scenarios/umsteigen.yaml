@@ -7,14 +7,14 @@ name:
   it: Cambiare linea
   en: Transferring
 description:
-  de: Reisende wechseln zwischen Linien und Verkehrsmitteln. Die Verbindungswege entscheiden über Umsteigezeit,
-    Barrierefreiheit und Gedränge.
-  fr: Les voyageurs passent d'une ligne ou d'un moyen de transport à l'autre. Les cheminements de liaison
-    déterminent le temps de correspondance, l'accessibilité et l'affluence.
-  it: I viaggiatori passano da una linea o da un mezzo all'altro. I percorsi di collegamento determinano
-    tempi di coincidenza, accessibilità e affollamento.
-  en: Passengers change between lines and modes. Connecting routes determine transfer time, accessibility,
-    and crowding.
+  de: Reisende wechseln zwischen Linien und Verkehrsmitteln. Die Verbindungswege entscheiden über 
+    Umsteigezeit, Barrierefreiheit und Gedränge.
+  fr: Les voyageurs passent d'une ligne ou d'un moyen de transport à l'autre. Les cheminements de 
+    liaison déterminent le temps de correspondance, l'accessibilité et l'affluence.
+  it: I viaggiatori passano da una linea o da un mezzo all'altro. I percorsi di collegamento 
+    determinano tempi di coincidenza, accessibilità e affollamento.
+  en: Passengers change between lines and modes. Connecting routes determine transfer time, 
+    accessibility, and crowding.
 scope: use
 uses:
 - pragmaticbim:use/verkehr
@@ -32,11 +32,10 @@ options:
     it: Passaggio verso il marciapiede
     en: Passage to the platform
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/perron
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/platform
   adds:
-  - pragmaticbim:room-type/flur
-  - pragmaticbim:room-type/perron
+  - pragmaticbim:room-type/platform
 - id: pragmaticbim:scenario-option/umsteigen-ramp
   sort_order: 2
   name:
@@ -45,8 +44,8 @@ options:
     it: Rampa verso il marciapiede
     en: Ramp to the platform
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/rampe
-    to_room_type: pragmaticbim:room-type/perron
+  - from_room_type: pragmaticbim:room-type/ramp
+    to_room_type: pragmaticbim:room-type/platform
   adds:
-  - pragmaticbim:room-type/rampe
-  - pragmaticbim:room-type/perron
+  - pragmaticbim:room-type/ramp
+  - pragmaticbim:room-type/platform

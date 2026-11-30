@@ -7,12 +7,14 @@ name:
   it: Fare colazione
   en: Having breakfast
 description:
-  de: Gäste frühstücken während ihres Aufenthalts. Das Angebot entscheidet über Gastraum, Wege und Betriebszeiten.
-  fr: Les hôtes prennent le petit-déjeuner pendant leur séjour. L'offre détermine la salle, les trajets
-    et les horaires d'exploitation.
-  it: Gli ospiti fanno colazione durante il soggiorno. L'offerta determina sala, percorsi e orari di esercizio.
-  en: Guests have breakfast during their stay. The provision determines dining space, travel, and operating
-    hours.
+  de: Gäste frühstücken während ihres Aufenthalts. Das Angebot entscheidet über Gastraum, Wege und 
+    Betriebszeiten.
+  fr: Les hôtes prennent le petit-déjeuner pendant leur séjour. L'offre détermine la salle, les 
+    trajets et les horaires d'exploitation.
+  it: Gli ospiti fanno colazione durante il soggiorno. L'offerta determina sala, percorsi e orari di
+    esercizio.
+  en: Guests have breakfast during their stay. The provision determines dining space, travel, and 
+    operating hours.
 scope: use
 uses:
 - pragmaticbim:use/beherbergung
@@ -31,6 +33,9 @@ options:
     en: Breakfast restaurant
   adds:
   - pragmaticbim:room-type/restaurant
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/restaurant
 - id: pragmaticbim:scenario-option/fruehstuecken-cafeteria
   sort_order: 2
   name:
@@ -40,6 +45,9 @@ options:
     en: Cafeteria
   adds:
   - pragmaticbim:room-type/cafeteria
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/cafeteria
 - id: pragmaticbim:scenario-option/fruehstuecken-external
   sort_order: 3
   name:

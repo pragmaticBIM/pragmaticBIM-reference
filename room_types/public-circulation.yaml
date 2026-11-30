@@ -1,0 +1,24 @@
+id: pragmaticbim:room-type/public-circulation
+code: RT-CI-08
+sort_order: 164
+name:
+  de: Öffentliche Erschliessung
+  fr: Desserte publique
+  it: Distribuzione pubblica
+  en: Public circulation
+definition:
+  de: Abstrakte Klasse für die öffentliche Erschliessung vor und um das Grundstück, realisiert z. B.
+    durch die Strasse.
+  fr: Classe abstraite pour la desserte publique devant et autour du terrain, réalisée par exemple 
+    par la rue.
+  it: Classe astratta per la distribuzione pubblica davanti e intorno al lotto, realizzata ad es. 
+    dalla strada.
+  en: Abstract class for public circulation in front of and around the site, realized e.g. by the 
+    street.
+room_type_kind: abstract
+realized_by:
+- pragmaticbim:room-type/street
+status: active
+configurations: []
+legacy_ids:
+- pragmaticbim:room-type/oeffentliche-erschliessung
