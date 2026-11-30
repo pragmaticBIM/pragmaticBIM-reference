@@ -1,0 +1,23 @@
+id: pragmaticbim:room-type/private-circulation
+code: RT-CI-10
+sort_order: 166
+name:
+  de: Private Erschliessung
+  fr: Desserte privée
+  it: Distribuzione privata
+  en: Private circulation
+definition:
+  de: Abstrakte Klasse für die Erschliessung innerhalb einer Einheit, realisiert z. B. durch den 
+    Gang.
+  fr: Classe abstraite pour la circulation à l'intérieur d'une unité, réalisée par exemple par le 
+    couloir intérieur.
+  it: Classe astratta per la distribuzione all'interno di un'unità, realizzata ad es. dal corridoio 
+    interno.
+  en: Abstract class for circulation inside a unit, realized e.g. by the hallway.
+room_type_kind: abstract
+realized_by:
+- pragmaticbim:room-type/hallway
+status: active
+configurations: []
+legacy_ids:
+- pragmaticbim:room-type/private-erschliessung

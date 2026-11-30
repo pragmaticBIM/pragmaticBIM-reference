@@ -1,0 +1,131 @@
+id: pragmaticbim:room-type/spectator-stand
+code: RT-CO-14
+sort_order: 142
+name:
+  de: Tribüne
+  fr: Tribune
+  it: Tribuna
+  en: Spectator stand
+definition:
+  de: Gestufte Sitz- oder Stehfläche für Zuschauende.
+  fr: Gradins assis ou debout pour le public.
+  it: Gradinata con posti a sedere o in piedi per il pubblico.
+  en: Tiered seating or standing area for spectators.
+room_type_kind: room
+room_name: RN-07-40-02
+activity: M-COM
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/spectator-stand-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-exterior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-exterior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: true
+  - element: pragmaticbim:element/spaces-exterior
+    name: LongName
+    value:
+      de: Tribüne
+      fr: Tribune
+      it: Tribuna
+      en: Spectator stand
+  - element: pragmaticbim:element/spaces-exterior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: ANF
+  - element: pragmaticbim:element/spaces-exterior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 200
+  - element: pragmaticbim:element/spaces-exterior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Beton
+      fr: Concrete
+      it: Concrete
+      en: Concrete
+  - element: pragmaticbim:element/spaces-exterior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Office
+  - element: pragmaticbim:element/spaces-exterior
+    name: InteriorOrExteriorSpace
+    value: EXTERNAL
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 3.0
+  equipment:
+  - id: pragmaticbim:room-type-equipment/spectator-stand-default-bestuhlung
+    sort_order: 1
+    function: seating
+    components:
+    - pragmaticbim:component/chair-row
+    quantity:
+      min: 2
+      per:
+        quantity: net_floor_area
+        divisor: 5
+    comment: Anzahl aus der Raumfläche.
+    status: active
+  - id: pragmaticbim:room-type-equipment/spectator-stand-default-rollstuhlplatz
+    sort_order: 2
+    function: manoeuvring
+    components:
+    - pragmaticbim:component/manoeuvring-area
+    quantity:
+      min: 1
+      max: 6
+      default: 2
+    status: active
+  - id: pragmaticbim:room-type-equipment/spectator-stand-default-steckdose-aussen
+    sort_order: 3
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet-outdoor
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/spectator-stand-default-power-outlet-exterior-height
+    - pragmaticbim:requirement/spectator-stand-default-power-outlet-exterior-door-clear
+    - pragmaticbim:requirement/spectator-stand-default-power-outlet-exterior-access
+  - id: pragmaticbim:room-type-equipment/spectator-stand-default-lichtschalter
+    sort_order: 4
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/spectator-stand-default-light-switch-door
+    - pragmaticbim:requirement/spectator-stand-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/spectator-stand-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-double-interior
+    connects_to:
+      room_types:
+      - pragmaticbim:room-type/lobby
+      - pragmaticbim:room-type/corridor
+    quantity: 1
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/tribuene

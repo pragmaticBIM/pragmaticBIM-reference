@@ -153,9 +153,15 @@ def element_ifc_class(component_data: dict[str, Any]) -> str:
 
 
 def room_type(ref: str) -> dict[str, Any]:
-    """Room type by id (``pragmaticbim:room-type/buero``) or slug (``buero``)."""
+    """Room type by id (``pragmaticbim:room-type/office``) or slug (``office`` / legacy ``buero``)."""
     key = ref if ref.startswith("pragmaticbim:") else f"pragmaticbim:room-type/{ref}"
-    return room_types()[key]
+    items = room_types()
+    if key in items:
+        return items[key]
+    for item in items.values():
+        if key in (item.get("legacy_ids") or []):
+            return item
+    raise KeyError(key)
 
 
 def configuration(room_type_data: dict[str, Any], configuration_id: str | None = None) -> dict[str, Any]:

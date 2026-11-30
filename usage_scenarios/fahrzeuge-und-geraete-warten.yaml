@@ -7,14 +7,14 @@ name:
   it: Manutenere veicoli e attrezzature
   en: Maintaining vehicles and equipment
 description:
-  de: Stapler und Lieferfahrzeuge werden geladen, gewartet und repariert. Eigene Wartungsflächen entscheiden
-    über Ausfallzeiten und Werkstattbedarf.
-  fr: Les chariots élévateurs et véhicules de livraison sont rechargés, entretenus et réparés. Des surfaces
-    d'entretien propres déterminent les temps d'arrêt et le besoin d'atelier.
-  it: Carrelli elevatori e veicoli di consegna vengono ricaricati, manutenuti e riparati. Superfici di
-    manutenzione proprie determinano tempi di fermo e fabbisogno di officina.
-  en: Forklifts and delivery vehicles are charged, serviced, and repaired. Dedicated maintenance areas
-    determine downtime and workshop needs.
+  de: Stapler und Lieferfahrzeuge werden geladen, gewartet und repariert. Eigene Wartungsflächen 
+    entscheiden über Ausfallzeiten und Werkstattbedarf.
+  fr: Les chariots élévateurs et véhicules de livraison sont rechargés, entretenus et réparés. Des 
+    surfaces d'entretien propres déterminent les temps d'arrêt et le besoin d'atelier.
+  it: Carrelli elevatori e veicoli di consegna vengono ricaricati, manutenuti e riparati. Superfici 
+    di manutenzione proprie determinano tempi di fermo e fabbisogno di officina.
+  en: Forklifts and delivery vehicles are charged, serviced, and repaired. Dedicated maintenance 
+    areas determine downtime and workshop needs.
 scope: use
 uses:
 - pragmaticbim:use/logistik
@@ -32,7 +32,10 @@ options:
     it: Baia di manutenzione
     en: Maintenance bay
   adds:
-  - pragmaticbim:room-type/wartungsbucht
+  - pragmaticbim:room-type/maintenance-bay
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/maintenance-bay
 - id: pragmaticbim:scenario-option/fahrzeuge-und-geraete-warten-bay-workshop
   sort_order: 2
   name:
@@ -41,11 +44,11 @@ options:
     it: Baia di manutenzione con officina
     en: Maintenance bay with workshop
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wartungsbucht
-    to_room_type: pragmaticbim:room-type/werkstatt
+  - from_room_type: pragmaticbim:room-type/maintenance-bay
+    to_room_type: pragmaticbim:room-type/workshop
   adds:
-  - pragmaticbim:room-type/wartungsbucht
-  - pragmaticbim:room-type/werkstatt
+  - pragmaticbim:room-type/maintenance-bay
+  - pragmaticbim:room-type/workshop
 - id: pragmaticbim:scenario-option/fahrzeuge-und-geraete-warten-external
   sort_order: 3
   name:

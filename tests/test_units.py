@@ -17,46 +17,46 @@ OBJECT_TYPE = {
     "en": "Gross volume",
 }
 DWELLING_SIZES = {
-    "pragmaticbim:room-type/wohnung-1-5": 45,
-    "pragmaticbim:room-type/wohnung-2-5": 65,
-    "pragmaticbim:room-type/wohnung-3-5": 90,
-    "pragmaticbim:room-type/wohnung-4-5": 115,
-    "pragmaticbim:room-type/wohnung-5-5": 135,
+    "pragmaticbim:room-type/1-5-room-dwelling": 45,
+    "pragmaticbim:room-type/2-5-room-dwelling": 65,
+    "pragmaticbim:room-type/3-5-room-dwelling": 90,
+    "pragmaticbim:room-type/4-5-room-dwelling": 115,
+    "pragmaticbim:room-type/5-5-room-dwelling": 135,
 }
 OFFICE_SIZES = {
-    "pragmaticbim:room-type/bueroeinheit-klein": 150,
-    "pragmaticbim:room-type/bueroeinheit-mittel": 400,
-    "pragmaticbim:room-type/bueroeinheit-gross": 1000,
+    "pragmaticbim:room-type/small-office-suite": 150,
+    "pragmaticbim:room-type/medium-office-suite": 400,
+    "pragmaticbim:room-type/large-office-suite": 1000,
 }
 SHOP_SIZES = {
-    "pragmaticbim:room-type/ladenlokal-klein": 80,
-    "pragmaticbim:room-type/ladenlokal-mittel": 250,
-    "pragmaticbim:room-type/ladenlokal-gross": 800,
+    "pragmaticbim:room-type/small-shop": 80,
+    "pragmaticbim:room-type/medium-shop": 250,
+    "pragmaticbim:room-type/large-shop": 800,
 }
 # Size variants with a planned area, keyed by the base container they extend.
 SIZES_BY_PARENT = {
-    "pragmaticbim:room-type/wohnung": DWELLING_SIZES,
-    "pragmaticbim:room-type/bueroeinheit": OFFICE_SIZES,
-    "pragmaticbim:room-type/ladenlokal": SHOP_SIZES,
+    "pragmaticbim:room-type/dwelling": DWELLING_SIZES,
+    "pragmaticbim:room-type/office-suite": OFFICE_SIZES,
+    "pragmaticbim:room-type/shop": SHOP_SIZES,
 }
 # Variants without a planned area, keyed by the base container they extend.
 VARIANTS_BY_PARENT = {
-    "pragmaticbim:room-type/hoteleinheit": {
-        "pragmaticbim:room-type/hotel-einzelzimmer",
-        "pragmaticbim:room-type/hotel-doppelzimmer",
-        "pragmaticbim:room-type/hotel-suite",
+    "pragmaticbim:room-type/hotel-unit": {
+        "pragmaticbim:room-type/single-room",
+        "pragmaticbim:room-type/double-room",
+        "pragmaticbim:room-type/suite",
     },
 }
 SIZED_IDS = {room_id for sizes in SIZES_BY_PARENT.values() for room_id in sizes}
 # One unit per use, without sizes or variants.
 SINGLE_UNIT_IDS = {
-    "pragmaticbim:room-type/gastronomiebetrieb",
-    "pragmaticbim:room-type/gesundheitseinheit",
-    "pragmaticbim:room-type/laboreinheit",
+    "pragmaticbim:room-type/food-service-unit",
+    "pragmaticbim:room-type/healthcare-unit",
+    "pragmaticbim:room-type/laboratory-unit",
 }
 # Containers added after the unit-type migration carry no legacy unit-type id.
 NEW_CONTAINER_IDS = {
-    "pragmaticbim:room-type/hoteleinheit",
+    "pragmaticbim:room-type/hotel-unit",
     *OFFICE_SIZES,
     *SHOP_SIZES,
     *SINGLE_UNIT_IDS,
@@ -67,10 +67,10 @@ CONTAINER_IDS = {
     *VARIANTS_BY_PARENT,
     *(room_id for variants in VARIANTS_BY_PARENT.values() for room_id in variants),
     *SINGLE_UNIT_IDS,
-    "pragmaticbim:room-type/keller",
-    "pragmaticbim:room-type/vertikale-erschliessung",
-    "pragmaticbim:room-type/horizontale-erschliessung",
-    "pragmaticbim:room-type/parkgarage",
+    "pragmaticbim:room-type/basement",
+    "pragmaticbim:room-type/vertical-circulation",
+    "pragmaticbim:room-type/horizontal-circulation",
+    "pragmaticbim:room-type/parking-garage",
 }
 
 
@@ -112,10 +112,15 @@ def test_container_room_types() -> None:
         _localized(container, "name")
         _localized(container, "definition")
         aliases = container.get("legacy_ids") or []
+        unit_aliases = [a for a in aliases if str(a).startswith("pragmaticbim:unit-type/")]
+        room_aliases = [a for a in aliases if str(a).startswith("pragmaticbim:room-type/")]
+        assert set(aliases) == set(unit_aliases) | set(room_aliases), container["id"]
+        assert container["id"] not in room_aliases, container["id"]
         if container["id"] in NEW_CONTAINER_IDS:
-            assert not aliases, container["id"]
+            # No unit-type alias; English rename may still keep a former German room-type id.
+            assert not unit_aliases, container["id"]
         else:
-            assert len(aliases) == 1 and aliases[0].startswith("pragmaticbim:unit-type/"), container["id"]
+            assert len(unit_aliases) == 1, container["id"]
         components = container.get("contains") or []
         assert components, f"{container['id']}: missing contains"
         component_ids = [item["room_type"] for item in components]

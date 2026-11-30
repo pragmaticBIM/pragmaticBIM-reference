@@ -1,0 +1,96 @@
+id: pragmaticbim:room-type/exterior-mailbox-and-parcel-locker-area
+code: RT-WH-44
+sort_order: 140
+name:
+  de: Briefkasten- und Paketfachanlage Aussen
+  fr: Installation extérieure de boîtes aux lettres et casiers à colis
+  it: Impianto esterno di cassette postali e armadietti per pacchi
+  en: Exterior mailbox and parcel locker area
+definition:
+  de: Aussenfläche für Briefkästen und Paketfächer.
+  fr: Aire extérieure réservée aux boîtes aux lettres et aux casiers à colis.
+  it: Area esterna destinata a cassette postali e armadietti per pacchi.
+  en: Outdoor area allocated to mailboxes and parcel lockers.
+room_type_kind: room
+room_name: RN-11-60-01
+activity: O-TEC
+default_scope: site
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/exterior-mailbox-and-parcel-locker-area-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-exterior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-exterior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: true
+  - element: pragmaticbim:element/spaces-exterior
+    name: LongName
+    value:
+      de: Briefkasten- und Paketfachanlage Aussen
+      fr: Installation extérieure de boîtes aux lettres et casiers à colis
+      it: Impianto esterno di cassette postali e armadietti per pacchi
+      en: Exterior mailbox and parcel locker area
+  - element: pragmaticbim:element/spaces-exterior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: AFF
+  - element: pragmaticbim:element/spaces-exterior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 6
+  - element: pragmaticbim:element/spaces-exterior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Beton
+      fr: Concrete
+      it: Concrete
+      en: Concrete
+  - element: pragmaticbim:element/spaces-exterior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-exterior
+    name: InteriorOrExteriorSpace
+    value: EXTERNAL
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  equipment:
+  - id: 
+      pragmaticbim:room-type-equipment/exterior-mailbox-and-parcel-locker-area-default-steckdose-aussen
+    sort_order: 1
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet-outdoor
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/exterior-mailbox-and-parcel-locker-area-default-power-outlet-exterior-height
+  - id: 
+      pragmaticbim:room-type-equipment/exterior-mailbox-and-parcel-locker-area-default-lichtschalter
+    sort_order: 2
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/exterior-mailbox-and-parcel-locker-area-default-light-switch-height
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/briefkasten-paketfachanlage-aussen

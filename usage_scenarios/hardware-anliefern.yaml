@@ -7,14 +7,14 @@ name:
   it: Consegnare l'hardware
   en: Delivering hardware
 description:
-  de: Server und Ersatzteile werden angeliefert, ausgepackt und eingebaut. Die Anlieferung entscheidet
-    über Transportwege, Torgrössen und Sicherheitszonen.
-  fr: Serveurs et pièces de rechange sont livrés, déballés et installés. La livraison détermine les chemins
-    de transport, la taille des portes et les zones de sécurité.
-  it: Server e pezzi di ricambio vengono consegnati, disimballati e installati. La consegna determina
-    percorsi di trasporto, dimensioni dei portoni e zone di sicurezza.
-  en: Servers and spare parts are delivered, unpacked, and installed. Delivery determines transport routes,
-    door sizes, and security zones.
+  de: Server und Ersatzteile werden angeliefert, ausgepackt und eingebaut. Die Anlieferung 
+    entscheidet über Transportwege, Torgrössen und Sicherheitszonen.
+  fr: Serveurs et pièces de rechange sont livrés, déballés et installés. La livraison détermine les 
+    chemins de transport, la taille des portes et les zones de sécurité.
+  it: Server e pezzi di ricambio vengono consegnati, disimballati e installati. La consegna 
+    determina percorsi di trasporto, dimensioni dei portoni e zone di sicurezza.
+  en: Servers and spare parts are delivered, unpacked, and installed. Delivery determines transport 
+    routes, door sizes, and security zones.
 scope: use
 uses:
 - pragmaticbim:use/rechenzentrum
@@ -32,11 +32,11 @@ options:
     it: Rampa con locale materiale
     en: Dock with supply room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/materialraum
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/supply-room
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/materialraum
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/supply-room
 - id: pragmaticbim:scenario-option/hardware-anliefern-supply-room
   sort_order: 2
   name:
@@ -45,4 +45,7 @@ options:
     it: Locale materiale
     en: Supply room
   adds:
-  - pragmaticbim:room-type/materialraum
+  - pragmaticbim:room-type/supply-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/supply-room

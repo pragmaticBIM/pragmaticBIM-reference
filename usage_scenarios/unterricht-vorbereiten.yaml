@@ -7,14 +7,14 @@ name:
   it: Preparare le lezioni
   en: Preparing lessons
 description:
-  de: Lehrpersonen bereiten Unterricht vor, korrigieren und sprechen sich zwischen den Lektionen ab. Der
-    Arbeitsort entscheidet über Ruhe, Austausch im Kollegium und Flächenbedarf.
-  fr: Les enseignants préparent les cours, corrigent et se concertent entre les leçons. Le lieu de travail
-    détermine le calme, les échanges entre collègues et la surface nécessaire.
-  it: I docenti preparano le lezioni, correggono e si coordinano tra una lezione e l'altra. Il luogo di
-    lavoro determina tranquillità, scambio tra colleghi e fabbisogno di superficie.
-  en: Teachers prepare lessons, mark work, and coordinate between classes. The workplace determines quiet,
-    exchange among staff, and area demand.
+  de: Lehrpersonen bereiten Unterricht vor, korrigieren und sprechen sich zwischen den Lektionen ab.
+    Der Arbeitsort entscheidet über Ruhe, Austausch im Kollegium und Flächenbedarf.
+  fr: Les enseignants préparent les cours, corrigent et se concertent entre les leçons. Le lieu de 
+    travail détermine le calme, les échanges entre collègues et la surface nécessaire.
+  it: I docenti preparano le lezioni, correggono e si coordinano tra una lezione e l'altra. Il luogo
+    di lavoro determina tranquillità, scambio tra colleghi e fabbisogno di superficie.
+  en: Teachers prepare lessons, mark work, and coordinate between classes. The workplace determines 
+    quiet, exchange among staff, and area demand.
 scope: use
 uses:
 - pragmaticbim:use/bildung
@@ -32,10 +32,10 @@ options:
     it: Area comune
     en: Common area
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/buero
-    to_room_type: pragmaticbim:room-type/pausenraum
+  - from_room_type: pragmaticbim:room-type/office
+    to_room_type: pragmaticbim:room-type/break-room
   adds:
-  - pragmaticbim:room-type/pausenraum
+  - pragmaticbim:room-type/break-room
 - id: pragmaticbim:scenario-option/unterricht-vorbereiten-offices
   sort_order: 2
   name:
@@ -44,7 +44,10 @@ options:
     it: Uffici individuali
     en: Individual offices
   adds:
-  - pragmaticbim:room-type/buero
+  - pragmaticbim:room-type/office
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/office
 - id: pragmaticbim:scenario-option/unterricht-vorbereiten-shared
   sort_order: 3
   name:
@@ -53,4 +56,7 @@ options:
     it: Ufficio condiviso
     en: Shared office
   adds:
-  - pragmaticbim:room-type/gemeinschaftsbuero
+  - pragmaticbim:room-type/community-office
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/community-office

@@ -1,0 +1,154 @@
+id: pragmaticbim:room-type/electrical-room
+code: RT-TE-06
+sort_order: 99
+name:
+  de: Elektroraum
+  fr: Local électrique
+  it: Locale elettrico
+  en: Electrical room
+definition:
+  de: Raum für elektrische Verteilung.
+  fr: Local pour la distribution électrique.
+  it: Locale per la distribuzione elettrica.
+  en: Room for electrical distribution equipment.
+room_type_kind: room
+room_name: RN-09-20-01
+activity: S-TEC
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/electrical-room-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Elektroraum
+      fr: Local électrique
+      it: Locale elettrico
+      en: Electrical room
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: FF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 15
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton roh
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Metallraster-Decke
+      fr: Metal grid ceiling
+      it: Metal grid ceiling
+      en: Metal grid ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Eingeschränkt
+      fr: Restreint
+      it: Ristretto
+      en: Restricted
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 2
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 1
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 60
+  equipment:
+  - id: pragmaticbim:room-type-equipment/electrical-room-default-hauptverteilung
+    sort_order: 1
+    function: plant
+    components:
+    - pragmaticbim:component/switchboard-main
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/electrical-room-default-unterverteilung
+    sort_order: 2
+    function: plant
+    components:
+    - pragmaticbim:component/distribution-board
+    quantity:
+      min: 0
+      max: 4
+      default: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/electrical-room-default-steckdose
+    sort_order: 3
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/electrical-room-default-power-outlet-height
+    - pragmaticbim:requirement/electrical-room-default-power-outlet-door-clear
+    - pragmaticbim:requirement/electrical-room-default-power-outlet-access
+  - id: pragmaticbim:room-type-equipment/electrical-room-default-lichtschalter
+    sort_order: 4
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/electrical-room-default-light-switch-door
+    - pragmaticbim:requirement/electrical-room-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/electrical-room-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
+    - pragmaticbim:component/door-exterior
+    connects_to:
+      relationships: incoming
+    quantity: 1
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/elektroraum

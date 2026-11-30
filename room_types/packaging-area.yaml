@@ -1,0 +1,171 @@
+id: pragmaticbim:room-type/packaging-area
+code: RT-IN-04
+sort_order: 87
+name:
+  de: Verpackungsbereich
+  fr: Zone d'emballage
+  it: Zona di imballaggio
+  en: Packaging area
+definition:
+  de: Bereich für Verpackung.
+  fr: Zone d'emballage.
+  it: Zona di imballaggio.
+  en: Area for packaging goods.
+room_type_kind: room
+room_name: RN-08-10-04
+activity: M-WRK-PRD
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/packaging-area-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Verpackungsbereich
+      fr: Zone d'emballage
+      it: Zona di imballaggio
+      en: Packaging area
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: HNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 100
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton roh
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Metallpaneel-Decke
+      fr: Metal panel ceiling
+      it: Metal panel ceiling
+      en: Metal panel ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Intern
+      fr: Interne
+      it: Interno
+      en: Internal
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 8
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 10
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 240
+  equipment:
+  - id: pragmaticbim:room-type-equipment/packaging-area-default-packtisch
+    sort_order: 1
+    function: working
+    components:
+    - pragmaticbim:component/table-work
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 15
+    comment: Anzahl aus der Raumfläche.
+    status: active
+  - id: pragmaticbim:room-type-equipment/packaging-area-default-regal
+    sort_order: 2
+    function: storage
+    components:
+    - pragmaticbim:component/racking-pallet
+    quantity:
+      min: 0
+      per:
+        quantity: net_floor_area
+        divisor: 50
+    status: active
+  - id: pragmaticbim:room-type-equipment/packaging-area-default-steckdose
+    sort_order: 3
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/packaging-area-default-power-outlet-height
+    - pragmaticbim:requirement/packaging-area-default-power-outlet-door-clear
+    - pragmaticbim:requirement/packaging-area-default-power-outlet-workplace
+  - id: pragmaticbim:room-type-equipment/packaging-area-default-lichtschalter
+    sort_order: 4
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/packaging-area-default-light-switch-door
+    - pragmaticbim:requirement/packaging-area-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/packaging-area-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/gate
+    - pragmaticbim:component/door-double-interior
+    connects_to:
+      relationships: incoming
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-opening/packaging-area-default-fenster
+    sort_order: 2
+    function: daylight
+    components:
+    - pragmaticbim:component/window
+    connects_to:
+      exterior: true
+    quantity:
+      min: 0
+      default: 1
+    fallback: mechanical_ventilation
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/verpackungsbereich

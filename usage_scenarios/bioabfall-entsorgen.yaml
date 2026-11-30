@@ -21,12 +21,12 @@ name:
   it: Conferire i rifiuti organici
   en: Disposing of organic waste
 description:
-  de: Nutzende und der Betrieb bringen Speise- und Grünabfälle regelmässig getrennt vom übrigen
+  de: Nutzende und der Betrieb bringen Speise- und Grünabfälle regelmässig getrennt vom übrigen 
     Abfall weg. Der Sammelort entscheidet über Geruch, Kühlung und den Abholrhythmus.
-  fr: Les usagers et l'exploitation évacuent régulièrement les déchets alimentaires et verts,
-    séparément des autres déchets. Le point de collecte détermine les odeurs, le refroidissement et
+  fr: Les usagers et l'exploitation évacuent régulièrement les déchets alimentaires et verts, 
+    séparément des autres déchets. Le point de collecte détermine les odeurs, le refroidissement et 
     le rythme d'enlèvement.
-  it: Gli utenti e l'esercizio conferiscono regolarmente scarti alimentari e verdi, separati dagli
+  it: Gli utenti e l'esercizio conferiscono regolarmente scarti alimentari e verdi, separati dagli 
     altri rifiuti. Il punto di raccolta determina odori, raffreddamento e ritmo di ritiro.
   en: Users and the operation regularly take food and green waste away, separately from other waste.
     The collection point determines odour, cooling, and how often it is collected.
@@ -74,7 +74,11 @@ options:
     it: Nel locale rifiuti
     en: In the waste room
   adds:
-  - pragmaticbim:room-type/abfallraum
+  - pragmaticbim:room-type/waste-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waste-room
+    max_distance: 30
 - id: pragmaticbim:scenario-option/bioabfall-entsorgen-aussen
   legacy_ids:
   - pragmaticbim:scenario-option/bioabfall-entsorgen-arbeit-aussen
@@ -97,7 +101,11 @@ options:
     it: Conferire all'esterno
     en: Set out outdoors
   adds:
-  - pragmaticbim:room-type/abfallsammelplatz-aussen
+  - pragmaticbim:room-type/exterior-waste-collection-area
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/exterior-waste-collection-area
+    max_distance: 30
 - id: pragmaticbim:scenario-option/bioabfall-entsorgen-kompost
   legacy_ids:
   - pragmaticbim:scenario-option/bioabfall-entsorgen-wohnen-kompost
@@ -110,4 +118,7 @@ options:
   uses:
   - pragmaticbim:use/wohnen
   adds:
-  - pragmaticbim:room-type/gemeinschaftskompost
+  - pragmaticbim:room-type/shared-compost
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/shared-compost

@@ -7,14 +7,15 @@ name:
   it: Raggiungere il magazzino
   en: Reaching the warehouse
 description:
-  de: Waren und Mitarbeitende bewegen sich zwischen Rampe und Lagergeschossen. Die Erschliessung entscheidet
-    über Lasten, Umschlagzeiten und die Trennung von Personen- und Warenwegen.
-  fr: Marchandises et personnel circulent entre le quai et les étages de stockage. La desserte détermine
-    les charges, les temps de transbordement et la séparation des parcours personnes et marchandises.
-  it: Merci e personale si muovono tra rampa e piani di deposito. L'accesso determina carichi, tempi di
-    movimentazione e separazione dei percorsi persone e merci.
-  en: Goods and staff move between the dock and storage floors. The access arrangement determines loads,
-    handling time, and separation of people and goods routes.
+  de: Waren und Mitarbeitende bewegen sich zwischen Rampe und Lagergeschossen. Die Erschliessung 
+    entscheidet über Lasten, Umschlagzeiten und die Trennung von Personen- und Warenwegen.
+  fr: Marchandises et personnel circulent entre le quai et les étages de stockage. La desserte 
+    détermine les charges, les temps de transbordement et la séparation des parcours personnes et 
+    marchandises.
+  it: Merci e personale si muovono tra rampa e piani di deposito. L'accesso determina carichi, tempi
+    di movimentazione e separazione dei percorsi persone e merci.
+  en: Goods and staff move between the dock and storage floors. The access arrangement determines 
+    loads, handling time, and separation of people and goods routes.
 scope: use
 uses:
 - pragmaticbim:use/logistik
@@ -32,11 +33,13 @@ options:
     it: Vano scale
     en: Stairwell
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
 - id: pragmaticbim:scenario-option/zum-lager-gelangen-stair-elevator
   sort_order: 2
   name:
@@ -45,14 +48,16 @@ options:
     it: Vano scale e ascensore
     en: Stairwell and elevator
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/aufzugszone
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/elevator-lobby
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
-  - pragmaticbim:room-type/aufzugszone
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
+  - pragmaticbim:room-type/elevator-lobby
 - id: pragmaticbim:scenario-option/zum-lager-gelangen-service-lift
   sort_order: 3
   name:
@@ -61,14 +66,16 @@ options:
     it: Vano scale, ascensore e montacarichi
     en: Stairwell, elevator, and service lift
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/aufzugszone
-  - from_room_type: pragmaticbim:room-type/treppenhaus
-    to_room_type: pragmaticbim:room-type/warenaufzug
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/elevator-lobby
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/service-lift
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
-  - pragmaticbim:room-type/aufzugszone
-  - pragmaticbim:room-type/warenaufzug
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
+  - pragmaticbim:room-type/elevator-lobby
+  - pragmaticbim:room-type/service-lift

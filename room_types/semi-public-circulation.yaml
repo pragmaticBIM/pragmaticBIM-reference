@@ -1,0 +1,27 @@
+id: pragmaticbim:room-type/semi-public-circulation
+code: RT-CI-09
+sort_order: 165
+name:
+  de: Halböffentliche Erschliessung
+  fr: Desserte semi-publique
+  it: Distribuzione semi-pubblica
+  en: Semi-public circulation
+definition:
+  de: Abstrakte Klasse für die gemeinsame Erschliessung im Gebäude ausserhalb der Einheiten, 
+    realisiert z. B. durch Flur, Treppenhaus, Aufzugszone oder Vorraum.
+  fr: Classe abstraite pour la desserte commune dans le bâtiment hors des unités, réalisée par ex. 
+    par le couloir, la cage d'escalier, la zone d'ascenseur ou le vestibule.
+  it: Classe astratta per la distribuzione comune nell'edificio fuori dalle unità, realizzata ad es.
+    da corridoio, vano scale, zona ascensore o vestibolo.
+  en: Abstract class for shared circulation in the building outside the units, realized e.g. by 
+    corridor, stairwell, elevator zone, or vestibule.
+room_type_kind: abstract
+realized_by:
+- pragmaticbim:room-type/corridor
+- pragmaticbim:room-type/stairwell
+- pragmaticbim:room-type/elevator-lobby
+- pragmaticbim:room-type/vestibule
+status: active
+configurations: []
+legacy_ids:
+- pragmaticbim:room-type/halboeffentliche-erschliessung

@@ -7,14 +7,14 @@ name:
   it: Lavorare con concentrazione
   en: Focused work
 description:
-  de: Mitarbeitende bearbeiten Aufgaben mit hohem Konzentrationsbedarf. Das Arbeitsplatzkonzept entscheidet
-    über Ruhe, Privatheit und Flächenbedarf.
-  fr: Le personnel accomplit des tâches exigeant une forte concentration. Le concept de poste de travail
-    détermine le calme, l'intimité et la surface nécessaire.
-  it: Il personale svolge compiti che richiedono elevata concentrazione. Il concetto di postazione determina
-    tranquillità, riservatezza e fabbisogno di superficie.
-  en: Staff perform tasks that require sustained concentration. The workplace concept determines quiet,
-    privacy, and area demand.
+  de: Mitarbeitende bearbeiten Aufgaben mit hohem Konzentrationsbedarf. Das Arbeitsplatzkonzept 
+    entscheidet über Ruhe, Privatheit und Flächenbedarf.
+  fr: Le personnel accomplit des tâches exigeant une forte concentration. Le concept de poste de 
+    travail détermine le calme, l'intimité et la surface nécessaire.
+  it: Il personale svolge compiti che richiedono elevata concentrazione. Il concetto di postazione 
+    determina tranquillità, riservatezza e fabbisogno di superficie.
+  en: Staff perform tasks that require sustained concentration. The workplace concept determines 
+    quiet, privacy, and area demand.
 scope: use
 uses:
 - pragmaticbim:use/arbeit
@@ -31,9 +31,12 @@ options:
     fr: Bureau individuel ou collectif
     it: Ufficio individuale o condiviso
     en: Cellular office
-  target: pragmaticbim:room-type/bueroeinheit
+  target: pragmaticbim:room-type/office-suite
   adds:
-  - pragmaticbim:room-type/buero
+  - pragmaticbim:room-type/office
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/office
 - id: pragmaticbim:scenario-option/konzentriert-arbeiten-open-plan
   sort_order: 2
   name:
@@ -41,6 +44,9 @@ options:
     fr: Bureau paysager
     it: Ufficio open space
     en: Open-plan office
-  target: pragmaticbim:room-type/bueroeinheit
+  target: pragmaticbim:room-type/office-suite
   adds:
-  - pragmaticbim:room-type/grossraumbuero
+  - pragmaticbim:room-type/open-plan-office
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/open-plan-office

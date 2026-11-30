@@ -7,14 +7,14 @@ name:
   it: Trattare
   en: Providing treatment
 description:
-  de: Patientinnen und Patienten erhalten medizinische Eingriffe unterschiedlicher Komplexität. Der Eingriff
-    entscheidet über Raumtyp, Unterstützung und Sicherheitszonen.
-  fr: Les patients reçoivent des interventions de complexité variable. L'intervention détermine le type
-    de salle, le soutien et les zones de sécurité.
-  it: I pazienti ricevono interventi di diversa complessità. L'intervento determina tipo di locale, supporto
-    e zone di sicurezza.
-  en: Patients receive procedures of varying complexity. The procedure determines room type, support,
-    and safety zones.
+  de: Patientinnen und Patienten erhalten medizinische Eingriffe unterschiedlicher Komplexität. Der 
+    Eingriff entscheidet über Raumtyp, Unterstützung und Sicherheitszonen.
+  fr: Les patients reçoivent des interventions de complexité variable. L'intervention détermine le 
+    type de salle, le soutien et les zones de sécurité.
+  it: I pazienti ricevono interventi di diversa complessità. L'intervento determina tipo di locale, 
+    supporto e zone di sicurezza.
+  en: Patients receive procedures of varying complexity. The procedure determines room type, 
+    support, and safety zones.
 scope: use
 uses:
 - pragmaticbim:use/gesundheit
@@ -31,9 +31,12 @@ options:
     fr: Salle de traitement
     it: Locale di trattamento
     en: Treatment room
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/behandlungsraum
+  - pragmaticbim:room-type/treatment-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/treatment-room
 - id: pragmaticbim:scenario-option/medizinisch-behandeln-procedure
   sort_order: 2
   name:
@@ -41,9 +44,12 @@ options:
     fr: Salle d'intervention
     it: Sala interventi
     en: Procedure room
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/eingriffsraum
+  - pragmaticbim:room-type/procedure-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/procedure-room
 - id: pragmaticbim:scenario-option/medizinisch-behandeln-operating
   sort_order: 3
   name:
@@ -51,6 +57,9 @@ options:
     fr: Salle d'opération
     it: Sala operatoria
     en: Operating theatre
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/operationssaal
+  - pragmaticbim:room-type/operating-theatre
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/operating-theatre

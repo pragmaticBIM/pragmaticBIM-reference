@@ -1,0 +1,94 @@
+id: pragmaticbim:room-type/courtyard
+code: RT-WH-32
+sort_order: 32
+name:
+  de: Innenhof
+  fr: Cour intérieure
+  it: Corte interna
+  en: Courtyard
+definition:
+  de: Innenhof oder Patio.
+  fr: Cour intérieure ou patio.
+  it: Corte interna o patio.
+  en: Courtyard or patio.
+room_type_kind: room
+room_name: RN-11-10-03
+activity: O
+default_scope: dwelling
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/courtyard-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-exterior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-exterior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: true
+  - element: pragmaticbim:element/spaces-exterior
+    name: LongName
+    value:
+      de: Innenhof
+      fr: Cour intérieure
+      it: Corte interna
+      en: Courtyard
+  - element: pragmaticbim:element/spaces-exterior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: ANF
+  - element: pragmaticbim:element/spaces-exterior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 10
+  - element: pragmaticbim:element/spaces-exterior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Pflaster mit Fugen
+      fr: Paving with joints
+      it: Paving with joints
+      en: Paving with joints
+  - element: pragmaticbim:element/spaces-exterior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Residential (Night)
+  - element: pragmaticbim:element/spaces-exterior
+    name: InteriorOrExteriorSpace
+    value: EXTERNAL
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  equipment:
+  - id: pragmaticbim:room-type-equipment/courtyard-default-steckdose-aussen
+    sort_order: 1
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet-outdoor
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/courtyard-default-power-outlet-exterior-height
+  - id: pragmaticbim:room-type-equipment/courtyard-default-lichtschalter
+    sort_order: 2
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/courtyard-default-light-switch-height
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/innenhof

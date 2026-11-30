@@ -44,7 +44,7 @@ class RoomTypePicture:
 
     @property
     def name(self) -> str:
-        """File stem: the configuration id without its namespace, e.g. ``buero-default``."""
+        """File stem: the configuration id without its namespace, e.g. ``office-default``."""
         return self.config["id"].rsplit("/", 1)[-1]
 
     @property
@@ -99,8 +99,8 @@ def generate_room_type_picture(
 ) -> RoomTypePicture:
     """Sample room, placed equipment, clearance proxies and rule results of one configuration.
 
-    ``slug`` is a room-type slug (``buero``); the first active configuration is
-    used unless ``configuration_id`` names another.
+    ``slug`` is a room-type slug (``office``, or a ``legacy_ids`` slug); the first
+    active configuration is used unless ``configuration_id`` names another.
     """
     room_type = rr.room_type(slug)
     config = rr.configuration(room_type, configuration_id)

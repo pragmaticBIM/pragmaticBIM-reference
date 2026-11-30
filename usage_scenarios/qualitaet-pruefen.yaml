@@ -7,14 +7,14 @@ name:
   it: Controllare la qualità
   en: Checking quality
 description:
-  de: Teile und Produkte werden vor der Auslieferung geprüft. Die Prüfumgebung entscheidet über Raumklima,
-    Erschütterungsschutz und Nähe zur Fertigung.
-  fr: Les pièces et produits sont contrôlés avant livraison. L'environnement de contrôle détermine le
-    climat intérieur, la protection contre les vibrations et la proximité de la fabrication.
-  it: Pezzi e prodotti vengono controllati prima della consegna. L'ambiente di prova determina clima interno,
-    protezione dalle vibrazioni e vicinanza alla produzione.
-  en: Parts and products are checked before delivery. The test environment determines indoor climate,
-    vibration protection, and proximity to production.
+  de: Teile und Produkte werden vor der Auslieferung geprüft. Die Prüfumgebung entscheidet über 
+    Raumklima, Erschütterungsschutz und Nähe zur Fertigung.
+  fr: Les pièces et produits sont contrôlés avant livraison. L'environnement de contrôle détermine 
+    le climat intérieur, la protection contre les vibrations et la proximité de la fabrication.
+  it: Pezzi e prodotti vengono controllati prima della consegna. L'ambiente di prova determina clima
+    interno, protezione dalle vibrazioni e vicinanza alla produzione.
+  en: Parts and products are checked before delivery. The test environment determines indoor 
+    climate, vibration protection, and proximity to production.
 scope: use
 uses:
 - pragmaticbim:use/produktion
@@ -32,11 +32,11 @@ options:
     it: Locale di controllo vicino alla produzione
     en: Inspection room next to production
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/produktionshalle
-    to_room_type: pragmaticbim:room-type/qualitaetskontrollraum
+  - from_room_type: pragmaticbim:room-type/production-hall
+    to_room_type: pragmaticbim:room-type/quality-control-room
   adds:
-  - pragmaticbim:room-type/produktionshalle
-  - pragmaticbim:room-type/qualitaetskontrollraum
+  - pragmaticbim:room-type/production-hall
+  - pragmaticbim:room-type/quality-control-room
 - id: pragmaticbim:scenario-option/qualitaet-pruefen-clean-room
   sort_order: 2
   name:
@@ -45,8 +45,8 @@ options:
     it: Produzione in camera bianca
     en: Clean-room production
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/schleuse
-    to_room_type: pragmaticbim:room-type/reinraum
+  - from_room_type: pragmaticbim:room-type/airlock
+    to_room_type: pragmaticbim:room-type/clean-room
   adds:
-  - pragmaticbim:room-type/schleuse
-  - pragmaticbim:room-type/reinraum
+  - pragmaticbim:room-type/airlock
+  - pragmaticbim:room-type/clean-room

@@ -7,14 +7,14 @@ name:
   it: Assistere a eventi
   en: Attending events
 description:
-  de: Publikum besucht Konzerte, Vorträge oder Versammlungen. Das Saalkonzept entscheidet über Sitzordnung,
-    Flexibilität und Raumhöhe.
-  fr: Le public assiste à des concerts, conférences ou assemblées. Le concept de salle détermine la disposition
-    des sièges, la flexibilité et la hauteur.
-  it: Il pubblico assiste a concerti, conferenze o assemblee. Il concetto di sala determina disposizione
-    dei posti, flessibilità e altezza.
-  en: Audiences attend concerts, lectures, or assemblies. The hall concept determines seating, flexibility,
-    and room height.
+  de: Publikum besucht Konzerte, Vorträge oder Versammlungen. Das Saalkonzept entscheidet über 
+    Sitzordnung, Flexibilität und Raumhöhe.
+  fr: Le public assiste à des concerts, conférences ou assemblées. Le concept de salle détermine la 
+    disposition des sièges, la flexibilité et la hauteur.
+  it: Il pubblico assiste a concerti, conferenze o assemblee. Il concetto di sala determina 
+    disposizione dei posti, flessibilità e altezza.
+  en: Audiences attend concerts, lectures, or assemblies. The hall concept determines seating, 
+    flexibility, and room height.
 scope: use
 uses:
 - pragmaticbim:use/versammlung
@@ -32,7 +32,10 @@ options:
     it: Sala con sedute mobili
     en: Hall with loose seating
   adds:
-  - pragmaticbim:room-type/aula
+  - pragmaticbim:room-type/assembly-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/assembly-hall
 - id: pragmaticbim:scenario-option/veranstaltungen-besuchen-fixed
   sort_order: 2
   name:
@@ -41,7 +44,10 @@ options:
     it: Sala con sedute fisse
     en: Hall with fixed seating
   adds:
-  - pragmaticbim:room-type/hoersaal
+  - pragmaticbim:room-type/lecture-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/lecture-hall
 - id: pragmaticbim:scenario-option/veranstaltungen-besuchen-stage
   sort_order: 3
   name:
@@ -50,8 +56,8 @@ options:
     it: Sala con palco
     en: Hall with stage
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/buehne
-    to_room_type: pragmaticbim:room-type/aula
+  - from_room_type: pragmaticbim:room-type/stage
+    to_room_type: pragmaticbim:room-type/assembly-hall
   adds:
-  - pragmaticbim:room-type/aula
-  - pragmaticbim:room-type/buehne
+  - pragmaticbim:room-type/assembly-hall
+  - pragmaticbim:room-type/stage

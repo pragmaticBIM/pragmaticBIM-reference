@@ -1,0 +1,20 @@
+id: pragmaticbim:requirement/office-default-window-exterior-wall
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: violation
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/office
+  configuration: pragmaticbim:room-type-configuration/office-default
+  opening_functions:
+  - daylight
+target:
+  placement_relation: same_wall_as
+  placement_target:
+    edge_kind: exterior
+jurisdiction:
+- general

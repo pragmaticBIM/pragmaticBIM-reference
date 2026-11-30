@@ -7,14 +7,14 @@ name:
   it: Insegnare e apprendere
   en: Teaching and learning
 description:
-  de: Lernende und Lehrende arbeiten regelmässig in Gruppen. Die Unterrichtsform entscheidet über Raumgrösse,
-    Möblierung und Veränderbarkeit.
-  fr: Les apprenants et les enseignants travaillent régulièrement en groupe. La forme d'enseignement détermine
-    la taille, le mobilier et la flexibilité des locaux.
-  it: Discenti e docenti lavorano regolarmente in gruppo. La forma didattica determina dimensioni, arredi
-    e flessibilità dei locali.
-  en: Learners and teachers regularly work in groups. The teaching format determines room size, furniture,
-    and adaptability.
+  de: Lernende und Lehrende arbeiten regelmässig in Gruppen. Die Unterrichtsform entscheidet über 
+    Raumgrösse, Möblierung und Veränderbarkeit.
+  fr: Les apprenants et les enseignants travaillent régulièrement en groupe. La forme d'enseignement
+    détermine la taille, le mobilier et la flexibilité des locaux.
+  it: Discenti e docenti lavorano regolarmente in gruppo. La forma didattica determina dimensioni, 
+    arredi e flessibilità dei locali.
+  en: Learners and teachers regularly work in groups. The teaching format determines room size, 
+    furniture, and adaptability.
 scope: use
 uses:
 - pragmaticbim:use/bildung
@@ -32,7 +32,10 @@ options:
     it: Aula scolastica
     en: Classroom
   adds:
-  - pragmaticbim:room-type/klassenzimmer
+  - pragmaticbim:room-type/classroom
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/classroom
 - id: pragmaticbim:scenario-option/unterrichten-und-lernen-seminar
   sort_order: 2
   name:
@@ -41,7 +44,10 @@ options:
     it: Aula seminari
     en: Seminar room
   adds:
-  - pragmaticbim:room-type/seminarraum
+  - pragmaticbim:room-type/seminar-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/seminar-room
 - id: pragmaticbim:scenario-option/unterrichten-und-lernen-lecture-hall
   sort_order: 3
   name:
@@ -50,4 +56,7 @@ options:
     it: Aula magna
     en: Lecture hall
   adds:
-  - pragmaticbim:room-type/hoersaal
+  - pragmaticbim:room-type/lecture-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/lecture-hall

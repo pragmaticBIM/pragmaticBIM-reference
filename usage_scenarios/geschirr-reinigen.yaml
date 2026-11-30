@@ -7,14 +7,14 @@ name:
   it: Lavare le stoviglie
   en: Washing dishes
 description:
-  de: Gebrauchtes Geschirr wird während des Betriebs zurückgebracht und gereinigt. Der Ort entscheidet
-    über Rücklaufwege, Lärm und die Trennung von sauber und gebraucht.
-  fr: La vaisselle utilisée est rapportée et nettoyée pendant le service. Le lieu détermine les circuits
-    de retour, le bruit et la séparation du propre et du sale.
-  it: Le stoviglie usate vengono riportate e lavate durante il servizio. Il luogo determina percorsi di
-    ritorno, rumore e separazione tra pulito e sporco.
-  en: Used dishes are returned and washed during service. The location determines return routes, noise,
-    and separation of clean and used items.
+  de: Gebrauchtes Geschirr wird während des Betriebs zurückgebracht und gereinigt. Der Ort 
+    entscheidet über Rücklaufwege, Lärm und die Trennung von sauber und gebraucht.
+  fr: La vaisselle utilisée est rapportée et nettoyée pendant le service. Le lieu détermine les 
+    circuits de retour, le bruit et la séparation du propre et du sale.
+  it: Le stoviglie usate vengono riportate e lavate durante il servizio. Il luogo determina percorsi
+    di ritorno, rumore e separazione tra pulito e sporco.
+  en: Used dishes are returned and washed during service. The location determines return routes, 
+    noise, and separation of clean and used items.
 scope: use
 uses:
 - pragmaticbim:use/gastronomie
@@ -31,9 +31,12 @@ options:
     fr: Laverie
     it: Lavaggio stoviglie
     en: Dishwashing area
-  target: pragmaticbim:room-type/gastronomiebetrieb
+  target: pragmaticbim:room-type/food-service-unit
   adds:
-  - pragmaticbim:room-type/spuelkueche
+  - pragmaticbim:room-type/dishwashing-area
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/dishwashing-area
 - id: pragmaticbim:scenario-option/geschirr-reinigen-external
   sort_order: 2
   name:

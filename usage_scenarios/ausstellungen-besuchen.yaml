@@ -7,14 +7,14 @@ name:
   it: Visitare mostre
   en: Visiting exhibitions
 description:
-  de: Besuchende betrachten Objekte oder Werke über längere Zeit. Das Ausstellungskonzept entscheidet
-    über Raumfolge, Licht und Sicherheit.
-  fr: Les visiteurs observent des objets ou des œuvres pendant un certain temps. Le concept d'exposition
-    détermine la séquence des salles, la lumière et la sécurité.
-  it: I visitatori osservano oggetti o opere a lungo. Il concetto espositivo determina sequenza degli
-    spazi, luce e sicurezza.
-  en: Visitors view objects or works over a longer time. The exhibition concept determines room sequence,
-    light, and security.
+  de: Besuchende betrachten Objekte oder Werke über längere Zeit. Das Ausstellungskonzept 
+    entscheidet über Raumfolge, Licht und Sicherheit.
+  fr: Les visiteurs observent des objets ou des œuvres pendant un certain temps. Le concept 
+    d'exposition détermine la séquence des salles, la lumière et la sécurité.
+  it: I visitatori osservano oggetti o opere a lungo. Il concetto espositivo determina sequenza 
+    degli spazi, luce e sicurezza.
+  en: Visitors view objects or works over a longer time. The exhibition concept determines room 
+    sequence, light, and security.
 scope: use
 uses:
 - pragmaticbim:use/versammlung
@@ -32,7 +32,10 @@ options:
     it: Sala espositiva
     en: Exhibition space
   adds:
-  - pragmaticbim:room-type/ausstellungsraum
+  - pragmaticbim:room-type/exhibition-space
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/exhibition-space
 - id: pragmaticbim:scenario-option/ausstellungen-besuchen-gallery-store
   sort_order: 2
   name:
@@ -41,8 +44,8 @@ options:
     it: Mostra con deposito
     en: Exhibition with store
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/archivraum
-    to_room_type: pragmaticbim:room-type/ausstellungsraum
+  - from_room_type: pragmaticbim:room-type/archive-room
+    to_room_type: pragmaticbim:room-type/exhibition-space
   adds:
-  - pragmaticbim:room-type/ausstellungsraum
-  - pragmaticbim:room-type/archivraum
+  - pragmaticbim:room-type/exhibition-space
+  - pragmaticbim:room-type/archive-room

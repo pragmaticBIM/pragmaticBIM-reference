@@ -1,0 +1,164 @@
+id: pragmaticbim:room-type/maintenance-bay
+code: RT-IN-09
+sort_order: 92
+name:
+  de: Wartungsbucht
+  fr: Poste d'entretien
+  it: Postazione di manutenzione
+  en: Maintenance bay
+definition:
+  de: Bucht für Gerätewartung.
+  fr: Poste pour l'entretien des appareils.
+  it: Postazione per la manutenzione degli apparecchi.
+  en: Bay for equipment maintenance.
+room_type_kind: room
+room_name: RN-08-20-04
+activity: M-WRK-PRD
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/maintenance-bay-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Wartungsbucht
+      fr: Poste d'entretien
+      it: Postazione di manutenzione
+      en: Maintenance bay
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: HNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 50
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Beton roh
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Metallpaneel-Decke
+      fr: Metal panel ceiling
+      it: Metal panel ceiling
+      en: Metal panel ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Intern
+      fr: Interne
+      it: Interno
+      en: Internal
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 2
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 4
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 60
+  equipment:
+  - id: pragmaticbim:room-type-equipment/maintenance-bay-default-werkbank
+    sort_order: 1
+    function: working
+    components:
+    - pragmaticbim:component/workbench
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/maintenance-bay-default-regal
+    sort_order: 2
+    function: storage
+    components:
+    - pragmaticbim:component/shelf
+    quantity:
+      min: 1
+      max: 4
+      default: 2
+    status: active
+  - id: pragmaticbim:room-type-equipment/maintenance-bay-default-steckdose
+    sort_order: 3
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/maintenance-bay-default-power-outlet-height
+    - pragmaticbim:requirement/maintenance-bay-default-power-outlet-door-clear
+    - pragmaticbim:requirement/maintenance-bay-default-power-outlet-workplace
+  - id: pragmaticbim:room-type-equipment/maintenance-bay-default-lichtschalter
+    sort_order: 4
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/maintenance-bay-default-light-switch-door
+    - pragmaticbim:requirement/maintenance-bay-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/maintenance-bay-default-tor
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/gate
+    connects_to:
+      exterior: true
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-opening/maintenance-bay-default-zugang
+    sort_order: 2
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    connects_to:
+      room_types:
+      - pragmaticbim:room-type/corridor
+      - pragmaticbim:room-type/lobby
+      - pragmaticbim:room-type/vestibule
+    quantity: 1
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/wartungsbucht

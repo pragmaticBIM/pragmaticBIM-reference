@@ -1,0 +1,21 @@
+id: pragmaticbim:requirement/library-room-default-power-outlet-height
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: default
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/library-room
+  configuration: pragmaticbim:room-type-configuration/library-room-default
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: elevation
+  placement_value:
+    min: 0.3
+    max: 0.3
+jurisdiction:
+- general

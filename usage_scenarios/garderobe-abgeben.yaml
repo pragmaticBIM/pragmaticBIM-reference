@@ -7,14 +7,14 @@ name:
   it: Lasciare il guardaroba
   en: Checking coats
 description:
-  de: Besuchende legen Mäntel und Taschen vor der Veranstaltung ab. Die Art der Aufbewahrung entscheidet
-    über Sicherheit, Personal und Warteschlangen im Foyer.
-  fr: Les visiteurs déposent manteaux et sacs avant la manifestation. Le mode de dépôt détermine la sécurité,
-    le personnel et les files d'attente au foyer.
-  it: I visitatori depositano cappotti e borse prima dell'evento. Il tipo di deposito determina sicurezza,
-    personale e code nel foyer.
-  en: Visitors leave coats and bags before the event. The type of storage determines security, staffing,
-    and queues in the foyer.
+  de: Besuchende legen Mäntel und Taschen vor der Veranstaltung ab. Die Art der Aufbewahrung 
+    entscheidet über Sicherheit, Personal und Warteschlangen im Foyer.
+  fr: Les visiteurs déposent manteaux et sacs avant la manifestation. Le mode de dépôt détermine la 
+    sécurité, le personnel et les files d'attente au foyer.
+  it: I visitatori depositano cappotti e borse prima dell'evento. Il tipo di deposito determina 
+    sicurezza, personale e code nel foyer.
+  en: Visitors leave coats and bags before the event. The type of storage determines security, 
+    staffing, and queues in the foyer.
 scope: use
 uses:
 - pragmaticbim:use/versammlung
@@ -41,11 +41,11 @@ options:
       en: Number of cloakroom places
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/garderobe
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/cloakroom
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/garderobe
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/cloakroom
 - id: pragmaticbim:scenario-option/garderobe-abgeben-lockers
   sort_order: 2
   name:
@@ -63,4 +63,7 @@ options:
       en: Number of lockers
     status: active
   adds:
-  - pragmaticbim:room-type/schliessfachraum
+  - pragmaticbim:room-type/locker-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/locker-room

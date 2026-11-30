@@ -7,14 +7,14 @@ name:
   it: Trascorrere le pause
   en: Spending breaks
 description:
-  de: Lernende verbringen Pausen gemeinsam. Der Aufenthaltsort entscheidet über Aufsicht, Lärm und die
-    Nutzung von Innen- und Aussenflächen.
-  fr: Les apprenants passent les pauses ensemble. Le lieu de séjour détermine la surveillance, le bruit
-    et l'usage des espaces intérieurs et extérieurs.
-  it: I discenti trascorrono insieme le pause. Il luogo determina sorveglianza, rumore e uso degli spazi
-    interni ed esterni.
-  en: Learners spend breaks together. The location determines supervision, noise, and the use of indoor
-    and outdoor areas.
+  de: Lernende verbringen Pausen gemeinsam. Der Aufenthaltsort entscheidet über Aufsicht, Lärm und 
+    die Nutzung von Innen- und Aussenflächen.
+  fr: Les apprenants passent les pauses ensemble. Le lieu de séjour détermine la surveillance, le 
+    bruit et l'usage des espaces intérieurs et extérieurs.
+  it: I discenti trascorrono insieme le pause. Il luogo determina sorveglianza, rumore e uso degli 
+    spazi interni ed esterni.
+  en: Learners spend breaks together. The location determines supervision, noise, and the use of 
+    indoor and outdoor areas.
 scope: use
 uses:
 - pragmaticbim:use/bildung
@@ -32,7 +32,10 @@ options:
     it: Aula magna
     en: Assembly hall
   adds:
-  - pragmaticbim:room-type/aula
+  - pragmaticbim:room-type/assembly-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/assembly-hall
 - id: pragmaticbim:scenario-option/bildungspausen-verbringen-courtyard
   sort_order: 2
   name:
@@ -41,4 +44,7 @@ options:
     it: Corte interna
     en: Courtyard
   adds:
-  - pragmaticbim:room-type/innenhof
+  - pragmaticbim:room-type/courtyard
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/courtyard

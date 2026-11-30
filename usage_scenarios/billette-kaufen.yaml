@@ -7,14 +7,14 @@ name:
   it: Acquistare biglietti
   en: Buying tickets
 description:
-  de: Reisende kaufen Billette und holen Auskünfte ein. Bediente Schalter entscheiden über Personal, Fläche
-    und Wartezonen.
-  fr: Les voyageurs achètent des billets et demandent des renseignements. Des guichets avec personnel
-    déterminent les effectifs, la surface et les zones d'attente.
-  it: I viaggiatori acquistano biglietti e chiedono informazioni. Sportelli presidiati determinano personale,
-    superficie e zone di attesa.
-  en: Passengers buy tickets and ask for information. Staffed counters determine staffing, area, and waiting
-    zones.
+  de: Reisende kaufen Billette und holen Auskünfte ein. Bediente Schalter entscheiden über Personal,
+    Fläche und Wartezonen.
+  fr: Les voyageurs achètent des billets et demandent des renseignements. Des guichets avec 
+    personnel déterminent les effectifs, la surface et les zones d'attente.
+  it: I viaggiatori acquistano biglietti e chiedono informazioni. Sportelli presidiati determinano 
+    personale, superficie e zone di attesa.
+  en: Passengers buy tickets and ask for information. Staffed counters determine staffing, area, and
+    waiting zones.
 scope: use
 uses:
 - pragmaticbim:use/verkehr
@@ -32,7 +32,10 @@ options:
     it: Atrio biglietteria
     en: Ticket hall
   adds:
-  - pragmaticbim:room-type/schalterhalle
+  - pragmaticbim:room-type/ticket-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/ticket-hall
 - id: pragmaticbim:scenario-option/billette-kaufen-kiosk
   sort_order: 2
   name:
@@ -42,3 +45,6 @@ options:
     en: Tickets at the kiosk
   adds:
   - pragmaticbim:room-type/kiosk
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/kiosk

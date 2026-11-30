@@ -80,7 +80,7 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/loggia-default-steckdose-aussen-hoehe
+    - pragmaticbim:requirement/loggia-default-power-outlet-exterior-height
   - id: pragmaticbim:room-type-equipment/loggia-default-lichtschalter
     sort_order: 2
     function: light_switch
@@ -89,7 +89,7 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/loggia-default-lichtschalter-hoehe
+    - pragmaticbim:requirement/loggia-default-light-switch-height
   openings:
   - id: pragmaticbim:room-type-opening/loggia-default-zugang
     sort_order: 1

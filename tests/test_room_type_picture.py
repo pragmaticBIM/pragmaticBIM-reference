@@ -18,7 +18,7 @@ from generators.sample_room import DEFAULT_AREA, MAX_AREA, sample_room
 from render.plan import COLOR_FAIL, COLOR_OK, build_annotated_plan_svg
 
 SVG = "{http://www.w3.org/2000/svg}"
-SWITCH_ENTRY = "pragmaticbim:room-type-equipment/buero-default-lichtschalter"
+SWITCH_ENTRY = "pragmaticbim:room-type-equipment/office-default-lichtschalter"
 
 
 @pytest.fixture(scope="module")
@@ -141,8 +141,8 @@ def test_violated_rule_is_red(buero) -> None:
 
 def test_write_room_type_picture_writes_ifc_and_plan_svg(buero, tmp_path) -> None:
     written = write_room_type_picture(buero, tmp_path, isometric=False)
-    assert written["ifc"].name == "buero-default.ifc" and written["ifc"].stat().st_size > 0
-    assert written["plan_svg"].name == "buero-default-plan.svg"
+    assert written["ifc"].name == "office-default.ifc" and written["ifc"].stat().st_size > 0
+    assert written["plan_svg"].name == "office-default-plan.svg"
     ET.fromstring(written["plan_svg"].read_text(encoding="utf-8"))
     try:
         import cairosvg  # noqa: F401
@@ -153,7 +153,7 @@ def test_write_room_type_picture_writes_ifc_and_plan_svg(buero, tmp_path) -> Non
 
 
 def test_room_type_without_equipment_still_gets_a_picture(tmp_path) -> None:
-    picture = generate_room_type_picture("abfallschacht")
+    picture = generate_room_type_picture("waste-chute")
     assert picture.layout.items == [] and picture.rule_results == []
     assert picture.ifc_file.by_type("IfcSpace")
     written = write_room_type_picture(picture, tmp_path, isometric=False)

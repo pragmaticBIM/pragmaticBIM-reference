@@ -7,14 +7,14 @@ name:
   it: Fare visita
   en: Visiting
 description:
-  de: Angehörige und Bekannte besuchen Patientinnen und Patienten während des Aufenthalts. Der Besuchsort
-    entscheidet über Privatheit, Störung des Pflegebetriebs und Wege durch die Station.
-  fr: Les proches et connaissances rendent visite aux patients pendant leur séjour. Le lieu de visite détermine
-    l'intimité, la perturbation des soins et les parcours dans l'unité.
-  it: Familiari e conoscenti fanno visita ai pazienti durante la degenza. Il luogo della visita determina
-    riservatezza, disturbo dell'assistenza e percorsi nel reparto.
-  en: Relatives and friends visit patients during their stay. The visiting location determines privacy,
-    disruption of care, and routes through the ward.
+  de: Angehörige und Bekannte besuchen Patientinnen und Patienten während des Aufenthalts. Der 
+    Besuchsort entscheidet über Privatheit, Störung des Pflegebetriebs und Wege durch die Station.
+  fr: Les proches et connaissances rendent visite aux patients pendant leur séjour. Le lieu de 
+    visite détermine l'intimité, la perturbation des soins et les parcours dans l'unité.
+  it: Familiari e conoscenti fanno visita ai pazienti durante la degenza. Il luogo della visita 
+    determina riservatezza, disturbo dell'assistenza e percorsi nel reparto.
+  en: Relatives and friends visit patients during their stay. The visiting location determines 
+    privacy, disruption of care, and routes through the ward.
 scope: use
 uses:
 - pragmaticbim:use/gesundheit
@@ -31,9 +31,12 @@ options:
     fr: Visite en chambre
     it: Visita in camera
     en: Visit in the patient room
-  target: pragmaticbim:room-type/gesundheitseinheit
+  target: pragmaticbim:room-type/healthcare-unit
   adds:
-  - pragmaticbim:room-type/patientenzimmer
+  - pragmaticbim:room-type/patient-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/patient-room
 - id: pragmaticbim:scenario-option/besuchen-cafeteria
   sort_order: 2
   name:
@@ -43,3 +46,6 @@ options:
     en: Visit in the cafeteria
   adds:
   - pragmaticbim:room-type/cafeteria
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/cafeteria

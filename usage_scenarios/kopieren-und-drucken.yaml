@@ -7,14 +7,14 @@ name:
   it: Copiare e stampare
   en: Copying and printing
 description:
-  de: Mitarbeitende drucken, kopieren und holen mehrmals täglich Büromaterial. Ein eigener Raum entscheidet
-    über Lärm, Emissionen und Wege in der Bürozone.
-  fr: Le personnel imprime, copie et va chercher des fournitures plusieurs fois par jour. Un local dédié
-    détermine le bruit, les émissions et les parcours dans la zone de bureaux.
-  it: Il personale stampa, fotocopia e preleva materiale d'ufficio più volte al giorno. Un locale dedicato
-    determina rumore, emissioni e percorsi nella zona uffici.
-  en: Staff print, copy, and fetch office supplies several times a day. A dedicated room determines noise,
-    emissions, and routes within the office zone.
+  de: Mitarbeitende drucken, kopieren und holen mehrmals täglich Büromaterial. Ein eigener Raum 
+    entscheidet über Lärm, Emissionen und Wege in der Bürozone.
+  fr: Le personnel imprime, copie et va chercher des fournitures plusieurs fois par jour. Un local 
+    dédié détermine le bruit, les émissions et les parcours dans la zone de bureaux.
+  it: Il personale stampa, fotocopia e preleva materiale d'ufficio più volte al giorno. Un locale 
+    dedicato determina rumore, emissioni e percorsi nella zona uffici.
+  en: Staff print, copy, and fetch office supplies several times a day. A dedicated room determines 
+    noise, emissions, and routes within the office zone.
 scope: use
 uses:
 - pragmaticbim:use/arbeit
@@ -31,9 +31,12 @@ options:
     fr: Local de reprographie
     it: Locale fotocopie
     en: Copy room
-  target: pragmaticbim:room-type/bueroeinheit
+  target: pragmaticbim:room-type/office-suite
   adds:
-  - pragmaticbim:room-type/kopierraum
+  - pragmaticbim:room-type/copy-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/copy-room
 - id: pragmaticbim:scenario-option/kopieren-und-drucken-open-zone
   sort_order: 2
   name:

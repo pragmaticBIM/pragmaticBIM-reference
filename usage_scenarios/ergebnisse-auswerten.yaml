@@ -7,14 +7,15 @@ name:
   it: Valutare i risultati
   en: Evaluating results
 description:
-  de: Forschende werten Daten aus und schreiben Berichte ausserhalb des Labors. Getrennte Schreibplätze
-    entscheiden über Laborfläche, Sicherheit und Austausch im Team.
-  fr: Les chercheurs analysent les données et rédigent des rapports hors du laboratoire. Des postes d'écriture
-    séparés déterminent la surface de laboratoire, la sécurité et les échanges dans l'équipe.
-  it: I ricercatori analizzano i dati e redigono rapporti fuori dal laboratorio. Postazioni di scrittura
-    separate determinano superficie di laboratorio, sicurezza e scambio nel team.
-  en: Researchers analyse data and write reports outside the lab. Separate write-up spaces determine lab
-    area, safety, and team exchange.
+  de: Forschende werten Daten aus und schreiben Berichte ausserhalb des Labors. Getrennte 
+    Schreibplätze entscheiden über Laborfläche, Sicherheit und Austausch im Team.
+  fr: Les chercheurs analysent les données et rédigent des rapports hors du laboratoire. Des postes 
+    d'écriture séparés déterminent la surface de laboratoire, la sécurité et les échanges dans 
+    l'équipe.
+  it: I ricercatori analizzano i dati e redigono rapporti fuori dal laboratorio. Postazioni di 
+    scrittura separate determinano superficie di laboratorio, sicurezza e scambio nel team.
+  en: Researchers analyse data and write reports outside the lab. Separate write-up spaces determine
+    lab area, safety, and team exchange.
 scope: use
 uses:
 - pragmaticbim:use/labor
@@ -31,9 +32,12 @@ options:
     fr: Bureau
     it: Ufficio
     en: Office
-  target: pragmaticbim:room-type/laboreinheit
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/buero
+  - pragmaticbim:room-type/office
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/office
 - id: pragmaticbim:scenario-option/ergebnisse-auswerten-shared
   sort_order: 2
   name:
@@ -41,6 +45,9 @@ options:
     fr: Bureau partagé
     it: Ufficio condiviso
     en: Shared office
-  target: pragmaticbim:room-type/laboreinheit
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/gemeinschaftsbuero
+  - pragmaticbim:room-type/community-office
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/community-office

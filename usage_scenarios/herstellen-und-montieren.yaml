@@ -7,14 +7,14 @@ name:
   it: Produrre e assemblare
   en: Manufacturing and assembly
 description:
-  de: Produkte werden in Serie oder als Einzelstück gefertigt. Das Fertigungskonzept entscheidet über
-    Hallengrösse, Kranbahnen und Materialfluss.
-  fr: Les produits sont fabriqués en série ou à l'unité. Le concept de fabrication détermine la taille
-    de la halle, les ponts roulants et le flux de matières.
-  it: I prodotti vengono fabbricati in serie o come pezzi unici. Il concetto produttivo determina dimensione
-    del capannone, carroponti e flusso dei materiali.
-  en: Products are made in series or as one-offs. The manufacturing concept determines hall size, crane
-    runways, and material flow.
+  de: Produkte werden in Serie oder als Einzelstück gefertigt. Das Fertigungskonzept entscheidet 
+    über Hallengrösse, Kranbahnen und Materialfluss.
+  fr: Les produits sont fabriqués en série ou à l'unité. Le concept de fabrication détermine la 
+    taille de la halle, les ponts roulants et le flux de matières.
+  it: I prodotti vengono fabbricati in serie o come pezzi unici. Il concetto produttivo determina 
+    dimensione del capannone, carroponti e flusso dei materiali.
+  en: Products are made in series or as one-offs. The manufacturing concept determines hall size, 
+    crane runways, and material flow.
 scope: use
 uses:
 - pragmaticbim:use/produktion
@@ -32,7 +32,10 @@ options:
     it: Officina
     en: Workshop
   adds:
-  - pragmaticbim:room-type/werkstatt
+  - pragmaticbim:room-type/workshop
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/workshop
 - id: pragmaticbim:scenario-option/herstellen-und-montieren-hall
   sort_order: 2
   name:
@@ -41,7 +44,10 @@ options:
     it: Capannone di produzione
     en: Production hall
   adds:
-  - pragmaticbim:room-type/produktionshalle
+  - pragmaticbim:room-type/production-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/production-hall
 - id: pragmaticbim:scenario-option/herstellen-und-montieren-hall-assembly
   sort_order: 3
   name:
@@ -50,8 +56,8 @@ options:
     it: Capannone con area di montaggio
     en: Hall with assembly area
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/produktionshalle
-    to_room_type: pragmaticbim:room-type/montagebereich
+  - from_room_type: pragmaticbim:room-type/production-hall
+    to_room_type: pragmaticbim:room-type/assembly-area
   adds:
-  - pragmaticbim:room-type/produktionshalle
-  - pragmaticbim:room-type/montagebereich
+  - pragmaticbim:room-type/production-hall
+  - pragmaticbim:room-type/assembly-area

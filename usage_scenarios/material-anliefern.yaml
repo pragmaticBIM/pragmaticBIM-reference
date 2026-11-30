@@ -7,14 +7,14 @@ name:
   it: Consegnare i materiali
   en: Delivering materials
 description:
-  de: Rohmaterial und Halbfabrikate kommen per Lastwagen an. Die Anlieferung entscheidet über Hofflächen,
-    Lagerbestand und Wege zur Fertigung.
-  fr: Les matières premières et produits semi-finis arrivent par camion. La livraison détermine les surfaces
-    de cour, les stocks et les chemins vers la fabrication.
-  it: Materie prime e semilavorati arrivano su camion. La consegna determina superfici di piazzale, scorte
-    e percorsi verso la produzione.
-  en: Raw materials and semi-finished goods arrive by truck. Delivery determines yard area, stock levels,
-    and routes to production.
+  de: Rohmaterial und Halbfabrikate kommen per Lastwagen an. Die Anlieferung entscheidet über 
+    Hofflächen, Lagerbestand und Wege zur Fertigung.
+  fr: Les matières premières et produits semi-finis arrivent par camion. La livraison détermine les 
+    surfaces de cour, les stocks et les chemins vers la fabrication.
+  it: Materie prime e semilavorati arrivano su camion. La consegna determina superfici di piazzale, 
+    scorte e percorsi verso la produzione.
+  en: Raw materials and semi-finished goods arrive by truck. Delivery determines yard area, stock 
+    levels, and routes to production.
 scope: use
 uses:
 - pragmaticbim:use/produktion
@@ -41,11 +41,11 @@ options:
       en: Number of loading bays
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/annahmelager
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/unloading-storage
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/annahmelager
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/unloading-storage
 - id: pragmaticbim:scenario-option/material-anliefern-hazardous
   sort_order: 2
   name:
@@ -63,8 +63,8 @@ options:
       en: Number of loading bays
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/gefahrstofflager
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/hazardous-materials-store
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/gefahrstofflager
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/hazardous-materials-store

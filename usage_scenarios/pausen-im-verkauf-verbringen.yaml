@@ -7,14 +7,14 @@ name:
   it: Fare pausa nella vendita
   en: Taking breaks in retail
 description:
-  de: Verkaufspersonal arbeitet in Schichten und braucht Pausen abseits der Kundschaft. Die Personalräume
-    entscheiden über Erholung, Hygiene und Nebenflächen.
-  fr: Le personnel de vente travaille en équipes et a besoin de pauses à l'écart de la clientèle. Les locaux
-    du personnel déterminent le repos, l'hygiène et les surfaces annexes.
-  it: Il personale di vendita lavora a turni e necessita di pause lontano dalla clientela. I locali del
-    personale determinano riposo, igiene e superfici accessorie.
-  en: Retail staff work in shifts and need breaks away from customers. Staff rooms determine rest, hygiene,
-    and ancillary area.
+  de: Verkaufspersonal arbeitet in Schichten und braucht Pausen abseits der Kundschaft. Die 
+    Personalräume entscheiden über Erholung, Hygiene und Nebenflächen.
+  fr: Le personnel de vente travaille en équipes et a besoin de pauses à l'écart de la clientèle. 
+    Les locaux du personnel déterminent le repos, l'hygiène et les surfaces annexes.
+  it: Il personale di vendita lavora a turni e necessita di pause lontano dalla clientela. I locali 
+    del personale determinano riposo, igiene e superfici accessorie.
+  en: Retail staff work in shifts and need breaks away from customers. Staff rooms determine rest, 
+    hygiene, and ancillary area.
 scope: use
 uses:
 - pragmaticbim:use/verkauf
@@ -32,8 +32,8 @@ options:
     it: Sala pausa
     en: Break room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/verkaufsraum
-    to_room_type: pragmaticbim:room-type/pausenraum
-  target: pragmaticbim:room-type/ladenlokal
+  - from_room_type: pragmaticbim:room-type/retail-space
+    to_room_type: pragmaticbim:room-type/break-room
+  target: pragmaticbim:room-type/shop
   adds:
-  - pragmaticbim:room-type/pausenraum
+  - pragmaticbim:room-type/break-room

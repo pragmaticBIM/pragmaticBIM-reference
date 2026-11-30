@@ -109,6 +109,10 @@ def resolve_room_type(space, room_types: dict[str, str] | None = None) -> dict[s
     values = _strings(space.ObjectType, space.Name, space.LongName, getattr(space, "Description", None))
     for data in rr.room_types().values():
         keys = {data["id"], data["id"].split("/")[-1], data.get("code")}
+        for legacy in data.get("legacy_ids") or []:
+            if isinstance(legacy, str) and legacy.startswith("pragmaticbim:room-type/"):
+                keys.add(legacy)
+                keys.add(legacy.rsplit("/", 1)[-1])
         if any(value in keys for value in values):
             return data
     names = set(_strings(space.LongName, space.Name))

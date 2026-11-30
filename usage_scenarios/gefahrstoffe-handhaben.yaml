@@ -7,14 +7,14 @@ name:
   it: Gestire sostanze pericolose
   en: Handling hazardous substances
 description:
-  de: Chemikalien und Gefahrstoffe werden angeliefert, gelagert und entsorgt. Getrennte Lager entscheiden
-    über Brandabschnitte, Lüftung und Wege durch das Gebäude.
-  fr: Les produits chimiques et matières dangereuses sont livrés, stockés et éliminés. Des stocks séparés
-    déterminent les compartiments coupe-feu, la ventilation et les chemins dans le bâtiment.
-  it: Prodotti chimici e sostanze pericolose vengono consegnati, stoccati e smaltiti. Depositi separati
-    determinano compartimenti antincendio, ventilazione e percorsi nell'edificio.
-  en: Chemicals and hazardous substances are delivered, stored, and disposed of. Separate stores determine
-    fire compartments, ventilation, and routes through the building.
+  de: Chemikalien und Gefahrstoffe werden angeliefert, gelagert und entsorgt. Getrennte Lager 
+    entscheiden über Brandabschnitte, Lüftung und Wege durch das Gebäude.
+  fr: Les produits chimiques et matières dangereuses sont livrés, stockés et éliminés. Des stocks 
+    séparés déterminent les compartiments coupe-feu, la ventilation et les chemins dans le bâtiment.
+  it: Prodotti chimici e sostanze pericolose vengono consegnati, stoccati e smaltiti. Depositi 
+    separati determinano compartimenti antincendio, ventilazione e percorsi nell'edificio.
+  en: Chemicals and hazardous substances are delivered, stored, and disposed of. Separate stores 
+    determine fire compartments, ventilation, and routes through the building.
 scope: use
 uses:
 - pragmaticbim:use/labor
@@ -31,9 +31,12 @@ options:
     fr: Stock de produits chimiques
     it: Deposito prodotti chimici
     en: Chemical store
-  target: pragmaticbim:room-type/laboreinheit
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/chemikalienlager
+  - pragmaticbim:room-type/chemical-store
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/chemical-store
 - id: pragmaticbim:scenario-option/gefahrstoffe-handhaben-hazardous
   sort_order: 2
   name:
@@ -42,4 +45,7 @@ options:
     it: Deposito sostanze pericolose
     en: Hazardous materials store
   adds:
-  - pragmaticbim:room-type/gefahrstofflager
+  - pragmaticbim:room-type/hazardous-materials-store
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/hazardous-materials-store

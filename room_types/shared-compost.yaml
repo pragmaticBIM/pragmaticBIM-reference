@@ -1,0 +1,94 @@
+id: pragmaticbim:room-type/shared-compost
+code: RT-WH-45
+sort_order: 155
+name:
+  de: Gemeinsamer Kompost
+  fr: Compost commun
+  it: Compostaggio comune
+  en: Shared compost
+definition:
+  de: Aussenfläche, auf der Bewohnende organische Abfälle gemeinsam kompostieren.
+  fr: Aire extérieure où les habitants compostent ensemble les déchets organiques.
+  it: Area esterna in cui gli abitanti compostano insieme i rifiuti organici.
+  en: Outdoor area where residents compost organic waste together.
+room_type_kind: room
+room_name: RN-11-50-03
+activity: O-TEC
+default_scope: site
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/shared-compost-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-exterior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-exterior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: true
+  - element: pragmaticbim:element/spaces-exterior
+    name: LongName
+    value:
+      de: Gemeinsamer Kompost
+      fr: Compost commun
+      it: Compostaggio comune
+      en: Shared compost
+  - element: pragmaticbim:element/spaces-exterior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: AFF
+  - element: pragmaticbim:element/spaces-exterior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 6
+  - element: pragmaticbim:element/spaces-exterior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Beton
+      fr: Concrete
+      it: Concrete
+      en: Concrete
+  - element: pragmaticbim:element/spaces-exterior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-exterior
+    name: InteriorOrExteriorSpace
+    value: EXTERNAL
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  equipment:
+  - id: pragmaticbim:room-type-equipment/shared-compost-default-steckdose-aussen
+    sort_order: 1
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet-outdoor
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/shared-compost-default-power-outlet-exterior-height
+  - id: pragmaticbim:room-type-equipment/shared-compost-default-lichtschalter
+    sort_order: 2
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/shared-compost-default-light-switch-height
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/gemeinschaftskompost

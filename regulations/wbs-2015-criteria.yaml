@@ -326,15 +326,15 @@ grundausstattung:
     main_habitable: 14
     other_habitable: 10
   dwelling_size_map:
-    - room_type: pragmaticbim:room-type/wohnung-1-5
+    - room_type: pragmaticbim:room-type/1-5-room-dwelling
       wbs_rooms: 2
-    - room_type: pragmaticbim:room-type/wohnung-2-5
+    - room_type: pragmaticbim:room-type/2-5-room-dwelling
       wbs_rooms: 2
-    - room_type: pragmaticbim:room-type/wohnung-3-5
+    - room_type: pragmaticbim:room-type/3-5-room-dwelling
       wbs_rooms: 3
-    - room_type: pragmaticbim:room-type/wohnung-4-5
+    - room_type: pragmaticbim:room-type/4-5-room-dwelling
       wbs_rooms: 4
-    - room_type: pragmaticbim:room-type/wohnung-5-5
+    - room_type: pragmaticbim:room-type/5-5-room-dwelling
       wbs_rooms: 5
 
 # Crosswalk: furniture/kitchen components vs WBS 1:100 annex modules (Beilagen).

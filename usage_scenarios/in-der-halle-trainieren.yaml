@@ -7,14 +7,14 @@ name:
   it: Allenarsi in palestra
   en: Training indoors
 description:
-  de: Vereine, Schulen und Einzelne trainieren Ballsport, Turnen oder Fitness. Die Halle entscheidet über
-    Sportarten, Unterteilbarkeit und Belegung.
-  fr: Clubs, écoles et particuliers pratiquent les sports de balle, la gymnastique ou le fitness. La salle
-    détermine les disciplines, la possibilité de division et l'occupation.
-  it: Società, scuole e singoli praticano sport con la palla, ginnastica o fitness. La palestra determina
-    discipline, suddivisibilità e occupazione.
-  en: Clubs, schools, and individuals train ball sports, gymnastics, or fitness. The hall determines the
-    sports, divisibility, and booking.
+  de: Vereine, Schulen und Einzelne trainieren Ballsport, Turnen oder Fitness. Die Halle entscheidet
+    über Sportarten, Unterteilbarkeit und Belegung.
+  fr: Clubs, écoles et particuliers pratiquent les sports de balle, la gymnastique ou le fitness. La
+    salle détermine les disciplines, la possibilité de division et l'occupation.
+  it: Società, scuole e singoli praticano sport con la palla, ginnastica o fitness. La palestra 
+    determina discipline, suddivisibilità e occupazione.
+  en: Clubs, schools, and individuals train ball sports, gymnastics, or fitness. The hall determines
+    the sports, divisibility, and booking.
 scope: use
 uses:
 - pragmaticbim:use/sport
@@ -32,7 +32,10 @@ options:
     it: Palestra
     en: Sports hall
   adds:
-  - pragmaticbim:room-type/sporthalle
+  - pragmaticbim:room-type/sports-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/sports-hall
 - id: pragmaticbim:scenario-option/in-der-halle-trainieren-multipurpose
   sort_order: 2
   name:
@@ -41,4 +44,7 @@ options:
     it: Sala polivalente
     en: Multipurpose hall
   adds:
-  - pragmaticbim:room-type/aula
+  - pragmaticbim:room-type/assembly-hall
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/assembly-hall

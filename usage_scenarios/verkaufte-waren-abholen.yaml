@@ -7,14 +7,14 @@ name:
   it: Ritirare la merce acquistata
   en: Collecting purchased goods
 description:
-  de: Kundschaft holt online bestellte oder grosse gekaufte Waren ab. Die Ausgabe entscheidet über Wartezeit,
-    Nähe zum Lager und Zufahrt mit dem Auto.
-  fr: La clientèle retire des marchandises commandées en ligne ou des achats volumineux. Le retrait détermine
-    le temps d'attente, la proximité du stock et l'accès en voiture.
-  it: La clientela ritira merci ordinate online o acquisti voluminosi. Il ritiro determina tempi di attesa,
-    vicinanza al magazzino e accesso in auto.
-  en: Customers collect goods ordered online or bulky purchases. Collection determines waiting time, proximity
-    to stock, and car access.
+  de: Kundschaft holt online bestellte oder grosse gekaufte Waren ab. Die Ausgabe entscheidet über 
+    Wartezeit, Nähe zum Lager und Zufahrt mit dem Auto.
+  fr: La clientèle retire des marchandises commandées en ligne ou des achats volumineux. Le retrait 
+    détermine le temps d'attente, la proximité du stock et l'accès en voiture.
+  it: La clientela ritira merci ordinate online o acquisti voluminosi. Il ritiro determina tempi di 
+    attesa, vicinanza al magazzino e accesso in auto.
+  en: Customers collect goods ordered online or bulky purchases. Collection determines waiting time,
+    proximity to stock, and car access.
 scope: use
 uses:
 - pragmaticbim:use/verkauf
@@ -32,7 +32,10 @@ options:
     it: Punto di ritiro
     en: Pickup point
   adds:
-  - pragmaticbim:room-type/abholstation
+  - pragmaticbim:room-type/pickup-point
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/pickup-point
 - id: pragmaticbim:scenario-option/verkaufte-waren-abholen-from-store
   sort_order: 2
   name:
@@ -41,12 +44,12 @@ options:
     it: Punto di ritiro al magazzino
     en: Pickup point at the store room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/allgemeiner-lagerraum
-    to_room_type: pragmaticbim:room-type/abholstation
-  target: pragmaticbim:room-type/ladenlokal
+  - from_room_type: pragmaticbim:room-type/general-storage
+    to_room_type: pragmaticbim:room-type/pickup-point
+  target: pragmaticbim:room-type/shop
   adds:
-  - pragmaticbim:room-type/allgemeiner-lagerraum
-  - pragmaticbim:room-type/abholstation
+  - pragmaticbim:room-type/general-storage
+  - pragmaticbim:room-type/pickup-point
 - id: pragmaticbim:scenario-option/verkaufte-waren-abholen-checkout
   sort_order: 3
   name:

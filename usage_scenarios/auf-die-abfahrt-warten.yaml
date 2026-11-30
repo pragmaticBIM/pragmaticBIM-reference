@@ -7,14 +7,14 @@ name:
   it: Attendere la partenza
   en: Waiting for departure
 description:
-  de: Reisende warten vor der Abfahrt, teils mit Gepäck oder Kindern. Geschützte Wartebereiche entscheiden
-    über Komfort, Wetterschutz und Fläche.
-  fr: Les voyageurs attendent avant le départ, parfois avec des bagages ou des enfants. Des zones d'attente
-    abritées déterminent le confort, la protection contre les intempéries et la surface.
-  it: I viaggiatori attendono prima della partenza, talvolta con bagagli o bambini. Zone di attesa riparate
-    determinano comfort, protezione dalle intemperie e superficie.
-  en: Passengers wait before departure, sometimes with luggage or children. Sheltered waiting areas determine
-    comfort, weather protection, and area.
+  de: Reisende warten vor der Abfahrt, teils mit Gepäck oder Kindern. Geschützte Wartebereiche 
+    entscheiden über Komfort, Wetterschutz und Fläche.
+  fr: Les voyageurs attendent avant le départ, parfois avec des bagages ou des enfants. Des zones 
+    d'attente abritées déterminent le confort, la protection contre les intempéries et la surface.
+  it: I viaggiatori attendono prima della partenza, talvolta con bagagli o bambini. Zone di attesa 
+    riparate determinano comfort, protezione dalle intemperie e superficie.
+  en: Passengers wait before departure, sometimes with luggage or children. Sheltered waiting areas 
+    determine comfort, weather protection, and area.
 scope: use
 uses:
 - pragmaticbim:use/verkehr
@@ -32,7 +32,10 @@ options:
     it: Sala d'attesa
     en: Waiting room
   adds:
-  - pragmaticbim:room-type/wartezimmer
+  - pragmaticbim:room-type/waiting-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/waiting-room
 - id: pragmaticbim:scenario-option/auf-die-abfahrt-warten-hall
   sort_order: 2
   name:
@@ -41,4 +44,7 @@ options:
     it: Attesa nell'atrio
     en: Waiting in the hall
   adds:
-  - pragmaticbim:room-type/eingangshalle
+  - pragmaticbim:room-type/lobby
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/lobby

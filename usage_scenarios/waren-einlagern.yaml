@@ -7,13 +7,14 @@ name:
   it: Immagazzinare le merci
   en: Storing goods
 description:
-  de: Waren bleiben Tage bis Monate am Lager. Die Lagerart entscheidet über Raumhöhe, Temperatur und Brandschutz.
-  fr: Les marchandises restent en stock de quelques jours à plusieurs mois. Le type de stockage détermine
-    la hauteur, la température et la protection incendie.
-  it: Le merci restano in magazzino da giorni a mesi. Il tipo di deposito determina altezza, temperatura
-    e protezione antincendio.
-  en: Goods stay in stock for days to months. The storage type determines room height, temperature, and
-    fire protection.
+  de: Waren bleiben Tage bis Monate am Lager. Die Lagerart entscheidet über Raumhöhe, Temperatur und
+    Brandschutz.
+  fr: Les marchandises restent en stock de quelques jours à plusieurs mois. Le type de stockage 
+    détermine la hauteur, la température et la protection incendie.
+  it: Le merci restano in magazzino da giorni a mesi. Il tipo di deposito determina altezza, 
+    temperatura e protezione antincendio.
+  en: Goods stay in stock for days to months. The storage type determines room height, temperature, 
+    and fire protection.
 scope: use
 uses:
 - pragmaticbim:use/logistik
@@ -31,7 +32,10 @@ options:
     it: Magazzino
     en: Warehouse
   adds:
-  - pragmaticbim:room-type/lagerhalle
+  - pragmaticbim:room-type/warehouse
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/warehouse
 - id: pragmaticbim:scenario-option/waren-einlagern-cold
   sort_order: 2
   name:
@@ -40,7 +44,10 @@ options:
     it: Magazzino refrigerato
     en: Cold store
   adds:
-  - pragmaticbim:room-type/kuehlraum
+  - pragmaticbim:room-type/cold-storage
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/cold-storage
 - id: pragmaticbim:scenario-option/waren-einlagern-hazardous
   sort_order: 3
   name:
@@ -49,4 +56,7 @@ options:
     it: Deposito sostanze pericolose
     en: Hazardous materials store
   adds:
-  - pragmaticbim:room-type/gefahrstofflager
+  - pragmaticbim:room-type/hazardous-materials-store
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/hazardous-materials-store

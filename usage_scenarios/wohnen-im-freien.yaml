@@ -7,14 +7,14 @@ name:
   it: Abitare all'aperto
   en: Living outdoors
 description:
-  de: Bewohnende halten sich draussen auf, ohne das Haus zu verlassen. Ein privater
-    Aussenraum am Wohnzimmer entscheidet über den direkten Ausgang ins Freie.
-  fr: Les habitants profitent du plein air sans quitter la maison. Un espace extérieur
-    privé attenant au séjour décide d'une sortie directe dehors.
-  it: Gli abitanti stanno all'aperto senza lasciare la casa. Uno spazio esterno privato
-    accanto al soggiorno decide l'uscita diretta all'aperto.
-  en: Residents spend time outdoors without leaving home. A private outdoor space
-    by the living room decides direct access to the outside.
+  de: Bewohnende halten sich draussen auf, ohne das Haus zu verlassen. Ein privater Aussenraum am 
+    Wohnzimmer entscheidet über den direkten Ausgang ins Freie.
+  fr: Les habitants profitent du plein air sans quitter la maison. Un espace extérieur privé 
+    attenant au séjour décide d'une sortie directe dehors.
+  it: Gli abitanti stanno all'aperto senza lasciare la casa. Uno spazio esterno privato accanto al 
+    soggiorno decide l'uscita diretta all'aperto.
+  en: Residents spend time outdoors without leaving home. A private outdoor space by the living room
+    decides direct access to the outside.
 scope: unit
 uses:
 - pragmaticbim:use/wohnen
@@ -34,12 +34,12 @@ options:
     it: Balcone
     en: Balcony
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnzimmer
-    to_room_type: pragmaticbim:room-type/balkon
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/living-room
+    to_room_type: pragmaticbim:room-type/balcony
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnzimmer
-  - pragmaticbim:room-type/balkon
+  - pragmaticbim:room-type/living-room
+  - pragmaticbim:room-type/balcony
 - id: pragmaticbim:scenario-option/wohnen-im-freien-loggia
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-elevated
@@ -50,11 +50,11 @@ options:
     it: Loggia
     en: Loggia
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnzimmer
+  - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/loggia
-  target: pragmaticbim:room-type/wohnung
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnzimmer
+  - pragmaticbim:room-type/living-room
   - pragmaticbim:room-type/loggia
 - id: pragmaticbim:scenario-option/wohnen-im-freien-terrace
   sort_order: 3
@@ -64,12 +64,12 @@ options:
     it: Terrazza
     en: Terrace
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnzimmer
-    to_room_type: pragmaticbim:room-type/terrasse
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/living-room
+    to_room_type: pragmaticbim:room-type/terrace
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnzimmer
-  - pragmaticbim:room-type/terrasse
+  - pragmaticbim:room-type/living-room
+  - pragmaticbim:room-type/terrace
 - id: pragmaticbim:scenario-option/wohnen-im-freien-patio
   sort_order: 4
   name:
@@ -78,12 +78,12 @@ options:
     it: Corte interna
     en: Courtyard
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnzimmer
-    to_room_type: pragmaticbim:room-type/innenhof
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/living-room
+    to_room_type: pragmaticbim:room-type/courtyard
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnzimmer
-  - pragmaticbim:room-type/innenhof
+  - pragmaticbim:room-type/living-room
+  - pragmaticbim:room-type/courtyard
 - id: pragmaticbim:scenario-option/wohnen-im-freien-roof-terrace
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-premium
@@ -94,12 +94,12 @@ options:
     it: Terrazza sul tetto
     en: Roof terrace
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnzimmer
-    to_room_type: pragmaticbim:room-type/dachterrasse
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/living-room
+    to_room_type: pragmaticbim:room-type/roof-terrace
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnzimmer
-  - pragmaticbim:room-type/dachterrasse
+  - pragmaticbim:room-type/living-room
+  - pragmaticbim:room-type/roof-terrace
 - id: pragmaticbim:scenario-option/wohnen-im-freien-winter-garden
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-premium
@@ -110,12 +110,12 @@ options:
     it: Giardino d'inverno
     en: Winter garden
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnzimmer
-    to_room_type: pragmaticbim:room-type/wintergarten
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/living-room
+    to_room_type: pragmaticbim:room-type/winter-garden
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnzimmer
-  - pragmaticbim:room-type/wintergarten
+  - pragmaticbim:room-type/living-room
+  - pragmaticbim:room-type/winter-garden
 - id: pragmaticbim:scenario-option/wohnen-im-freien-none
   sort_order: 7
   name:

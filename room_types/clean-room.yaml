@@ -1,0 +1,156 @@
+id: pragmaticbim:room-type/clean-room
+code: RT-IN-05
+sort_order: 88
+name:
+  de: Reinraum
+  fr: Salle blanche
+  it: Camera bianca
+  en: Clean room
+definition:
+  de: Produktionsraum mit kontrollierter Umgebung.
+  fr: Local de production à environnement contrôlé.
+  it: Locale di produzione ad ambiente controllato.
+  en: Controlled-environment production room.
+room_type_kind: room
+room_name: RN-08-10-05
+activity: M-WRK-PRD
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/clean-room-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Reinraum
+      fr: Salle blanche
+      it: Camera bianca
+      en: Clean room
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: HNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 50
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Epoxidharzbelag
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: fugenloser Belag
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Kunststoff-Deckenbekleidung
+      fr: Synthetic ceiling lining
+      it: Synthetic ceiling lining
+      en: Synthetic ceiling lining
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Operating Theatre (OT)
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Intern
+      fr: Interne
+      it: Interno
+      en: Internal
+  - element: pragmaticbim:element/spaces-interior
+    name: RelativeHumidityMin
+    pset: ePset_SpaceRequirement
+    value: 30
+  - element: pragmaticbim:element/spaces-interior
+    name: RelativeHumidityMax
+    pset: ePset_SpaceRequirement
+    value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 2
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 10
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 60
+  equipment:
+  - id: pragmaticbim:room-type-equipment/clean-room-default-arbeitstisch
+    sort_order: 1
+    function: working
+    components:
+    - pragmaticbim:component/table-work
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+  - id: pragmaticbim:room-type-equipment/clean-room-default-steckdose
+    sort_order: 2
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/clean-room-default-power-outlet-height
+    - pragmaticbim:requirement/clean-room-default-power-outlet-door-clear
+    - pragmaticbim:requirement/clean-room-default-power-outlet-workplace
+  - id: pragmaticbim:room-type-equipment/clean-room-default-lichtschalter
+    sort_order: 3
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/clean-room-default-light-switch-door
+    - pragmaticbim:requirement/clean-room-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/clean-room-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    connects_to:
+      relationships: incoming
+    quantity: 1
+    comment: Zugang über Schleuse.
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/reinraum

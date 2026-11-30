@@ -7,14 +7,14 @@ name:
   it: Ricevere le merci
   en: Receiving goods
 description:
-  de: Lastwagen liefern Waren in festen Zeitfenstern an. Die Zahl der Tore und die Annahmefläche entscheiden
-    über Wartezeiten und Hofverkehr.
-  fr: Les camions livrent les marchandises dans des créneaux fixes. Le nombre de portes et la surface
-    de réception déterminent les temps d'attente et le trafic dans la cour.
-  it: I camion consegnano le merci in fasce orarie fisse. Il numero di portoni e la superficie di ricezione
-    determinano tempi di attesa e traffico nel piazzale.
-  en: Trucks deliver goods in fixed time slots. The number of doors and the receiving area determine waiting
-    times and yard traffic.
+  de: Lastwagen liefern Waren in festen Zeitfenstern an. Die Zahl der Tore und die Annahmefläche 
+    entscheiden über Wartezeiten und Hofverkehr.
+  fr: Les camions livrent les marchandises dans des créneaux fixes. Le nombre de portes et la 
+    surface de réception déterminent les temps d'attente et le trafic dans la cour.
+  it: I camion consegnano le merci in fasce orarie fisse. Il numero di portoni e la superficie di 
+    ricezione determinano tempi di attesa e traffico nel piazzale.
+  en: Trucks deliver goods in fixed time slots. The number of doors and the receiving area determine
+    waiting times and yard traffic.
 scope: use
 uses:
 - pragmaticbim:use/logistik
@@ -41,11 +41,11 @@ options:
       en: Number of loading bays
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/annahmelager
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/unloading-storage
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/annahmelager
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/unloading-storage
 - id: pragmaticbim:scenario-option/waren-annehmen-direct
   sort_order: 2
   name:
@@ -63,8 +63,8 @@ options:
       en: Number of loading bays
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/laderampe
-    to_room_type: pragmaticbim:room-type/lagerhalle
+  - from_room_type: pragmaticbim:room-type/loading-dock
+    to_room_type: pragmaticbim:room-type/warehouse
   adds:
-  - pragmaticbim:room-type/laderampe
-  - pragmaticbim:room-type/lagerhalle
+  - pragmaticbim:room-type/loading-dock
+  - pragmaticbim:room-type/warehouse

@@ -7,18 +7,17 @@ name:
   it: Vivere con bambini
   en: Living with children
 description:
-  de: Kinder leben im Haushalt und brauchen Platz zum Schlafen, Spielen und Lernen.
-    Ein eigener Rückzugsort entscheidet über Zimmerzahl, Fläche und wie ungestört
-    Kinder und Erwachsene voneinander sind.
-  fr: Des enfants vivent dans le ménage et ont besoin de place pour dormir, jouer et
-    apprendre. Un espace à eux décide du nombre de pièces, de la surface et de la tranquillité
-    entre enfants et adultes.
-  it: Nel nucleo domestico vivono bambini che hanno bisogno di spazio per dormire, giocare
-    e studiare. Un luogo proprio decide numero di locali, superficie e quanto bambini
-    e adulti restano indisturbati gli uni dagli altri.
-  en: Children live in the household and need space to sleep, play and study. A place
-    of their own decides the room count, the area, and how undisturbed children and
-    adults are by each other.
+  de: Kinder leben im Haushalt und brauchen Platz zum Schlafen, Spielen und Lernen. Ein eigener 
+    Rückzugsort entscheidet über Zimmerzahl, Fläche und wie ungestört Kinder und Erwachsene 
+    voneinander sind.
+  fr: Des enfants vivent dans le ménage et ont besoin de place pour dormir, jouer et apprendre. Un 
+    espace à eux décide du nombre de pièces, de la surface et de la tranquillité entre enfants et 
+    adultes.
+  it: Nel nucleo domestico vivono bambini che hanno bisogno di spazio per dormire, giocare e 
+    studiare. Un luogo proprio decide numero di locali, superficie e quanto bambini e adulti restano
+    indisturbati gli uni dagli altri.
+  en: Children live in the household and need space to sleep, play and study. A place of their own 
+    decides the room count, the area, and how undisturbed children and adults are by each other.
 scope: unit
 uses:
 - pragmaticbim:use/wohnen
@@ -40,15 +39,17 @@ options:
     it: Camera dei bambini separata
     en: Separate children's room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/kinderzimmer
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/children-s-room
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/kinderzimmer
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/children-s-room
 - id: pragmaticbim:scenario-option/mit-kindern-wohnen-living-room
   sort_order: 2
   name:
@@ -57,15 +58,17 @@ options:
     it: Zona gioco nel soggiorno
     en: Play area in the living room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/wohnungseingang
-    to_room_type: pragmaticbim:room-type/gang
-  - from_room_type: pragmaticbim:room-type/gang
-    to_room_type: pragmaticbim:room-type/wohnzimmer
-  target: pragmaticbim:room-type/wohnung
+  - from_room_type: pragmaticbim:room-type/residential-entry
+    to_room_type: pragmaticbim:room-type/private-circulation
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/hallway
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
+  target: pragmaticbim:room-type/dwelling
   adds:
-  - pragmaticbim:room-type/wohnungseingang
-  - pragmaticbim:room-type/gang
-  - pragmaticbim:room-type/wohnzimmer
+  - pragmaticbim:room-type/residential-entry
+  - pragmaticbim:room-type/hallway
+  - pragmaticbim:room-type/living-room
 - id: pragmaticbim:scenario-option/mit-kindern-wohnen-none
   sort_order: 3
   name:

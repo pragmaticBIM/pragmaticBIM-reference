@@ -7,14 +7,14 @@ name:
   it: Pernottare
   en: Staying overnight
 description:
-  de: Gäste schlafen und halten sich vorübergehend in der Unterkunft auf. Das Zimmerkonzept entscheidet
-    über Privatheit, Ausstattung und Fläche.
-  fr: Les hôtes dorment et séjournent temporairement dans l'hébergement. Le concept de chambre détermine
-    l'intimité, l'équipement et la surface.
-  it: Gli ospiti dormono e soggiornano temporaneamente nell'alloggio. Il concetto di camera determina
-    riservatezza, dotazioni e superficie.
-  en: Guests sleep and stay temporarily in the accommodation. The room concept determines privacy, equipment,
-    and area.
+  de: Gäste schlafen und halten sich vorübergehend in der Unterkunft auf. Das Zimmerkonzept 
+    entscheidet über Privatheit, Ausstattung und Fläche.
+  fr: Les hôtes dorment et séjournent temporairement dans l'hébergement. Le concept de chambre 
+    détermine l'intimité, l'équipement et la surface.
+  it: Gli ospiti dormono e soggiornano temporaneamente nell'alloggio. Il concetto di camera 
+    determina riservatezza, dotazioni e superficie.
+  en: Guests sleep and stay temporarily in the accommodation. The room concept determines privacy, 
+    equipment, and area.
 scope: unit
 uses:
 - pragmaticbim:use/beherbergung
@@ -31,9 +31,12 @@ options:
     fr: Chambre d'hôtel
     it: Camera d'albergo
     en: Hotel room
-  target: pragmaticbim:room-type/hoteleinheit
+  target: pragmaticbim:room-type/hotel-unit
   adds:
-  - pragmaticbim:room-type/hotelzimmer
+  - pragmaticbim:room-type/hotel-room
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/hotel-room
 - id: pragmaticbim:scenario-option/in-der-beherbergung-uebernachten-living
   sort_order: 2
   name:
@@ -42,9 +45,9 @@ options:
     it: Camera d'albergo con soggiorno
     en: Hotel room with living room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/hotelzimmer
-    to_room_type: pragmaticbim:room-type/wohnzimmer
-  target: pragmaticbim:room-type/hoteleinheit
+  - from_room_type: pragmaticbim:room-type/hotel-room
+    to_room_type: pragmaticbim:room-type/living-room
+  target: pragmaticbim:room-type/hotel-unit
   adds:
-  - pragmaticbim:room-type/hotelzimmer
-  - pragmaticbim:room-type/wohnzimmer
+  - pragmaticbim:room-type/hotel-room
+  - pragmaticbim:room-type/living-room

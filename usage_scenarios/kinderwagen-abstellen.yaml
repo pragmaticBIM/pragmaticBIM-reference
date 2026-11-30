@@ -7,14 +7,14 @@ name:
   it: Depositare il passeggino
   en: Storing the stroller
 description:
-  de: Haushalte stellen Kinderwagen und Mobilitätshilfen täglich ab. Der Ort entscheidet, ob sie Wohnung
-    oder gemeinsame Wege blockieren.
-  fr: Les ménages rangent chaque jour poussettes et aides à la mobilité. L'emplacement décide s'ils encombrent
-    le logement ou les circulations communes.
-  it: Le economie domestiche depositano ogni giorno passeggini e ausili alla mobilità. Il posto decide
-    se ingombrano l'alloggio o i percorsi comuni.
-  en: Households park strollers and mobility aids every day. The place decides whether they block the
-    dwelling or shared circulation.
+  de: Haushalte stellen Kinderwagen und Mobilitätshilfen täglich ab. Der Ort entscheidet, ob sie 
+    Wohnung oder gemeinsame Wege blockieren.
+  fr: Les ménages rangent chaque jour poussettes et aides à la mobilité. L'emplacement décide s'ils 
+    encombrent le logement ou les circulations communes.
+  it: Le economie domestiche depositano ogni giorno passeggini e ausili alla mobilità. Il posto 
+    decide se ingombrano l'alloggio o i percorsi comuni.
+  en: Households park strollers and mobility aids every day. The place decides whether they block 
+    the dwelling or shared circulation.
 scope: use
 uses:
 - pragmaticbim:use/wohnen
@@ -43,13 +43,13 @@ options:
       en: Number of pram spaces
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/strasse
-    to_room_type: pragmaticbim:room-type/kinderwagenraum
-  - from_room_type: pragmaticbim:room-type/kinderwagenraum
-    to_room_type: pragmaticbim:room-type/eingangshalle
+  - from_room_type: pragmaticbim:room-type/public-circulation
+    to_room_type: pragmaticbim:room-type/stroller-room
+  - from_room_type: pragmaticbim:room-type/stroller-room
+    to_room_type: pragmaticbim:room-type/lobby
   adds:
-  - pragmaticbim:room-type/kinderwagenraum
-  - pragmaticbim:room-type/eingangshalle
+  - pragmaticbim:room-type/stroller-room
+  - pragmaticbim:room-type/lobby
 - id: pragmaticbim:scenario-option/kinderwagen-abstellen-corridor
   sort_order: 2
   name:
@@ -67,11 +67,13 @@ options:
       en: Number of pram spaces
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/flur
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/corridor
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/flur
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/corridor
 - id: pragmaticbim:scenario-option/kinderwagen-abstellen-none
   sort_order: 3
   name:

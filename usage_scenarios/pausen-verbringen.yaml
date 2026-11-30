@@ -7,14 +7,14 @@ name:
   it: Trascorrere le pause
   en: Taking breaks
 description:
-  de: Mitarbeitende machen während des Arbeitstags Pausen und verpflegen sich. Das Angebot entscheidet
-    über Begegnung, Wege und zusätzliche Fläche.
-  fr: Le personnel fait des pauses et se restaure pendant la journée. L'offre détermine les rencontres,
-    les trajets et la surface supplémentaire.
-  it: Il personale fa pause e si ristora durante la giornata. L'offerta determina incontri, percorsi e
-    superficie aggiuntiva.
-  en: Staff take breaks and eat during the working day. The provision determines social contact, travel,
-    and additional area.
+  de: Mitarbeitende machen während des Arbeitstags Pausen und verpflegen sich. Das Angebot 
+    entscheidet über Begegnung, Wege und zusätzliche Fläche.
+  fr: Le personnel fait des pauses et se restaure pendant la journée. L'offre détermine les 
+    rencontres, les trajets et la surface supplémentaire.
+  it: Il personale fa pause e si ristora durante la giornata. L'offerta determina incontri, percorsi
+    e superficie aggiuntiva.
+  en: Staff take breaks and eat during the working day. The provision determines social contact, 
+    travel, and additional area.
 scope: use
 uses:
 - pragmaticbim:use/arbeit
@@ -32,11 +32,11 @@ options:
     it: Locale pausa
     en: Break room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/buero
-    to_room_type: pragmaticbim:room-type/pausenraum
-  target: pragmaticbim:room-type/bueroeinheit
+  - from_room_type: pragmaticbim:room-type/office
+    to_room_type: pragmaticbim:room-type/break-room
+  target: pragmaticbim:room-type/office-suite
   adds:
-  - pragmaticbim:room-type/pausenraum
+  - pragmaticbim:room-type/break-room
 - id: pragmaticbim:scenario-option/pausen-verbringen-cafeteria
   sort_order: 2
   name:
@@ -46,3 +46,6 @@ options:
     en: Cafeteria
   adds:
   - pragmaticbim:room-type/cafeteria
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/cafeteria

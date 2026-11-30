@@ -43,7 +43,7 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/gastronomiebetrieb
+  - pragmaticbim:room-type/food-service-unit
 - id: pragmaticbim:project-goal-level/service-model-self-service
   code: BTF-02
   sort_order: 2
@@ -60,7 +60,7 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/gastronomiebetrieb
+  - pragmaticbim:room-type/food-service-unit
 - id: pragmaticbim:project-goal-level/service-model-production-kitchen
   code: BTF-03
   sort_order: 3
@@ -77,7 +77,7 @@ levels:
   status: active
   comment: ''
   activated_room_types:
-  - pragmaticbim:room-type/gastronomiebetrieb
+  - pragmaticbim:room-type/food-service-unit
 quantities:
 - id: pragmaticbim:quantity/service-model-meals
   code: BTF-Q02

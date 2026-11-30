@@ -9,13 +9,14 @@ name:
   it: Cambiarsi in laboratorio
   en: Changing in the laboratory
 description:
-  de: Mitarbeitende ziehen Schutzkleidung an, bevor sie die Laborzone betreten. Die Lage entscheidet über
-    Kontaminationsschutz und die Wege in Laborkleidung.
-  fr: Le personnel enfile une tenue de protection avant d'entrer dans la zone de laboratoire. L'emplacement
-    détermine la protection contre la contamination et les parcours en tenue de laboratoire.
-  it: Il personale indossa indumenti protettivi prima di entrare nella zona di laboratorio. La posizione
-    determina la protezione dalla contaminazione e i percorsi in tenuta da laboratorio.
-  en: Staff put on protective clothing before entering the laboratory zone. The location determines
+  de: Mitarbeitende ziehen Schutzkleidung an, bevor sie die Laborzone betreten. Die Lage entscheidet
+    über Kontaminationsschutz und die Wege in Laborkleidung.
+  fr: Le personnel enfile une tenue de protection avant d'entrer dans la zone de laboratoire. 
+    L'emplacement détermine la protection contre la contamination et les parcours en tenue de 
+    laboratoire.
+  it: Il personale indossa indumenti protettivi prima di entrare nella zona di laboratorio. La 
+    posizione determina la protezione dalla contaminazione e i percorsi in tenuta da laboratorio.
+  en: Staff put on protective clothing before entering the laboratory zone. The location determines 
     contamination protection and routes in laboratory clothing.
 scope: use
 uses:
@@ -34,11 +35,11 @@ options:
     it: Spogliatoio centrale
     en: Central changing room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/umkleideraum
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/changing-room
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/umkleideraum
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/changing-room
 - id: pragmaticbim:scenario-option/im-labor-umziehen-dezentral
   legacy_ids:
   - pragmaticbim:scenario-option/labor-betreten-changing
@@ -49,12 +50,12 @@ options:
     it: Spogliatoio decentrato
     en: Decentralised changing room
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/umkleideraum
-    to_room_type: pragmaticbim:room-type/naturwissenschaftslabor
-  target: pragmaticbim:room-type/laboreinheit
+  - from_room_type: pragmaticbim:room-type/changing-room
+    to_room_type: pragmaticbim:room-type/science-laboratory
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/umkleideraum
-  - pragmaticbim:room-type/naturwissenschaftslabor
+  - pragmaticbim:room-type/changing-room
+  - pragmaticbim:room-type/science-laboratory
 - id: pragmaticbim:scenario-option/im-labor-umziehen-dezentral-schleuse
   legacy_ids:
   - pragmaticbim:scenario-option/labor-betreten-changing-airlock
@@ -65,9 +66,9 @@ options:
     it: Spogliatoio decentrato con chiusa
     en: Decentralised changing room with airlock
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/umkleideraum
-    to_room_type: pragmaticbim:room-type/schleuse
-  target: pragmaticbim:room-type/laboreinheit
+  - from_room_type: pragmaticbim:room-type/changing-room
+    to_room_type: pragmaticbim:room-type/airlock
+  target: pragmaticbim:room-type/laboratory-unit
   adds:
-  - pragmaticbim:room-type/umkleideraum
-  - pragmaticbim:room-type/schleuse
+  - pragmaticbim:room-type/changing-room
+  - pragmaticbim:room-type/airlock

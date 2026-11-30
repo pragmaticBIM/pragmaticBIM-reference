@@ -7,14 +7,14 @@ name:
   it: Depositare la bici
   en: Parking the bicycle
 description:
-  de: Bewohnende stellen ihr Velo täglich ab. Der Ort entscheidet, ob Velos geschützt innen oder aussen
-    stehen und wie weit der Weg zur Wohnung ist.
-  fr: Les habitants rangent leur vélo chaque jour. L'emplacement décide si les vélos sont à l'abri à l'intérieur
-    ou dehors, et de la distance jusqu'au logement.
-  it: Gli abitanti depositano la bici ogni giorno. Il posto decide se le biciclette stanno al riparo all'interno
-    o all'esterno e quanto dista l'alloggio.
-  en: Residents park their bicycles every day. The place decides whether bicycles stand sheltered indoors
-    or outdoors, and how far the dwelling is.
+  de: Bewohnende stellen ihr Velo täglich ab. Der Ort entscheidet, ob Velos geschützt innen oder 
+    aussen stehen und wie weit der Weg zur Wohnung ist.
+  fr: Les habitants rangent leur vélo chaque jour. L'emplacement décide si les vélos sont à l'abri à
+    l'intérieur ou dehors, et de la distance jusqu'au logement.
+  it: Gli abitanti depositano la bici ogni giorno. Il posto decide se le biciclette stanno al riparo
+    all'interno o all'esterno e quanto dista l'alloggio.
+  en: Residents park their bicycles every day. The place decides whether bicycles stand sheltered 
+    indoors or outdoors, and how far the dwelling is.
 scope: use
 uses:
 - pragmaticbim:use/wohnen
@@ -43,12 +43,12 @@ options:
       en: Number of bicycle spaces
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/parkplatz-velo-innen
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/interior-bicycle-parking
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/parkplatz-velo-innen
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/interior-bicycle-parking
 - id: pragmaticbim:scenario-option/velo-abstellen-exterior
   project_goal_levels:
   - pragmaticbim:project-goal-level/fit-out-standard
@@ -68,12 +68,12 @@ options:
       en: Number of bicycle spaces
     status: active
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/parkplatz-velo-aussen
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/exterior-bicycle-parking
     max_distance: 30
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/parkplatz-velo-aussen
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/exterior-bicycle-parking
 - id: pragmaticbim:scenario-option/velo-abstellen-none
   sort_order: 3
   name:

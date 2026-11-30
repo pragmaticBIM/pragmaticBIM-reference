@@ -1,0 +1,106 @@
+id: pragmaticbim:room-type/roof-terrace
+code: RT-WH-33
+sort_order: 33
+name:
+  de: Dachterrasse
+  fr: Terrasse de toit
+  it: Terrazza sul tetto
+  en: Roof terrace
+definition:
+  de: Begehbares und nutzbares Flachdach als Aussenfläche.
+  fr: Toiture plate accessible et utilisable comme surface extérieure.
+  it: Tetto piano praticabile e utilizzabile come superficie esterna.
+  en: Occupiable flat-roof area intended for outdoor use.
+room_type_kind: room
+room_name: RN-11-10-05
+activity: O
+default_scope: dwelling
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/roof-terrace-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-exterior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-exterior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: true
+  - element: pragmaticbim:element/spaces-exterior
+    name: LongName
+    value:
+      de: Dachterrasse
+      fr: Terrasse de toit
+      it: Terrazza sul tetto
+      en: Roof terrace
+  - element: pragmaticbim:element/spaces-exterior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: ANF
+  - element: pragmaticbim:element/spaces-exterior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 15
+  - element: pragmaticbim:element/spaces-exterior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Beton
+      fr: Concrete
+      it: Concrete
+      en: Concrete
+  - element: pragmaticbim:element/spaces-exterior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Residential (Night)
+  - element: pragmaticbim:element/spaces-exterior
+    name: InteriorOrExteriorSpace
+    value: EXTERNAL
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-exterior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  equipment:
+  - id: pragmaticbim:room-type-equipment/roof-terrace-default-steckdose-aussen
+    sort_order: 1
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet-outdoor
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/roof-terrace-default-power-outlet-exterior-height
+  - id: pragmaticbim:room-type-equipment/roof-terrace-default-lichtschalter
+    sort_order: 2
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/roof-terrace-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/roof-terrace-default-zugang
+    sort_order: 1
+    function: outdoor_access
+    components:
+    - pragmaticbim:component/french-window
+    connects_to:
+      relationships: incoming
+    quantity:
+      min: 1
+      default: 1
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/dachterrasse

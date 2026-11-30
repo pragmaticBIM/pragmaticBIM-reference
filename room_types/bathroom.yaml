@@ -1,0 +1,260 @@
+id: pragmaticbim:room-type/bathroom
+code: RT-WH-07
+sort_order: 7
+name:
+  de: Badezimmer
+  fr: Salle de bain
+  it: Bagno
+  en: Bathroom
+definition:
+  de: Raum mit Bad, Dusche oder Körperpflege.
+  fr: Local avec bain, douche ou équipements d'hygiène.
+  it: Locale con vasca, doccia o impianti per l'igiene personale.
+  en: Room with bath, shower, or personal hygiene fixtures.
+room_type_kind: room
+room_name: RN-01-20-02
+activity: M-RES
+default_scope: dwelling
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/bathroom-default
+  sort_order: 1
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Badezimmer
+      fr: Salle de bain
+      it: Bagno
+      en: Bathroom
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: HNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 4
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Plattenbelag
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Plattenbelag
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Metallblech-Deckenbekleidung
+      fr: Metal sheet ceiling
+      it: Metal sheet ceiling
+      en: Metal sheet ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Residential (Night)
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 2.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Intern
+      fr: Interne
+      it: Interno
+      en: Internal
+  - element: pragmaticbim:element/spaces-interior
+    name: WinterTemperatureMin
+    pset: ePset_SpaceRequirement
+    value: 22
+  - element: pragmaticbim:element/spaces-interior
+    name: WinterTemperatureMax
+    pset: ePset_SpaceRequirement
+    value: 26
+  - element: pragmaticbim:element/spaces-interior
+    name: SummerTemperatureMin
+    pset: ePset_SpaceRequirement
+    value: 22
+  - element: pragmaticbim:element/spaces-interior
+    name: SummerTemperatureMax
+    pset: ePset_SpaceRequirement
+    value: 26
+  - element: pragmaticbim:element/spaces-interior
+    name: RequiredIlluminance
+    pset: ePset_SpaceRequirement
+    value: 300
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 1
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 1
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 30
+  equipment:
+  - id: pragmaticbim:room-type-equipment/bathroom-default-wc
+    sort_order: 1
+    function: toilet
+    components:
+    - pragmaticbim:component/wc-wall-hung
+    quantity: 1
+    unless:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-wheelchair
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-wc-rollstuhlgerecht
+    sort_order: 2
+    function: toilet
+    components:
+    - pragmaticbim:component/wc-wheelchair-accessible
+    quantity: 1
+    when:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-wheelchair
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-waschtisch
+    sort_order: 3
+    function: washbasin
+    components:
+    - pragmaticbim:component/washbasin
+    - pragmaticbim:component/washbasin-double
+    quantity: 1
+    unless:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-wheelchair
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-waschtisch-unterfahrbar
+    sort_order: 4
+    function: washbasin
+    components:
+    - pragmaticbim:component/washbasin-wheelchair-accessible
+    quantity: 1
+    when:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-wheelchair
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-baden
+    sort_order: 5
+    function: bathing
+    components:
+    - pragmaticbim:component/shower-level-access
+    - pragmaticbim:component/bathtub
+    quantity: 1
+    unless:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-wheelchair
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-dusche-rollstuhlgerecht
+    sort_order: 6
+    function: bathing
+    components:
+    - pragmaticbim:component/shower-level-access
+    quantity: 1
+    when:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-wheelchair
+    params:
+      width:
+        default: 1.2
+        min: 1.2
+      depth:
+        default: 1.2
+        min: 1.2
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-manoevrierflaeche
+    sort_order: 7
+    function: manoeuvring
+    components:
+    - pragmaticbim:component/manoeuvring-area
+    quantity: 1
+    when:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-adaptable
+    comment: 'Anpassbar: Fläche für den späteren Umbau ohne Eingriff in Rohbau und Leitungen.'
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-wendeflaeche
+    sort_order: 8
+    function: turning
+    components:
+    - pragmaticbim:component/turning-area
+    quantity: 1
+    when:
+      project_goal_levels:
+      - pragmaticbim:project-goal-level/accessibility-wheelchair
+    status: active
+  - id: pragmaticbim:room-type-equipment/bathroom-default-steckdose
+    sort_order: 9
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/bathroom-default-power-outlet-height
+    - pragmaticbim:requirement/bathroom-default-power-outlet-door-clear
+    - pragmaticbim:requirement/bathroom-default-power-outlet-not-bathing
+    - pragmaticbim:requirement/bathroom-default-power-outlet-washbasin
+    - pragmaticbim:requirement/bathroom-default-power-outlet-washbasin-height
+  - id: pragmaticbim:room-type-equipment/bathroom-default-lichtschalter
+    sort_order: 10
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/bathroom-default-light-switch-door
+    - pragmaticbim:requirement/bathroom-default-light-switch-height
+  openings:
+  - id: pragmaticbim:room-type-opening/bathroom-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-sliding-interior
+    connects_to:
+      relationships: incoming
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-opening/bathroom-default-fenster
+    sort_order: 2
+    function: daylight
+    components:
+    - pragmaticbim:component/window
+    connects_to:
+      exterior: true
+    quantity:
+      min: 0
+      default: 1
+    fallback: mechanical_ventilation
+    status: active
+  status: active
+legacy_ids:
+- pragmaticbim:room-type/badezimmer

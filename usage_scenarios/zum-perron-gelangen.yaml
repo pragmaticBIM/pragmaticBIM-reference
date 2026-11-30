@@ -7,14 +7,14 @@ name:
   it: Raggiungere il marciapiede
   en: Reaching the platform
 description:
-  de: Reisende gelangen mit Gepäck, Kinderwagen oder Rollstuhl von der Halle zum Perron. Die Erschliessung
-    entscheidet über Umsteigezeit, Hindernisfreiheit und Personenfluss.
-  fr: Les voyageurs vont du hall au quai avec bagages, poussette ou fauteuil roulant. La desserte détermine
-    le temps de correspondance, l'accès sans obstacle et les flux de personnes.
-  it: I viaggiatori vanno dall'atrio al marciapiede con bagagli, passeggino o sedia a rotelle. L'accesso
-    determina tempi di coincidenza, assenza di ostacoli e flussi di persone.
-  en: Passengers travel from the hall to the platform with luggage, pushchairs, or wheelchairs. The access
-    arrangement determines transfer time, step-free access, and passenger flow.
+  de: Reisende gelangen mit Gepäck, Kinderwagen oder Rollstuhl von der Halle zum Perron. Die 
+    Erschliessung entscheidet über Umsteigezeit, Hindernisfreiheit und Personenfluss.
+  fr: Les voyageurs vont du hall au quai avec bagages, poussette ou fauteuil roulant. La desserte 
+    détermine le temps de correspondance, l'accès sans obstacle et les flux de personnes.
+  it: I viaggiatori vanno dall'atrio al marciapiede con bagagli, passeggino o sedia a rotelle. 
+    L'accesso determina tempi di coincidenza, assenza di ostacoli e flussi di persone.
+  en: Passengers travel from the hall to the platform with luggage, pushchairs, or wheelchairs. The 
+    access arrangement determines transfer time, step-free access, and passenger flow.
 scope: use
 uses:
 - pragmaticbim:use/verkehr
@@ -32,11 +32,13 @@ options:
     it: Vano scale
     en: Stairwell
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
 - id: pragmaticbim:scenario-option/zum-perron-gelangen-stair-elevator
   sort_order: 2
   name:
@@ -45,14 +47,16 @@ options:
     it: Vano scale e ascensore
     en: Stairwell and elevator
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/treppenhaus
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/aufzugszone
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stairwell
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/elevator-lobby
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/treppenhaus
-  - pragmaticbim:room-type/aufzugszone
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/stairwell
+  - pragmaticbim:room-type/elevator-lobby
 - id: pragmaticbim:scenario-option/zum-perron-gelangen-ramp
   sort_order: 3
   name:
@@ -61,8 +65,10 @@ options:
     it: Rampa verso il marciapiede
     en: Ramp to the platform
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/eingangshalle
-    to_room_type: pragmaticbim:room-type/rampe
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/semi-public-circulation
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/ramp
   adds:
-  - pragmaticbim:room-type/eingangshalle
-  - pragmaticbim:room-type/rampe
+  - pragmaticbim:room-type/lobby
+  - pragmaticbim:room-type/ramp

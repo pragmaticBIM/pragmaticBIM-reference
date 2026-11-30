@@ -7,14 +7,14 @@ name:
   it: Esporre e vendere merci
   en: Displaying and selling goods
 description:
-  de: Kundschaft sieht Waren, wählt aus und bezahlt. Das Verkaufskonzept entscheidet über Fläche, Warenpräsenz
-    und Personalbedarf.
-  fr: La clientèle découvre les marchandises, choisit et paie. Le concept de vente détermine la surface,
-    la présentation des produits et les besoins en personnel.
-  it: La clientela vede le merci, sceglie e paga. Il concetto di vendita determina superficie, esposizione
-    delle merci e fabbisogno di personale.
-  en: Customers browse goods, choose, and pay. The retail concept determines area, product display, and
-    staffing.
+  de: Kundschaft sieht Waren, wählt aus und bezahlt. Das Verkaufskonzept entscheidet über Fläche, 
+    Warenpräsenz und Personalbedarf.
+  fr: La clientèle découvre les marchandises, choisit et paie. Le concept de vente détermine la 
+    surface, la présentation des produits et les besoins en personnel.
+  it: La clientela vede le merci, sceglie e paga. Il concetto di vendita determina superficie, 
+    esposizione delle merci e fabbisogno di personale.
+  en: Customers browse goods, choose, and pay. The retail concept determines area, product display, 
+    and staffing.
 scope: use
 uses:
 - pragmaticbim:use/verkauf
@@ -31,9 +31,12 @@ options:
     fr: Local de vente avec service
     it: Locale di vendita servito
     en: Served retail room
-  target: pragmaticbim:room-type/ladenlokal
+  target: pragmaticbim:room-type/shop
   adds:
-  - pragmaticbim:room-type/verkaufsraum
+  - pragmaticbim:room-type/retail-space
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/retail-space
 - id: pragmaticbim:scenario-option/waren-praesentieren-und-verkaufen-self-service
   sort_order: 2
   name:
@@ -41,9 +44,12 @@ options:
     fr: Surface de vente ouverte
     it: Superficie di vendita aperta
     en: Open sales floor
-  target: pragmaticbim:room-type/ladenlokal
+  target: pragmaticbim:room-type/shop
   adds:
-  - pragmaticbim:room-type/verkaufsflaeche
+  - pragmaticbim:room-type/sales-floor
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/sales-floor
 - id: pragmaticbim:scenario-option/waren-praesentieren-und-verkaufen-kiosk
   sort_order: 3
   name:
@@ -51,6 +57,9 @@ options:
     fr: Kiosque
     it: Chiosco
     en: Kiosk
-  target: pragmaticbim:room-type/ladenlokal
+  target: pragmaticbim:room-type/shop
   adds:
   - pragmaticbim:room-type/kiosk
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/kiosk

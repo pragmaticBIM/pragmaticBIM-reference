@@ -149,9 +149,9 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/restaurant-default-steckdose-hoehe
-    - pragmaticbim:requirement/restaurant-default-steckdose-tuer-frei
-    - pragmaticbim:requirement/restaurant-default-steckdose-serving
+    - pragmaticbim:requirement/restaurant-default-power-outlet-height
+    - pragmaticbim:requirement/restaurant-default-power-outlet-door-clear
+    - pragmaticbim:requirement/restaurant-default-power-outlet-serving
   - id: pragmaticbim:room-type-equipment/restaurant-default-lichtschalter
     sort_order: 4
     function: light_switch
@@ -160,8 +160,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/restaurant-default-lichtschalter-tuer
-    - pragmaticbim:requirement/restaurant-default-lichtschalter-hoehe
+    - pragmaticbim:requirement/restaurant-default-light-switch-door
+    - pragmaticbim:requirement/restaurant-default-light-switch-height
   openings:
   - id: pragmaticbim:room-type-opening/restaurant-default-zugang
     sort_order: 1
@@ -172,9 +172,9 @@ configurations:
     - pragmaticbim:component/door-double-interior
     connects_to:
       room_types:
-      - pragmaticbim:room-type/flur
-      - pragmaticbim:room-type/eingangshalle
-      - pragmaticbim:room-type/vorraum
+      - pragmaticbim:room-type/corridor
+      - pragmaticbim:room-type/lobby
+      - pragmaticbim:room-type/vestibule
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-opening/restaurant-default-fenster

@@ -16,16 +16,16 @@ name:
   it: Usare i servizi igienici
   en: Using the toilets
 description:
-  de: Nutzende und Besuchende brauchen während ihres Aufenthalts Toiletten, auch mit Rollstuhl.
-    Die Aufteilung entscheidet über Anzahl, Fläche, Privatsphäre zwischen den Nutzergruppen und wie
+  de: Nutzende und Besuchende brauchen während ihres Aufenthalts Toiletten, auch mit Rollstuhl. Die 
+    Aufteilung entscheidet über Anzahl, Fläche, Privatsphäre zwischen den Nutzergruppen und wie 
     flexibel die Toiletten belegt werden.
-  fr: Les usagers et les visiteurs ont besoin de toilettes pendant leur présence, y compris en
-    fauteuil roulant. La répartition détermine le nombre, la surface, l'intimité entre les groupes
+  fr: Les usagers et les visiteurs ont besoin de toilettes pendant leur présence, y compris en 
+    fauteuil roulant. La répartition détermine le nombre, la surface, l'intimité entre les groupes 
     d'usagers et la flexibilité d'occupation.
-  it: Utenti e visitatori hanno bisogno di servizi igienici durante la permanenza, anche in sedia a
-    rotelle. La suddivisione determina numero, superficie, privacy tra i gruppi di utenti e
+  it: Utenti e visitatori hanno bisogno di servizi igienici durante la permanenza, anche in sedia a 
+    rotelle. La suddivisione determina numero, superficie, privacy tra i gruppi di utenti e 
     flessibilità d'uso.
-  en: Users and visitors need toilets during their stay, including wheelchair users. The split
+  en: Users and visitors need toilets during their stay, including wheelchair users. The split 
     determines number, area, privacy between user groups, and how flexibly the toilets can be used.
 scope: project
 uses:
@@ -61,16 +61,16 @@ options:
     it: WC donne, uomini e WC senza barriere
     en: Women's, men's, and accessible toilets
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/damen-wc
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/herren-wc
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/barrierefreies-wc
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/female-toilet
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/male-toilet
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/accessible-toilet
   adds:
-  - pragmaticbim:room-type/damen-wc
-  - pragmaticbim:room-type/herren-wc
-  - pragmaticbim:room-type/barrierefreies-wc
+  - pragmaticbim:room-type/female-toilet
+  - pragmaticbim:room-type/male-toilet
+  - pragmaticbim:room-type/accessible-toilet
 - id: pragmaticbim:scenario-option/toiletten-benutzen-all-gender
   legacy_ids:
   - pragmaticbim:scenario-option/toiletten-benutzen-beherbergung-all-gender
@@ -88,13 +88,13 @@ options:
     it: WC neutri con WC senza barriere
     en: All-gender toilets with accessible toilet
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/allgemeines-wc
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/barrierefreies-wc
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/unisex-toilet
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/accessible-toilet
   adds:
-  - pragmaticbim:room-type/allgemeines-wc
-  - pragmaticbim:room-type/barrierefreies-wc
+  - pragmaticbim:room-type/unisex-toilet
+  - pragmaticbim:room-type/accessible-toilet
 - id: pragmaticbim:scenario-option/toiletten-benutzen-lehrpersonen-lernende
   sort_order: 3
   name:
@@ -105,16 +105,16 @@ options:
   uses:
   - pragmaticbim:use/bildung
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/lehrpersonen-wc
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/lernenden-wc
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/barrierefreies-wc
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/teachers-toilet
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/students-toilet
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/accessible-toilet
   adds:
-  - pragmaticbim:room-type/lehrpersonen-wc
-  - pragmaticbim:room-type/lernenden-wc
-  - pragmaticbim:room-type/barrierefreies-wc
+  - pragmaticbim:room-type/teachers-toilet
+  - pragmaticbim:room-type/students-toilet
+  - pragmaticbim:room-type/accessible-toilet
 - id: pragmaticbim:scenario-option/toiletten-benutzen-besucher-mitarbeiter
   sort_order: 4
   name:
@@ -125,16 +125,16 @@ options:
   uses:
   - pragmaticbim:use/verkauf
   room_relationships:
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/besucher-wc
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/mitarbeiter-wc
-  - from_room_type: pragmaticbim:room-type/flur
-    to_room_type: pragmaticbim:room-type/barrierefreies-wc
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/visitor-toilet
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/staff-toilet
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/accessible-toilet
   adds:
-  - pragmaticbim:room-type/besucher-wc
-  - pragmaticbim:room-type/mitarbeiter-wc
-  - pragmaticbim:room-type/barrierefreies-wc
+  - pragmaticbim:room-type/visitor-toilet
+  - pragmaticbim:room-type/staff-toilet
+  - pragmaticbim:room-type/accessible-toilet
 - id: pragmaticbim:scenario-option/toiletten-benutzen-none
   sort_order: 5
   name:
