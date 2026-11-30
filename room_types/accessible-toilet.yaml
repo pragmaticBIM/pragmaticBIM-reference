@@ -152,10 +152,10 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/accessible-toilet-default-power-outlet-height
-    - pragmaticbim:requirement/accessible-toilet-default-power-outlet-door-clear
-    - pragmaticbim:requirement/accessible-toilet-default-power-outlet-washbasin
-    - pragmaticbim:requirement/accessible-toilet-default-power-outlet-washbasin-height
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-washbasin
+    - pragmaticbim:requirement/power-outlet-washbasin-height
   - id: pragmaticbim:room-type-equipment/accessible-toilet-default-lichtschalter
     sort_order: 5
     function: light_switch
@@ -164,8 +164,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/accessible-toilet-default-light-switch-door
-    - pragmaticbim:requirement/accessible-toilet-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500-low
   openings:
   - id: pragmaticbim:room-type-opening/accessible-toilet-default-zugang
     sort_order: 1

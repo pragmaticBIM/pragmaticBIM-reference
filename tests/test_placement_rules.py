@@ -32,14 +32,14 @@ def _configurations():
 
 
 def test_placement_rule_ids_are_unique_and_linked_from_entry() -> None:
-    seen: set[str] = set()
     for _, config in _configurations():
         for _, entry in rr.configuration_entries(config):
             linked = {str(req_id) for req_id in (entry.get("requirements") or [])}
+            seen_on_entry: set[str] = set()
             for rule in rr.entry_placement_rules(entry):
                 assert rule["id"] in linked, f"{rule['id']} not listed on {entry['id']}"
-                assert rule["id"] not in seen, f"duplicate rule id {rule['id']}"
-                seen.add(rule["id"])
+                assert rule["id"] not in seen_on_entry, f"duplicate rule id on {entry['id']}: {rule['id']}"
+                seen_on_entry.add(rule["id"])
 
 
 def test_placement_rule_targets_exist_in_their_configuration() -> None:
@@ -81,7 +81,7 @@ def test_every_placement_rule_has_a_source() -> None:
             for rule in rr.entry_placement_rules(entry):
                 source = rule.get("source")
                 assert isinstance(source, dict), rule["id"]
-                assert source.get("kind") in {"norm", "owner", "project", "default"}, rule["id"]
+                assert source.get("kind") in {"norm", "owner", "project", "bestpractice", "default"}, rule["id"]
                 if source["kind"] == "norm":
                     assert str(source.get("reference") or "").strip(), rule["id"]
 
@@ -89,7 +89,7 @@ def test_every_placement_rule_has_a_source() -> None:
 def test_buero_switch_height_is_norm_sia_500() -> None:
     config = rr.configuration(rr.room_type(BUERO))
     switch = next(e for _, e in rr.configuration_entries(config) if e["id"] == SWITCH_ENTRY)
-    height = next(r for r in rr.entry_placement_rules(switch) if r["id"].endswith("light-switch-height"))
+    height = next(r for r in rr.entry_placement_rules(switch) if r["id"].endswith("light-switch-height-sia500"))
     assert height["source"]["kind"] == "norm"
     assert "SIA 500" in height["source"]["reference"]
 
@@ -112,6 +112,7 @@ def test_norm_source_without_reference_fails_schema() -> None:
     assert list(validator.iter_errors({"kind": "norm"}))
     assert not list(validator.iter_errors({"kind": "norm", "reference": "SIA 500:2009, 7.4"}))
     assert not list(validator.iter_errors({"kind": "default"}))
+    assert not list(validator.iter_errors({"kind": "bestpractice", "note": "Referenz-Best Practice; keine Normstelle."}))
 
 
 # ── Shared evaluation: one positive and one negative case per relation ───────
@@ -361,7 +362,7 @@ def test_checker_reports_switch_moved_away_from_the_door(buero) -> None:
     violations = [r for r in check_placement_rules(ifc_file) if r.element == switch.key]
     assert len(violations) == 1
     violation = violations[0]
-    assert violation.rule_id == f"{RULE}office-default-light-switch-door"
+    assert violation.rule_id == f"{RULE}light-switch-door"
     assert violation.severity == "required"
     assert violation.measured == pytest.approx(1.0, abs=0.01)
 
@@ -376,9 +377,9 @@ def test_checker_reports_raised_outlet_and_desk_in_door_swing(buero) -> None:
     matrix[:3, 3] = (0.3, 0.1, 0.0)
     edit_object_placement(ifc_file, product=product, matrix=matrix)
     found = {(r.rule_id, r.element): r for r in check_placement_rules(ifc_file)}
-    raised = found[(f"{RULE}office-default-power-outlet-height", outlet.key)]
+    raised = found[(f"{RULE}power-outlet-height", outlet.key)]
     assert raised.measured == pytest.approx(0.6, abs=0.01)
-    swing = found[(f"{RULE}office-default-workplace-door-clear", desk.key)]
+    swing = found[(f"{RULE}workplace-door-clear", desk.key)]
     assert swing.severity == "required" and swing.measured > 0
 
 
@@ -396,7 +397,7 @@ def test_checker_accepts_switch_outside_next_to_the_door(buero) -> None:
     assign_container(ifc_file, products=[product], relating_structure=corridor_storey)
     reference_structure(ifc_file, products=[product], relating_structure=space)
     results = {r.rule_id: r for r in check_placement_rules(ifc_file, include_passed=True) if r.element == switch.key}
-    assert results[f"{RULE}office-default-light-switch-door"].ok
+    assert results[f"{RULE}light-switch-door"].ok
 
 
 def test_checker_resolves_room_type_and_skips_unknown_spaces(buero) -> None:
@@ -418,7 +419,7 @@ def test_generator_reports_rules_it_cannot_meet() -> None:
     result = generate_room_layout(OUTLINE, openings, "buero")
     unplaced = [u for u in result.unplaced if u.entry_id == SWITCH_ENTRY]
     assert len(unplaced) == 1
-    assert f"{RULE}office-default-light-switch-door" in unplaced[0].reason
+    assert f"{RULE}light-switch-door" in unplaced[0].reason
     assert not result.ifc_file.by_type("IfcSwitchingDevice")
 
 

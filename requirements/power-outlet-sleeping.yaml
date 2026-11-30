@@ -1,0 +1,31 @@
+id: pragmaticbim:requirement/power-outlet-sleeping
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/bedroom
+  - pragmaticbim:room-type/children-s-room
+  - pragmaticbim:room-type/guest-room
+  - pragmaticbim:room-type/hotel-room
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: sleeping
+  placement_distance:
+    max: 0.3
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/bedroom-default-power-outlet-sleeping
+- pragmaticbim:requirement/children-s-room-default-power-outlet-sleeping
+- pragmaticbim:requirement/guest-room-default-power-outlet-sleeping
+- pragmaticbim:requirement/hotel-room-default-power-outlet-sleeping

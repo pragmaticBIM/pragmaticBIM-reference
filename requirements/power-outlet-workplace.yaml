@@ -1,0 +1,79 @@
+id: pragmaticbim:requirement/power-outlet-workplace
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/art-studio
+  - pragmaticbim:room-type/assembly-area
+  - pragmaticbim:room-type/classroom
+  - pragmaticbim:room-type/clean-room
+  - pragmaticbim:room-type/community-office
+  - pragmaticbim:room-type/computer-room
+  - pragmaticbim:room-type/control-room
+  - pragmaticbim:room-type/copy-room
+  - pragmaticbim:room-type/examination-room
+  - pragmaticbim:room-type/home-study
+  - pragmaticbim:room-type/hotel-room
+  - pragmaticbim:room-type/library-room
+  - pragmaticbim:room-type/living-room
+  - pragmaticbim:room-type/maintenance-bay
+  - pragmaticbim:room-type/nurses-station
+  - pragmaticbim:room-type/office
+  - pragmaticbim:room-type/open-plan-office
+  - pragmaticbim:room-type/operating-theatre
+  - pragmaticbim:room-type/packaging-area
+  - pragmaticbim:room-type/phone-booth
+  - pragmaticbim:room-type/procedure-room
+  - pragmaticbim:room-type/quality-control-room
+  - pragmaticbim:room-type/recovery-room
+  - pragmaticbim:room-type/study-room
+  - pragmaticbim:room-type/training-workshop
+  - pragmaticbim:room-type/treatment-room
+  - pragmaticbim:room-type/unloading-storage
+  - pragmaticbim:room-type/workshop
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: working
+  placement_distance:
+    max: 0.5
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/art-studio-default-power-outlet-workplace
+- pragmaticbim:requirement/assembly-area-default-power-outlet-workplace
+- pragmaticbim:requirement/classroom-default-power-outlet-workplace
+- pragmaticbim:requirement/clean-room-default-power-outlet-workplace
+- pragmaticbim:requirement/community-office-default-power-outlet-workplace
+- pragmaticbim:requirement/computer-room-default-power-outlet-workplace
+- pragmaticbim:requirement/control-room-default-power-outlet-workplace
+- pragmaticbim:requirement/copy-room-default-power-outlet-workplace
+- pragmaticbim:requirement/examination-room-default-power-outlet-working
+- pragmaticbim:requirement/home-study-default-power-outlet-workplace
+- pragmaticbim:requirement/hotel-room-default-power-outlet-working
+- pragmaticbim:requirement/library-room-default-power-outlet-workplace
+- pragmaticbim:requirement/living-room-default-power-outlet-workplace
+- pragmaticbim:requirement/maintenance-bay-default-power-outlet-workplace
+- pragmaticbim:requirement/nurses-station-default-power-outlet-workplace
+- pragmaticbim:requirement/office-default-power-outlet-workplace
+- pragmaticbim:requirement/open-plan-office-default-power-outlet-workplace
+- pragmaticbim:requirement/operating-theatre-default-power-outlet-working
+- pragmaticbim:requirement/packaging-area-default-power-outlet-workplace
+- pragmaticbim:requirement/phone-booth-default-power-outlet-workplace
+- pragmaticbim:requirement/procedure-room-default-power-outlet-working
+- pragmaticbim:requirement/quality-control-room-default-power-outlet-workplace
+- pragmaticbim:requirement/recovery-room-default-power-outlet-working
+- pragmaticbim:requirement/study-room-default-power-outlet-workplace
+- pragmaticbim:requirement/training-workshop-default-power-outlet-working
+- pragmaticbim:requirement/treatment-room-default-power-outlet-working
+- pragmaticbim:requirement/unloading-storage-default-power-outlet-workplace
+- pragmaticbim:requirement/workshop-default-power-outlet-working

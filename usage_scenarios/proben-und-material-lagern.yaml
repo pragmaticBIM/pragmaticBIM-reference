@@ -47,6 +47,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/sample-storage
     to_room_type: pragmaticbim:room-type/cold-storage
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/sample-storage
   target: pragmaticbim:room-type/laboratory-unit
   adds:
   - pragmaticbim:room-type/sample-storage

@@ -1,0 +1,33 @@
+id: pragmaticbim:requirement/power-outlet-teaching-wall
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/classroom
+  - pragmaticbim:room-type/computer-room
+  - pragmaticbim:room-type/conference-room
+  - pragmaticbim:room-type/lecture-hall
+  - pragmaticbim:room-type/seminar-room
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: teaching
+  placement_distance:
+    max: 0.5
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/classroom-default-power-outlet-teaching-wall
+- pragmaticbim:requirement/computer-room-default-power-outlet-teaching-wall
+- pragmaticbim:requirement/conference-room-default-power-outlet-teaching-wall
+- pragmaticbim:requirement/lecture-hall-default-power-outlet-teaching
+- pragmaticbim:requirement/seminar-room-default-power-outlet-teaching-wall

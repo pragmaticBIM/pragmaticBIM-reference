@@ -60,6 +60,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/airlock
     to_room_type: pragmaticbim:room-type/clean-room
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/airlock
   target: pragmaticbim:room-type/laboratory-unit
   adds:
   - pragmaticbim:room-type/airlock

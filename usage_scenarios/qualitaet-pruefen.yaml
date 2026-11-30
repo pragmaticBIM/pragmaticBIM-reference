@@ -34,6 +34,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/production-hall
     to_room_type: pragmaticbim:room-type/quality-control-room
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/production-hall
   adds:
   - pragmaticbim:room-type/production-hall
   - pragmaticbim:room-type/quality-control-room
@@ -47,6 +49,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/airlock
     to_room_type: pragmaticbim:room-type/clean-room
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/airlock
   adds:
   - pragmaticbim:room-type/airlock
   - pragmaticbim:room-type/clean-room

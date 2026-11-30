@@ -34,6 +34,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/spectator-stand
     to_room_type: pragmaticbim:room-type/sports-hall
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/spectator-stand
   adds:
   - pragmaticbim:room-type/spectator-stand
   - pragmaticbim:room-type/sports-hall

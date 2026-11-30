@@ -58,6 +58,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/stage
     to_room_type: pragmaticbim:room-type/assembly-hall
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/stage
   adds:
   - pragmaticbim:room-type/assembly-hall
   - pragmaticbim:room-type/stage

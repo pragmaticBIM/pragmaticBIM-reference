@@ -34,6 +34,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/office
     to_room_type: pragmaticbim:room-type/break-room
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/break-room
   adds:
   - pragmaticbim:room-type/break-room
 - id: pragmaticbim:scenario-option/unterricht-vorbereiten-offices

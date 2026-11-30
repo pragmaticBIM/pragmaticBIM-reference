@@ -168,10 +168,10 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/kitchen-default-power-outlet-height
-    - pragmaticbim:requirement/kitchen-default-power-outlet-door-clear
-    - pragmaticbim:requirement/kitchen-default-power-outlet-kitchen
-    - pragmaticbim:requirement/kitchen-default-power-outlet-kitchen-height
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-kitchen
+    - pragmaticbim:requirement/power-outlet-washbasin-height
   - id: pragmaticbim:room-type-equipment/kitchen-default-lichtschalter
     sort_order: 5
     function: light_switch
@@ -180,8 +180,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/kitchen-default-light-switch-door
-    - pragmaticbim:requirement/kitchen-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/kitchen-default-zugang
     sort_order: 1
@@ -337,10 +337,10 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/kitchen-small-power-outlet-height
-    - pragmaticbim:requirement/kitchen-small-power-outlet-door-clear
-    - pragmaticbim:requirement/kitchen-small-power-outlet-kitchen
-    - pragmaticbim:requirement/kitchen-small-power-outlet-kitchen-height
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-kitchen
+    - pragmaticbim:requirement/power-outlet-washbasin-height
   - id: pragmaticbim:room-type-equipment/kitchen-small-lichtschalter
     sort_order: 3
     function: light_switch
@@ -349,8 +349,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/kitchen-small-light-switch-door
-    - pragmaticbim:requirement/kitchen-small-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/kitchen-small-zugang
     sort_order: 1

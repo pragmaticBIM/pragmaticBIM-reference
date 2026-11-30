@@ -52,6 +52,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/changing-room
     to_room_type: pragmaticbim:room-type/science-laboratory
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/changing-room
   target: pragmaticbim:room-type/laboratory-unit
   adds:
   - pragmaticbim:room-type/changing-room
@@ -68,6 +70,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/changing-room
     to_room_type: pragmaticbim:room-type/airlock
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/changing-room
   target: pragmaticbim:room-type/laboratory-unit
   adds:
   - pragmaticbim:room-type/changing-room

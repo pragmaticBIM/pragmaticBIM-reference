@@ -36,6 +36,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/balcony
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/living-room
@@ -52,6 +54,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/loggia
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/living-room
@@ -66,6 +70,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/terrace
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/living-room
@@ -80,6 +86,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/courtyard
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/living-room
@@ -96,6 +104,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/roof-terrace
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/living-room
@@ -112,6 +122,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/winter-garden
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/living-room

@@ -1,0 +1,43 @@
+id: pragmaticbim:requirement/power-outlet-serving
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/bar
+  - pragmaticbim:room-type/cafeteria
+  - pragmaticbim:room-type/cloakroom
+  - pragmaticbim:room-type/customer-service-area
+  - pragmaticbim:room-type/food-court
+  - pragmaticbim:room-type/kiosk
+  - pragmaticbim:room-type/reception
+  - pragmaticbim:room-type/restaurant
+  - pragmaticbim:room-type/retail-space
+  - pragmaticbim:room-type/sales-floor
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: serving
+  placement_distance:
+    max: 1.0
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/bar-default-power-outlet-serving
+- pragmaticbim:requirement/cafeteria-default-power-outlet-serving
+- pragmaticbim:requirement/cloakroom-default-power-outlet-serving
+- pragmaticbim:requirement/customer-service-area-default-power-outlet-serving
+- pragmaticbim:requirement/food-court-default-power-outlet-serving
+- pragmaticbim:requirement/kiosk-default-power-outlet-serving
+- pragmaticbim:requirement/reception-default-power-outlet-serving
+- pragmaticbim:requirement/restaurant-default-power-outlet-serving
+- pragmaticbim:requirement/retail-space-default-power-outlet-serving
+- pragmaticbim:requirement/sales-floor-default-power-outlet-serving

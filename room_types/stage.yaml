@@ -127,8 +127,8 @@ configurations:
     comment: Anzahl aus der Raumfläche.
     status: active
     requirements:
-    - pragmaticbim:requirement/stage-default-power-outlet-height
-    - pragmaticbim:requirement/stage-default-power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
   - id: pragmaticbim:room-type-equipment/stage-default-lichtschalter
     sort_order: 2
     function: light_switch
@@ -137,8 +137,8 @@ configurations:
     quantity: 1
     status: active
     requirements:
-    - pragmaticbim:requirement/stage-default-light-switch-door
-    - pragmaticbim:requirement/stage-default-light-switch-height
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
   openings:
   - id: pragmaticbim:room-type-opening/stage-default-zugang
     sort_order: 1

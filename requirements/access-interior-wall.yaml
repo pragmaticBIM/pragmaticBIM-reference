@@ -1,0 +1,22 @@
+id: pragmaticbim:requirement/access-interior-wall
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: violation
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/office
+  opening_functions:
+  - access
+target:
+  placement_relation: not_on_wall_with
+  placement_target:
+    edge_kind: exterior
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/office-default-access-interior-wall

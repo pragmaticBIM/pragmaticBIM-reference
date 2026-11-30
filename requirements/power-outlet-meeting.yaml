@@ -1,0 +1,29 @@
+id: pragmaticbim:requirement/power-outlet-meeting
+status: active
+requirement_status: checkable
+requirement_kind: spatial
+severity: warning
+source:
+  kind: bestpractice
+  note: Referenz-Best Practice; keine Normstelle.
+subject:
+  scope: space
+  room_types:
+  - pragmaticbim:room-type/conference-room
+  - pragmaticbim:room-type/meeting-room
+  - pragmaticbim:room-type/open-plan-office
+  equipment_functions:
+  - power_outlet
+target:
+  placement_relation: next_to
+  placement_target:
+    equipment_function: meeting
+  placement_distance:
+    max: 0.5
+  placement_quantifier: each_target
+jurisdiction:
+- general
+legacy_ids:
+- pragmaticbim:requirement/conference-room-default-power-outlet-meeting
+- pragmaticbim:requirement/meeting-room-default-power-outlet-meeting
+- pragmaticbim:requirement/open-plan-office-default-power-outlet-meeting

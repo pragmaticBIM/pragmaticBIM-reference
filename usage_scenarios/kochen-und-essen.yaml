@@ -56,6 +56,8 @@ options:
   room_relationships:
   - from_room_type: pragmaticbim:room-type/living-room
     to_room_type: pragmaticbim:room-type/kitchen
+  - from_room_type: pragmaticbim:room-type/private-circulation
+    to_room_type: pragmaticbim:room-type/living-room
   target: pragmaticbim:room-type/dwelling
   adds:
   - pragmaticbim:room-type/living-room
