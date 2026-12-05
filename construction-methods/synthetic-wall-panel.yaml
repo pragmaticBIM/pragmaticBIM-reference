@@ -1,0 +1,63 @@
+id: pragmaticbim:method/synthetic-wall-panel
+code: CM-SYNTHETIC-WALL-PANEL
+sort_order: 169
+status: active
+name:
+  en: Synthetic wall panelling
+  de: Kunststoffwandverkleidung
+  fr: Habillage mural synthétique
+  it: Rivestimento murale sintetico
+description:
+  en: Synthetic or compact panels fixed to battens or bonded to the wall.
+  de: Kunststoff- oder Kompaktplatten auf Lattung befestigt oder auf die Wand geklebt.
+  fr: Panneaux synthétiques ou compact fixés sur lattage ou collés au mur.
+  it: Pannelli sintetici o compact fissati su listellatura o incollati alla parete.
+product: pragmaticbim:product/wcp-synthetic-panel
+trade: joinery
+result:
+- pragmaticbim:element/architecture-wall-cladding-interior
+preconditions:
+- wall-substrate-ready
+steps:
+- key: battens
+  name:
+    en: Battens
+    de: Lattung
+    fr: Lattage
+    it: Listellatura
+  requires:
+  - wall-substrate-ready
+  produces:
+  - battens-fixed
+  checklist:
+  - en: Battens or rails fixed plumb at the panel joint spacing
+    de: Latten bzw. Schienen im Raster der Paneelstösse lotrecht befestigt
+    fr: Lattes ou rails fixés d'aplomb au pas des joints de panneaux
+    it: Listelli o guide fissati a piombo al passo dei giunti dei pannelli
+  - en: Reinforcement for wall-hung fixtures included
+    de: Verstärkungen für wandhängende Objekte eingeplant
+    fr: Renforts pour éléments muraux inclus
+    it: Rinforzi per elementi a parete previsti
+  tolerances:
+  - kind: verticality
+  - kind: flatness
+- key: panels
+  name:
+    en: Fix panels
+    de: Platten montieren
+    fr: Montage des panneaux
+    it: Montaggio dei pannelli
+  requires:
+  - battens-fixed
+  produces:
+  - covering-complete
+  adds_products:
+  - pragmaticbim:product/wcp-synthetic-panel
+  checklist:
+  - en: Panels fixed with expansion clearance, joints sealed in wet areas
+    de: Platten mit Dehnspiel befestigt, Fugen in Nassbereichen abgedichtet
+    fr: Panneaux fixés avec jeu de dilatation, joints étanchés en zones humides
+    it: Pannelli fissati con gioco di dilatazione, giunti sigillati in zone umide
+  tolerances:
+  - kind: flatness
+  - kind: joint-width

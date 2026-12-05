@@ -1,0 +1,78 @@
+id: pragmaticbim:method/bonded-screed
+code: CM-BONDED-SCREED
+sort_order: 8
+status: active
+name:
+  en: Bonded screed
+  de: Verbundestrich
+  fr: Chape adhérente
+  it: Massetto aderente
+description:
+  en: Cement screed bonded directly to the prepared structural slab.
+  de: Zementunterlagsboden direkt auf die vorbereitete Rohdecke verbunden.
+  fr: Chape ciment adhérente directement sur la dalle brute préparée.
+  it: Massetto cementizio aderente direttamente sulla soletta grezza preparata.
+product: pragmaticbim:product/fcp-screed-bonded
+trade: screed
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- rough-construction-dry
+steps:
+- key: prepare
+  name:
+    en: Prepare slab
+    de: Rohdecke vorbereiten
+    fr: Préparer la dalle
+    it: Preparare la soletta
+  requires:
+  - rough-construction-dry
+  produces:
+  - slab-prepared
+  checklist:
+  - en: Slab surface roughened, cleaned, and pre-wetted
+    de: Deckenoberfläche aufgeraut, gereinigt und vorgenässt
+    fr: Surface de dalle rendue rugueuse, nettoyée et préhumidifiée
+    it: Superficie della soletta irruvidita, pulita e preumidificata
+  - en: Bonding slurry applied immediately before the screed
+    de: Haftschlämme unmittelbar vor dem Einbringen aufgetragen
+    fr: Couche d'accrochage appliquée immédiatement avant la chape
+    it: Boiacca di aderenza applicata immediatamente prima del massetto
+- key: pour
+  name:
+    en: Place screed
+    de: Unterlagsboden einbringen
+    fr: Mise en place de la chape
+    it: Getto del massetto
+  requires:
+  - slab-prepared
+  produces:
+  - screed-placed
+  adds_products:
+  - pragmaticbim:product/fcp-screed-bonded
+  checklist:
+  - en: Screed thickness as specified, joints cut as in the joint plan
+    de: Dicke gemäss Vorgabe, Fugen gemäss Fugenplan geschnitten
+    fr: Épaisseur de chape selon prescription, joints coupés selon le plan de joints
+    it: Spessore del massetto secondo progetto, giunti tagliati secondo il piano dei giunti
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  - kind: slope
+  meets:
+  - pragmaticbim:requirement/sia-251
+- key: dry-out
+  name:
+    en: Dry out
+    de: Austrocknen
+    fr: Séchage
+    it: Essiccazione
+  requires:
+  - screed-placed
+  produces:
+  - screed-complete
+  checklist:
+  - en: Room ventilated, screed protected from draughts and direct sun
+    de: Raum gelüftet, Unterlagsboden vor Zugluft und direkter Sonne geschützt
+    fr: Local aéré, chape protégée des courants d'air et du soleil direct
+    it: Locale aerato, massetto protetto da correnti d'aria e sole diretto

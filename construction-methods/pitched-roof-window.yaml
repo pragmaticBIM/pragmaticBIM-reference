@@ -1,0 +1,113 @@
+id: pragmaticbim:method/pitched-roof-window
+code: CM-PITCHED-ROOF-WINDOW
+sort_order: 134
+status: active
+name:
+  en: Pitched roof window
+  de: Dachflächenfenster
+  fr: Fenêtre de toit
+  it: Finestra da tetto
+description:
+  en: Roof window set between rafters with a flashing kit to the roof covering.
+  de: Dachfenster zwischen den Sparren mit Eindeckrahmen zur Dacheindeckung.
+  fr: Fenêtre de toit posée entre chevrons avec kit d'habillage vers la couverture.
+  it: Finestra da tetto posata tra i travetti con kit di scossalina verso la copertura.
+product: pragmaticbim:product/wicp-roof-window
+trade: roofing
+result:
+- pragmaticbim:element/architecture-window-exterior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size and position checked against the window schedule
+    de: Rohbaumass und Lage gegen die Fensterliste geprüft
+    fr: Cote de gros œuvre et position contrôlées par rapport à la liste des fenêtres
+    it: Quota grezza e posizione controllate rispetto all'elenco finestre
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: frame
+  name:
+    en: Fix frame
+    de: Rahmen befestigen
+    fr: Fixation du cadre
+    it: Fissaggio del telaio
+  requires:
+  - opening-accepted
+  produces:
+  - frame-fixed
+  adds_products:
+  - pragmaticbim:product/wicp-roof-window
+  checklist:
+  - en: Frame fixed with brackets on the rafters, level across
+    de: Rahmen mit Montagewinkeln auf den Sparren befestigt, quer waagrecht
+    fr: Cadre fixé avec équerres sur les chevrons, de niveau transversalement
+    it: Telaio fissato con squadrette sui travetti, a livello trasversalmente
+  tolerances:
+  - kind: verticality
+  - kind: levelness
+  - kind: alignment
+- key: seal
+  name:
+    en: Seal connection
+    de: Anschluss abdichten
+    fr: Étanchéité du raccordement
+    it: Sigillatura del collegamento
+  requires:
+  - frame-fixed
+  produces:
+  - connection-sealed
+  trades:
+  - sheet-metal
+  checklist:
+  - en: Underlay collar and flashing kit fitted to the covering
+    de: Unterdachkragen und Eindeckrahmen an die Eindeckung angeschlossen
+    fr: Collerette sous-toiture et kit d'habillage raccordés à la couverture
+    it: Collare sotto tetto e kit di scossalina collegati alla copertura
+  - en: Inner vapour control collar sealed
+    de: Innere Dampfbremsschürze abgedichtet
+    fr: Collerette intérieure pare-vapeur étanchée
+    it: Collare interno al freno al vapore sigillato
+  inspection:
+    kind: hold
+    description:
+      en: Connection seals inspected before reveals and sills are closed
+      de: Anschlussabdichtung vor dem Schliessen von Leibungen und Bänken abgenommen
+      fr: Étanchéité de raccordement réceptionnée avant la fermeture des tableaux et appuis
+      it: Sigillatura del collegamento collaudata prima della chiusura di intradossi e davanzali
+  meets:
+  - pragmaticbim:requirement/sia-331
+- key: sashes
+  name:
+    en: Glazing and sashes
+    de: Verglasung und Flügel
+    fr: Vitrage et vantaux
+    it: Vetrazione e ante
+  requires:
+  - connection-sealed
+  produces:
+  - window-complete
+  trades:
+  - glazing
+  checklist:
+  - en: Glazing set on blocks, beads fixed
+    de: Verglasung auf Klötzen gesetzt, Glasleisten befestigt
+    fr: Vitrage posé sur cales, parcloses fixées
+    it: Vetrazione posata su zeppe, fermavetri fissati
+  - en: Sashes hung and adjusted, hardware operates smoothly
+    de: Flügel eingehängt und justiert, Beschläge leichtgängig
+    fr: Vantaux posés et réglés, quincaillerie manœuvrable sans effort
+    it: Ante montate e regolate, ferramenta scorrevole
+  tolerances:
+  - kind: joint-width

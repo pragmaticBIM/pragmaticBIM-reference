@@ -1,0 +1,106 @@
+id: pragmaticbim:method/mep-sink-drain
+code: CM-MEP-SINK-DRAIN
+sort_order: 104
+status: active
+name:
+  en: Sink drain
+  de: Spülbeckenablauf
+  fr: Évacuation d'évier
+  it: Scarico lavello
+description:
+  en: Drain connection for a sink or basin, with the trap fitted together with the fixture.
+  de: Abwasseranschluss für Spül- oder Waschbecken, Siphon zusammen mit dem Apparat montiert.
+  fr: Raccordement d'évacuation pour évier ou lavabo, siphon monté avec l'appareil.
+  it: Collegamento scarico per lavello o lavabo, sifone montato insieme all'apparecchio.
+product: pragmaticbim:product/mtp-ww-sink-drain
+trade: plumbing
+result:
+- pragmaticbim:element/mep-waste-terminal
+preconditions:
+- distribution-network-ready
+- wall-substrate-ready
+steps:
+- key: rough-in
+  name:
+    en: Drain rough-in
+    de: Rohinstallation Abwasser
+    fr: Préinstallation évacuation
+    it: Preinstallazione scarichi
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Drain branch laid with fall to the stack, connection stub at the planned position and height
+    de: Anschlussleitung mit Gefälle zum Fallstrang verlegt, Anschlussstutzen an geplanter Lage und Höhe
+    fr: Dérivation d'évacuation posée avec pente vers la chute, embout de raccordement à la position et
+      hauteur prévues
+    it: Derivazione di scarico posata con pendenza verso la colonna, boccaglio alla posizione e altezza
+      previste
+  - en: Pipes fixed with sound-insulating clamps, open ends capped
+    de: Leitungen mit schalldämmenden Schellen befestigt, offene Enden verschlossen
+    fr: Tuyaux fixés avec colliers isolants phoniques, extrémités ouvertes obturées
+    it: Tubi fissati con collari fonoisolanti, estremità aperte chiuse
+  tolerances:
+  - kind: slope
+  - kind: device-position
+- key: leak-test
+  name:
+    en: Leak test
+    de: Dichtheitsprüfung
+    fr: Essai d'étanchéité
+    it: Prova di tenuta
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Drain pipes tested for leaks with water or air
+    de: Abwasserleitungen mit Wasser oder Luft auf Dichtheit geprüft
+    fr: Tuyauteries d'évacuation contrôlées à l'eau ou à l'air pour l'étanchéité
+    it: Tubazioni di scarico controllate con acqua o aria per la tenuta
+  inspection:
+    kind: hold
+    description:
+      en: Leak test recorded before walls or floors are closed
+      de: Dichtheitsprüfung vor dem Schliessen von Wänden oder Böden protokolliert
+      fr: Essai d'étanchéité consigné avant la fermeture des murs ou sols
+      it: Prova di tenuta registrata prima della chiusura di pareti o pavimenti
+  meets:
+  - pragmaticbim:requirement/sn-592000
+- key: fit
+  name:
+    en: Fit trap
+    de: Siphon montieren
+    fr: Monter le siphon
+    it: Montare il sifone
+  requires:
+  - rough-in-tested
+  - wall-substrate-ready
+  produces:
+  - fixture-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-ww-sink-drain
+  checklist:
+  - en: Trap and waste fitted to the fixture and connected to the stub
+    de: Siphon und Ablaufgarnitur am Apparat montiert und an den Stutzen angeschlossen
+    fr: Siphon et bonde montés sur l'appareil et raccordés à l'embout
+    it: Sifone e scarico montati sull'apparecchio e collegati al boccaglio
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: function-test
+  name:
+    en: Drain test
+    de: Ablaufprüfung
+    fr: Essai d'évacuation
+    it: Prova di scarico
+  requires:
+  - fixture-fitted
+  produces:
+  - fixture-in-service
+  checklist:
+  - en: Fixture filled and drained, no leaks, trap seal retained
+    de: Apparat gefüllt und entleert, keine Undichtheit, Sperrwasser bleibt erhalten
+    fr: Appareil rempli et vidé, aucune fuite, garde d'eau du siphon conservée
+    it: Apparecchio riempito e svuotato, nessuna perdita, guarnizione idraulica del sifone mantenuta

@@ -1,0 +1,202 @@
+id: pragmaticbim:method/mep-heat-pump-ground
+code: CM-MEP-HEAT-PUMP-GROUND
+sort_order: 91
+status: active
+name:
+  en: Ground-source heat pump
+  de: Sole-Wasser-Wärmepumpe
+  fr: Pompe à chaleur saumure-eau
+  it: Pompa di calore salamoia-acqua
+description:
+  en: Brine-to-water heat pump connected to borehole heat exchangers and the heating system.
+  de: Sole-Wasser-Wärmepumpe, angeschlossen an Erdwärmesonden und Heizung.
+  fr: Pompe à chaleur saumure-eau raccordée aux sondes géothermiques et au chauffage.
+  it: Pompa di calore salamoia-acqua collegata alle sonde geotermiche e al riscaldamento.
+product: pragmaticbim:product/mup-heat-hp-ground
+trade: hvac
+result:
+- pragmaticbim:element/mep-unitary-equipment
+preconditions:
+- excavation-complete
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: boreholes
+  name:
+    en: Drill borehole heat exchangers
+    de: Erdwärmesonden bohren
+    fr: Forer les sondes géothermiques
+    it: Perforare le sonde geotermiche
+  requires:
+  - excavation-complete
+  produces:
+  - boreholes-complete
+  trades:
+  - specialist-foundation
+  checklist:
+  - en: Boreholes drilled at the permitted positions and depths
+    de: Bohrungen an den bewilligten Lagen und Tiefen abgeteuft
+    fr: Forages réalisés aux emplacements et profondeurs autorisés
+    it: Perforazioni eseguite nelle posizioni e profondità autorizzate
+  - en: Probes inserted, grouted, and pressure tested
+    de: Sonden eingebaut, hinterfüllt und druckgeprüft
+    fr: Sondes mises en place, injectées et éprouvées en pression
+    it: Sonde inserite, iniettate e collaudate in pressione
+  inspection:
+    kind: hold
+    description:
+      en: Drilling log and probe pressure test handed over before the collector is connected
+      de: Bohrprotokoll und Sondendruckprobe vor dem Anschluss des Verteilers übergeben
+      fr: Journal de forage et essai de pression des sondes remis avant le raccordement du collecteur
+      it: Giornale di perforazione e prova di pressione delle sonde consegnati prima del collegamento
+        del collettore
+  meets:
+  - pragmaticbim:requirement/sia-384-6
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  - boreholes-complete
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-heat-hp-ground
+  trades:
+  - rigging
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Flexible connections, shut-off valves, strainers, and measuring points fitted at the unit
+    de: Kompensatoren, Absperrarmaturen, Schmutzfänger und Messstellen am Gerät montiert
+    fr: Compensateurs, vannes d'arrêt, filtres et points de mesure montés sur l'appareil
+    it: Compensatori, valvole di intercettazione, filtri e punti di misura montati sull'apparecchio
+  - en: Pipework supported independently so that no loads act on the unit connections
+    de: Leitungen unabhängig abgestützt, keine Lasten auf den Geräteanschlüssen
+    fr: Tuyauteries supportées indépendamment, sans charges sur les raccords de l'appareil
+    it: Tubazioni supportate indipendentemente, senza carichi sui collegamenti dell'apparecchio
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Pipework held at test pressure for the specified time without pressure drop
+    de: Leitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Tuyauteries maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Tubazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before pipework is insulated
+      de: Druckprobe vor dem Dämmen der Leitungen protokolliert
+      fr: Essai de pression consigné avant l'isolation des tuyauteries
+      it: Prova di pressione registrata prima dell'isolamento delle tubazioni
+- key: fill-and-insulate
+  name:
+    en: Flush, fill, and insulate
+    de: Spülen, füllen und dämmen
+    fr: Rincer, remplir et isoler
+    it: Sciacquare, riempire e isolare
+  requires:
+  - pipework-tested
+  produces:
+  - system-filled
+  trades:
+  - insulation
+  checklist:
+  - en: System flushed, filled with treated water or brine, and vented
+    de: Anlage gespült, mit aufbereitetem Wasser bzw. Sole gefüllt und entlüftet
+    fr: Installation rincée, remplie d'eau traitée ou de saumure, et purgée
+    it: Impianto sciacquato, riempito con acqua trattata o salamoia, e sfiattato
+  - en: Pipes, valves, and fittings insulated without gaps, vapour-tight on cold lines
+    de: Leitungen, Armaturen und Formstücke lückenlos gedämmt, Kaltleitungen dampfdicht
+    fr: Tuyaux, vannes et raccords isolés sans lacunes, étanches à la vapeur sur lignes froides
+    it: Tubi, valvole e raccordi isolati senza lacune, a tenuta di vapore sulle linee fredde
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - system-filled
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply cable terminated, protective conductor and residual current device tested
+    de: Zuleitung angeschlossen, Schutzleiter und Fehlerstromschutz geprüft
+    fr: Câble d'alimentation raccordé, conducteur de protection et différentiel contrôlés
+    it: Cavo di alimentazione collegato, conduttore di protezione e interruttore differenziale controllati
+  - en: Sensors, actuators, and data points wired and addressed to the building automation
+    de: Fühler, Antriebe und Datenpunkte verdrahtet und auf die Gebäudeautomation aufgeschaltet
+    fr: Sondes, actionneurs et points de données câblés et raccordés à l'automatisation du bâtiment
+    it: Sonde, attuatori e punti dati cablati e collegati all'automazione dell'edificio
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  trades:
+  - building-automation
+  checklist:
+  - en: Set points and operating modes set as designed, safety devices tested
+    de: Sollwerte und Betriebsarten gemäss Planung eingestellt, Sicherheitseinrichtungen geprüft
+    fr: Consignes et modes de fonctionnement réglés selon le projet, dispositifs de sécurité contrôlés
+    it: Setpoint e modalità di funzionamento impostati secondo progetto, dispositivi di sicurezza controllati
+  - en: Flow rates, temperatures, and power measured and recorded
+    de: Volumenströme, Temperaturen und Leistung gemessen und protokolliert
+    fr: Débits, températures et puissance mesurés et consignés
+    it: Portate, temperature e potenza misurate e registrate
+  inspection:
+    kind: hold
+    description:
+      en: Commissioning report and operating instructions handed over
+      de: Inbetriebnahmeprotokoll und Bedienungsanleitung übergeben
+      fr: Procès-verbal de mise en service et notice d'utilisation remis
+      it: Verbale di messa in servizio e istruzioni d'uso consegnati
+  meets:
+  - pragmaticbim:requirement/sia-384-1

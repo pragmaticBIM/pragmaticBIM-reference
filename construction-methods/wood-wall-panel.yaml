@@ -1,0 +1,67 @@
+id: pragmaticbim:method/wood-wall-panel
+code: CM-WOOD-WALL-PANEL
+sort_order: 193
+status: active
+name:
+  en: Wood wall panelling
+  de: Holzwandverkleidung
+  fr: Lambris mural en bois
+  it: Rivestimento murale in legno
+description:
+  en: Wood panels or boards fixed to battens, with acoustic backing where specified.
+  de: Holzpaneele oder Bretter auf Lattung befestigt, mit Akustikhinterlage wo vorgegeben.
+  fr: Panneaux ou planches de bois fixés sur lattage, avec sous-couche acoustique où prescrit.
+  it: Pannelli o assi di legno fissati su listellatura, con sottofondo acustico dove prescritto.
+product: pragmaticbim:product/wcp-wood-panel
+trade: joinery
+result:
+- pragmaticbim:element/architecture-wall-cladding-interior
+preconditions:
+- wall-substrate-ready
+steps:
+- key: battens
+  name:
+    en: Battens
+    de: Lattung
+    fr: Lattage
+    it: Listellatura
+  requires:
+  - wall-substrate-ready
+  produces:
+  - battens-fixed
+  checklist:
+  - en: Battens or rails fixed plumb at the panel joint spacing
+    de: Latten bzw. Schienen im Raster der Paneelstösse lotrecht befestigt
+    fr: Lattes ou rails fixés d'aplomb au pas des joints de panneaux
+    it: Listelli o guide fissati a piombo al passo dei giunti dei pannelli
+  - en: Reinforcement for wall-hung fixtures included
+    de: Verstärkungen für wandhängende Objekte eingeplant
+    fr: Renforts pour éléments muraux inclus
+    it: Rinforzi per elementi a parete previsti
+  tolerances:
+  - kind: verticality
+  - kind: flatness
+- key: panels
+  name:
+    en: Fix panels
+    de: Paneele montieren
+    fr: Montage des panneaux
+    it: Montaggio dei pannelli
+  requires:
+  - battens-fixed
+  produces:
+  - covering-complete
+  adds_products:
+  - pragmaticbim:product/wcp-wood-panel
+  checklist:
+  - en: Acoustic fleece or insulation behind panels where specified
+    de: Akustikvlies bzw. Dämmung hinter den Paneelen wo vorgegeben
+    fr: Voile acoustique ou isolation derrière les panneaux où prescrit
+    it: Vello acustico o isolamento dietro i pannelli dove prescritto
+  - en: Panels fixed with concealed fixings, joints aligned
+    de: Paneele verdeckt befestigt, Fugen ausgerichtet
+    fr: Panneaux fixés de façon invisible, joints alignés
+    it: Pannelli fissati a scomparsa, giunti allineati
+  tolerances:
+  - kind: flatness
+  - kind: joint-width

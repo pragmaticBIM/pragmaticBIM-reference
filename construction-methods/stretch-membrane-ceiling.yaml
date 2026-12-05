@@ -1,0 +1,79 @@
+id: pragmaticbim:method/stretch-membrane-ceiling
+code: CM-STRETCH-MEMBRANE-CEILING
+sort_order: 164
+status: active
+name:
+  en: Stretch membrane ceiling
+  de: Spanndecke
+  fr: Plafond tendu
+  it: Soffitto teso
+description:
+  en: PVC or fabric membrane stretched into perimeter profiles below the slab.
+  de: PVC- oder Stoffmembran unter der Rohdecke in Randprofile gespannt.
+  fr: Membrane PVC ou tissu tendue dans des profilés périphériques sous la dalle.
+  it: Membrana in PVC o tessuto tesa in profili perimetrali sotto la soletta.
+product: pragmaticbim:product/ccp-stretch-membrane
+trade: textile-systems
+result:
+- pragmaticbim:element/architecture-ceiling-suspended
+preconditions:
+- rough-construction-dry
+- ceiling-void-services-complete
+steps:
+- key: profiles
+  name:
+    en: Perimeter profiles
+    de: Randprofile
+    fr: Profilés périphériques
+    it: Profili perimetrali
+  requires:
+  - rough-construction-dry
+  produces:
+  - grid-installed
+  checklist:
+  - en: Profiles fixed level at walls, rings for lights and outlets set
+    de: Profile waagrecht an den Wänden, Ringe für Leuchten und Auslässe gesetzt
+    fr: Profilés fixés de niveau aux murs, bagues pour luminaires et sorties posées
+    it: Profili fissati a livello alle pareti, anelli per luci e uscite posizionati
+  tolerances:
+  - kind: levelness
+- key: services-check
+  name:
+    en: Release of void
+    de: Freigabe Hohlraum
+    fr: Libération du plénum
+    it: Liberazione del vano
+  requires:
+  - grid-installed
+  - ceiling-void-services-complete
+  produces:
+  - void-released
+  checklist:
+  - en: Service openings and fixture positions coordinated with the grid
+    de: Öffnungen und Einbaupositionen mit dem Raster abgestimmt
+    fr: Ouvertures et positions d'équipements coordonnées avec la trame
+    it: Aperture e posizioni degli elementi coordinate con la griglia
+  inspection:
+    kind: hold
+    description:
+      en: Void released by all services trades before the ceiling is closed
+      de: Hohlraum vor dem Schliessen von allen Installationsgewerken freigegeben
+      fr: Plénum libéré par tous les corps d'état techniques avant la fermeture du plafond
+      it: Vano liberato da tutte le imprese impiantistiche prima della chiusura del soffitto
+- key: stretch
+  name:
+    en: Stretch membrane
+    de: Membran spannen
+    fr: Tension de la membrane
+    it: Tensione della membrana
+  requires:
+  - void-released
+  produces:
+  - ceiling-closed
+  adds_products:
+  - pragmaticbim:product/ccp-stretch-membrane
+  checklist:
+  - en: Membrane heated and tensioned evenly without creases
+    de: Membran erwärmt und gleichmässig faltenfrei gespannt
+    fr: Membrane chauffée et tendue uniformément sans plis
+    it: Membrana riscaldata e tesa in modo uniforme senza pieghe

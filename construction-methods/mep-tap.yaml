@@ -1,0 +1,109 @@
+id: pragmaticbim:method/mep-tap
+code: CM-MEP-TAP
+sort_order: 110
+status: active
+name:
+  en: Tap
+  de: Wasserhahn
+  fr: Robinet
+  it: Rubinetto
+description:
+  en: Basin or sink tap connected to cold and hot water branches and fitted after the wall finish.
+  de: Waschtisch- oder Spültischarmatur, an Kalt- und Warmwasser angeschlossen und nach der Wandoberfläche
+    montiert.
+  fr: Robinetterie de lavabo ou d'évier raccordée aux dérivations d'eau froide et chaude et montée après
+    le revêtement mural.
+  it: Rubinetteria di lavabo o lavello collegata alle derivazioni di acqua fredda e calda e montata dopo
+    la finitura murale.
+product: pragmaticbim:product/mtp-fw-tap
+trade: plumbing
+result:
+- pragmaticbim:element/mep-sanitary-terminal
+preconditions:
+- distribution-network-ready
+- wall-substrate-ready
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Branch pipes led to the terminal position, connection points fixed at the planned position and
+      height
+    de: Anschlussleitungen zum Endgerät geführt, Anschlusspunkte an geplanter Lage und Höhe befestigt
+    fr: Tuyauteries de dérivation menées jusqu'au terminal, points de raccordement fixés à la position
+      et hauteur prévues
+    it: Tubazioni di derivazione condotte fino al terminale, punti di collegamento fissati alla posizione
+      e altezza previste
+  - en: Open ends capped
+    de: Offene Enden verschlossen
+    fr: Extrémités ouvertes obturées
+    it: Estremità aperte chiuse
+  tolerances:
+  - kind: device-position
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: fit
+  name:
+    en: Fit fixture
+    de: Apparat montieren
+    fr: Monter l'appareil sanitaire
+    it: Montare l'apparecchio sanitario
+  requires:
+  - rough-in-tested
+  - wall-substrate-ready
+  produces:
+  - fixture-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-fw-tap
+  checklist:
+  - en: Fixture fixed level at the planned height, joints to the finish sealed
+    de: Apparat waagrecht auf geplanter Höhe befestigt, Anschlussfugen zur Oberfläche abgedichtet
+    fr: Appareil fixé de niveau à la hauteur prévue, joints avec le revêtement étanchés
+    it: Apparecchio fissato a livello all'altezza prevista, giunti con la finitura sigillati
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: function-test
+  name:
+    en: Flush and function test
+    de: Spülen und Funktionsprüfung
+    fr: Rinçage et essai de fonctionnement
+    it: Sciacquatura e prova di funzionamento
+  requires:
+  - fixture-fitted
+  produces:
+  - fixture-in-service
+  checklist:
+  - en: Pipes flushed, outlets tested for flow and temperature, no leaks
+    de: Leitungen gespült, Entnahmestellen auf Durchfluss und Temperatur geprüft, keine Undichtheiten
+    fr: Tuyauteries rincées, points de puisage contrôlés en débit et température, aucune fuite
+    it: Tubazioni sciacquate, punti di prelievo controllati per portata e temperatura, nessuna perdita
+  meets:
+  - pragmaticbim:requirement/svgw-w3

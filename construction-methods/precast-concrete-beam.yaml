@@ -1,0 +1,88 @@
+id: pragmaticbim:method/precast-concrete-beam
+code: CM-PRECAST-CONCRETE-BEAM
+sort_order: 136
+status: active
+name:
+  en: Precast concrete beam
+  de: Betonfertigträger
+  fr: Poutre en béton préfabriqué
+  it: Trave in calcestruzzo prefabbricato
+description:
+  en: Factory-made concrete beam set on bearings by crane and connected on site.
+  de: Im Werk gefertigter Betonträger, per Kran auf Lager versetzt und vor Ort verbunden.
+  fr: Poutre en béton fabriquée en usine, posée à la grue sur appuis et assemblée sur place.
+  it: Trave in calcestruzzo prodotta in fabbrica, posata a gru sugli appoggi e collegata in opera.
+product: pragmaticbim:product/bmp-rc-precast
+trade: precast-erection
+result:
+- pragmaticbim:element/architecture-beam
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Set element
+    de: Element versetzen
+    fr: Pose de l'élément
+    it: Posa dell'elemento
+  requires:
+  - position-marked
+  produces:
+  - element-set
+  adds_products:
+  - pragmaticbim:product/bmp-rc-precast
+  trades:
+  - precast-erection
+  checklist:
+  - en: Element lifted at approved anchors, set on shims or in the pocket, braced
+    de: Element an zugelassenen Ankern gehoben, auf Futterplatten bzw. in Köcher gesetzt, abgestützt
+    fr: Élément levé aux ancrages homologués, posé sur cales ou dans la réservation, étayé
+    it: Elemento sollevato agli ancoraggi omologati, posato su spessoratori o nel pozzetto, puntellato
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  - kind: levelness
+- key: connect
+  name:
+    en: Grout connections
+    de: Anschlüsse vergiessen
+    fr: Scellement des assemblages
+    it: Sigillatura dei collegamenti
+  requires:
+  - element-set
+  produces:
+  - member-complete
+  checklist:
+  - en: Pockets, sleeves, and bearings grouted as in the structural detail
+    de: Köcher, Hülsen und Auflager gemäss Tragwerksdetail vergossen
+    fr: Réservations, manchons et appuis injectés selon le détail de structure
+    it: Pozzetti, manicotti e appoggi iniettati secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections inspected before bracing is removed
+      de: Anschlüsse vor dem Entfernen der Abstützung abgenommen
+      fr: Assemblages réceptionnés avant le retrait de l'étaiement
+      it: Collegamenti collaudati prima della rimozione del puntellamento
+  meets:
+  - pragmaticbim:requirement/sia-262

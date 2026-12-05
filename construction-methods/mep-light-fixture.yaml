@@ -1,0 +1,96 @@
+id: pragmaticbim:method/mep-light-fixture
+code: CM-MEP-LIGHT-FIXTURE
+sort_order: 95
+status: active
+name:
+  en: Light fixture
+  de: Leuchte
+  fr: Luminaire
+  it: Apparecchio di illuminazione
+description:
+  en: Ceiling or wall luminaire connected to a lighting circuit and fitted after the ceiling finish.
+  de: Decken- oder Wandleuchte an einem Lichtstromkreis, nach der Deckenoberfläche montiert.
+  fr: Luminaire de plafond ou de mur raccordé à un circuit d'éclairage et monté après le revêtement de
+    plafond.
+  it: Apparecchio a soffitto o a parete collegato a un circuito di illuminazione e montato dopo la finitura
+    del soffitto.
+product: pragmaticbim:product/mtp-elec-light
+trade: electrical
+result:
+- pragmaticbim:element/mep-light-fixture
+preconditions:
+- primary-structure-complete
+- ceiling-finish-complete
+- power-supply-available
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - primary-structure-complete
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Ceiling outlet boxes or cable tails set at the luminaire positions
+    de: Deckenauslässe bzw. Kabelenden an den Leuchtenpositionen gesetzt
+    fr: Boîtes de plafond ou extrémités de câble posées aux positions des luminaires
+    it: Cassette a soffitto o estremità di cavo posate alle posizioni dei luminari
+  - en: Fixing points or suspensions for heavy luminaires prepared
+    de: Befestigungspunkte bzw. Abhängungen für schwere Leuchten vorbereitet
+    fr: Points de fixation ou suspensions pour luminaires lourds préparés
+    it: Punti di fissaggio o sospensioni per luminari pesanti preparati
+  tolerances:
+  - kind: device-position
+- key: fit
+  name:
+    en: Fit luminaire
+    de: Leuchte montieren
+    fr: Monter le luminaire
+    it: Montare il luminare
+  requires:
+  - rough-in-complete
+  - ceiling-finish-complete
+  produces:
+  - device-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-elec-light
+  checklist:
+  - en: Luminaire fixed and connected, aligned with the ceiling grid and neighbouring luminaires
+    de: Leuchte befestigt und angeschlossen, auf Deckenraster und benachbarte Leuchten ausgerichtet
+    fr: Luminaire fixé et raccordé, aligné sur le treillis de plafond et les luminaires voisins
+    it: Luminare fissato e collegato, allineato alla griglia del soffitto e ai luminari adiacenti
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: initial-verification
+  name:
+    en: Initial verification
+    de: Erstprüfung
+    fr: Vérification initiale
+    it: Verifica iniziale
+  requires:
+  - device-fitted
+  - power-supply-available
+  produces:
+  - device-verified
+  checklist:
+  - en: Lighting circuits, dimming, and presence control tested
+    de: Lichtstromkreise, Dimmung und Präsenzsteuerung geprüft
+    fr: Circuits d'éclairage, gradation et commande de présence contrôlés
+    it: Circuiti di illuminazione, dimmerazione e comando presenza controllati
+  - en: Emergency luminaires tested for duration on battery
+    de: Notleuchten auf Batterie-Betriebsdauer geprüft
+    fr: Luminaires de secours contrôlés pour l'autonomie sur batterie
+    it: Luminari di emergenza controllati per l'autonomia a batteria
+  inspection:
+    kind: hold
+    description:
+      en: Safety certificate issued before handover
+      de: Sicherheitsnachweis vor der Übergabe ausgestellt
+      fr: Attestation de sécurité établie avant la remise
+      it: Certificato di sicurezza emesso prima della consegna
+  meets:
+  - pragmaticbim:requirement/sn-411000

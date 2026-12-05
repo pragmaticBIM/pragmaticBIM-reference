@@ -1,0 +1,152 @@
+id: pragmaticbim:method/composite-deck-slab
+code: CM-COMPOSITE-DECK-SLAB
+sort_order: 21
+status: active
+name:
+  en: Composite slab on steel decking
+  de: Profilblech-Verbunddecke
+  fr: Dalle mixte sur bac acier
+  it: Soletta collaborante su lamiera grecata
+description:
+  en: Profiled steel decking laid on steel beams as permanent formwork, with shear studs and an in-situ
+    concrete topping.
+  de: Profilblech auf Stahlträgern als verlorene Schalung, mit Kopfbolzendübeln und Ortbetonauflage.
+  fr: Bac acier posé sur poutres comme coffrage perdu, avec connecteurs et chape béton coulée en place.
+  it: Lamiera grecata posata su travi come cassero a perdere, con pioli e soletta in calcestruzzo gettata
+    in opera.
+product: pragmaticbim:product/ssp-composite-deck
+trade: steel
+result:
+- pragmaticbim:element/architecture-slab-floor
+preconditions:
+- primary-structure-complete
+steps:
+- key: decking
+  name:
+    en: Lay decking
+    de: Profilblech verlegen
+    fr: Pose du bac acier
+    it: Posa della lamiera grecata
+  requires:
+  - primary-structure-complete
+  produces:
+  - decking-laid
+  adds_products:
+  - pragmaticbim:product/ssp-composite-deck
+  checklist:
+  - en: Sheets laid with specified bearing and side laps fixed
+    de: Bleche mit vorgegebenem Auflager verlegt, Längsstösse verbunden
+    fr: Tôles posées avec appui prescrit, joints longitudinaux fixés
+    it: Lamiere posate con appoggio prescritto, giunti longitudinali fissati
+  - en: Edge trims fixed to the slab edge line
+    de: Randabschalbleche auf der Deckenrandlinie befestigt
+    fr: Profilés de rive fixés sur la ligne de bord de dalle
+    it: Profili di bordo fissati sulla linea di bordo soletta
+  tolerances:
+  - kind: alignment
+- key: studs
+  name:
+    en: Shear studs
+    de: Kopfbolzendübel
+    fr: Connecteurs
+    it: Pioli
+  requires:
+  - decking-laid
+  produces:
+  - studs-welded
+  checklist:
+  - en: Studs welded through the decking at the specified spacing
+    de: Dübel durch das Blech im vorgegebenen Abstand geschweisst
+    fr: Connecteurs soudés à travers le bac au pas prescrit
+    it: Pioli saldati attraverso la lamiera al passo prescritto
+  inspection:
+    kind: hold
+    description:
+      en: Stud welds bend-tested before reinforcement is laid
+      de: Dübelschweissungen vor dem Bewehren durch Biegeprobe geprüft
+      fr: Soudures des connecteurs contrôlées par essai de flexion avant ferraillage
+      it: Saldature dei pioli controllate con prova di piega prima dell'armatura
+  meets:
+  - pragmaticbim:requirement/sia-264
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - studs-welded
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Bars placed as in the reinforcement drawings, spacers for the specified cover
+    de: Bewehrung gemäss Bewehrungsplan verlegt, Abstandhalter für die geforderte Überdeckung
+    fr: Armatures posées selon plan d'armature, cales pour l'enrobage prescrit
+    it: Armature posate secondo piano d'armatura, distanziatori per il copriferro richiesto
+  tolerances:
+  - kind: concrete-cover
+- key: embeds
+  name:
+    en: Embeds and openings
+    de: Einlagen und Aussparungen
+    fr: Inserts et réservations
+    it: Inserti e vani
+  requires:
+  - reinforcement-placed
+  produces:
+  - embeds-placed
+  adds_elements:
+  - pragmaticbim:element/architecture-opening-void
+  trades:
+  - electrical
+  - plumbing
+  - hvac
+  checklist:
+  - en: Conduits, sleeves, and box-outs fixed at the modelled positions
+    de: Leerrohre, Hülsen und Aussparungskörper an den modellierten Positionen befestigt
+    fr: Gaines, fourreaux et corps de réservation fixés aux positions modélisées
+    it: Tubi vuoti, manicotti e corpi di vano fissati alle posizioni modellate
+  tolerances:
+  - kind: opening-position
+- key: pour
+  name:
+    en: Pour and cure
+    de: Betonieren und Nachbehandeln
+    fr: Bétonnage et cure
+    it: Getto e maturazione
+  requires:
+  - embeds-placed
+  produces:
+  - concrete-cast
+  checklist:
+  - en: Concrete type matches the delivery note, compacted and levelled
+    de: Betonsorte gemäss Lieferschein, verdichtet und abgezogen
+    fr: Type de béton conforme au bon de livraison, compacté et dressé
+    it: Tipo di calcestruzzo conforme al documento di consegna, compattato e tirato
+  - en: Curing applied, test specimens taken
+    de: Nachbehandlung ausgeführt, Prüfkörper entnommen
+    fr: Cure appliquée, éprouvettes prélevées
+    it: Maturazione applicata, provini prelevati
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-264
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - concrete-cast
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

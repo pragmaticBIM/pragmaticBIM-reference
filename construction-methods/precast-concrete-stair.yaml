@@ -1,0 +1,88 @@
+id: pragmaticbim:method/precast-concrete-stair
+code: CM-PRECAST-CONCRETE-STAIR
+sort_order: 138
+status: active
+name:
+  en: Precast concrete stair
+  de: Betonfertigtreppe
+  fr: Escalier en béton préfabriqué
+  it: Scala in calcestruzzo prefabbricato
+description:
+  en: Factory-made concrete flight set by crane on acoustic bearings at the landings.
+  de: Im Werk gefertigter Betontreppenlauf, per Kran auf Trittschalllager an den Podesten versetzt.
+  fr: Volée en béton fabriquée en usine, posée à la grue sur appuis antivibratoires aux paliers.
+  it: Rampa in calcestruzzo prodotta in fabbrica, posata a gru su appoggi anticalpestio ai pianerottoli.
+product: pragmaticbim:product/srp-rc-precast
+trade: precast-erection
+result:
+- pragmaticbim:element/architecture-stair
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Landing bearings and acoustic pads set to level
+    de: Podestauflager und Trittschalllager auf Höhe gesetzt
+    fr: Appuis de palier et plots acoustiques mis de niveau
+    it: Appoggi di pianerottolo e cuscinetti acustici messi a livello
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Set element
+    de: Element versetzen
+    fr: Pose de l'élément
+    it: Posa dell'elemento
+  requires:
+  - position-marked
+  produces:
+  - element-set
+  adds_products:
+  - pragmaticbim:product/srp-rc-precast
+  trades:
+  - precast-erection
+  checklist:
+  - en: Element lifted at approved anchors, set on shims or in the pocket, braced
+    de: Element an zugelassenen Ankern gehoben, auf Futterplatten bzw. in Köcher gesetzt, abgestützt
+    fr: Élément levé aux ancrages homologués, posé sur cales ou dans la réservation, étayé
+    it: Elemento sollevato agli ancoraggi omologati, posato su spessoratori o nel pozzetto, puntellato
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  - kind: levelness
+- key: connect
+  name:
+    en: Grout connections
+    de: Anschlüsse vergiessen
+    fr: Scellement des assemblages
+    it: Sigillatura dei collegamenti
+  requires:
+  - element-set
+  produces:
+  - member-complete
+  checklist:
+  - en: Joints to walls kept open as acoustic separation, bearings secured
+    de: Fugen zu Wänden als Schalltrennung offen, Auflager gesichert
+    fr: Joints aux murs laissés ouverts comme séparation acoustique, appuis assurés
+    it: Giunti alle pareti lasciati aperti come separazione acustica, appoggi assicurati
+  inspection:
+    kind: hold
+    description:
+      en: Connections inspected before bracing is removed
+      de: Anschlüsse vor dem Entfernen der Abstützung abgenommen
+      fr: Assemblages réceptionnés avant le retrait de l'étaiement
+      it: Collegamenti collaudati prima della rimozione del puntellamento
+  meets:
+  - pragmaticbim:requirement/sia-181

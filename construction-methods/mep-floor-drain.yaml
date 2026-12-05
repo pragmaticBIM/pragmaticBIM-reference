@@ -1,0 +1,120 @@
+id: pragmaticbim:method/mep-floor-drain
+code: CM-MEP-FLOOR-DRAIN
+sort_order: 85
+status: active
+name:
+  en: Floor drain
+  de: Bodenablauf
+  fr: Avaloir de sol
+  it: Scarico a pavimento
+description:
+  en: Floor drain set in the slab or screed, connected to the drain, sealed into the waterproofing, and
+    fitted with its grating.
+  de: Bodenablauf in Decke oder Unterlagsboden versetzt, an die Entwässerung angeschlossen, in die Abdichtung
+    eingebunden und mit Rost versehen.
+  fr: Avaloir de sol posé dans la dalle ou la chape, raccordé à l'évacuation, intégré à l'étanchéité et
+    équipé de sa grille.
+  it: Scarico a pavimento posato nella soletta o nel massetto, collegato allo scarico, integrato nell'impermeabilizzazione
+    e fornito di griglia.
+product: pragmaticbim:product/mtp-ww-floor-drain
+trade: plumbing
+result:
+- pragmaticbim:element/mep-waste-terminal
+preconditions:
+- distribution-network-ready
+- floor-finish-complete
+steps:
+- key: rough-in
+  name:
+    en: Set drain body
+    de: Ablaufkörper versetzen
+    fr: Poser le corps d'avaloir
+    it: Posizionare il corpo scarico
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  adds_products:
+  - pragmaticbim:product/mtp-ww-floor-drain
+  checklist:
+  - en: Drain body set at the planned position and height, connected to the drain pipe
+    de: Ablaufkörper an geplanter Lage und Höhe versetzt, an die Abwasserleitung angeschlossen
+    fr: Corps d'avaloir posé à la position et hauteur prévues, raccordé à la tuyauterie d'évacuation
+    it: Corpo scarico posizionato alla posizione e altezza previste, collegato alla tubazione di scarico
+  - en: Odour trap and fire collar fitted where required
+    de: Geruchsverschluss und Brandschutzmanschette wo gefordert eingebaut
+    fr: Siphon et collier coupe-feu montés où exigé
+    it: Sifone e collare antincendio montati dove richiesto
+  tolerances:
+  - kind: slope
+  - kind: device-position
+- key: leak-test
+  name:
+    en: Leak test
+    de: Dichtheitsprüfung
+    fr: Essai d'étanchéité
+    it: Prova di tenuta
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Drain pipes tested for leaks with water or air
+    de: Abwasserleitungen mit Wasser oder Luft auf Dichtheit geprüft
+    fr: Tuyauteries d'évacuation contrôlées à l'eau ou à l'air pour l'étanchéité
+    it: Tubazioni di scarico controllate con acqua o aria per la tenuta
+  inspection:
+    kind: hold
+    description:
+      en: Leak test recorded before walls or floors are closed
+      de: Dichtheitsprüfung vor dem Schliessen von Wänden oder Böden protokolliert
+      fr: Essai d'étanchéité consigné avant la fermeture des murs ou sols
+      it: Prova di tenuta registrata prima della chiusura di pareti o pavimenti
+  meets:
+  - pragmaticbim:requirement/sn-592000
+- key: seal-flange
+  name:
+    en: Seal into waterproofing
+    de: In Abdichtung einbinden
+    fr: Intégrer à l'étanchéité
+    it: Integrare nell'impermeabilizzazione
+  requires:
+  - rough-in-tested
+  produces:
+  - flange-sealed
+  trades:
+  - waterproofing
+  checklist:
+  - en: Waterproofing clamped or bonded to the drain flange
+    de: Abdichtung am Ablaufflansch eingeklemmt bzw. eingeklebt
+    fr: Étanchéité serrée ou collée sur la bride de l'avaloir
+    it: Impermeabilizzazione serrata o incollata sulla flangia dello scarico
+  inspection:
+    kind: hold
+    description:
+      en: Waterproofing connection inspected before the floor covering is laid
+      de: Abdichtungsanschluss vor dem Verlegen des Belags abgenommen
+      fr: Raccordement d'étanchéité réceptionné avant la pose du revêtement de sol
+      it: Collegamento impermeabilizzazione collaudato prima della posa del rivestimento
+- key: grating
+  name:
+    en: Fit grating
+    de: Rost montieren
+    fr: Monter la grille
+    it: Montare la griglia
+  requires:
+  - flange-sealed
+  - floor-finish-complete
+  produces:
+  - drain-in-service
+  checklist:
+  - en: Top piece set flush with the floor finish, floor falls towards the drain
+    de: Aufsatz bündig mit dem Belag versetzt, Belag mit Gefälle zum Ablauf
+    fr: Couronne posée affleurante au revêtement, sol en pente vers l'avaloir
+    it: Elemento superiore posato a filo con il rivestimento, pavimento in pendenza verso lo scarico
+  - en: Drain flow tested with water
+    de: Ablaufleistung mit Wasser geprüft
+    fr: Débit de l'avaloir contrôlé à l'eau
+    it: Portata dello scarico controllata con acqua
+  tolerances:
+  - kind: slope

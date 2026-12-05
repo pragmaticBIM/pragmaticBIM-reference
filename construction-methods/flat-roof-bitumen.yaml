@@ -1,0 +1,148 @@
+id: pragmaticbim:method/flat-roof-bitumen
+code: CM-FLAT-ROOF-BITUMEN
+sort_order: 31
+status: active
+name:
+  en: Bitumen flat roof
+  de: Bitumen-Flachdach
+  fr: Toiture plate bitume
+  it: Tetto piano bituminoso
+description:
+  en: Warm flat roof with vapour control, tapered insulation, and two layers of torch-applied bitumen
+    membrane.
+  de: Warmdach mit Dampfbremse, Gefälledämmung und zweilagiger geflämmter Bitumenabdichtung.
+  fr: Toiture chaude avec frein vapeur, isolation en pente et étanchéité bitume bicouche soudée à la flamme.
+  it: Tetto caldo con freno al vapore, isolamento in pendenza e impermeabilizzazione bituminosa a due
+    strati saldata a fiamma.
+product: pragmaticbim:product/rcp-flat-bitumen
+trade: waterproofing
+result:
+- pragmaticbim:element/architecture-slab-flat-roof
+preconditions:
+- roof-structure-complete
+steps:
+- key: vapour-control
+  name:
+    en: Vapour control layer
+    de: Dampfbremse
+    fr: Frein vapeur
+    it: Freno al vapore
+  requires:
+  - roof-structure-complete
+  produces:
+  - vapour-control-laid
+  trades:
+  - waterproofing
+  checklist:
+  - en: Deck clean and dry, primer applied
+    de: Untergrund sauber und trocken, Voranstrich aufgetragen
+    fr: Support propre et sec, primaire appliqué
+    it: Supporto pulito e asciutto, primer applicato
+  - en: Vapour control layer sealed at upstands and penetrations
+    de: Dampfbremse an Aufbordungen und Durchdringungen angeschlossen
+    fr: Frein vapeur raccordé aux relevés et pénétrations
+    it: Freno al vapore collegato a risvolti e penetrazioni
+- key: insulation
+  name:
+    en: Insulation to falls
+    de: Gefälledämmung
+    fr: Isolation en pente
+    it: Isolamento in pendenza
+  requires:
+  - vapour-control-laid
+  produces:
+  - insulation-laid
+  trades:
+  - insulation
+  checklist:
+  - en: Tapered insulation laid as in the falls plan towards outlets
+    de: Gefälledämmung gemäss Gefälleplan zu den Abläufen verlegt
+    fr: Isolation en pente posée selon le plan de pentes vers les évacuations
+    it: Isolamento in pendenza posato secondo il piano delle pendenze verso gli scarichi
+  - en: Boards laid tight with offset joints
+    de: Platten dicht und mit versetzten Fugen verlegt
+    fr: Panneaux posés jointifs avec joints décalés
+    it: Pannelli posati a contatto con giunti sfalsati
+  tolerances:
+  - kind: slope
+- key: membrane
+  name:
+    en: Bitumen membrane
+    de: Bitumenabdichtung
+    fr: Étanchéité bitume
+    it: Impermeabilizzazione bituminosa
+  requires:
+  - insulation-laid
+  produces:
+  - membrane-laid
+  adds_products:
+  - pragmaticbim:product/rcp-flat-bitumen
+  checklist:
+  - en: Two layers torched with offset laps, upstands fully bonded
+    de: Zwei Lagen mit versetzten Stössen geflämmt, Aufbordungen vollflächig verklebt
+    fr: Deux couches soudées à joints décalés, relevés entièrement collés
+    it: Due strati saldati a sormonti sfalsati, risvolti interamente incollati
+- key: drainage
+  name:
+    en: Outlets and overflows
+    de: Abläufe und Notüberläufe
+    fr: Évacuations et trop-pleins
+    it: Scarichi e sfioratori
+  requires:
+  - membrane-laid
+  produces:
+  - outlets-installed
+  adds_elements:
+  - pragmaticbim:element/architecture-roof-drainage
+  - pragmaticbim:element/architecture-roof-overflow
+  trades:
+  - plumbing
+  - sheet-metal
+  checklist:
+  - en: Outlets at the low points, overflows at the modelled height
+    de: Abläufe an den Tiefpunkten, Notüberläufe auf modellierter Höhe
+    fr: Évacuations aux points bas, trop-pleins à la hauteur du modèle
+    it: Scarichi ai punti bassi, sfioratori all'altezza del modello
+  - en: Outlet flanges sealed into the waterproofing
+    de: Ablaufflansche in die Abdichtung eingebunden
+    fr: Brides d'évacuation intégrées dans l'étanchéité
+    it: Flange di scarico incorporate nell'impermeabilizzazione
+- key: flood-test
+  name:
+    en: Watertightness test
+    de: Dichtheitsprüfung
+    fr: Essai d'étanchéité
+    it: Prova di tenuta
+  requires:
+  - outlets-installed
+  produces:
+  - waterproofing-accepted
+  checklist:
+  - en: Upstands at least at the specified height above finished surface
+    de: Aufbordungen mindestens auf vorgegebener Höhe über Fertigbelag
+    fr: Relevés au moins à la hauteur prescrite au-dessus de la surface finie
+    it: Risvolti almeno all'altezza prescritta sopra la superficie finita
+  inspection:
+    kind: hold
+    description:
+      en: Flood or spark test passed before protection layers are placed
+      de: Flutungs- oder Funkenprüfung vor dem Einbau der Schutzschichten bestanden
+      fr: Essai d'inondation ou à l'étincelle réussi avant la pose des couches de protection
+      it: Prova di allagamento o a scintilla superata prima della posa degli strati di protezione
+  meets:
+  - pragmaticbim:requirement/sia-271
+- key: protection
+  name:
+    en: Protection layer
+    de: Schutzschicht
+    fr: Couche de protection
+    it: Strato di protezione
+  requires:
+  - waterproofing-accepted
+  produces:
+  - roof-complete
+  checklist:
+  - en: Protection fleece and gravel or paving placed as specified
+    de: Schutzvlies und Kies bzw. Plattenbelag gemäss Vorgabe eingebracht
+    fr: Voile de protection et graviers ou dallage posés selon prescription
+    it: Vello di protezione e ghiaia o pavimentazione posati secondo progetto

@@ -1,0 +1,136 @@
+id: pragmaticbim:method/watertight-concrete
+code: CM-WATERTIGHT-CONCRETE
+sort_order: 185
+status: active
+name:
+  en: Watertight concrete basement
+  de: Weisse Wanne
+  fr: Cuvelage blanc
+  it: Vasca bianca
+description:
+  en: Basement slab and walls of watertight concrete with sealed construction joints, keeping out ground
+    water without a membrane.
+  de: Untergeschoss-Platte und -Wände aus wasserundurchlässigem Beton mit abgedichteten Arbeitsfugen,
+    ohne Abdichtungsbahn.
+  fr: Dalle et murs de sous-sol en béton étanche avec joints de construction étanchés, sans membrane.
+  it: Soletta e pareti di cantina in calcestruzzo impermeabile con giunti di ripresa sigillati, senza
+    membrana.
+product: pragmaticbim:product/fdp-waterproof-concrete
+trade: concrete
+result:
+- pragmaticbim:element/architecture-slab-base
+- pragmaticbim:element/architecture-wall-exterior
+preconditions:
+- excavation-complete
+steps:
+- key: blinding
+  name:
+    en: Blinding
+    de: Magerbeton
+    fr: Béton de propreté
+    it: Magrone
+  requires:
+  - excavation-complete
+  produces:
+  - blinding-cast
+  trades:
+  - surveying
+  checklist:
+  - en: Formation inspected and blinding cast to level
+    de: Aushubsohle abgenommen, Magerbeton auf Höhe eingebracht
+    fr: Fond de fouille réceptionné, béton de propreté coulé de niveau
+    it: Fondo scavo collaudato, magrone gettato a livello
+  - en: Foundation outline marked on the blinding
+    de: Fundamentumriss auf dem Magerbeton angezeichnet
+    fr: Contour de fondation tracé sur le béton de propreté
+    it: Contorno fondazione tracciato sul magrone
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: joint-plan
+  name:
+    en: Joint sealing
+    de: Fugenabdichtung
+    fr: Étanchéité des joints
+    it: Sigillatura dei giunti
+  requires:
+  - blinding-cast
+  produces:
+  - joint-seals-placed
+  trades:
+  - waterproofing
+  checklist:
+  - en: Water bars or injection hoses at every construction joint as in the joint plan
+    de: Fugenbänder bzw. Injektionsschläuche an jeder Arbeitsfuge gemäss Fugenplan
+    fr: Bandes d'étanchéité ou tuyaux d'injection à chaque joint de construction selon le plan des joints
+    it: Nastri di tenuta o tubi di iniezione a ogni giunto di ripresa secondo il piano giunti
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - joint-seals-placed
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Crack-control reinforcement as designed
+    de: Rissbewehrung gemäss Bemessung
+    fr: Armature anti-fissuration selon calcul
+    it: Armatura antirritiro secondo calcolo
+  tolerances:
+  - kind: concrete-cover
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement inspected before the pour
+      de: Bewehrung vor dem Betonieren abgenommen
+      fr: Armature réceptionnée avant le bétonnage
+      it: Armatura collaudata prima del getto
+- key: pour
+  name:
+    en: Pour and cure
+    de: Betonieren und Nachbehandeln
+    fr: Bétonnage et cure
+    it: Getto e maturazione
+  requires:
+  - reinforcement-placed
+  produces:
+  - concrete-cast
+  adds_products:
+  - pragmaticbim:product/fdp-waterproof-concrete
+  checklist:
+  - en: Concrete with the specified water resistance, cured to limit cracking
+    de: Beton mit geforderter Wasserdichtigkeit, rissarm nachbehandelt
+    fr: Béton à l'étanchéité prescrite, cure limitant la fissuration
+    it: Calcestruzzo con impermeabilità prescritta, maturato per limitare le fessure
+  tolerances:
+  - kind: levelness
+  meets:
+  - pragmaticbim:requirement/sia-272
+  - pragmaticbim:requirement/sia-262
+- key: leak-check
+  name:
+    en: Leak check
+    de: Dichtheitskontrolle
+    fr: Contrôle d'étanchéité
+    it: Controllo di tenuta
+  requires:
+  - concrete-cast
+  produces:
+  - basement-watertight
+  checklist:
+  - en: Wet spots and cracks recorded and injected
+    de: Feuchtstellen und Risse protokolliert und verpresst
+    fr: Zones humides et fissures consignées et injectées
+    it: Zone umide e fessure registrate e iniettate
+  inspection:
+    kind: hold
+    description:
+      en: Basement accepted as watertight before backfill
+      de: Wanne vor dem Hinterfüllen als dicht abgenommen
+      fr: Cuvelage réceptionné étanche avant remblayage
+      it: Vasca collaudata come stagna prima del rinterro

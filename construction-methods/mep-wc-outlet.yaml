@@ -1,0 +1,113 @@
+id: pragmaticbim:method/mep-wc-outlet
+code: CM-MEP-WC-OUTLET
+sort_order: 116
+status: active
+name:
+  en: WC outlet
+  de: WC-Ablauf
+  fr: Évacuation WC
+  it: Scarico WC
+description:
+  en: WC drain connection in the installation frame, with the WC pan fitted after the wall finish.
+  de: WC-Abwasseranschluss im Installationselement, WC-Schale nach der Wandoberfläche montiert.
+  fr: Raccordement d'évacuation WC dans l'élément d'installation, cuvette WC montée après le revêtement
+    mural.
+  it: Collegamento scarico WC nell'elemento di installazione, vaso WC montato dopo la finitura murale.
+product: pragmaticbim:product/mtp-ww-wc-outlet
+trade: plumbing
+result:
+- pragmaticbim:element/mep-waste-terminal
+preconditions:
+- distribution-network-ready
+- wall-substrate-ready
+steps:
+- key: rough-in
+  name:
+    en: Drain rough-in
+    de: Rohinstallation Abwasser
+    fr: Préinstallation évacuation
+    it: Preinstallazione scarichi
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Drain branch laid with fall to the stack, connection stub at the planned position and height
+    de: Anschlussleitung mit Gefälle zum Fallstrang verlegt, Anschlussstutzen an geplanter Lage und Höhe
+    fr: Dérivation d'évacuation posée avec pente vers la chute, embout de raccordement à la position et
+      hauteur prévues
+    it: Derivazione di scarico posata con pendenza verso la colonna, boccaglio alla posizione e altezza
+      previste
+  - en: Pipes fixed with sound-insulating clamps, open ends capped
+    de: Leitungen mit schalldämmenden Schellen befestigt, offene Enden verschlossen
+    fr: Tuyaux fixés avec colliers isolants phoniques, extrémités ouvertes obturées
+    it: Tubi fissati con collari fonoisolanti, estremità aperte chiuse
+  tolerances:
+  - kind: slope
+  - kind: device-position
+- key: leak-test
+  name:
+    en: Leak test
+    de: Dichtheitsprüfung
+    fr: Essai d'étanchéité
+    it: Prova di tenuta
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Drain pipes tested for leaks with water or air
+    de: Abwasserleitungen mit Wasser oder Luft auf Dichtheit geprüft
+    fr: Tuyauteries d'évacuation contrôlées à l'eau ou à l'air pour l'étanchéité
+    it: Tubazioni di scarico controllate con acqua o aria per la tenuta
+  inspection:
+    kind: hold
+    description:
+      en: Leak test recorded before walls or floors are closed
+      de: Dichtheitsprüfung vor dem Schliessen von Wänden oder Böden protokolliert
+      fr: Essai d'étanchéité consigné avant la fermeture des murs ou sols
+      it: Prova di tenuta registrata prima della chiusura di pareti o pavimenti
+  meets:
+  - pragmaticbim:requirement/sn-592000
+- key: fit
+  name:
+    en: Fit WC pan
+    de: WC-Schale montieren
+    fr: Monter la cuvette WC
+    it: Montare il vaso WC
+  requires:
+  - rough-in-tested
+  - wall-substrate-ready
+  produces:
+  - fixture-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-ww-wc-outlet
+  checklist:
+  - en: WC pan fixed to the frame at the planned height, connector sealed
+    de: WC-Schale auf geplanter Höhe am Element befestigt, Anschlussstutzen abgedichtet
+    fr: Cuvette WC fixée à l'élément à la hauteur prévue, raccord étanché
+    it: Vaso WC fissato all'elemento all'altezza prevista, raccordo sigillato
+  - en: Joint between pan and wall sealed
+    de: Fuge zwischen Schale und Wand abgedichtet
+    fr: Joint entre cuvette et mur étanché
+    it: Giunto tra vaso e parete sigillato
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: function-test
+  name:
+    en: Flush test
+    de: Spülprüfung
+    fr: Essai de chasse
+    it: Prova di scarico
+  requires:
+  - fixture-fitted
+  produces:
+  - fixture-in-service
+  checklist:
+  - en: Flush clears the pan, no leaks at the connector
+    de: Spülung reinigt die Schale vollständig, keine Undichtheit am Anschluss
+    fr: La chasse nettoie complètement la cuvette, aucune fuite au raccord
+    it: Lo scarico pulisce completamente il vaso, nessuna perdita al raccordo
+  meets:
+  - pragmaticbim:requirement/sn-592000

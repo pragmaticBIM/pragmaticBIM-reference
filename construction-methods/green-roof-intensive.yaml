@@ -1,0 +1,177 @@
+id: pragmaticbim:method/green-roof-intensive
+code: CM-GREEN-ROOF-INTENSIVE
+sort_order: 44
+status: active
+name:
+  en: Intensive green roof
+  de: Intensive Dachbegrünung
+  fr: Toiture végétalisée intensive
+  it: Tetto verde intensivo
+description:
+  en: Flat roof with root-resistant waterproofing, deep substrate, and garden planting with irrigation.
+  de: Flachdach mit wurzelfester Abdichtung, tiefem Substrat und gärtnerischer Bepflanzung mit Bewässerung.
+  fr: Toiture plate avec étanchéité antiraçines, substrat épais et plantation de jardin avec irrigation.
+  it: Tetto piano con impermeabilizzazione antiradice, substrato profondo e vegetazione da giardino con
+    irrigazione.
+product: pragmaticbim:product/rcp-green-intensive
+trade: waterproofing
+result:
+- pragmaticbim:element/architecture-slab-flat-roof
+preconditions:
+- roof-structure-complete
+steps:
+- key: vapour-control
+  name:
+    en: Vapour control layer
+    de: Dampfbremse
+    fr: Frein vapeur
+    it: Freno al vapore
+  requires:
+  - roof-structure-complete
+  produces:
+  - vapour-control-laid
+  trades:
+  - waterproofing
+  checklist:
+  - en: Deck clean and dry, primer applied
+    de: Untergrund sauber und trocken, Voranstrich aufgetragen
+    fr: Support propre et sec, primaire appliqué
+    it: Supporto pulito e asciutto, primer applicato
+  - en: Vapour control layer sealed at upstands and penetrations
+    de: Dampfbremse an Aufbordungen und Durchdringungen angeschlossen
+    fr: Frein vapeur raccordé aux relevés et pénétrations
+    it: Freno al vapore collegato a risvolti e penetrazioni
+- key: insulation
+  name:
+    en: Insulation to falls
+    de: Gefälledämmung
+    fr: Isolation en pente
+    it: Isolamento in pendenza
+  requires:
+  - vapour-control-laid
+  produces:
+  - insulation-laid
+  trades:
+  - insulation
+  checklist:
+  - en: Tapered insulation laid as in the falls plan towards outlets
+    de: Gefälledämmung gemäss Gefälleplan zu den Abläufen verlegt
+    fr: Isolation en pente posée selon le plan de pentes vers les évacuations
+    it: Isolamento in pendenza posato secondo il piano delle pendenze verso gli scarichi
+  - en: Boards laid tight with offset joints
+    de: Platten dicht und mit versetzten Fugen verlegt
+    fr: Panneaux posés jointifs avec joints décalés
+    it: Pannelli posati a contatto con giunti sfalsati
+  tolerances:
+  - kind: slope
+- key: membrane
+  name:
+    en: Root-resistant membrane
+    de: Wurzelfeste Abdichtung
+    fr: Étanchéité antiraçines
+    it: Impermeabilizzazione antiradice
+  requires:
+  - insulation-laid
+  produces:
+  - membrane-laid
+  checklist:
+  - en: Membrane certified root-resistant, seams welded
+    de: Abdichtung als wurzelfest zertifiziert, Nähte verschweisst
+    fr: Étanchéité certifiée antiraçines, joints soudés
+    it: Impermeabilizzazione certificata antiradice, giunti saldati
+- key: drainage
+  name:
+    en: Outlets and overflows
+    de: Abläufe und Notüberläufe
+    fr: Évacuations et trop-pleins
+    it: Scarichi e sfioratori
+  requires:
+  - membrane-laid
+  produces:
+  - outlets-installed
+  adds_elements:
+  - pragmaticbim:element/architecture-roof-drainage
+  - pragmaticbim:element/architecture-roof-overflow
+  trades:
+  - plumbing
+  - sheet-metal
+  checklist:
+  - en: Outlets at the low points, overflows at the modelled height
+    de: Abläufe an den Tiefpunkten, Notüberläufe auf modellierter Höhe
+    fr: Évacuations aux points bas, trop-pleins à la hauteur du modèle
+    it: Scarichi ai punti bassi, sfioratori all'altezza del modello
+  - en: Outlet flanges sealed into the waterproofing
+    de: Ablaufflansche in die Abdichtung eingebunden
+    fr: Brides d'évacuation intégrées dans l'étanchéité
+    it: Flange di scarico incorporate nell'impermeabilizzazione
+- key: flood-test
+  name:
+    en: Watertightness test
+    de: Dichtheitsprüfung
+    fr: Essai d'étanchéité
+    it: Prova di tenuta
+  requires:
+  - outlets-installed
+  produces:
+  - waterproofing-accepted
+  checklist:
+  - en: Upstands at least at the specified height above finished surface
+    de: Aufbordungen mindestens auf vorgegebener Höhe über Fertigbelag
+    fr: Relevés au moins à la hauteur prescrite au-dessus de la surface finie
+    it: Risvolti almeno all'altezza prescritta sopra la superficie finita
+  inspection:
+    kind: hold
+    description:
+      en: Flood or spark test passed before protection layers are placed
+      de: Flutungs- oder Funkenprüfung vor dem Einbau der Schutzschichten bestanden
+      fr: Essai d'inondation ou à l'étincelle réussi avant la pose des couches de protection
+      it: Prova di allagamento o a scintilla superata prima della posa degli strati di protezione
+  meets:
+  - pragmaticbim:requirement/sia-271
+- key: green-layers
+  name:
+    en: Drainage and filter layers
+    de: Drän- und Filterschicht
+    fr: Couches de drainage et de filtration
+    it: Strati di drenaggio e filtrazione
+  requires:
+  - waterproofing-accepted
+  produces:
+  - green-layers-laid
+  trades:
+  - landscaping
+  - plumbing
+  checklist:
+  - en: Protection mat, water-retaining drainage layer, and filter fleece laid
+    de: Schutzmatte, wasserspeichernde Dränschicht und Filtervlies verlegt
+    fr: Natte de protection, couche de drainage rétenteur d'eau et voile filtrant posés
+    it: Materassino di protezione, strato di drenaggio trattenitore d'acqua e vello filtrante posati
+  - en: Irrigation lines laid as planned
+    de: Bewässerungsleitungen gemäss Plan verlegt
+    fr: Conduites d'irrigation posées selon le plan
+    it: Tubazioni di irrigazione posate secondo il piano
+- key: planting
+  name:
+    en: Substrate and planting
+    de: Substrat und Bepflanzung
+    fr: Substrat et plantation
+    it: Substrato e vegetazione
+  requires:
+  - green-layers-laid
+  produces:
+  - roof-complete
+  adds_products:
+  - pragmaticbim:product/rcp-green-intensive
+  trades:
+  - landscaping
+  checklist:
+  - en: Substrate depth within the structural load limit
+    de: Substratstärke innerhalb der statischen Lastgrenze
+    fr: Épaisseur de substrat dans la limite de charge structurelle
+    it: Spessore del substrato entro il limite di carico strutturale
+  - en: Planting and paths as in the landscape plan
+    de: Bepflanzung und Wege gemäss Umgebungsplan
+    fr: Plantation et chemins selon le plan d'aménagement
+    it: Vegetazione e percorsi secondo il piano paesaggistico
+  meets:
+  - pragmaticbim:requirement/sia-312

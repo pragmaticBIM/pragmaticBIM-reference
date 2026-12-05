@@ -1,0 +1,91 @@
+id: pragmaticbim:method/mep-air-valve
+code: CM-MEP-AIR-VALVE
+sort_order: 70
+status: active
+name:
+  en: Air valve or diffuser
+  de: Luftventil oder Luftauslass
+  fr: Bouche ou diffuseur d'air
+  it: Bocchetta o diffusore d'aria
+description:
+  en: Supply or extract air valve or diffuser fitted in the finished ceiling or wall and adjusted to its
+    design air flow.
+  de: Zu- oder Abluftventil bzw. Luftauslass in der fertigen Decke oder Wand montiert und auf die Planluftmenge
+    eingestellt.
+  fr: Bouche ou diffuseur de soufflage ou d'extraction monté dans le plafond ou le mur fini et réglé au
+    débit d'air de projet.
+  it: Bocchetta o diffusore di mandata o estrazione montato nel soffitto o nella parete finita e regolato
+    alla portata d'aria di progetto.
+product: pragmaticbim:product/mtp-vent-air-valve
+trade: hvac
+result:
+- pragmaticbim:element/mep-air-terminal
+preconditions:
+- distribution-network-ready
+- ceiling-finish-complete
+steps:
+- key: rough-in
+  name:
+    en: Connect plenum
+    de: Anschlusskasten montieren
+    fr: Monter le caisson de raccordement
+    it: Montare il plenum di collegamento
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Plenum box or spigot fixed at the planned position and connected airtight to the duct
+    de: Anschlusskasten bzw. Stutzen an geplanter Lage befestigt und luftdicht an den Kanal angeschlossen
+    fr: Caisson ou manchon fixé à la position prévue et raccordé étanche à l'air à la gaine
+    it: Plenum o bocchettone fissato alla posizione prevista e collegato a tenuta d'aria al canale
+  - en: Openings covered against dust until the terminal is fitted
+    de: Öffnungen bis zur Montage des Endgeräts staubdicht verschlossen
+    fr: Ouvertures obturées contre la poussière jusqu'à la pose du terminal
+    it: Aperture chiuse antipolvere fino al montaggio del terminale
+  tolerances:
+  - kind: device-position
+- key: fit
+  name:
+    en: Fit valve or diffuser
+    de: Ventil bzw. Auslass montieren
+    fr: Monter la bouche ou le diffuseur
+    it: Montare la bocchetta o il diffusore
+  requires:
+  - rough-in-complete
+  - ceiling-finish-complete
+  produces:
+  - terminal-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-vent-air-valve
+  checklist:
+  - en: Terminal fitted flush and aligned with the ceiling grid
+    de: Endgerät bündig und auf das Deckenraster ausgerichtet montiert
+    fr: Terminal monté affleurant et aligné sur le treillis de plafond
+    it: Terminale montato a filo e allineato alla griglia del soffitto
+  tolerances:
+  - kind: alignment
+- key: adjust
+  name:
+    en: Measure and adjust
+    de: Messen und einregulieren
+    fr: Mesurer et régler
+    it: Misurare e regolare
+  requires:
+  - terminal-fitted
+  produces:
+  - terminal-commissioned
+  checklist:
+  - en: Air flow measured and set to the design value, throw pattern set
+    de: Luftmenge gemessen und auf den Planwert eingestellt, Strahlrichtung eingestellt
+    fr: Débit d'air mesuré et réglé à la valeur de projet, direction du jet réglée
+    it: Portata d'aria misurata e impostata al valore di progetto, direzione del getto regolata
+  inspection:
+    kind: hold
+    description:
+      en: Air flow measurement report handed over
+      de: Luftmengenprotokoll übergeben
+      fr: Procès-verbal de mesure des débits d'air remis
+      it: Verbale di misura delle portate d'aria consegnato
+  meets:
+  - pragmaticbim:requirement/sia-382-1

@@ -1,0 +1,187 @@
+id: pragmaticbim:method/mep-chiller
+code: CM-MEP-CHILLER
+sort_order: 75
+status: active
+name:
+  en: Chiller
+  de: Kältemaschine
+  fr: Groupe frigorifique
+  it: Gruppo frigorifero
+description:
+  en: Chiller set in the plant room or on the roof and connected to the chilled water and recooling circuits.
+  de: Kältemaschine in der Technikzentrale oder auf dem Dach aufgestellt und an Kaltwasser- und Rückkühlkreis
+    angeschlossen.
+  fr: Groupe frigorifique placé en centrale technique ou en toiture et raccordé aux circuits d'eau glacée
+    et de refroidissement.
+  it: Gruppo frigorifero posizionato in centrale tecnica o sul tetto e collegato ai circuiti di acqua
+    refrigerata e di raffreddamento.
+product: pragmaticbim:product/mup-cool-chiller
+trade: hvac
+result:
+- pragmaticbim:element/mep-chiller
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-cool-chiller
+  trades:
+  - rigging
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Flexible connections, shut-off valves, strainers, and measuring points fitted at the unit
+    de: Kompensatoren, Absperrarmaturen, Schmutzfänger und Messstellen am Gerät montiert
+    fr: Compensateurs, vannes d'arrêt, filtres et points de mesure montés sur l'appareil
+    it: Compensatori, valvole di intercettazione, filtri e punti di misura montati sull'apparecchio
+  - en: Pipework supported independently so that no loads act on the unit connections
+    de: Leitungen unabhängig abgestützt, keine Lasten auf den Geräteanschlüssen
+    fr: Tuyauteries supportées indépendamment, sans charges sur les raccords de l'appareil
+    it: Tubazioni supportate indipendentemente, senza carichi sui collegamenti dell'apparecchio
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Pipework held at test pressure for the specified time without pressure drop
+    de: Leitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Tuyauteries maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Tubazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before pipework is insulated
+      de: Druckprobe vor dem Dämmen der Leitungen protokolliert
+      fr: Essai de pression consigné avant l'isolation des tuyauteries
+      it: Prova di pressione registrata prima dell'isolamento delle tubazioni
+- key: fill-and-insulate
+  name:
+    en: Flush, fill, and insulate
+    de: Spülen, füllen und dämmen
+    fr: Rincer, remplir et isoler
+    it: Sciacquare, riempire e isolare
+  requires:
+  - pipework-tested
+  produces:
+  - system-filled
+  trades:
+  - insulation
+  checklist:
+  - en: System flushed, filled with treated water or brine, and vented
+    de: Anlage gespült, mit aufbereitetem Wasser bzw. Sole gefüllt und entlüftet
+    fr: Installation rincée, remplie d'eau traitée ou de saumure, et purgée
+    it: Impianto sciacquato, riempito con acqua trattata o salamoia, e sfiattato
+  - en: Pipes, valves, and fittings insulated without gaps, vapour-tight on cold lines
+    de: Leitungen, Armaturen und Formstücke lückenlos gedämmt, Kaltleitungen dampfdicht
+    fr: Tuyaux, vannes et raccords isolés sans lacunes, étanches à la vapeur sur lignes froides
+    it: Tubi, valvole e raccordi isolati senza lacune, a tenuta di vapore sulle linee fredde
+- key: refrigerant-circuit
+  name:
+    en: Check refrigerant circuit
+    de: Kältekreis prüfen
+    fr: Contrôler le circuit frigorifique
+    it: Controllare il circuito frigorifero
+  requires:
+  - system-filled
+  produces:
+  - refrigerant-checked
+  trades:
+  - refrigeration
+  checklist:
+  - en: Refrigerant circuit leak tested, charge recorded in the logbook
+    de: Kältekreis auf Dichtheit geprüft, Füllmenge im Kälteanlagenbuch eingetragen
+    fr: Circuit frigorifique contrôlé pour étanchéité, charge inscrite dans le journal
+    it: Circuito frigorifero controllato a tenuta, carica registrata nel libretto
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - refrigerant-checked
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply cable terminated, protective conductor and residual current device tested
+    de: Zuleitung angeschlossen, Schutzleiter und Fehlerstromschutz geprüft
+    fr: Câble d'alimentation raccordé, conducteur de protection et différentiel contrôlés
+    it: Cavo di alimentazione collegato, conduttore di protezione e interruttore differenziale controllati
+  - en: Sensors, actuators, and data points wired and addressed to the building automation
+    de: Fühler, Antriebe und Datenpunkte verdrahtet und auf die Gebäudeautomation aufgeschaltet
+    fr: Sondes, actionneurs et points de données câblés et raccordés à l'automatisation du bâtiment
+    it: Sonde, attuatori e punti dati cablati e collegati all'automazione dell'edificio
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  trades:
+  - building-automation
+  checklist:
+  - en: Set points and operating modes set as designed, safety devices tested
+    de: Sollwerte und Betriebsarten gemäss Planung eingestellt, Sicherheitseinrichtungen geprüft
+    fr: Consignes et modes de fonctionnement réglés selon le projet, dispositifs de sécurité contrôlés
+    it: Setpoint e modalità di funzionamento impostati secondo progetto, dispositivi di sicurezza controllati
+  - en: Flow rates, temperatures, and power measured and recorded
+    de: Volumenströme, Temperaturen und Leistung gemessen und protokolliert
+    fr: Débits, températures et puissance mesurés et consignés
+    it: Portate, temperature e potenza misurate e registrate
+  inspection:
+    kind: hold
+    description:
+      en: Commissioning report and operating instructions handed over
+      de: Inbetriebnahmeprotokoll und Bedienungsanleitung übergeben
+      fr: Procès-verbal de mise en service et notice d'utilisation remis
+      it: Verbale di messa in servizio e istruzioni d'uso consegnati

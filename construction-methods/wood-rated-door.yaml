@@ -1,0 +1,102 @@
+id: pragmaticbim:method/wood-rated-door
+code: CM-WOOD-RATED-DOOR
+sort_order: 191
+status: active
+name:
+  en: Fire, smoke or acoustic rated wood door
+  de: Brandschutz-, Rauchschutz- oder Schallschutz-Holztür
+  fr: Porte bois coupe-feu, coupe-fumée ou acoustique
+  it: Porta in legno tagliafuoco, tagliafumo o acustica
+description:
+  en: Certified rated wood door set installed exactly as tested, with rated seals and closer.
+  de: Zertifiziertes Holztürelement, exakt wie geprüft eingebaut, mit klassifizierten Dichtungen und Türschliesser.
+  fr: Bloc-porte bois certifié, posé exactement comme essayé, avec joints classés et ferme-porte.
+  it: Blocco porta in legno certificato, montato esattamente come collaudato, con guarnizioni classificate
+    e chiudiporta.
+product: pragmaticbim:product/dcp-wood-rated
+trade: joinery
+result:
+- pragmaticbim:element/architecture-door-interior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size, position, and finished floor level checked
+    de: Rohbaumass, Lage und Fertigbodenhöhe geprüft
+    fr: Cote de gros œuvre, position et niveau du sol fini contrôlés
+    it: Quota grezza, posizione e quota del pavimento finito controllate
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: frame
+  name:
+    en: Set frame
+    de: Zarge setzen
+    fr: Pose de l'huisserie
+    it: Posa del telaio
+  requires:
+  - opening-accepted
+  produces:
+  - frame-set
+  adds_products:
+  - pragmaticbim:product/dcp-wood-rated
+  checklist:
+  - en: Frame and joint filling as in the certificate of the door set
+    de: Zarge und Fugenfüllung gemäss Zertifikat des Türelements
+    fr: Huisserie et remplissage de joint selon le certificat du bloc-porte
+    it: Telaio e riempimento del giunto secondo il certificato del blocco porta
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+- key: leaf
+  name:
+    en: Hang leaf and fit hardware
+    de: Türblatt einhängen und beschlagen
+    fr: Pose du vantail et de la quincaillerie
+    it: Montaggio dell'anta e della ferramenta
+  requires:
+  - frame-set
+  produces:
+  - leaf-hung
+  checklist:
+  - en: Intumescent and smoke seals continuous, closer fitted
+    de: Brand- und Rauchschutzdichtungen umlaufend, Türschliesser montiert
+    fr: Joints intumescents et coupe-fumée continus, ferme-porte monté
+    it: Guarnizioni intumescenti e tagliafumo continue, chiudiporta montato
+  tolerances:
+  - kind: joint-width
+- key: function-test
+  name:
+    en: Function test
+    de: Funktionsprüfung
+    fr: Essai de fonctionnement
+    it: Prova di funzionamento
+  requires:
+  - leaf-hung
+  produces:
+  - door-complete
+  checklist:
+  - en: Door opens, closes, and latches without binding, seals continuous
+    de: Tür öffnet, schliesst und rastet ohne Klemmen, Dichtungen umlaufend
+    fr: Porte ouvre, ferme et s'enclenche sans coincer, joints continus
+    it: Porta apre, chiude e scatta senza inceppamenti, guarnizioni continue
+  inspection:
+    kind: hold
+    description:
+      en: Rating label, certificate, and self-closing checked before handover
+      de: Kennzeichnung, Zertifikat und Selbstschliessung vor der Übergabe geprüft
+      fr: Marquage, certificat et fermeture automatique contrôlés avant la remise
+      it: Marcatura, certificato e richiusura automatica controllati prima della consegna
+  meets:
+  - pragmaticbim:requirement/vkf-15-15
+  - pragmaticbim:requirement/sia-181

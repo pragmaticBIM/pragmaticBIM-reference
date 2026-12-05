@@ -1,0 +1,70 @@
+id: pragmaticbim:method/ground-injection
+code: CM-GROUND-INJECTION
+sort_order: 45
+status: active
+name:
+  en: Ground injection
+  de: Bodeninjektion
+  fr: Injection de sol
+  it: Iniezione del terreno
+description:
+  en: Grout injected into the ground to strengthen or seal it under or beside the foundation.
+  de: Injektionsgut in den Boden verpresst, um ihn unter oder neben dem Fundament zu verfestigen oder
+    abzudichten.
+  fr: Coulis injecté dans le sol pour le consolider ou l'étancher sous ou à côté de la fondation.
+  it: Miscela iniettata nel terreno per consolidarlo o impermeabilizzarlo sotto o accanto alla fondazione.
+product: pragmaticbim:product/fdp-ground-injection
+trade: specialist-foundation
+result: []
+preconditions:
+- excavation-complete
+steps:
+- key: drill
+  name:
+    en: Drill injection holes
+    de: Injektionsbohrungen
+    fr: Forages d'injection
+    it: Fori di iniezione
+  requires:
+  - excavation-complete
+  produces:
+  - holes-drilled
+  trades:
+  - surveying
+  checklist:
+  - en: Holes drilled on the injection grid to depth
+    de: Bohrungen im Injektionsraster auf Tiefe abgeteuft
+    fr: Forages exécutés selon le maillage d'injection à la profondeur prescrite
+    it: Fori eseguiti sulla griglia di iniezione alla profondità prescritta
+  tolerances:
+  - kind: alignment
+- key: inject
+  name:
+    en: Inject
+    de: Verpressen
+    fr: Injecter
+    it: Iniettare
+  requires:
+  - holes-drilled
+  produces:
+  - ground-treated
+  adds_products:
+  - pragmaticbim:product/fdp-ground-injection
+  checklist:
+  - en: Pressure and volume per stage recorded
+    de: Druck und Menge je Stufe protokolliert
+    fr: Pression et volume par étape consignés
+    it: Pressione e volume per fase registrati
+  - en: Heave of neighbouring structures monitored
+    de: Hebungen benachbarter Bauwerke überwacht
+    fr: Soulèvements des ouvrages voisins surveillés
+    it: Sollevamenti delle strutture vicine monitorati
+  inspection:
+    kind: hold
+    description:
+      en: Treated ground verified by test before loading
+      de: Behandelter Boden vor Belastung durch Prüfung nachgewiesen
+      fr: Sol traité vérifié par essai avant mise en charge
+      it: Terreno trattato verificato con prova prima del carico
+  meets:
+  - pragmaticbim:requirement/sia-267

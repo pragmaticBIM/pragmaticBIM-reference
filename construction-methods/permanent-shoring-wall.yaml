@@ -1,0 +1,84 @@
+id: pragmaticbim:method/permanent-shoring-wall
+code: CM-PERMANENT-SHORING-WALL
+sort_order: 133
+status: active
+name:
+  en: Permanent excavation support wall
+  de: Dauerhafter Baugrubenabschluss
+  fr: Paroi de soutènement permanente
+  it: Parete di sostegno permanente dello scavo
+description:
+  en: Bored pile, sheet pile, or anchored wall that supports the excavation and stays part of the building.
+  de: Bohrpfahl-, Spund- oder verankerte Wand, die die Baugrube sichert und Teil des Bauwerks bleibt.
+  fr: Paroi en pieux forés, palplanches ou ancrée qui soutient la fouille et reste partie de l'ouvrage.
+  it: Parete a pali trivellati, palancole o ancorata che sostiene lo scavo e resta parte dell'edificio.
+product: pragmaticbim:product/fdp-retaining-shoring
+trade: specialist-foundation
+result:
+- pragmaticbim:element/structural-wall
+preconditions:
+- support-ready
+steps:
+- key: guide
+  name:
+    en: Guide wall and setting out
+    de: Leitwand und Absteckung
+    fr: Murets-guides et implantation
+    it: Muri guida e tracciamento
+  requires:
+  - support-ready
+  produces:
+  - guide-ready
+  trades:
+  - surveying
+  tolerances:
+  - kind: alignment
+- key: wall-elements
+  name:
+    en: Install wall elements
+    de: Wandelemente herstellen
+    fr: Exécution des éléments de paroi
+    it: Realizzazione degli elementi di parete
+  requires:
+  - guide-ready
+  produces:
+  - wall-installed
+  adds_products:
+  - pragmaticbim:product/fdp-retaining-shoring
+  checklist:
+  - en: Piles or sheets installed to depth and in sequence
+    de: Pfähle bzw. Spundbohlen in Tiefe und Reihenfolge hergestellt
+    fr: Pieux ou palplanches exécutés à la profondeur et dans l'ordre prescrits
+    it: Pali o palancole eseguiti a profondità e in sequenza prescritte
+  tolerances:
+  - kind: verticality
+- key: excavate-anchor
+  name:
+    en: Excavate and anchor
+    de: Aushub und Verankerung
+    fr: Fouille et ancrage
+    it: Scavo e ancoraggio
+  requires:
+  - wall-installed
+  produces:
+  - excavation-supported
+  trades:
+  - earthworks
+  checklist:
+  - en: Excavation in stages, anchors or struts installed at each level
+    de: Aushub in Etappen, Anker bzw. Steifen je Lage eingebaut
+    fr: Fouille par étapes, ancrages ou butons installés à chaque niveau
+    it: Scavo a tappe, ancoraggi o puntoni installati a ogni livello
+  - en: Wall deformation monitored
+    de: Wandverformung überwacht
+    fr: Déformation de la paroi surveillée
+    it: Deformazione della parete monitorata
+  inspection:
+    kind: hold
+    description:
+      en: Anchor acceptance tests passed before the next excavation stage
+      de: Ankerabnahmeprüfungen vor der nächsten Aushubetappe bestanden
+      fr: Essais de réception des ancrages réussis avant l'étape de fouille suivante
+      it: Prove di accettazione degli ancoraggi superate prima della fase di scavo successiva
+  meets:
+  - pragmaticbim:requirement/sia-267

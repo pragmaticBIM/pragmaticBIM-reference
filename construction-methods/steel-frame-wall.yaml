@@ -1,0 +1,154 @@
+id: pragmaticbim:method/steel-frame-wall
+code: CM-STEEL-FRAME-WALL
+sort_order: 161
+status: active
+name:
+  en: Steel frame wall
+  de: Stahlskelettwand
+  fr: Mur à ossature acier
+  it: Parete a telaio in acciaio
+description:
+  en: Wall with a primary steel frame erected on anchors, fire-protected, then infilled, insulated, and
+    sheathed.
+  de: Wand mit primärem Stahltragwerk auf Ankern montiert, brandgeschützt, anschliessend ausgefacht, gedämmt
+    und beplankt.
+  fr: Mur avec ossature primaire en acier montée sur ancrages, protégée au feu, puis remplie, isolée et
+    plaquée.
+  it: Parete con telaio primario in acciaio montato su ancoraggi, protetto al fuoco, poi tamponato, isolato
+    e rivestito.
+product: pragmaticbim:product/swp-steel
+trade: steel
+result:
+- pragmaticbim:element/architecture-wall-exterior
+- pragmaticbim:element/architecture-wall-interior-loadbearing
+preconditions:
+- support-ready
+steps:
+- key: anchors
+  name:
+    en: Anchors and base plates
+    de: Anker und Fussplatten
+    fr: Ancrages et plaques de base
+    it: Ancoraggi e piastre di base
+  requires:
+  - support-ready
+  produces:
+  - anchors-set
+  trades:
+  - surveying
+  checklist:
+  - en: Anchor bolts positioned from the model grid
+    de: Ankerschrauben gemäss Modellraster gesetzt
+    fr: Boulons d'ancrage positionnés selon la grille du modèle
+    it: Bulloni di ancoraggio posizionati secondo la griglia del modello
+  - en: Base plates levelled and grouted
+    de: Fussplatten ausnivelliert und untergossen
+    fr: Plaques de base nivelées et injectées
+    it: Piastre di base livellate e iniettate
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: frame
+  name:
+    en: Erect frame
+    de: Tragwerk montieren
+    fr: Montage de l'ossature
+    it: Montaggio del telaio
+  requires:
+  - anchors-set
+  produces:
+  - frame-erected
+  adds_products:
+  - pragmaticbim:product/swp-steel
+  checklist:
+  - en: Members erected as in the shop drawings, bracing installed
+    de: Bauteile gemäss Werkstattplänen montiert, Verbände eingebaut
+    fr: Éléments montés selon les plans d'atelier, contreventements posés
+    it: Elementi montati secondo i disegni di officina, controventi installati
+  - en: Bolted connections tightened to the specified preload
+    de: Schraubverbindungen mit der vorgegebenen Vorspannung angezogen
+    fr: Assemblages boulonnés serrés à la précontrainte prescrite
+    it: Collegamenti bullonati serrati alla pretensione prescritta
+  - en: Corrosion protection touched up after erection
+    de: Korrosionsschutz nach der Montage ausgebessert
+    fr: Protection anticorrosion reprise après montage
+    it: Protezione anticorrosione ripristinata dopo il montaggio
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  inspection:
+    kind: hold
+    description:
+      en: Connections inspected before infill starts
+      de: Verbindungen vor Beginn der Ausfachung abgenommen
+      fr: Assemblages réceptionnés avant début du remplissage
+      it: Collegamenti collaudati prima dell'inizio del tamponamento
+  meets:
+  - pragmaticbim:requirement/sia-263
+- key: fire-protection
+  name:
+    en: Fire protection of steel
+    de: Brandschutz Stahl
+    fr: Protection incendie de l'acier
+    it: Protezione antincendio dell'acciaio
+  requires:
+  - frame-erected
+  produces:
+  - frame-protected
+  trades:
+  - fire-protection
+  checklist:
+  - en: Intumescent coating or board encasement to the specified rating
+    de: Dämmschichtbildner oder Plattenbekleidung gemäss geforderter Feuerwiderstandsklasse
+    fr: Peinture intumescente ou habillage en plaques selon la classe de résistance au feu
+    it: Vernice intumescente o rivestimento in lastre secondo la classe di resistenza al fuoco
+  - en: Coating thickness measured and recorded
+    de: Schichtdicke gemessen und protokolliert
+    fr: Épaisseur de couche mesurée et consignée
+    it: Spessore dello strato misurato e verbalizzato
+  meets:
+  - pragmaticbim:requirement/vkf-15-15
+- key: infill
+  name:
+    en: Infill and insulation
+    de: Ausfachung und Dämmung
+    fr: Remplissage et isolation
+    it: Tamponamento e isolamento
+  requires:
+  - frame-protected
+  produces:
+  - infill-installed
+  trades:
+  - insulation
+  checklist:
+  - en: Infill and insulation fitted without gaps
+    de: Ausfachung und Dämmung fugenlos eingebaut
+    fr: Remplissage et isolation posés sans joints
+    it: Tamponamento e isolamento posati senza interstizi
+  - en: Thermal breaks at the frame where specified
+    de: Thermische Trennung am Tragwerk wo vorgegeben
+    fr: Coupure thermique à l'ossature où prescrit
+    it: Taglio termico al telaio dove prescritto
+- key: sheathing
+  name:
+    en: Sheathing and membranes
+    de: Beplankung und Bahnen
+    fr: Plaquage et membranes
+    it: Rivestimento e membrane
+  requires:
+  - infill-installed
+  produces:
+  - wall-closed
+  checklist:
+  - en: Sheathing boards fixed at the specified spacing
+    de: Beplankung im vorgegebenen Raster befestigt
+    fr: Plaques fixées selon le maillage prescrit
+    it: Lastre fissate secondo la maglia prescritta
+  - en: Vapour control and wind barrier lapped and taped
+    de: Dampfbremse und Winddichtung überlappt und verklebt
+    fr: Pare-vapeur et étanchéité au vent chevauchés et collés
+    it: Frenovapore e barriera al vento sovrapposti e nastrati
+  tolerances:
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-180

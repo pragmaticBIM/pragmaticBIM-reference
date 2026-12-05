@@ -1,0 +1,100 @@
+id: pragmaticbim:method/wood-ceiling
+code: CM-WOOD-CEILING
+sort_order: 186
+status: active
+name:
+  en: Wood ceiling lining
+  de: Holzdecke
+  fr: Habillage de plafond en bois
+  it: Rivestimento di soffitto in legno
+description:
+  en: Wood boards, slats, or panels fixed to battens or a suspended grid, with acoustic backing where
+    specified.
+  de: Holzbretter, -latten oder -paneele auf Lattung oder abgehängter Unterkonstruktion, mit Akustikhinterlage
+    wo vorgegeben.
+  fr: Planches, lattes ou panneaux de bois fixés sur lattage ou ossature suspendue, avec sous-couche acoustique
+    où prescrit.
+  it: Assi, listelli o pannelli di legno fissati su listellatura o sottostruttura sospesa, con sottofondo
+    acustico dove prescritto.
+product: pragmaticbim:product/ccp-wood
+trade: joinery
+result:
+- pragmaticbim:element/architecture-ceiling-suspended
+preconditions:
+- rough-construction-dry
+- ceiling-void-services-complete
+steps:
+- key: hangers
+  name:
+    en: Hangers and grid
+    de: Abhänger und Unterkonstruktion
+    fr: Suspentes et ossature
+    it: Pendini e sottostruttura
+  requires:
+  - rough-construction-dry
+  produces:
+  - grid-installed
+  trades:
+  - surveying
+  checklist:
+  - en: Ceiling height and grid lines marked from the model
+    de: Deckenhöhe und Rasterlinien gemäss Modell angezeichnet
+    fr: Hauteur de plafond et lignes de trame marquées selon le modèle
+    it: Altezza del soffitto e linee di griglia segnate secondo il modello
+  - en: Hangers fixed with approved anchors at the specified spacing
+    de: Abhänger mit zugelassenen Dübeln im vorgegebenen Abstand befestigt
+    fr: Suspentes fixées avec chevilles homologuées à l'écartement prescrit
+    it: Pendini fissati con tasselli omologati alla distanza prescritta
+  - en: Grid clear of services, extra hangers at heavy fixtures
+    de: Unterkonstruktion frei von Installationen, Zusatzabhänger bei schweren Einbauten
+    fr: Ossature libre des installations, suspentes supplémentaires aux équipements lourds
+    it: Sottostruttura libera dagli impianti, pendini aggiuntivi agli elementi pesanti
+  tolerances:
+  - kind: levelness
+- key: services-check
+  name:
+    en: Release of void
+    de: Freigabe Hohlraum
+    fr: Libération du plénum
+    it: Liberazione del vano
+  requires:
+  - grid-installed
+  - ceiling-void-services-complete
+  produces:
+  - void-released
+  checklist:
+  - en: Service openings and fixture positions coordinated with the grid
+    de: Öffnungen und Einbaupositionen mit dem Raster abgestimmt
+    fr: Ouvertures et positions d'équipements coordonnées avec la trame
+    it: Aperture e posizioni degli elementi coordinate con la griglia
+  inspection:
+    kind: hold
+    description:
+      en: Void released by all services trades before the ceiling is closed
+      de: Hohlraum vor dem Schliessen von allen Installationsgewerken freigegeben
+      fr: Plénum libéré par tous les corps d'état techniques avant la fermeture du plafond
+      it: Vano liberato da tutte le imprese impiantistiche prima della chiusura del soffitto
+- key: lining
+  name:
+    en: Fix lining
+    de: Verkleidung montieren
+    fr: Montage de l'habillage
+    it: Montaggio del rivestimento
+  requires:
+  - void-released
+  produces:
+  - ceiling-closed
+  adds_products:
+  - pragmaticbim:product/ccp-wood
+  checklist:
+  - en: Acoustic fleece behind open slats where specified
+    de: Akustikvlies hinter offenen Latten wo vorgegeben
+    fr: Voile acoustique derrière les lattes ouvertes où prescrit
+    it: Vello acustico dietro i listelli aperti dove prescritto
+  - en: Boards fixed concealed, joint lines straight
+    de: Bretter verdeckt befestigt, Fugenlinien gerade
+    fr: Planches fixées de façon invisible, lignes de joints droites
+    it: Assi fissate a scomparsa, linee di giunto diritte
+  tolerances:
+  - kind: levelness
+  - kind: joint-width

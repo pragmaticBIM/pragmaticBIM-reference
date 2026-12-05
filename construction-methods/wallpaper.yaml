@@ -1,0 +1,82 @@
+id: pragmaticbim:method/wallpaper
+code: CM-WALLPAPER
+sort_order: 184
+status: active
+name:
+  en: Wallpaper
+  de: Tapete
+  fr: Papier peint
+  it: Carta da parati
+description:
+  en: Paper, fleece, or vinyl wallpaper hung in lengths on prepared wall.
+  de: Papier-, Vlies- oder Vinyltapete in Bahnen auf vorbereitete Wand geklebt.
+  fr: Papier peint, intissé ou vinyle collé en lés sur mur préparé.
+  it: Carta da parati, tessuto non tessuto o vinile incollata a rotoli su parete preparata.
+product: pragmaticbim:product/wcp-wallpaper
+trade: painting
+result:
+- pragmaticbim:element/architecture-wall-cladding-interior
+preconditions:
+- wall-substrate-ready
+steps:
+- key: substrate-check
+  name:
+    en: Substrate check
+    de: Untergrundprüfung
+    fr: Contrôle du support
+    it: Controllo del supporto
+  requires:
+  - wall-substrate-ready
+  produces:
+  - substrate-accepted
+  checklist:
+  - en: Substrate dry, sound, clean, and free of dust
+    de: Untergrund trocken, tragfähig, sauber und staubfrei
+    fr: Support sec, sain, propre et sans poussière
+    it: Supporto asciutto, solido, pulito e senza polvere
+  - en: Flatness checked against the covering's requirement
+    de: Ebenheit gegen die Anforderung des Belags geprüft
+    fr: Planéité contrôlée selon l'exigence du revêtement
+    it: Planarità controllata secondo i requisiti del rivestimento
+  tolerances:
+  - kind: flatness
+- key: prepare
+  name:
+    en: Fill and prime
+    de: Spachteln und Grundieren
+    fr: Enduit et primaire
+    it: Stuccatura e primer
+  requires:
+  - substrate-accepted
+  produces:
+  - substrate-prepared
+  checklist:
+  - en: Joints and defects filled and sanded to the specified surface quality
+    de: Fugen und Fehlstellen gespachtelt und geschliffen in der geforderten Oberflächengüte
+    fr: Joints et défauts enduits et poncés à la qualité de surface prescrite
+    it: Giunti e difetti stuccati e levigati alla qualità superficiale prescritta
+  - en: Primer suited to the substrate applied
+    de: Auf den Untergrund abgestimmte Grundierung aufgetragen
+    fr: Primaire adapté au support appliqué
+    it: Primer adatto al supporto applicato
+- key: hang
+  name:
+    en: Hang
+    de: Tapezieren
+    fr: Pose
+    it: Posare
+  requires:
+  - substrate-prepared
+  produces:
+  - covering-complete
+  adds_products:
+  - pragmaticbim:product/wcp-wallpaper
+  checklist:
+  - en: Lengths hung plumb, pattern matched, seams butted
+    de: Bahnen lotrecht, Rapport angepasst, Stösse auf Stoss
+    fr: Lés d'aplomb, motif assorti, joints bout à bout
+    it: Rotoli a piombo, disegno abbinato, giunti a contatto
+  tolerances:
+  - kind: verticality
+  meets:
+  - pragmaticbim:requirement/sia-257

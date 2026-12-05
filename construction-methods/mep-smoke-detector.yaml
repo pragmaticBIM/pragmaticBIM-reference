@@ -1,0 +1,98 @@
+id: pragmaticbim:method/mep-smoke-detector
+code: CM-MEP-SMOKE-DETECTOR
+sort_order: 105
+status: active
+name:
+  en: Smoke detector
+  de: Rauchmelder
+  fr: Détecteur de fumée
+  it: Rilevatore di fumo
+description:
+  en: Automatic smoke detector on a detector line, mounted after the ceiling finish and tested with the
+    fire alarm control panel.
+  de: Automatischer Rauchmelder an einer Meldelinie, nach der Deckenoberfläche montiert und mit der Brandmeldezentrale
+    geprüft.
+  fr: Détecteur de fumée automatique sur une ligne de détection, monté après le revêtement de plafond
+    et contrôlé avec la centrale d'alarme incendie.
+  it: Rilevatore di fumo automatico su una linea di rivelazione, montato dopo la finitura del soffitto
+    e controllato con la centrale antincendio.
+product: pragmaticbim:product/mtp-fire-smoke-detector
+trade: fire-alarm
+result:
+- pragmaticbim:element/mep-sensor
+- pragmaticbim:element/mep-alarm
+preconditions:
+- primary-structure-complete
+- ceiling-finish-complete
+- power-supply-available
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - primary-structure-complete
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Detector line cable and boxes set at the planned detector positions
+    de: Meldelinienkabel und Dosen an den geplanten Melderpositionen gesetzt
+    fr: Câble de ligne de détection et boîtes posés aux positions de détecteurs prévues
+    it: Cavo di linea di rivelazione e cassette posati alle posizioni dei rilevatori previste
+  - en: Detectors in ceiling voids and raised floors provided with remote indicators
+    de: Melder in Hohlräumen und Doppelböden mit Parallelanzeigen vorgesehen
+    fr: Détecteurs dans les vides de plafond et planchers surélevés munis d'indicateurs déportés
+    it: Rilevatori nei vani soffitto e pavimenti sopraelevati muniti di indicatori remoti
+  tolerances:
+  - kind: device-position
+- key: fit
+  name:
+    en: Mount detectors
+    de: Melder montieren
+    fr: Monter les détecteurs
+    it: Montare i rilevatori
+  requires:
+  - rough-in-complete
+  - ceiling-finish-complete
+  produces:
+  - device-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-fire-smoke-detector
+  checklist:
+  - en: Bases and detectors mounted, dust covers left on until final cleaning
+    de: Sockel und Melder montiert, Staubschutzkappen bis zur Endreinigung belassen
+    fr: Socles et détecteurs montés, capuchons antipoussière laissés jusqu'au nettoyage final
+    it: Basi e rilevatori montati, cappucci antipolvere lasciati fino alla pulizia finale
+  tolerances:
+  - kind: device-position
+- key: acceptance
+  name:
+    en: Programme and test
+    de: Programmieren und prüfen
+    fr: Programmer et contrôler
+    it: Programmare e controllare
+  requires:
+  - device-fitted
+  - power-supply-available
+  produces:
+  - detectors-in-service
+  checklist:
+  - en: Every detector triggered and the alarm received at the control panel with the correct text
+    de: Jeder Melder ausgelöst und Alarm mit korrektem Text an der Zentrale empfangen
+    fr: Chaque détecteur déclenché et alarme reçue à la centrale avec le texte correct
+    it: Ogni rilevatore attivato e allarme ricevuto in centrale con il testo corretto
+  - en: Dust covers removed
+    de: Staubschutzkappen entfernt
+    fr: Capuchons antipoussière retirés
+    it: Cappucci antipolvere rimossi
+  inspection:
+    kind: hold
+    description:
+      en: Acceptance by the fire authority before handover
+      de: Abnahme durch die Brandschutzbehörde vor der Übergabe
+      fr: Réception par l'autorité de protection incendie avant la remise
+      it: Collaudo dall'autorità antincendio prima della consegna
+  meets:
+  - pragmaticbim:requirement/vkf-20-15

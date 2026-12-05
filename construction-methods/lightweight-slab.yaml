@@ -1,0 +1,77 @@
+id: pragmaticbim:method/lightweight-slab
+code: CM-LIGHTWEIGHT-SLAB
+sort_order: 61
+status: active
+name:
+  en: Lightweight slab system
+  de: Leichtbau-Decke
+  fr: Plancher léger
+  it: Solaio leggero
+description:
+  en: Slab of light steel or timber framing with structural boarding and an acoustic build-up.
+  de: Decke aus Leichtstahl- oder Holzrahmen mit tragender Beplankung und Schallschutzaufbau.
+  fr: Plancher en ossature acier léger ou bois avec panneautage porteur et complexe acoustique.
+  it: Solaio in telaio di acciaio leggero o legno con tavolato portante e pacchetto acustico.
+product: pragmaticbim:product/ssp-lightweight
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-slab-floor
+preconditions:
+- primary-structure-complete
+steps:
+- key: framing
+  name:
+    en: Framing
+    de: Tragrahmen
+    fr: Ossature
+    it: Telaio portante
+  requires:
+  - primary-structure-complete
+  produces:
+  - framing-installed
+  adds_products:
+  - pragmaticbim:product/ssp-lightweight
+  checklist:
+  - en: Joists fixed at the specified spacing and bearing
+    de: Träger in vorgegebenem Abstand und Auflager befestigt
+    fr: Solives fixées au pas et à l'appui prescrits
+    it: Travetti fissati al passo e all'appoggio prescritti
+  tolerances:
+  - kind: levelness
+- key: boarding
+  name:
+    en: Boarding and acoustic layers
+    de: Beplankung und Schallschutzlagen
+    fr: Panneautage et couches acoustiques
+    it: Tavolato e strati acustici
+  requires:
+  - framing-installed
+  produces:
+  - slab-closed
+  trades:
+  - insulation
+  checklist:
+  - en: Boarding fixed, joints offset, acoustic layers as specified
+    de: Beplankung befestigt, Stösse versetzt, Schallschutzlagen gemäss Vorgabe
+    fr: Panneautage fixé, joints décalés, couches acoustiques selon prescription
+    it: Tavolato fissato, giunti sfalsati, strati acustici secondo specifica
+  tolerances:
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-181
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - slab-closed
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

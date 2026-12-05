@@ -1,0 +1,189 @@
+id: pragmaticbim:method/mep-air-handling-unit
+code: CM-MEP-AIR-HANDLING-UNIT
+sort_order: 69
+status: active
+name:
+  en: Air handling unit
+  de: Lüftungsgerät
+  fr: Centrale de traitement d'air
+  it: Unità di trattamento aria
+description:
+  en: Air handling unit assembled from sections in the plant room, connected to ductwork, coils, power,
+    and controls.
+  de: Lüftungsgerät aus Sektionen in der Technikzentrale montiert, an Kanäle, Register, Strom und Steuerung
+    angeschlossen.
+  fr: Centrale de traitement d'air assemblée par sections dans la centrale technique, raccordée aux gaines,
+    batteries, alimentation et commande.
+  it: Unità di trattamento aria assemblata a sezioni nella centrale tecnica, collegata a canali, batterie,
+    alimentazione e comando.
+product: pragmaticbim:product/mup-vent-ahu
+trade: hvac
+result:
+- pragmaticbim:element/mep-unitary-equipment
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-vent-ahu
+  trades:
+  - rigging
+  checklist:
+  - en: Sections joined airtight, unit levelled on the plinth
+    de: Sektionen luftdicht verbunden, Gerät auf dem Sockel ausgerichtet
+    fr: Sections assemblées étanches à l'air, appareil mis de niveau sur le socle
+    it: Sezioni unite a tenuta d'aria, apparecchio livellato sul basamento
+  - en: Condensate drain with siphon connected, filters inserted only before commissioning
+    de: Kondensatablauf mit Siphon angeschlossen, Filter erst vor Inbetriebnahme eingesetzt
+    fr: Évacuation des condensats avec siphon raccordée, filtres posés seulement avant la mise en service
+    it: Scarico condensa con sifone collegato, filtri inseriti solo prima della messa in servizio
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-ducts
+  name:
+    en: Connect ductwork
+    de: Luftkanäle anschliessen
+    fr: Raccorder les gaines
+    it: Collegare i canali
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - ducts-connected
+  checklist:
+  - en: Ducts connected with flexible connectors, joints airtight
+    de: Kanäle mit elastischen Stutzen angeschlossen, Verbindungen luftdicht
+    fr: Gaines raccordées avec manchons souples, joints étanches à l'air
+    it: Canali collegati con manicotti flessibili, giunti a tenuta d'aria
+  - en: Dampers, sound attenuators, and cleaning openings accessible
+    de: Klappen, Schalldämpfer und Reinigungsöffnungen zugänglich
+    fr: Registres, silencieux et ouvertures de nettoyage accessibles
+    it: Serrande, silenziatori e aperture di pulizia accessibili
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - ducts-connected
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Flexible connections, shut-off valves, strainers, and measuring points fitted at the unit
+    de: Kompensatoren, Absperrarmaturen, Schmutzfänger und Messstellen am Gerät montiert
+    fr: Compensateurs, vannes d'arrêt, filtres et points de mesure montés sur l'appareil
+    it: Compensatori, valvole di intercettazione, filtri e punti di misura montati sull'apparecchio
+  - en: Pipework supported independently so that no loads act on the unit connections
+    de: Leitungen unabhängig abgestützt, keine Lasten auf den Geräteanschlüssen
+    fr: Tuyauteries supportées indépendamment, sans charges sur les raccords de l'appareil
+    it: Tubazioni supportate indipendentemente, senza carichi sui collegamenti dell'apparecchio
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Pipework held at test pressure for the specified time without pressure drop
+    de: Leitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Tuyauteries maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Tubazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before pipework is insulated
+      de: Druckprobe vor dem Dämmen der Leitungen protokolliert
+      fr: Essai de pression consigné avant l'isolation des tuyauteries
+      it: Prova di pressione registrata prima dell'isolamento delle tubazioni
+- key: fill-and-insulate
+  name:
+    en: Flush, fill, and insulate
+    de: Spülen, füllen und dämmen
+    fr: Rincer, remplir et isoler
+    it: Sciacquare, riempire e isolare
+  requires:
+  - pipework-tested
+  produces:
+  - system-filled
+  trades:
+  - insulation
+  checklist:
+  - en: System flushed, filled with treated water or brine, and vented
+    de: Anlage gespült, mit aufbereitetem Wasser bzw. Sole gefüllt und entlüftet
+    fr: Installation rincée, remplie d'eau traitée ou de saumure, et purgée
+    it: Impianto sciacquato, riempito con acqua trattata o salamoia, e sfiattato
+  - en: Pipes, valves, and fittings insulated without gaps, vapour-tight on cold lines
+    de: Leitungen, Armaturen und Formstücke lückenlos gedämmt, Kaltleitungen dampfdicht
+    fr: Tuyaux, vannes et raccords isolés sans lacunes, étanches à la vapeur sur lignes froides
+    it: Tubi, valvole e raccordi isolati senza lacune, a tenuta di vapore sulle linee fredde
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - system-filled
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply cable terminated, protective conductor and residual current device tested
+    de: Zuleitung angeschlossen, Schutzleiter und Fehlerstromschutz geprüft
+    fr: Câble d'alimentation raccordé, conducteur de protection et différentiel contrôlés
+    it: Cavo di alimentazione collegato, conduttore di protezione e interruttore differenziale controllati
+  - en: Sensors, actuators, and data points wired and addressed to the building automation
+    de: Fühler, Antriebe und Datenpunkte verdrahtet und auf die Gebäudeautomation aufgeschaltet
+    fr: Sondes, actionneurs et points de données câblés et raccordés à l'automatisation du bâtiment
+    it: Sonde, attuatori e punti dati cablati e collegati all'automazione dell'edificio
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  trades:
+  - building-automation
+  checklist:
+  - en: Air flows measured and adjusted, heat recovery and frost protection tested
+    de: Luftmengen gemessen und eingeregelt, Wärmerückgewinnung und Frostschutz geprüft
+    fr: Débits d'air mesurés et réglés, récupération de chaleur et protection antigel contrôlées
+    it: Portate d'aria misurate e regolate, recupero di calore e protezione antigelo controllati
+  - en: Hygiene inspection of the unit carried out
+    de: Hygieneinspektion des Geräts durchgeführt
+    fr: Inspection d'hygiène de l'appareil effectuée
+    it: Ispezione igienica dell'apparecchio eseguita
+  inspection:
+    kind: hold
+    description:
+      en: Commissioning report and operating instructions handed over
+      de: Inbetriebnahmeprotokoll und Bedienungsanleitung übergeben
+      fr: Procès-verbal de mise en service et notice d'utilisation remis
+      it: Verbale di messa in servizio e istruzioni d'uso consegnati
+  meets:
+  - pragmaticbim:requirement/sia-382-1

@@ -1,0 +1,115 @@
+id: pragmaticbim:method/heated-screed
+code: CM-HEATED-SCREED
+sort_order: 49
+status: active
+name:
+  en: Heated screed
+  de: Heizunterlagsboden
+  fr: Chape chauffante
+  it: Massetto riscaldato
+description:
+  en: Floating screed with embedded underfloor heating pipes, dried out by a controlled heating-up programme.
+  de: Schwimmender Unterlagsboden mit eingebetteten Fussbodenheizungsrohren, mit kontrolliertem Aufheizprogramm
+    getrocknet.
+  fr: Chape flottante avec tubes de chauffage par le sol noyés, séchée par un protocole de mise en chauffe
+    contrôlé.
+  it: Massetto galleggiante con tubi di riscaldamento a pavimento annegati, essiccato con protocollo di
+    riscaldamento controllato.
+product: pragmaticbim:product/fcp-screed-heated
+trade: screed
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- rough-construction-dry
+steps:
+- key: insulation
+  name:
+    en: Insulation and edge strips
+    de: Dämmung und Randstreifen
+    fr: Isolation et bandes périphériques
+    it: Isolamento e fasce perimetrali
+  requires:
+  - rough-construction-dry
+  produces:
+  - insulation-laid
+  trades:
+  - insulation
+  checklist:
+  - en: Thermal and impact sound insulation laid tight, joints offset
+    de: Wärme- und Trittschalldämmung dicht gestossen, Fugen versetzt
+    fr: Isolation thermique et phonique posée jointive, joints décalés
+    it: Isolamento termico e al calpestio posato a contatto, giunti sfalsati
+  - en: Edge strips at all walls and penetrations
+    de: Randdämmstreifen an allen Wänden und Durchdringungen
+    fr: Bandes périphériques à tous les murs et pénétrations
+    it: Fasce perimetrali a tutte le pareti e penetrazioni
+  - en: Separation layer laid with lapped joints
+    de: Trennlage mit überlappten Stössen verlegt
+    fr: Couche de désolidarisation posée avec joints chevauchés
+    it: Strato di separazione posato con sormonti
+  meets:
+  - pragmaticbim:requirement/sia-181
+- key: heating-pipes
+  name:
+    en: Heating pipes
+    de: Heizrohre
+    fr: Tubes de chauffage
+    it: Tubi di riscaldamento
+  requires:
+  - insulation-laid
+  produces:
+  - pipes-laid
+  trades:
+  - hvac
+  checklist:
+  - en: Pipes fixed at the designed spacing per circuit
+    de: Rohre im geplanten Verlegeabstand je Heizkreis befestigt
+    fr: Tubes fixés à l'écartement prévu par circuit
+    it: Tubi fissati alla distanza di posa prevista per circuito
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test passed and kept under pressure during the pour
+      de: Druckprobe bestanden, Rohre beim Einbringen unter Druck
+      fr: Essai de pression réussi, tubes sous pression pendant le coulage
+      it: Prova di pressione superata, tubi in pressione durante il getto
+- key: pour
+  name:
+    en: Place screed
+    de: Unterlagsboden einbringen
+    fr: Mise en place de la chape
+    it: Getto del massetto
+  requires:
+  - pipes-laid
+  produces:
+  - screed-placed
+  adds_products:
+  - pragmaticbim:product/fcp-screed-heated
+  checklist:
+  - en: Screed thickness as specified, joints cut as in the joint plan
+    de: Dicke gemäss Vorgabe, Fugen gemäss Fugenplan geschnitten
+    fr: Épaisseur de chape selon prescription, joints coupés selon le plan de joints
+    it: Spessore del massetto secondo progetto, giunti tagliati secondo il piano dei giunti
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  - kind: slope
+  meets:
+  - pragmaticbim:requirement/sia-251
+- key: dry-out
+  name:
+    en: Heating-up programme
+    de: Aufheizprotokoll
+    fr: Protocole de mise en chauffe
+    it: Protocollo di riscaldamento
+  requires:
+  - screed-placed
+  produces:
+  - screed-complete
+  trades:
+  - hvac
+  checklist:
+  - en: Heating-up programme run and recorded before covering
+    de: Aufheizprogramm vor dem Belegen durchgeführt und protokolliert
+    fr: Protocole de mise en chauffe exécuté et consigné avant le revêtement
+    it: Protocollo di riscaldamento eseguito e registrato prima della pavimentazione

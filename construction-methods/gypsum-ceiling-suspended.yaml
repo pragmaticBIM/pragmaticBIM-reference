@@ -1,0 +1,100 @@
+id: pragmaticbim:method/gypsum-ceiling-suspended
+code: CM-GYPSUM-CEILING-SUSPENDED
+sort_order: 47
+status: active
+name:
+  en: Suspended gypsum board ceiling
+  de: Abgehängte Gipskartondecke
+  fr: Plafond suspendu en plaques de plâtre
+  it: Controsoffitto in cartongesso
+description:
+  en: Gypsum boards screwed to a suspended metal grid, joints taped and filled for a seamless finish.
+  de: Gipskartonplatten auf abgehängte Metallunterkonstruktion geschraubt, Fugen bewehrt und gespachtelt.
+  fr: Plaques de plâtre vissées sur ossature métallique suspendue, joints armés et enduits pour une finition
+    sans joints.
+  it: Lastre di cartongesso avvitate su sottostruttura metallica sospesa, giunti armati e stuccati per
+    una finitura continua.
+product: pragmaticbim:product/ccp-gypsum-suspended
+trade: drywall
+result:
+- pragmaticbim:element/architecture-ceiling-suspended
+preconditions:
+- rough-construction-dry
+- ceiling-void-services-complete
+steps:
+- key: hangers
+  name:
+    en: Hangers and grid
+    de: Abhänger und Unterkonstruktion
+    fr: Suspentes et ossature
+    it: Pendini e sottostruttura
+  requires:
+  - rough-construction-dry
+  produces:
+  - grid-installed
+  trades:
+  - surveying
+  checklist:
+  - en: Ceiling height and grid lines marked from the model
+    de: Deckenhöhe und Rasterlinien gemäss Modell angezeichnet
+    fr: Hauteur de plafond et lignes de trame marquées selon le modèle
+    it: Altezza del soffitto e linee di griglia segnate secondo il modello
+  - en: Hangers fixed with approved anchors at the specified spacing
+    de: Abhänger mit zugelassenen Dübeln im vorgegebenen Abstand befestigt
+    fr: Suspentes fixées avec chevilles homologuées à l'écartement prescrit
+    it: Pendini fissati con tasselli omologati alla distanza prescritta
+  - en: Grid clear of services, extra hangers at heavy fixtures
+    de: Unterkonstruktion frei von Installationen, Zusatzabhänger bei schweren Einbauten
+    fr: Ossature libre des installations, suspentes supplémentaires aux équipements lourds
+    it: Sottostruttura libera dagli impianti, pendini aggiuntivi agli elementi pesanti
+  tolerances:
+  - kind: levelness
+- key: services-check
+  name:
+    en: Release of void
+    de: Freigabe Hohlraum
+    fr: Libération du plénum
+    it: Liberazione del vano
+  requires:
+  - grid-installed
+  - ceiling-void-services-complete
+  produces:
+  - void-released
+  checklist:
+  - en: Service openings and fixture positions coordinated with the grid
+    de: Öffnungen und Einbaupositionen mit dem Raster abgestimmt
+    fr: Ouvertures et positions d'équipements coordonnées avec la trame
+    it: Aperture e posizioni degli elementi coordinate con la griglia
+  inspection:
+    kind: hold
+    description:
+      en: Void released by all services trades before the ceiling is closed
+      de: Hohlraum vor dem Schliessen von allen Installationsgewerken freigegeben
+      fr: Plénum libéré par tous les corps d'état techniques avant la fermeture du plafond
+      it: Vano liberato da tutte le imprese impiantistiche prima della chiusura del soffitto
+- key: boarding
+  name:
+    en: Board and fill
+    de: Beplanken und Spachteln
+    fr: Pose et enduit
+    it: Rivestimento e stuccatura
+  requires:
+  - void-released
+  produces:
+  - ceiling-closed
+  adds_products:
+  - pragmaticbim:product/ccp-gypsum-suspended
+  checklist:
+  - en: Boards fixed with offset end joints, access hatches at modelled positions
+    de: Platten mit versetzten Stirnstössen, Revisionsöffnungen an modellierten Positionen
+    fr: Plaques fixées avec joints d'about décalés, trappes de visite aux positions du modèle
+    it: Lastre fissate con giunti di testa sfalsati, aperture di ispezione alle posizioni del modello
+  - en: Joints filled to the specified surface quality
+    de: Fugen in geforderter Oberflächengüte gespachtelt
+    fr: Joints enduits à la qualité de surface prescrite
+    it: Giunti stuccati alla qualità superficiale prescritta
+  tolerances:
+  - kind: flatness
+  - kind: levelness
+  meets:
+  - pragmaticbim:requirement/sia-242

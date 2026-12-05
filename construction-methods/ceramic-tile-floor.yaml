@@ -1,0 +1,132 @@
+id: pragmaticbim:method/ceramic-tile-floor
+code: CM-CERAMIC-TILE-FLOOR
+sort_order: 15
+status: active
+name:
+  en: Ceramic tile floor
+  de: Keramischer Bodenbelag
+  fr: Revêtement de sol céramique
+  it: Pavimentazione ceramica
+description:
+  en: Ceramic or porcelain tiles laid in thin-bed adhesive on screed, grouted and sealed.
+  de: Keramik- oder Feinsteinzeugplatten im Dünnbett auf Unterlagsboden verlegt, verfugt und versiegelt.
+  fr: Carreaux céramiques ou grès cérame posés en couche mince sur chape, jointoyés et étanchés.
+  it: Piastrelle ceramiche o gres porcellanato posate a letto sottile sul massetto, stuccate e sigillate.
+product: pragmaticbim:product/fcp-ceramic-tile
+trade: tiling
+result:
+- pragmaticbim:element/architecture-floor-covering
+- pragmaticbim:element/architecture-floor-covering-exterior
+preconditions:
+- screed-dry
+steps:
+- key: substrate-check
+  name:
+    en: Substrate check
+    de: Untergrundprüfung
+    fr: Contrôle du support
+    it: Controllo del supporto
+  requires:
+  - screed-dry
+  produces:
+  - substrate-accepted
+  checklist:
+  - en: Residual moisture measured and within the limit for the covering
+    de: Restfeuchte gemessen und innerhalb des Grenzwerts für den Belag
+    fr: Humidité résiduelle mesurée et dans la limite pour le revêtement
+    it: Umidità residua misurata e entro il limite per la pavimentazione
+  - en: Flatness, strength, and cleanliness of the screed checked
+    de: Ebenheit, Festigkeit und Sauberkeit des Unterlagsbodens geprüft
+    fr: Planéité, résistance et propreté de la chape contrôlées
+    it: Planarità, resistenza e pulizia del massetto controllate
+  tolerances:
+  - kind: flatness
+  inspection:
+    kind: hold
+    description:
+      en: Substrate accepted in writing before the covering is laid
+      de: Untergrund vor dem Verlegen schriftlich abgenommen
+      fr: Support réceptionné par écrit avant la pose du revêtement
+      it: Supporto accettato per iscritto prima della posa della pavimentazione
+- key: priming
+  name:
+    en: Prime and level
+    de: Grundieren und Spachteln
+    fr: Primaire et ragréage
+    it: Primer e livellamento
+  requires:
+  - substrate-accepted
+  produces:
+  - substrate-prepared
+  checklist:
+  - en: Primer and levelling compound applied where needed
+    de: Grundierung und Ausgleichsmasse wo nötig aufgetragen
+    fr: Primaire et ragréage appliqués où nécessaire
+    it: Primer e malta livellante applicati dove necessario
+  tolerances:
+  - kind: flatness
+- key: lay
+  name:
+    en: Lay in adhesive
+    de: Im Kleber verlegen
+    fr: Pose au mortier-colle
+    it: Posa in colla
+  requires:
+  - substrate-prepared
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/fcp-ceramic-tile
+  checklist:
+  - en: Waterproofing in wet areas before tiling
+    de: Abdichtung in Nassbereichen vor dem Verlegen
+    fr: Étanchéité dans les zones humides avant la pose
+    it: Impermeabilizzazione nelle zone umide prima della posa
+  - en: Full adhesive bed, joint layout as in the laying plan
+    de: Vollflächiges Kleberbett, Fugenbild gemäss Verlegeplan
+    fr: Lit de colle plein, calepinage selon le plan de pose
+    it: Letto di colla a pieno, schema dei giunti secondo il piano di posa
+  - en: Movement joints over screed joints and at edges
+    de: Bewegungsfugen über Unterlagsbodenfugen und an Rändern
+    fr: Joints de dilatation au-dessus des joints de chape et en périphérie
+    it: Giunti di dilatazione sopra i giunti del massetto e ai bordi
+  tolerances:
+  - kind: flatness
+  - kind: joint-width
+  - kind: slope
+  meets:
+  - pragmaticbim:requirement/sia-248
+- key: grout
+  name:
+    en: Grout and seal
+    de: Verfugen und Versiegeln
+    fr: Jointoiement et étanchéité
+    it: Stuccatura e sigillatura
+  requires:
+  - covering-laid
+  produces:
+  - covering-finished
+  checklist:
+  - en: Joints grouted, movement joints sealed elastically
+    de: Fugen verfugt, Bewegungsfugen elastisch geschlossen
+    fr: Joints jointoyés, joints de dilatation fermés élastiquement
+    it: Giunti stuccati, giunti di dilatazione chiusi elasticamente
+- key: skirting
+  name:
+    en: Skirting and transitions
+    de: Sockelleisten und Übergänge
+    fr: Plinthes et transitions
+    it: Zoccolini e raccordi
+  requires:
+  - covering-finished
+  produces:
+  - floor-complete
+  checklist:
+  - en: Skirting fixed, transition and movement profiles at doors
+    de: Sockelleisten befestigt, Übergangs- und Bewegungsprofile an Türen
+    fr: Plinthes fixées, profilés de transition et de dilatation aux portes
+    it: Zoccolini fissati, profili di raccordo e di dilatazione alle porte
+  - en: Floor protected until handover
+    de: Boden bis zur Übergabe geschützt
+    fr: Sol protégé jusqu'à la remise
+    it: Pavimento protetto fino alla consegna

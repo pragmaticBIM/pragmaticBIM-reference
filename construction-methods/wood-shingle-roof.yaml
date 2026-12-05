@@ -1,0 +1,103 @@
+id: pragmaticbim:method/wood-shingle-roof
+code: CM-WOOD-SHINGLE-ROOF
+sort_order: 192
+status: active
+name:
+  en: Wood shingle roof
+  de: Holzschindeldach
+  fr: Toiture en bardeaux de bois
+  it: Tetto in scandole di legno
+description:
+  en: Pitched roof of split or sawn wood shingles in multiple layers on battens.
+  de: Steildach aus gespaltenen oder gesägten Holzschindeln in mehreren Lagen auf Lattung.
+  fr: Toiture en pente en bardeaux de bois fendus ou sciés en plusieurs couches sur lattage.
+  it: Tetto a falda in scandole di legno spaccate o segate in più strati su listellatura.
+product: pragmaticbim:product/rcp-wood-shingle
+trade: roofing
+result:
+- pragmaticbim:element/architecture-roof-pitched
+preconditions:
+- roof-structure-complete
+steps:
+- key: underlay
+  name:
+    en: Underlay and counter-battens
+    de: Unterdach und Konterlattung
+    fr: Sous-toiture et contre-lattage
+    it: Sottotetto e controlistellatura
+  requires:
+  - roof-structure-complete
+  produces:
+  - underlay-laid
+  checklist:
+  - en: Underlay laid with laps and taped at penetrations
+    de: Unterdach mit Überlappungen verlegt, an Durchdringungen abgeklebt
+    fr: Sous-toiture posée avec chevauchements et collée aux pénétrations
+    it: Sottotetto posato con sormonti e nastrato alle penetrazioni
+  - en: Counter-battens fixed, ventilation openings at eaves and ridge
+    de: Konterlatten befestigt, Lüftungsöffnungen an Traufe und First
+    fr: Contre-lattes fixées, ouvertures de ventilation à l'égout et au faîte
+    it: Controlistelli fissati, aperture di ventilazione a gronda e colmo
+  meets:
+  - pragmaticbim:requirement/sia-232-1
+- key: battens
+  name:
+    en: Battens
+    de: Lattung
+    fr: Lattage
+    it: Listellatura
+  requires:
+  - underlay-laid
+  produces:
+  - battens-fixed
+  checklist:
+  - en: Battens fixed at the gauge of the covering
+    de: Latten im Lattmass der Eindeckung befestigt
+    fr: Lattes fixées au pas de la couverture
+    it: Listelli fissati al passo della copertura
+  tolerances:
+  - kind: alignment
+- key: covering
+  name:
+    en: Lay shingles
+    de: Schindeln decken
+    fr: Pose des bardeaux
+    it: Posa delle scandole
+  requires:
+  - battens-fixed
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/rcp-wood-shingle
+  trades:
+  - timber
+  checklist:
+  - en: Shingles laid in the specified number of layers with stainless nails
+    de: Schindeln in vorgegebener Lagenzahl mit nichtrostenden Nägeln
+    fr: Bardeaux posés au nombre de couches prescrit avec clous inoxydables
+    it: Scandole posate nel numero di strati prescritto con chiodi inossidabili
+- key: flashings
+  name:
+    en: Flashings and gutters
+    de: Anschlussbleche und Rinnen
+    fr: Solins et gouttières
+    it: Lamierini di raccordo e grondaie
+  requires:
+  - covering-laid
+  produces:
+  - roof-complete
+  adds_elements:
+  - pragmaticbim:element/architecture-roof-drainage
+  trades:
+  - sheet-metal
+  checklist:
+  - en: Eaves, verge, ridge, and penetration flashings fitted
+    de: Trauf-, Ort-, First- und Durchdringungsbleche montiert
+    fr: Solins d'égout, de rive, de faîte et de pénétrations montés
+    it: Lamierini di gronda, di riva, di colmo e di penetrazione montati
+  - en: Gutters hung to fall, downpipes connected
+    de: Rinnen im Gefälle, Fallrohre angeschlossen
+    fr: Gouttières posées en pente, descentes raccordées
+    it: Grondaie montate in pendenza, pluviali collegati
+  tolerances:
+  - kind: slope

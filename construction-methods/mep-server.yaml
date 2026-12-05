@@ -1,0 +1,78 @@
+id: pragmaticbim:method/mep-server
+code: CM-MEP-SERVER
+sort_order: 102
+status: active
+name:
+  en: Server
+  de: Server
+  fr: Serveur
+  it: Server
+description:
+  en: Server mounted in a rack in a cooled server room, powered from protected circuits and connected
+    to the network.
+  de: Server in einem Rack im gekühlten Serverraum montiert, über gesicherte Stromkreise versorgt und
+    ans Netz angeschlossen.
+  fr: Serveur monté dans une baie en salle serveurs climatisée, alimenté par circuits protégés et raccordé
+    au réseau.
+  it: Server montato in un rack in sala server climatizzata, alimentato da circuiti protetti e collegato
+    alla rete.
+product: pragmaticbim:product/mup-data-server
+trade: telecommunications
+result:
+- pragmaticbim:element/mep-communications-appliance
+preconditions:
+- plant-room-ready
+- power-supply-available
+steps:
+- key: mount
+  name:
+    en: Mount server
+    de: Server montieren
+    fr: Monter le serveur
+    it: Montare il server
+  requires:
+  - plant-room-ready
+  - power-supply-available
+  produces:
+  - server-mounted
+  adds_products:
+  - pragmaticbim:product/mup-data-server
+  checklist:
+  - en: Room cooling and protected power supply in operation before mounting
+    de: Raumkühlung und gesicherte Stromversorgung vor der Montage in Betrieb
+    fr: Refroidissement du local et alimentation protégée en service avant le montage
+    it: Raffreddamento del locale e alimentazione protetta in funzione prima del montaggio
+  - en: Server mounted on rails in the planned rack units
+    de: Server auf Schienen in den geplanten Höheneinheiten montiert
+    fr: Serveur monté sur glissières dans les unités de hauteur prévues
+    it: Server montato su guide nelle unità di altezza previste
+- key: connect
+  name:
+    en: Connect power and network
+    de: Strom und Netzwerk anschliessen
+    fr: Raccorder alimentation et réseau
+    it: Collegare alimentazione e rete
+  requires:
+  - server-mounted
+  produces:
+  - server-connected
+  checklist:
+  - en: Redundant power supplies on separate circuits, network ports patched per the port list
+    de: Redundante Netzteile an getrennten Stromkreisen, Netzwerkports gemäss Portliste gepatcht
+    fr: Alimentations redondantes sur circuits séparés, ports réseau brassés selon la liste des ports
+    it: Alimentatori ridondanti su circuiti separati, porte di rete patchate secondo la lista porte
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - server-connected
+  produces:
+  - server-operational
+  checklist:
+  - en: Hardware self-test passed, management interface reachable, temperatures within limits
+    de: Hardware-Selbsttest bestanden, Management-Schnittstelle erreichbar, Temperaturen im Grenzbereich
+    fr: Autotest matériel réussi, interface de gestion accessible, températures dans les limites
+    it: Autotest hardware superato, interfaccia di gestione raggiungibile, temperature entro i limiti

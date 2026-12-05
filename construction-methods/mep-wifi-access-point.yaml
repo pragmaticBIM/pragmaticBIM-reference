@@ -1,0 +1,80 @@
+id: pragmaticbim:method/mep-wifi-access-point
+code: CM-MEP-WIFI-ACCESS-POINT
+sort_order: 117
+status: active
+name:
+  en: WiFi access point
+  de: WLAN-Access-Point
+  fr: Point d'accès WiFi
+  it: Access point WiFi
+description:
+  en: Ceiling-mounted access point powered over the data cable and configured for the planned coverage.
+  de: Deckenmontierter Access Point, über das Datenkabel gespeist und für die geplante Abdeckung konfiguriert.
+  fr: Point d'accès monté au plafond, alimenté par le câble de données et configuré pour la couverture
+    prévue.
+  it: Access point montato a soffitto, alimentato tramite cavo dati e configurato per la copertura prevista.
+product: pragmaticbim:product/mtp-data-wifi-ap
+trade: telecommunications
+result:
+- pragmaticbim:element/mep-communications-appliance
+preconditions:
+- primary-structure-complete
+- ceiling-finish-complete
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - primary-structure-complete
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Data cable led to the planned access point position in the ceiling
+    de: Datenkabel zur geplanten Access-Point-Position in der Decke geführt
+    fr: Câble de données mené à la position prévue du point d'accès dans le plafond
+    it: Cavo dati condotto alla posizione prevista dell'access point nel soffitto
+  tolerances:
+  - kind: device-position
+- key: fit
+  name:
+    en: Mount access point
+    de: Access Point montieren
+    fr: Monter le point d'accès
+    it: Montare l'access point
+  requires:
+  - rough-in-complete
+  - ceiling-finish-complete
+  produces:
+  - device-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-data-wifi-ap
+  checklist:
+  - en: Access point mounted and connected, orientation as planned
+    de: Access Point montiert und angeschlossen, Ausrichtung gemäss Planung
+    fr: Point d'accès monté et raccordé, orientation selon le projet
+    it: Access point montato e collegato, orientamento secondo progetto
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: commissioning
+  name:
+    en: Configure and measure coverage
+    de: Konfigurieren und Abdeckung messen
+    fr: Configurer et mesurer la couverture
+    it: Configurare e misurare la copertura
+  requires:
+  - device-fitted
+  produces:
+  - access-point-operational
+  checklist:
+  - en: Access point adopted by the controller and powered over Ethernet
+    de: Access Point vom Controller übernommen und über PoE versorgt
+    fr: Point d'accès adopté par le contrôleur et alimenté via PoE
+    it: Access point adottato dal controller e alimentato via PoE
+  - en: Coverage measured on site against the planned signal levels
+    de: Abdeckung vor Ort gegen die geplanten Signalpegel gemessen
+    fr: Couverture mesurée sur site selon les niveaux de signal prévus
+    it: Copertura misurata in sito rispetto ai livelli di segnale previsti

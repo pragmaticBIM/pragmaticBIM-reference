@@ -1,0 +1,104 @@
+id: pragmaticbim:method/mep-sensor-actuator
+code: CM-MEP-SENSOR-ACTUATOR
+sort_order: 101
+status: active
+name:
+  en: Sensor or actuator
+  de: Sensor oder Aktor
+  fr: Capteur ou actionneur
+  it: Sensore o attuatore
+description:
+  en: Room or field sensor or actuator wired to the KNX or BACnet bus, addressed, and tested data point
+    by data point.
+  de: Raum- oder Feldsensor bzw. Aktor am KNX- oder BACnet-Bus, adressiert und Datenpunkt für Datenpunkt
+    geprüft.
+  fr: Capteur ou actionneur de pièce ou de terrain câblé sur le bus KNX ou BACnet, adressé et contrôlé
+    point de données par point de données.
+  it: Sensore o attuatore ambiente o di campo cablato sul bus KNX o BACnet, indirizzato e controllato
+    punto dati per punto dati.
+product: pragmaticbim:product/mtp-data-sensor-actuator
+trade: building-automation
+result:
+- pragmaticbim:element/mep-sensor
+- pragmaticbim:element/mep-actuator
+preconditions:
+- primary-structure-complete
+- wall-substrate-ready
+- power-supply-available
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - primary-structure-complete
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Bus cable and back boxes or mounting points set at the planned positions
+    de: Buskabel und Dosen bzw. Befestigungspunkte an den geplanten Lagen gesetzt
+    fr: Câble de bus et boîtes ou points de fixation posés aux positions prévues
+    it: Cavo bus e cassette o punti di fissaggio posati alle posizioni previste
+  tolerances:
+  - kind: device-position
+- key: fit
+  name:
+    en: Fit device
+    de: Gerät montieren
+    fr: Monter l'appareil
+    it: Montare l'apparecchio
+  requires:
+  - rough-in-complete
+  - wall-substrate-ready
+  produces:
+  - device-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-data-sensor-actuator
+  checklist:
+  - en: Device mounted, connected to the bus, and sensor not exposed to heat sources or draughts
+    de: Gerät montiert, an den Bus angeschlossen, Fühler nicht Wärmequellen oder Zugluft ausgesetzt
+    fr: Appareil monté, raccordé au bus, sonde non exposée à des sources de chaleur ou courants d'air
+    it: Apparecchio montato, collegato al bus, sonda non esposta a fonti di calore o correnti d'aria
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: address
+  name:
+    en: Address and parametrise
+    de: Adressieren und parametrieren
+    fr: Adresser et paramétrer
+    it: Indirizzare e parametrizzare
+  requires:
+  - device-fitted
+  - power-supply-available
+  produces:
+  - device-addressed
+  checklist:
+  - en: Device addressed and parametrised per the data point list
+    de: Gerät gemäss Datenpunktliste adressiert und parametriert
+    fr: Appareil adressé et paramétré selon la liste des points de données
+    it: Apparecchio indirizzato e parametrizzato secondo l'elenco dei punti dati
+- key: data-point-test
+  name:
+    en: Data point test
+    de: Datenpunkttest
+    fr: Essai des points de données
+    it: Prova dei punti dati
+  requires:
+  - device-addressed
+  produces:
+  - data-points-tested
+  checklist:
+  - en: Every data point checked end to end from field device to management system
+    de: Jeder Datenpunkt durchgängig vom Feldgerät bis zum Leitsystem geprüft
+    fr: Chaque point de données contrôlé de bout en bout du dispositif de terrain au système de gestion
+    it: Ogni punto dati controllato da capo a fine dal dispositivo di campo al sistema di gestione
+  inspection:
+    kind: hold
+    description:
+      en: Data point test report signed before handover
+      de: Datenpunkttestprotokoll vor der Übergabe unterzeichnet
+      fr: Procès-verbal d'essai des points de données signé avant la remise
+      it: Verbale di prova dei punti dati firmato prima della consegna

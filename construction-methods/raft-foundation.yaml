@@ -1,0 +1,144 @@
+id: pragmaticbim:method/raft-foundation
+code: CM-RAFT-FOUNDATION
+sort_order: 148
+status: active
+name:
+  en: Raft foundation
+  de: Fundamentplatte
+  fr: Radier
+  it: Platea di fondazione
+description:
+  en: Reinforced concrete base slab spreading the building load over the whole footprint, on blinding
+    and insulation where specified.
+  de: Bewehrte Bodenplatte, die die Gebäudelast über die ganze Grundfläche verteilt, auf Magerbeton und
+    Dämmung wo vorgegeben.
+  fr: Dalle de fondation en béton armé répartissant la charge sur toute l'emprise, sur béton de propreté
+    et isolation selon prescription.
+  it: Platea in calcestruzzo armato che ripartisce il carico su tutta l'impronta, su magrone e isolamento
+    dove prescritto.
+product: pragmaticbim:product/fdp-raft
+trade: concrete
+result:
+- pragmaticbim:element/architecture-slab-base
+preconditions:
+- excavation-complete
+steps:
+- key: blinding
+  name:
+    en: Blinding
+    de: Magerbeton
+    fr: Béton de propreté
+    it: Magrone
+  requires:
+  - excavation-complete
+  produces:
+  - blinding-cast
+  trades:
+  - surveying
+  checklist:
+  - en: Formation inspected and blinding cast to level
+    de: Aushubsohle abgenommen, Magerbeton auf Höhe eingebracht
+    fr: Fond de fouille réceptionné, béton de propreté coulé de niveau
+    it: Fondo scavo collaudato, magrone gettato a livello
+  - en: Foundation outline marked on the blinding
+    de: Fundamentumriss auf dem Magerbeton angezeichnet
+    fr: Contour de fondation tracé sur le béton de propreté
+    it: Contorno fondazione tracciato sul magrone
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: insulation
+  name:
+    en: Under-slab insulation
+    de: Dämmung unter Platte
+    fr: Isolation sous dalle
+    it: Isolamento sotto la platea
+  requires:
+  - blinding-cast
+  produces:
+  - insulation-laid
+  trades:
+  - insulation
+  checklist:
+  - en: Load-bearing insulation boards laid tight, joints offset
+    de: Druckfeste Dämmplatten dicht gestossen, Fugen versetzt
+    fr: Panneaux d'isolation porteurs jointifs, joints décalés
+    it: Pannelli isolanti portanti posati a contatto, giunti sfalsati
+- key: edge-formwork
+  name:
+    en: Edge formwork and embeds
+    de: Randschalung und Einlagen
+    fr: Coffrage de rive et inserts
+    it: Cassero di bordo e inserti
+  requires:
+  - insulation-laid
+  produces:
+  - edges-formed
+  trades:
+  - formwork
+  - plumbing
+  - electrical
+  checklist:
+  - en: Drainage pipes, earthing, and sleeves placed as in the model
+    de: Grundleitungen, Erdung und Hülsen gemäss Modell verlegt
+    fr: Canalisations de fond, mise à la terre et fourreaux posés selon le modèle
+    it: Condotti di fondazione, messa a terra e manicotti posati secondo il modello
+  tolerances:
+  - kind: alignment
+  - kind: opening-position
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - edges-formed
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Bars placed as in the reinforcement drawings, spacers for the specified cover
+    de: Bewehrung gemäss Bewehrungsplan verlegt, Abstandhalter für die geforderte Überdeckung
+    fr: Armatures posées selon plan d'armature, cales pour l'enrobage prescrit
+    it: Armature posate secondo piano d'armatura, distanziatori per il copriferro richiesto
+  - en: Starter bars for walls and columns positioned
+    de: Anschlusseisen für Wände und Stützen ausgerichtet
+    fr: Fers d'attente pour murs et poteaux positionnés
+    it: Ferri di ripresa per pareti e pilastri allineati
+  tolerances:
+  - kind: concrete-cover
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement inspected before the pour
+      de: Bewehrung vor dem Betonieren abgenommen
+      fr: Armature réceptionnée avant le bétonnage
+      it: Armatura collaudata prima del getto
+- key: pour
+  name:
+    en: Pour and cure
+    de: Betonieren und Nachbehandeln
+    fr: Bétonnage et cure
+    it: Getto e maturazione
+  requires:
+  - reinforcement-placed
+  produces:
+  - concrete-cast
+  adds_products:
+  - pragmaticbim:product/fdp-raft
+  checklist:
+  - en: Concrete type and exposure class match the delivery note
+    de: Betonsorte und Expositionsklasse gemäss Lieferschein
+    fr: Type de béton et classe d'exposition conformes au bon de livraison
+    it: Tipo di calcestruzzo e classe di esposizione conformi al documento di consegna
+  - en: Concrete compacted, curing applied, test specimens taken
+    de: Beton verdichtet, nachbehandelt, Prüfkörper entnommen
+    fr: Béton compacté, cure appliquée, éprouvettes prélevées
+    it: Calcestruzzo compattato, maturazione applicata, provini prelevati
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-262

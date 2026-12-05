@@ -1,0 +1,106 @@
+id: pragmaticbim:method/clt-slab
+code: CM-CLT-SLAB
+sort_order: 19
+status: active
+name:
+  en: Cross-laminated timber slab
+  de: Brettsperrholzdecke
+  fr: Dalle en bois lamellé-croisé
+  it: Soletta in legno lamellare a strati incrociati
+description:
+  en: Slab of cross-laminated timber panels laid by crane, connected into a diaphragm, and sealed airtight.
+  de: Decke aus Brettsperrholzelementen, per Kran verlegt, zur Scheibe verbunden und luftdicht abgeklebt.
+  fr: Dalle en panneaux de bois lamellé-croisé posés à la grue, assemblés en diaphragme et collés étanches
+    à l'air.
+  it: Soletta in pannelli XLAM posati a gru, collegati a diaframma e nastrati a tenuta all'aria.
+product: pragmaticbim:product/ssp-clt
+trade: timber
+result:
+- pragmaticbim:element/architecture-slab-floor
+- pragmaticbim:element/architecture-slab-flat-roof
+preconditions:
+- support-ready
+steps:
+- key: erect
+  name:
+    en: Erect elements
+    de: Elemente verlegen
+    fr: Pose des éléments
+    it: Posa degli elementi
+  requires:
+  - support-ready
+  produces:
+  - elements-laid
+  adds_products:
+  - pragmaticbim:product/ssp-clt
+  checklist:
+  - en: Elements laid in erection-plan order on the specified bearing length
+    de: Elemente in der Reihenfolge des Montageplans mit vorgegebener Auflagerlänge verlegt
+    fr: Éléments posés dans l'ordre du plan de montage avec longueur d'appui prescrite
+    it: Elementi posati nell'ordine del piano di montaggio con lunghezza di appoggio prescritta
+  - en: Timber moisture content checked, elements protected from rain
+    de: Holzfeuchte geprüft, Elemente vor Regen geschützt
+    fr: Humidité du bois contrôlée, éléments protégés de la pluie
+    it: Umidità del legno controllata, elementi protetti dalla pioggia
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: connect
+  name:
+    en: Connect
+    de: Verbinden
+    fr: Assemblage
+    it: Collegamento
+  requires:
+  - elements-laid
+  produces:
+  - elements-connected
+  checklist:
+  - en: Screws, brackets, and diaphragm connections placed as in the structural detail
+    de: Schrauben, Winkel und Scheibenverbindungen gemäss Tragwerksdetail gesetzt
+    fr: Vis, équerres et liaisons de diaphragme posées selon le détail structural
+    it: Viti, angolari e collegamenti a diaframma posti secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections and diaphragm action inspected by the structural engineer
+      de: Verbindungen und Scheibenwirkung durch den Tragwerksplaner abgenommen
+      fr: Assemblages et effet diaphragme réceptionnés par l'ingénieur civil
+      it: Collegamenti e comportamento a diaframma collaudati dall'ingegnere strutturale
+  meets:
+  - pragmaticbim:requirement/sia-265
+- key: seal
+  name:
+    en: Airtight joints
+    de: Luftdichte Stösse
+    fr: Joints étanches à l'air
+    it: Giunti a tenuta all'aria
+  requires:
+  - elements-connected
+  produces:
+  - joints-sealed
+  checklist:
+  - en: Panel joints taped airtight
+    de: Elementstösse luftdicht abgeklebt
+    fr: Joints de panneaux collés étanches à l'air
+    it: Giunti dei pannelli nastrati a tenuta all'aria
+  - en: Temporary rain protection on the top surface
+    de: Temporärer Regenschutz auf der Oberseite
+    fr: Protection temporaire contre la pluie sur la face supérieure
+    it: Protezione temporanea dalla pioggia sulla faccia superiore
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - joints-sealed
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

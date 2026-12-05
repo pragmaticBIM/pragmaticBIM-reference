@@ -1,0 +1,110 @@
+id: pragmaticbim:method/timber-clay-slab
+code: CM-TIMBER-CLAY-SLAB
+sort_order: 173
+status: active
+name:
+  en: Timber–clay slab
+  de: Holz-Lehm-Decke
+  fr: Plancher bois–terre
+  it: Solaio legno–terra cruda
+description:
+  en: Timber slab with a clay infill layer for mass, sound insulation, and moisture buffering.
+  de: Holzdecke mit Lehmfüllung für Masse, Schallschutz und Feuchtepufferung.
+  fr: Plancher bois avec remplissage terre pour masse, isolation acoustique et régulation d'humidité.
+  it: Solaio in legno con riempimento in terra cruda per massa, isolamento acustico e regolazione dell'umidità.
+product: pragmaticbim:product/ssp-timber-clay
+trade: timber
+result:
+- pragmaticbim:element/architecture-slab-floor
+preconditions:
+- support-ready
+steps:
+- key: erect
+  name:
+    en: Erect elements
+    de: Elemente verlegen
+    fr: Pose des éléments
+    it: Posa degli elementi
+  requires:
+  - support-ready
+  produces:
+  - elements-laid
+  adds_products:
+  - pragmaticbim:product/ssp-timber-clay
+  checklist:
+  - en: Elements laid in erection-plan order on the specified bearing length
+    de: Elemente in der Reihenfolge des Montageplans mit vorgegebener Auflagerlänge verlegt
+    fr: Éléments posés dans l'ordre du plan de montage avec longueur d'appui prescrite
+    it: Elementi posati nell'ordine del piano di montaggio con lunghezza di appoggio prescritta
+  - en: Timber moisture content checked, elements protected from rain
+    de: Holzfeuchte geprüft, Elemente vor Regen geschützt
+    fr: Humidité du bois contrôlée, éléments protégés de la pluie
+    it: Umidità del legno controllata, elementi protetti dalla pioggia
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: connect
+  name:
+    en: Connect
+    de: Verbinden
+    fr: Assemblage
+    it: Collegamento
+  requires:
+  - elements-laid
+  produces:
+  - elements-connected
+  checklist:
+  - en: Screws, brackets, and diaphragm connections placed as in the structural detail
+    de: Schrauben, Winkel und Scheibenverbindungen gemäss Tragwerksdetail gesetzt
+    fr: Vis, équerres et liaisons de diaphragme posées selon le détail structural
+    it: Viti, angolari e collegamenti a diaframma posti secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections and diaphragm action inspected by the structural engineer
+      de: Verbindungen und Scheibenwirkung durch den Tragwerksplaner abgenommen
+      fr: Assemblages et effet diaphragme réceptionnés par l'ingénieur civil
+      it: Collegamenti e comportamento a diaframma collaudati dall'ingegnere strutturale
+  meets:
+  - pragmaticbim:requirement/sia-265
+- key: clay-infill
+  name:
+    en: Clay infill
+    de: Lehmfüllung
+    fr: Remplissage terre
+    it: Riempimento in terra cruda
+  requires:
+  - elements-connected
+  produces:
+  - infill-placed
+  trades:
+  - earth-construction
+  checklist:
+  - en: Clay placed and compacted to the specified layer thickness
+    de: Lehm in vorgegebener Schichtdicke eingebracht und verdichtet
+    fr: Terre mise en place et compactée à l'épaisseur de couche prescrite
+    it: Terra cruda posata e compattata allo spessore di strato prescritto
+  - en: Infill dried before covering
+    de: Füllung vor dem Abdecken ausgetrocknet
+    fr: Remplissage séché avant couverture
+    it: Riempimento asciugato prima della copertura
+  tolerances:
+  - kind: levelness
+  meets:
+  - pragmaticbim:requirement/sia-181
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - infill-placed
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

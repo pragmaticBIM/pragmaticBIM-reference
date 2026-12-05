@@ -1,0 +1,104 @@
+id: pragmaticbim:method/mep-hose-reel
+code: CM-MEP-HOSE-REEL
+sort_order: 93
+status: active
+name:
+  en: Hose reel
+  de: Wandhydrant
+  fr: Hydrant mural
+  it: Idrante a muro
+description:
+  en: Hose reel cabinet connected to the fire-fighting water supply, tested for flow and pressure, and
+    signed.
+  de: Wandhydrantenschrank, an die Löschwasserversorgung angeschlossen, auf Durchfluss und Druck geprüft
+    und signalisiert.
+  fr: Armoire d'hydrant mural raccordée à l'alimentation en eau d'extinction, contrôlée en débit et pression,
+    et signalisée.
+  it: Armadio idrante a muro collegato all'alimentazione acqua antincendio, controllato per portata e
+    pressione, e segnalato.
+product: pragmaticbim:product/mtp-sm-hose-reel
+trade: sprinkler
+result:
+- pragmaticbim:element/mep-fire-suppression-terminal
+preconditions:
+- primary-structure-complete
+- distribution-network-ready
+steps:
+- key: cabinet
+  name:
+    en: Set cabinet
+    de: Schrank setzen
+    fr: Poser l'armoire
+    it: Posizionare l'armadio
+  requires:
+  - primary-structure-complete
+  produces:
+  - cabinet-set
+  adds_products:
+  - pragmaticbim:product/mtp-sm-hose-reel
+  checklist:
+  - en: Cabinet set flush or surface-mounted at the planned position and height
+    de: Schrank bündig oder aufgesetzt an geplanter Lage und Höhe montiert
+    fr: Armoire montée affleurante ou en saillie à la position et hauteur prévues
+    it: Armadio montato a filo o a vista alla posizione e altezza previste
+  tolerances:
+  - kind: device-position
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - cabinet-set
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Supply pipe connected to the hose reel valve
+    de: Zuleitung an das Hydrantenventil angeschlossen
+    fr: Tuyauterie d'alimentation raccordée à la vanne de l'hydrant
+    it: Tubazione di alimentazione collegata alla valvola dell'idrante
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: function-test
+  name:
+    en: Flow test and signage
+    de: Durchflussprüfung und Signalisation
+    fr: Essai de débit et signalisation
+    it: Prova di portata e segnaletica
+  requires:
+  - rough-in-tested
+  produces:
+  - hose-reel-in-service
+  checklist:
+  - en: Hose unrolls freely, flow and pressure at the nozzle measured
+    de: Schlauch rollt frei ab, Durchfluss und Druck am Strahlrohr gemessen
+    fr: Tuyau se déroule librement, débit et pression à la lance mesurés
+    it: Tubo si svolge liberamente, portata e pressione alla lancia misurate
+  - en: Cabinet signed
+    de: Schrank signalisiert
+    fr: Armoire signalisée
+    it: Armadio segnalato
+  meets:
+  - pragmaticbim:requirement/vkf-18-15

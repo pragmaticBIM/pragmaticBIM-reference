@@ -1,0 +1,110 @@
+id: pragmaticbim:method/membrane-tanking
+code: CM-MEMBRANE-TANKING
+sort_order: 67
+status: active
+name:
+  en: Membrane tanking
+  de: Schwarze Wanne
+  fr: Cuvelage noir
+  it: Vasca nera
+description:
+  en: Continuous waterproofing membrane wrapped around the basement slab and walls, protected before backfill.
+  de: Durchgehende Abdichtungsbahn um Untergeschoss-Platte und -Wände, vor dem Hinterfüllen geschützt.
+  fr: Membrane d'étanchéité continue autour de la dalle et des murs de sous-sol, protégée avant remblayage.
+  it: Membrana impermeabile continua intorno a soletta e pareti di cantina, protetta prima del rinterro.
+product: pragmaticbim:product/fdp-waterproof-membrane
+trade: waterproofing
+result:
+- pragmaticbim:element/architecture-slab-base
+- pragmaticbim:element/architecture-wall-exterior
+preconditions:
+- excavation-complete
+steps:
+- key: blinding
+  name:
+    en: Blinding
+    de: Magerbeton
+    fr: Béton de propreté
+    it: Magrone
+  requires:
+  - excavation-complete
+  produces:
+  - blinding-cast
+  trades:
+  - surveying
+  checklist:
+  - en: Formation inspected and blinding cast to level
+    de: Aushubsohle abgenommen, Magerbeton auf Höhe eingebracht
+    fr: Fond de fouille réceptionné, béton de propreté coulé de niveau
+    it: Fondo scavo collaudato, magrone gettato a livello
+  - en: Foundation outline marked on the blinding
+    de: Fundamentumriss auf dem Magerbeton angezeichnet
+    fr: Contour de fondation tracé sur le béton de propreté
+    it: Contorno fondazione tracciato sul magrone
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: base-membrane
+  name:
+    en: Base membrane
+    de: Sohlenabdichtung
+    fr: Étanchéité de radier
+    it: Impermeabilizzazione del fondo
+  requires:
+  - blinding-cast
+  produces:
+  - base-sealed
+  adds_products:
+  - pragmaticbim:product/fdp-waterproof-membrane
+  checklist:
+  - en: Membrane laid with specified laps, upstands left for the wall
+    de: Bahn mit vorgegebenen Überlappungen verlegt, Anschlüsse für die Wand vorbereitet
+    fr: Membrane posée avec recouvrements prescrits, relevés préparés pour le mur
+    it: Membrana posata con sormonti prescritti, risvolti preparati per la parete
+  - en: Protection screed over the membrane
+    de: Schutzbeton über der Abdichtung
+    fr: Chape de protection sur la membrane
+    it: Massetto di protezione sulla membrana
+  inspection:
+    kind: hold
+    description:
+      en: Base membrane inspected before the slab is built
+      de: Sohlenabdichtung vor dem Bau der Platte abgenommen
+      fr: Étanchéité de radier réceptionnée avant la construction de la dalle
+      it: Impermeabilizzazione del fondo collaudata prima della costruzione della soletta
+  meets:
+  - pragmaticbim:requirement/sia-272
+- key: wall-membrane
+  name:
+    en: Wall membrane
+    de: Wandabdichtung
+    fr: Étanchéité murale
+    it: Impermeabilizzazione a parete
+  requires:
+  - base-sealed
+  produces:
+  - walls-sealed
+  checklist:
+  - en: Membrane bonded to the wall and joined to the base upstands
+    de: Bahn auf die Wand geklebt und an die Sohlenanschlüsse angeschlossen
+    fr: Membrane collée au mur et raccordée aux relevés de radier
+    it: Membrana incollata alla parete e collegata ai risvolti del fondo
+  - en: Penetrations sealed with flanges
+    de: Durchdringungen mit Flanschen abgedichtet
+    fr: Pénétrations étanchées avec brides
+    it: Attraversamenti sigillati con flange
+- key: protection
+  name:
+    en: Protection layer
+    de: Schutzschicht
+    fr: Couche de protection
+    it: Strato di protezione
+  requires:
+  - walls-sealed
+  produces:
+  - membrane-protected
+  checklist:
+  - en: Protection or drainage boards placed before backfill
+    de: Schutz- bzw. Drainageplatten vor dem Hinterfüllen versetzt
+    fr: Panneaux de protection ou de drainage posés avant remblayage
+    it: Pannelli di protezione o drenaggio posati prima del rinterro

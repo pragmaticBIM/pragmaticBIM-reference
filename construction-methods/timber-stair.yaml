@@ -1,0 +1,76 @@
+id: pragmaticbim:method/timber-stair
+code: CM-TIMBER-STAIR
+sort_order: 181
+status: active
+name:
+  en: Timber stair
+  de: Holztreppe
+  fr: Escalier en bois
+  it: Scala in legno
+description:
+  en: Timber stair with stringers and treads, prefabricated by the joiner and fixed to the structure.
+  de: Holztreppe mit Wangen und Stufen, vom Schreiner vorgefertigt und am Tragwerk befestigt.
+  fr: Escalier en bois avec limons et marches, préfabriqué par le menuisier et fixé à la structure.
+  it: Scala in legno con coschiali e pedate, prefabbricata dal falegname e fissata alla struttura.
+product: pragmaticbim:product/srp-timber
+trade: joinery
+result:
+- pragmaticbim:element/architecture-stair
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Erect and connect
+    de: Montieren und verbinden
+    fr: Monter et assembler
+    it: Montare e collegare
+  requires:
+  - position-marked
+  produces:
+  - member-complete
+  adds_products:
+  - pragmaticbim:product/srp-timber
+  checklist:
+  - en: Member set with timber moisture checked, protected from rain
+    de: Bauteil mit geprüfter Holzfeuchte gesetzt, vor Regen geschützt
+    fr: Élément posé avec humidité du bois contrôlée, protégé de la pluie
+    it: Elemento posato con umidità del legno controllata, protetto dalla pioggia
+  - en: Connectors placed as in the structural detail
+    de: Verbindungsmittel gemäss Tragwerksdetail gesetzt
+    fr: Connecteurs posés selon le détail de structure
+    it: Mezzi di collegamento posati secondo il dettaglio strutturale
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  - kind: levelness
+  inspection:
+    kind: hold
+    description:
+      en: Fixings and treads inspected before the stair is used
+      de: Befestigung und Stufen vor Benutzung abgenommen
+      fr: Fixations et marches réceptionnées avant utilisation de l'escalier
+      it: Fissaggi e pedate collaudati prima dell'uso della scala
+  meets:
+  - pragmaticbim:requirement/sia-265
+  - pragmaticbim:requirement/sia-181

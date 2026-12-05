@@ -1,0 +1,180 @@
+id: pragmaticbim:method/mep-district-heat-substation
+code: CM-MEP-DISTRICT-HEAT-SUBSTATION
+sort_order: 78
+status: active
+name:
+  en: District heat substation
+  de: Wärmeübergabestation
+  fr: Sous-station de chaleur à distance
+  it: Sottostazione di teleriscaldamento
+description:
+  en: Heat exchanger substation connected to the district heating network on the primary side and the
+    building heating on the secondary side.
+  de: Übergabestation mit Wärmetauscher, primärseitig am Fernwärmenetz und sekundärseitig an der Gebäudeheizung
+    angeschlossen.
+  fr: Sous-station à échangeur raccordée au réseau de chaleur à distance côté primaire et au chauffage
+    du bâtiment côté secondaire.
+  it: Sottostazione con scambiatore collegata alla rete di teleriscaldamento sul lato primario e al riscaldamento
+    dell'edificio sul lato secondario.
+product: pragmaticbim:product/mup-heat-district-heat-substation
+trade: hvac
+result:
+- pragmaticbim:element/mep-heat-exchanger
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-heat-district-heat-substation
+  trades:
+  - rigging
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Secondary side connected with shut-off valves, strainer, and measuring points
+    de: Sekundärseite mit Absperrarmaturen, Schmutzfänger und Messstellen angeschlossen
+    fr: Côté secondaire raccordé avec vannes d'arrêt, filtre et points de mesure
+    it: Lato secondario collegato con valvole di intercettazione, filtro e punti di misura
+  - en: Primary side connected by the utility, heat meter installed
+    de: Primärseite durch den Versorger angeschlossen, Wärmezähler eingebaut
+    fr: Côté primaire raccordé par le fournisseur, compteur de chaleur installé
+    it: Lato primario collegato dal fornitore, contatore di calore installato
+  inspection:
+    kind: hold
+    description:
+      en: Primary connection and metering accepted by the utility
+      de: Primäranschluss und Messung durch den Versorger abgenommen
+      fr: Raccordement primaire et comptage réceptionnés par le fournisseur
+      it: Collegamento primario e misurazione collaudati dal fornitore
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Pipework held at test pressure for the specified time without pressure drop
+    de: Leitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Tuyauteries maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Tubazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before pipework is insulated
+      de: Druckprobe vor dem Dämmen der Leitungen protokolliert
+      fr: Essai de pression consigné avant l'isolation des tuyauteries
+      it: Prova di pressione registrata prima dell'isolamento delle tubazioni
+- key: fill-and-insulate
+  name:
+    en: Flush, fill, and insulate
+    de: Spülen, füllen und dämmen
+    fr: Rincer, remplir et isoler
+    it: Sciacquare, riempire e isolare
+  requires:
+  - pipework-tested
+  produces:
+  - system-filled
+  trades:
+  - insulation
+  checklist:
+  - en: System flushed, filled with treated water or brine, and vented
+    de: Anlage gespült, mit aufbereitetem Wasser bzw. Sole gefüllt und entlüftet
+    fr: Installation rincée, remplie d'eau traitée ou de saumure, et purgée
+    it: Impianto sciacquato, riempito con acqua trattata o salamoia, e sfiattato
+  - en: Pipes, valves, and fittings insulated without gaps, vapour-tight on cold lines
+    de: Leitungen, Armaturen und Formstücke lückenlos gedämmt, Kaltleitungen dampfdicht
+    fr: Tuyaux, vannes et raccords isolés sans lacunes, étanches à la vapeur sur lignes froides
+    it: Tubi, valvole e raccordi isolati senza lacune, a tenuta di vapore sulle linee fredde
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - system-filled
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply cable terminated, protective conductor and residual current device tested
+    de: Zuleitung angeschlossen, Schutzleiter und Fehlerstromschutz geprüft
+    fr: Câble d'alimentation raccordé, conducteur de protection et différentiel contrôlés
+    it: Cavo di alimentazione collegato, conduttore di protezione e interruttore differenziale controllati
+  - en: Sensors, actuators, and data points wired and addressed to the building automation
+    de: Fühler, Antriebe und Datenpunkte verdrahtet und auf die Gebäudeautomation aufgeschaltet
+    fr: Sondes, actionneurs et points de données câblés et raccordés à l'automatisation du bâtiment
+    it: Sonde, attuatori e punti dati cablati e collegati all'automazione dell'edificio
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  trades:
+  - building-automation
+  checklist:
+  - en: Set points and operating modes set as designed, safety devices tested
+    de: Sollwerte und Betriebsarten gemäss Planung eingestellt, Sicherheitseinrichtungen geprüft
+    fr: Consignes et modes de fonctionnement réglés selon le projet, dispositifs de sécurité contrôlés
+    it: Setpoint e modalità di funzionamento impostati secondo progetto, dispositivi di sicurezza controllati
+  - en: Flow rates, temperatures, and power measured and recorded
+    de: Volumenströme, Temperaturen und Leistung gemessen und protokolliert
+    fr: Débits, températures et puissance mesurés et consignés
+    it: Portate, temperature e potenza misurate e registrate
+  inspection:
+    kind: hold
+    description:
+      en: Commissioning report and operating instructions handed over
+      de: Inbetriebnahmeprotokoll und Bedienungsanleitung übergeben
+      fr: Procès-verbal de mise en service et notice d'utilisation remis
+      it: Verbale di messa in servizio e istruzioni d'uso consegnati
+  meets:
+  - pragmaticbim:requirement/sia-384-1

@@ -1,0 +1,98 @@
+id: pragmaticbim:method/metal-sheet-ceiling
+code: CM-METAL-SHEET-CEILING
+sort_order: 122
+status: active
+name:
+  en: Metal sheet ceiling
+  de: Metallblechdecke
+  fr: Plafond en tôle métallique
+  it: Controsoffitto in lamiera metallica
+description:
+  en: Large-format perforated or plain metal sheets fixed to a suspended carrier system.
+  de: Grossformatige gelochte oder glatte Metallbleche auf abgehängtem Tragsystem befestigt.
+  fr: Grandes tôles métalliques perforées ou lisses fixées sur système porteur suspendu.
+  it: Lamiere metalliche di grande formato forate o lisce fissate su sistema portante sospeso.
+product: pragmaticbim:product/ccp-metal-sheet
+trade: ceiling
+result:
+- pragmaticbim:element/architecture-ceiling-suspended
+preconditions:
+- rough-construction-dry
+- ceiling-void-services-complete
+steps:
+- key: hangers
+  name:
+    en: Hangers and grid
+    de: Abhänger und Unterkonstruktion
+    fr: Suspentes et ossature
+    it: Pendini e sottostruttura
+  requires:
+  - rough-construction-dry
+  produces:
+  - grid-installed
+  trades:
+  - surveying
+  checklist:
+  - en: Ceiling height and grid lines marked from the model
+    de: Deckenhöhe und Rasterlinien gemäss Modell angezeichnet
+    fr: Hauteur de plafond et lignes de trame marquées selon le modèle
+    it: Altezza del soffitto e linee di griglia segnate secondo il modello
+  - en: Hangers fixed with approved anchors at the specified spacing
+    de: Abhänger mit zugelassenen Dübeln im vorgegebenen Abstand befestigt
+    fr: Suspentes fixées avec chevilles homologuées à l'écartement prescrit
+    it: Pendini fissati con tasselli omologati alla distanza prescritta
+  - en: Grid clear of services, extra hangers at heavy fixtures
+    de: Unterkonstruktion frei von Installationen, Zusatzabhänger bei schweren Einbauten
+    fr: Ossature libre des installations, suspentes supplémentaires aux équipements lourds
+    it: Sottostruttura libera dagli impianti, pendini aggiuntivi agli elementi pesanti
+  tolerances:
+  - kind: levelness
+- key: services-check
+  name:
+    en: Release of void
+    de: Freigabe Hohlraum
+    fr: Libération du plénum
+    it: Liberazione del vano
+  requires:
+  - grid-installed
+  - ceiling-void-services-complete
+  produces:
+  - void-released
+  checklist:
+  - en: Service openings and fixture positions coordinated with the grid
+    de: Öffnungen und Einbaupositionen mit dem Raster abgestimmt
+    fr: Ouvertures et positions d'équipements coordonnées avec la trame
+    it: Aperture e posizioni degli elementi coordinate con la griglia
+  inspection:
+    kind: hold
+    description:
+      en: Void released by all services trades before the ceiling is closed
+      de: Hohlraum vor dem Schliessen von allen Installationsgewerken freigegeben
+      fr: Plénum libéré par tous les corps d'état techniques avant la fermeture du plafond
+      it: Vano liberato da tutte le imprese impiantistiche prima della chiusura del soffitto
+- key: tiles
+  name:
+    en: Fix sheets
+    de: Bleche montieren
+    fr: Montage des tôles
+    it: Montaggio delle lamiere
+  requires:
+  - void-released
+  produces:
+  - ceiling-closed
+  adds_products:
+  - pragmaticbim:product/ccp-metal-sheet
+  checklist:
+  - en: Panels laid in, cut panels at edges, fixture panels in place
+    de: Platten eingelegt, Passplatten an Rändern, Einbauplatten gesetzt
+    fr: Panneaux posés, panneaux de rive découpés, panneaux d'équipement en place
+    it: Pannelli inseriti, pannelli di taglio ai bordi, pannelli per elementi in posizione
+  - en: Access panels marked for maintenance
+    de: Revisionsplatten für den Unterhalt gekennzeichnet
+    fr: Panneaux de visite marqués pour l'entretien
+    it: Pannelli di ispezione contrassegnati per la manutenzione
+  tolerances:
+  - kind: levelness
+  - kind: joint-width
+  meets:
+  - pragmaticbim:requirement/sia-242

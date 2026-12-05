@@ -1,0 +1,99 @@
+id: pragmaticbim:method/mep-switch
+code: CM-MEP-SWITCH
+sort_order: 109
+status: active
+name:
+  en: Switch
+  de: Schalter
+  fr: Interrupteur
+  it: Interruttore
+description:
+  en: Light or blind switch on a final circuit, roughed in before plastering and fitted after the wall
+    finish.
+  de: Licht- oder Storenschalter an einem Endstromkreis, vor dem Verputzen vorinstalliert und nach der
+    Wandoberfläche montiert.
+  fr: Interrupteur d'éclairage ou de store sur un circuit final, préinstallé avant le crépi et monté après
+    le revêtement mural.
+  it: Interruttore luce o tende su circuito terminale, preinstallato prima dell'intonaco e montato dopo
+    la finitura murale.
+product: pragmaticbim:product/mtp-elec-switch
+trade: electrical
+result:
+- pragmaticbim:element/mep-switching-device
+preconditions:
+- primary-structure-complete
+- wall-substrate-ready
+- power-supply-available
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - primary-structure-complete
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Back boxes and conduits set at the planned position and height
+    de: Dosen und Leerrohre an geplanter Lage und Höhe gesetzt
+    fr: Boîtes et tubes posés à la position et hauteur prévues
+    it: Cassette e tubi posati alla posizione e altezza previste
+  - en: Cables pulled, labelled, and left with sufficient length
+    de: Kabel eingezogen, beschriftet und mit ausreichender Reserve abgelängt
+    fr: Câbles tirés, étiquetés et laissés avec une réserve suffisante
+    it: Cavi tirati, etichettati e lasciati con riserva sufficiente
+  tolerances:
+  - kind: device-position
+- key: fit
+  name:
+    en: Fit device
+    de: Gerät montieren
+    fr: Monter l'appareil
+    it: Montare l'apparecchio
+  requires:
+  - rough-in-complete
+  - wall-substrate-ready
+  produces:
+  - device-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-elec-switch
+  checklist:
+  - en: Device connected and fixed flush, cover plate level and aligned with neighbouring devices
+    de: Gerät angeschlossen und bündig befestigt, Abdeckung waagrecht und mit benachbarten Geräten fluchtend
+    fr: Appareil raccordé et fixé affleurant, plaque de couverture de niveau et alignée avec les appareils
+      voisins
+    it: Apparecchio collegato e fissato a filo, placca a livello e allineata con gli apparecchi adiacenti
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: initial-verification
+  name:
+    en: Initial verification
+    de: Erstprüfung
+    fr: Vérification initiale
+    it: Verifica iniziale
+  requires:
+  - device-fitted
+  - power-supply-available
+  produces:
+  - device-verified
+  checklist:
+  - en: Every switch operates the assigned circuit or group
+    de: Jeder Schalter schaltet den zugeordneten Stromkreis bzw. die Gruppe
+    fr: Chaque interrupteur commande le circuit ou le groupe attribué
+    it: Ogni interruttore comanda il circuito o il gruppo assegnato
+  - en: Protective conductor and residual current device tripping tested
+    de: Schutzleiter und Auslösung des Fehlerstromschutzes geprüft
+    fr: Conducteur de protection et déclenchement du différentiel contrôlés
+    it: Conduttore di protezione e scatto del differenziale controllati
+  inspection:
+    kind: hold
+    description:
+      en: Safety certificate issued before handover
+      de: Sicherheitsnachweis vor der Übergabe ausgestellt
+      fr: Attestation de sécurité établie avant la remise
+      it: Certificato di sicurezza emesso prima della consegna
+  meets:
+  - pragmaticbim:requirement/sn-411000

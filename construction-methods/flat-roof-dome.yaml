@@ -1,0 +1,86 @@
+id: pragmaticbim:method/flat-roof-dome
+code: CM-FLAT-ROOF-DOME
+sort_order: 32
+status: active
+name:
+  en: Flat-roof dome
+  de: Lichtkuppel
+  fr: Coupole
+  it: Cupola
+description:
+  en: Acrylic or polycarbonate dome on an upstand sealed into the flat roof waterproofing.
+  de: Acryl- oder Polycarbonatkuppel auf Aufsatzkranz, an die Flachdachabdichtung angeschlossen.
+  fr: Coupole acrylique ou polycarbonate sur costière raccordée à l'étanchéité de toiture plate.
+  it: Cupola in acrilico o policarbonato su rialzo collegato all'impermeabilizzazione del tetto piano.
+product: pragmaticbim:product/wicp-roof-dome
+trade: waterproofing
+result:
+- pragmaticbim:element/architecture-window-exterior
+preconditions:
+- opening-ready
+steps:
+- key: upstand
+  name:
+    en: Upstand
+    de: Aufsatzkranz
+    fr: Costière
+    it: Rialzo
+  requires:
+  - opening-ready
+  produces:
+  - frame-fixed
+  checklist:
+  - en: Upstand fixed on the roof opening at the specified height above the finished roof
+    de: Aufsatzkranz auf der Dachöffnung, auf vorgegebener Höhe über Dachfertigbelag befestigt
+    fr: Costière fixée sur l'ouverture de toiture à la hauteur prescrite au-dessus de la couverture finie
+    it: Rialzo fissato sull'apertura del tetto all'altezza prescritta sopra la copertura finita
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: seal
+  name:
+    en: Seal to roof waterproofing
+    de: An Dachabdichtung anschliessen
+    fr: Raccordement à l'étanchéité de toiture
+    it: Collegamento all'impermeabilizzazione del tetto
+  requires:
+  - frame-fixed
+  produces:
+  - connection-sealed
+  trades:
+  - waterproofing
+  checklist:
+  - en: Roof waterproofing turned up and fixed to the upstand
+    de: Dachabdichtung am Aufsatzkranz hochgezogen und befestigt
+    fr: Étanchéité de toiture relevée et fixée à la costière
+    it: Impermeabilizzazione del tetto risvoltata e fissata al rialzo
+  inspection:
+    kind: hold
+    description:
+      en: Upstand connection inspected before the glazing is fitted
+      de: Anschluss am Aufsatzkranz vor dem Aufsetzen der Verglasung abgenommen
+      fr: Raccordement de costière réceptionné avant la pose du vitrage
+      it: Collegamento del rialzo collaudato prima della posa della vetrazione
+  meets:
+  - pragmaticbim:requirement/sia-271
+- key: dome
+  name:
+    en: Fit dome
+    de: Kuppel aufsetzen
+    fr: Pose de la coupole
+    it: Posa della cupola
+  requires:
+  - connection-sealed
+  produces:
+  - window-complete
+  adds_products:
+  - pragmaticbim:product/wicp-roof-dome
+  checklist:
+  - en: Dome fixed, opener or smoke vent function tested
+    de: Kuppel befestigt, Öffner bzw. Rauchabzug geprüft
+    fr: Coupole fixée, ouvreur ou fonction désenfumage contrôlés
+    it: Cupola fissata, dispositivo di apertura o funzione evacuazione fumo collaudati
+  - en: Fall-through protection fitted where required
+    de: Durchsturzsicherung wo gefordert montiert
+    fr: Protection anti-chute montée où exigée
+    it: Protezione anticaduta montata dove richiesta

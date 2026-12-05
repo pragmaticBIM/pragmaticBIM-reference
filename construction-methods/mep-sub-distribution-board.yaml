@@ -1,0 +1,113 @@
+id: pragmaticbim:method/mep-sub-distribution-board
+code: CM-MEP-SUB-DISTRIBUTION-BOARD
+sort_order: 108
+status: active
+name:
+  en: Sub-distribution board
+  de: Unterverteilung
+  fr: Tableau secondaire
+  it: Quadro secondario
+description:
+  en: Floor or area sub-distribution board mounted in a riser or wall recess and connected to its feeder
+    and final circuits.
+  de: Geschoss- oder Bereichsunterverteilung in Steigzone oder Wandnische montiert und an Zuleitung und
+    Endstromkreise angeschlossen.
+  fr: Tableau secondaire d'étage ou de zone monté dans une gaine ou niche murale et raccordé à son arrivée
+    et aux circuits finaux.
+  it: Quadro secondario di piano o di zona montato in colonna o nicchia a parete e collegato alla sua
+    alimentazione e ai circuiti finali.
+product: pragmaticbim:product/mup-elec-sub-dist-board
+trade: electrical
+result:
+- pragmaticbim:element/mep-electric-distribution-board
+preconditions:
+- rough-construction-dry
+- distribution-network-ready
+steps:
+- key: place
+  name:
+    en: Mount enclosure
+    de: Gehäuse montieren
+    fr: Monter l'enveloppe
+    it: Montare l'involucro
+  requires:
+  - rough-construction-dry
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-elec-sub-dist-board
+  checklist:
+  - en: Enclosure fixed plumb at the planned position and height
+    de: Gehäuse an geplanter Lage und Höhe lotrecht befestigt
+    fr: Enveloppe fixée d'aplomb à la position et hauteur prévues
+    it: Involucro fissato a piombo nella posizione e all'altezza previste
+  - en: Cable entries sealed, fire rating of the riser restored
+    de: Kabeleinführungen abgedichtet, Brandschutz der Steigzone wiederhergestellt
+    fr: Entrées de câbles étanchées, résistance au feu de la gaine rétablie
+    it: Ingressi cavi sigillati, resistenza al fuoco della colonna ripristinata
+  tolerances:
+  - kind: verticality
+  - kind: device-position
+- key: terminate
+  name:
+    en: Terminate cables
+    de: Kabel anschliessen
+    fr: Raccorder les câbles
+    it: Collegare i cavi
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - cables-terminated
+  checklist:
+  - en: Incoming and outgoing cables terminated, labelled, and strain-relieved
+    de: Ein- und abgehende Kabel angeschlossen, beschriftet und zugentlastet
+    fr: Câbles entrants et sortants raccordés, étiquetés et délestés
+    it: Cavi in entrata e in uscita collegati, etichettati e scaricati dalla trazione
+  - en: Equipotential bonding and earthing connected
+    de: Potenzialausgleich und Erdung angeschlossen
+    fr: Liaison équipotentielle et mise à la terre raccordées
+    it: Collegamento equipotenziale e messa a terra collegati
+- key: initial-verification
+  name:
+    en: Initial verification
+    de: Erstprüfung
+    fr: Vérification initiale
+    it: Verifica iniziale
+  requires:
+  - cables-terminated
+  produces:
+  - installation-verified
+  checklist:
+  - en: Insulation resistance, loop impedance, and protective devices measured
+    de: Isolationswiderstand, Schleifenimpedanz und Schutzorgane gemessen
+    fr: Résistance d'isolement, impédance de boucle et organes de protection mesurés
+    it: Resistenza di isolamento, impedenza dell'anello e dispositivi di protezione misurati
+  inspection:
+    kind: hold
+    description:
+      en: Safety certificate issued before energising
+      de: Sicherheitsnachweis vor dem Einschalten ausgestellt
+      fr: Attestation de sécurité établie avant la mise sous tension
+      it: Certificato di sicurezza emesso prima dell'inserimento
+  meets:
+  - pragmaticbim:requirement/sn-411000
+- key: energise
+  name:
+    en: Energise and hand over
+    de: Einschalten und übergeben
+    fr: Mettre sous tension et remettre
+    it: Mettere in tensione e consegnare
+  requires:
+  - installation-verified
+  produces:
+  - unit-commissioned
+  checklist:
+  - en: Circuits energised in sequence, phase rotation and voltages checked
+    de: Stromkreise schrittweise eingeschaltet, Drehfeld und Spannungen geprüft
+    fr: Circuits mis sous tension progressivement, sens de rotation et tensions contrôlés
+    it: Circuiti inseriti progressivamente, sequenza di fase e tensioni controllate
+  - en: As-built schematic stored in the board, all outgoing circuits labelled
+    de: Revidiertes Schema im Verteiler abgelegt, alle Abgänge beschriftet
+    fr: Schéma révisé déposé dans le tableau, tous les départs étiquetés
+    it: Schema as-built depositato nel quadro, tutte le uscite etichettate

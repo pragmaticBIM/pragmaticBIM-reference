@@ -1,0 +1,113 @@
+id: pragmaticbim:method/insitu-basement-wall
+code: CM-INSITU-BASEMENT-WALL
+sort_order: 51
+status: active
+name:
+  en: In-situ basement wall
+  de: Ortbeton-Untergeschosswand
+  fr: Mur de sous-sol en béton coulé en place
+  it: Parete di cantina in calcestruzzo gettato in opera
+description:
+  en: Reinforced concrete wall against the ground, cast in two-sided formwork on the base slab.
+  de: Erdberührte Stahlbetonwand, in zweiseitiger Schalung auf der Bodenplatte betoniert.
+  fr: Mur en béton armé en contact avec le sol, coulé en coffrage bilatéral sur la dalle de base.
+  it: Parete in calcestruzzo armato a contatto col terreno, gettata in cassero bilaterale sulla soletta
+    di base.
+product: pragmaticbim:product/fdp-retaining-insitu
+trade: concrete
+result:
+- pragmaticbim:element/structural-wall
+- pragmaticbim:element/architecture-wall-exterior
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - layout-marked
+  trades:
+  - surveying
+  tolerances:
+  - kind: alignment
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - layout-marked
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Bars placed as in the reinforcement drawings, spacers for the specified cover
+    de: Bewehrung gemäss Bewehrungsplan verlegt, Abstandhalter für die geforderte Überdeckung
+    fr: Armatures posées selon plan d'armature, cales pour l'enrobage prescrit
+    it: Armature posate secondo piano d'armatura, distanziatori per il copriferro richiesto
+  - en: Starter bars for walls and columns positioned
+    de: Anschlusseisen für Wände und Stützen ausgerichtet
+    fr: Fers d'attente pour murs et poteaux positionnés
+    it: Ferri di ripresa per pareti e pilastri allineati
+  tolerances:
+  - kind: concrete-cover
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement inspected before the pour
+      de: Bewehrung vor dem Betonieren abgenommen
+      fr: Armature réceptionnée avant le bétonnage
+      it: Armatura collaudata prima del getto
+- key: formwork
+  name:
+    en: Formwork
+    de: Schalung
+    fr: Coffrage
+    it: Cassero
+  requires:
+  - reinforcement-placed
+  produces:
+  - formwork-closed
+  trades:
+  - formwork
+  checklist:
+  - en: Sleeves for pipes entering the building placed and sealed
+    de: Hauseinführungen gesetzt und abgedichtet
+    fr: Fourreaux d'entrée de bâtiment posés et étanchés
+    it: Manicotti di ingresso edificio posati e sigillati
+  tolerances:
+  - kind: verticality
+  - kind: opening-position
+- key: pour
+  name:
+    en: Pour and cure
+    de: Betonieren und Nachbehandeln
+    fr: Bétonnage et cure
+    it: Getto e maturazione
+  requires:
+  - formwork-closed
+  produces:
+  - concrete-cast
+  adds_products:
+  - pragmaticbim:product/fdp-retaining-insitu
+  checklist:
+  - en: Concrete type and exposure class match the delivery note
+    de: Betonsorte und Expositionsklasse gemäss Lieferschein
+    fr: Type de béton et classe d'exposition conformes au bon de livraison
+    it: Tipo di calcestruzzo e classe di esposizione conformi al documento di consegna
+  - en: Concrete compacted, curing applied, test specimens taken
+    de: Beton verdichtet, nachbehandelt, Prüfkörper entnommen
+    fr: Béton compacté, cure appliquée, éprouvettes prélevées
+    it: Calcestruzzo compattato, maturazione applicata, provini prelevati
+  tolerances:
+  - kind: verticality
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-262

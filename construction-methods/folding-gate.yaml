@@ -1,0 +1,106 @@
+id: pragmaticbim:method/folding-gate
+code: CM-FOLDING-GATE
+sort_order: 36
+status: active
+name:
+  en: Folding gate
+  de: Falttor
+  fr: Porte pliante
+  it: Portone a libro
+description:
+  en: Gate of hinged leaves folding to the side along a top track.
+  de: Tor aus gelenkig verbundenen Flügeln, die entlang einer Laufschiene zur Seite falten.
+  fr: Porte à vantaux articulés se pliant latéralement le long d'un rail haut.
+  it: Portone a ante articolate che si ripiegano lateralmente lungo una guida superiore.
+product: pragmaticbim:product/dcp-gate-folding
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-door-exterior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size, position, and finished floor level checked
+    de: Rohbaumass, Lage und Fertigbodenhöhe geprüft
+    fr: Cote de gros œuvre, position et niveau du sol fini contrôlés
+    it: Quota grezza, posizione e quota del pavimento finito controllate
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: guides
+  name:
+    en: Guides and drive
+    de: Führungen und Antrieb
+    fr: Guidages et motorisation
+    it: Guide e motore
+  requires:
+  - opening-accepted
+  produces:
+  - guides-installed
+  trades:
+  - electrical
+  checklist:
+  - en: Guides, rails, or tracks fixed plumb and level
+    de: Führungen, Schienen bzw. Laufbahnen lot- und waagrecht befestigt
+    fr: Guidages, rails ou voies fixés d'aplomb et de niveau
+    it: Guide, binari o vie di corsa fissati a piombo e a livello
+  - en: Drive mounted and power supplied
+    de: Antrieb montiert und Stromversorgung angeschlossen
+    fr: Motorisation montée et alimentation raccordée
+    it: Motore montato e alimentazione collegata
+  tolerances:
+  - kind: verticality
+  - kind: levelness
+- key: leaves
+  name:
+    en: Leaves
+    de: Torflügel
+    fr: Vantaux
+    it: Ante
+  requires:
+  - guides-installed
+  produces:
+  - gate-installed
+  adds_products:
+  - pragmaticbim:product/dcp-gate-folding
+  checklist:
+  - en: Leaves hung, hinges and seals adjusted
+    de: Flügel eingehängt, Bänder und Dichtungen eingestellt
+    fr: Vantaux posés, gonds et joints réglés
+    it: Ante montate, cerniere e guarnizioni regolate
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - gate-installed
+  produces:
+  - door-complete
+  trades:
+  - electrical
+  checklist:
+  - en: Limits set, safety edges and light barriers tested
+    de: Endlagen eingestellt, Schliesskantensicherung und Lichtschranken geprüft
+    fr: Fins de course réglées, bords sensibles et barrières immatérielles contrôlés
+    it: Finecorsa regolati, costole di sicurezza e barriere fotoelettriche collaudati
+  inspection:
+    kind: hold
+    description:
+      en: Safety functions tested and recorded before handover
+      de: Sicherheitsfunktionen vor der Übergabe geprüft und protokolliert
+      fr: Fonctions de sécurité contrôlées et consignées avant la remise
+      it: Funzioni di sicurezza collaudate e registrate prima della consegna
+  meets:
+  - pragmaticbim:requirement/sia-343

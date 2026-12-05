@@ -1,0 +1,133 @@
+id: pragmaticbim:method/mep-fan-coil-cooling
+code: CM-MEP-FAN-COIL-COOLING
+sort_order: 80
+status: active
+name:
+  en: Fan coil (cooling)
+  de: Gebläsekonvektor (Kühlen)
+  fr: Ventilo-convecteur (refroidissement)
+  it: Ventilconvettore (raffreddamento)
+description:
+  en: Fan coil unit for cooling, mounted in the ceiling void or on the floor, connected to the chilled
+    water circuit and condensate drain.
+  de: Gebläsekonvektor für Kühlbetrieb, im Deckenhohlraum oder am Boden montiert, an Kaltwasserkreis und
+    Kondensatablauf angeschlossen.
+  fr: Ventilo-convecteur pour le refroidissement, monté dans le vide de plafond ou au sol, raccordé au
+    circuit d'eau glacée et à l'évacuation des condensats.
+  it: Ventilconvettore per raffreddamento, montato nel vano soffitto o a pavimento, collegato al circuito
+    acqua refrigerata e allo scarico condensa.
+product: pragmaticbim:product/mtp-cool-fan-coil
+trade: hvac
+result:
+- pragmaticbim:element/mep-unitary-equipment
+preconditions:
+- primary-structure-complete
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: mount
+  name:
+    en: Mount unit
+    de: Gerät montieren
+    fr: Monter l'appareil
+    it: Montare l'apparecchio
+  requires:
+  - primary-structure-complete
+  produces:
+  - unit-mounted
+  adds_products:
+  - pragmaticbim:product/mtp-cool-fan-coil
+  checklist:
+  - en: Unit suspended or fixed at the planned position, levelled, and accessible for maintenance
+    de: Gerät an geplanter Lage abgehängt bzw. befestigt, ausgerichtet und für Wartung zugänglich
+    fr: Appareil suspendu ou fixé à la position prévue, mis de niveau et accessible pour l'entretien
+    it: Apparecchio sospeso o fissato alla posizione prevista, livellato e accessibile per la manutenzione
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect
+  name:
+    en: Connect water
+    de: Wasserseitig anschliessen
+    fr: Raccorder côté eau
+    it: Collegare lato acqua
+  requires:
+  - unit-mounted
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Supply and return connected with shut-off and balancing valves
+    de: Vor- und Rücklauf mit Absperr- und Regulierventilen angeschlossen
+    fr: Aller et retour raccordés avec vannes d'arrêt et d'équilibrage
+    it: Mandata e ritorno collegati con valvole di intercettazione e bilanciamento
+  - en: Condensate drain connected with fall and siphon, drip tray tested with water
+    de: Kondensatablauf mit Gefälle und Siphon angeschlossen, Kondensatwanne mit Wasser geprüft
+    fr: Évacuation des condensats raccordée avec pente et siphon, bac à condensats contrôlé à l'eau
+    it: Scarico condensa collegato con pendenza e sifone, vaschetta condensa controllata con acqua
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: fill
+  name:
+    en: Fill and insulate
+    de: Füllen und dämmen
+    fr: Remplir et isoler
+    it: Riempire e isolare
+  requires:
+  - rough-in-tested
+  produces:
+  - terminal-filled
+  trades:
+  - insulation
+  checklist:
+  - en: Circuit filled and vented
+    de: Kreis gefüllt und entlüftet
+    fr: Circuit rempli et purgé
+    it: Circuito riempito e sfiattato
+  - en: Cold pipes and fittings insulated vapour-tight
+    de: Kalte Leitungen und Armaturen dampfdicht gedämmt
+    fr: Tuyaux et raccords froids isolés étanches à la vapeur
+    it: Tubi e raccordi freddi isolati a tenuta di vapore
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - terminal-filled
+  - power-supply-available
+  produces:
+  - terminal-commissioned
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Power and room controls connected, valves and fans respond to the controller
+    de: Strom und Raumregelung angeschlossen, Ventile und Ventilatoren reagieren auf den Regler
+    fr: Alimentation et régulation de pièce raccordées, vannes et ventilateurs réagissent au régulateur
+    it: Alimentazione e regolazione ambiente collegate, valvole e ventilatori rispondono al regolatore
+  - en: Water flow measured and balanced to the design value
+    de: Wassermenge gemessen und auf den Planwert einreguliert
+    fr: Débit d'eau mesuré et équilibré à la valeur de projet
+    it: Portata d'acqua misurata e bilanciata al valore di progetto

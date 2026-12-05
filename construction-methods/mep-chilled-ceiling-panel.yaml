@@ -1,0 +1,133 @@
+id: pragmaticbim:method/mep-chilled-ceiling-panel
+code: CM-MEP-CHILLED-CEILING-PANEL
+sort_order: 74
+status: active
+name:
+  en: Chilled ceiling panel
+  de: Kühldeckenelement
+  fr: Panneau de plafond refroidissant
+  it: Pannello soffitto raffreddante
+description:
+  en: Metal ceiling panels with water-carrying registers, hung in the ceiling grid and connected to the
+    chilled water circuit with hoses.
+  de: Metalldeckenplatten mit wasserführenden Registern, im Deckenraster eingehängt und mit Schläuchen
+    an den Kaltwasserkreis angeschlossen.
+  fr: Panneaux de plafond métalliques avec registres à eau, accrochés dans le treillis de plafond et raccordés
+    au circuit d'eau glacée par flexibles.
+  it: Pannelli a soffitto metallici con registri ad acqua, agganciati alla griglia del soffitto e collegati
+    al circuito acqua refrigerata con tubi flessibili.
+product: pragmaticbim:product/mtp-cool-ceiling-panel
+trade: hvac
+result:
+- pragmaticbim:element/mep-cooled-beam
+preconditions:
+- ceiling-void-services-complete
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: hang-panels
+  name:
+    en: Hang panels
+    de: Platten einhängen
+    fr: Accrocher les panneaux
+    it: Agganciare i pannelli
+  requires:
+  - ceiling-void-services-complete
+  produces:
+  - unit-mounted
+  adds_products:
+  - pragmaticbim:product/mtp-cool-ceiling-panel
+  trades:
+  - ceiling
+  checklist:
+  - en: Panels hung in the grid, joints even and in line
+    de: Platten im Raster eingehängt, Fugen gleichmässig und fluchtend
+    fr: Panneaux accrochés dans le treillis, joints réguliers et alignés
+    it: Pannelli agganciati alla griglia, giunti uniformi e allineati
+  tolerances:
+  - kind: flatness
+  - kind: joint-width
+- key: connect
+  name:
+    en: Connect water
+    de: Wasserseitig anschliessen
+    fr: Raccorder côté eau
+    it: Collegare lato acqua
+  requires:
+  - unit-mounted
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Registers connected to the distribution pipes with hoses, flow direction as planned
+    de: Register mit Schläuchen an die Verteilleitungen angeschlossen, Durchflussrichtung gemäss Planung
+    fr: Registres raccordés aux tuyauteries de distribution avec flexibles, sens d'écoulement selon le
+      projet
+    it: Registri collegati alle tubazioni di distribuzione con flessibili, direzione di flusso secondo
+      progetto
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: fill
+  name:
+    en: Fill and insulate
+    de: Füllen und dämmen
+    fr: Remplir et isoler
+    it: Riempire e isolare
+  requires:
+  - rough-in-tested
+  produces:
+  - terminal-filled
+  trades:
+  - insulation
+  checklist:
+  - en: Circuit filled and vented
+    de: Kreis gefüllt und entlüftet
+    fr: Circuit rempli et purgé
+    it: Circuito riempito e sfiattato
+  - en: Cold pipes and fittings insulated vapour-tight
+    de: Kalte Leitungen und Armaturen dampfdicht gedämmt
+    fr: Tuyaux et raccords froids isolés étanches à la vapeur
+    it: Tubi e raccordi freddi isolati a tenuta di vapore
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - terminal-filled
+  - power-supply-available
+  produces:
+  - terminal-commissioned
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply temperature control and dew point sensors tested
+    de: Vorlauftemperaturregelung und Taupunktfühler geprüft
+    fr: Régulation de température de départ et sondes de point de rosée contrôlées
+    it: Regolazione temperatura di mandata e sonde punto di rugiada controllate
+  - en: Water flow measured and balanced per zone
+    de: Wassermenge je Zone gemessen und einreguliert
+    fr: Débit d'eau mesuré et équilibré par zone
+    it: Portata d'acqua misurata e bilanciata per zona

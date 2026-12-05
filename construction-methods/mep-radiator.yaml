@@ -1,0 +1,113 @@
+id: pragmaticbim:method/mep-radiator
+code: CM-MEP-RADIATOR
+sort_order: 100
+status: active
+name:
+  en: Radiator
+  de: Heizkörper
+  fr: Radiateur
+  it: Radiatore
+description:
+  en: Panel or column radiator hung on the finished wall, connected to the heating circuit, and hydraulically
+    balanced.
+  de: Platten- oder Röhrenradiator an der fertigen Wand montiert, an den Heizkreis angeschlossen und hydraulisch
+    abgeglichen.
+  fr: Radiateur à panneaux ou à colonnes accroché au mur fini, raccordé au circuit de chauffage et équilibré
+    hydrauliquement.
+  it: Radiatore a pannelli o a colonne appeso alla parete finita, collegato al circuito di riscaldamento
+    e bilanciato idraulicamente.
+product: pragmaticbim:product/mtp-heat-radiator
+trade: hvac
+result:
+- pragmaticbim:element/mep-space-heater
+preconditions:
+- distribution-network-ready
+- wall-substrate-ready
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Branch pipes led to the terminal position, connection points fixed at the planned position and
+      height
+    de: Anschlussleitungen zum Endgerät geführt, Anschlusspunkte an geplanter Lage und Höhe befestigt
+    fr: Tuyauteries de dérivation menées jusqu'au terminal, points de raccordement fixés à la position
+      et hauteur prévues
+    it: Tubazioni di derivazione condotte fino al terminale, punti di collegamento fissati alla posizione
+      e altezza previste
+  - en: Open ends capped
+    de: Offene Enden verschlossen
+    fr: Extrémités ouvertes obturées
+    it: Estremità aperte chiuse
+  tolerances:
+  - kind: device-position
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: hang
+  name:
+    en: Hang radiator
+    de: Heizkörper montieren
+    fr: Accrocher le radiateur
+    it: Appendere il radiatore
+  requires:
+  - rough-in-tested
+  - wall-substrate-ready
+  produces:
+  - radiator-hung
+  adds_products:
+  - pragmaticbim:product/mtp-heat-radiator
+  checklist:
+  - en: Radiator hung level on brackets with the specified distance to wall and floor
+    de: Heizkörper waagrecht auf Konsolen mit vorgegebenem Wand- und Bodenabstand montiert
+    fr: Radiateur accroché de niveau sur consoles avec la distance prévue au mur et au sol
+    it: Radiatore appeso a livello su mensole con la distanza prevista dalla parete e dal pavimento
+  - en: Valve and lockshield connected
+    de: Ventil und Rücklaufverschraubung angeschlossen
+    fr: Vanne et raccord de retour connectés
+    it: Valvola e raccordo di ritorno collegati
+  tolerances:
+  - kind: levelness
+- key: balance
+  name:
+    en: Fill and balance
+    de: Füllen und abgleichen
+    fr: Remplir et équilibrer
+    it: Riempire e bilanciare
+  requires:
+  - radiator-hung
+  produces:
+  - radiator-in-service
+  checklist:
+  - en: Radiator vented, thermostatic valve preset to the balancing value
+    de: Heizkörper entlüftet, Thermostatventil auf den Abgleichwert voreingestellt
+    fr: Radiateur purgé, vanne thermostatique préréglée à la valeur d'équilibrage
+    it: Radiatore sfiattato, valvola termostatica preregolata al valore di bilanciamento
+  meets:
+  - pragmaticbim:requirement/sia-384-1

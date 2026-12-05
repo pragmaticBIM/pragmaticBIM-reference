@@ -1,0 +1,95 @@
+id: pragmaticbim:method/masonry-parapet
+code: CM-MASONRY-PARAPET
+sort_order: 65
+status: active
+name:
+  en: Masonry parapet
+  de: Gemauerte Brüstung
+  fr: Garde-corps en maçonnerie
+  it: Parapetto in muratura
+description:
+  en: Masonry upstand built on the slab edge with a coping, as fall protection.
+  de: Gemauerte Aufbordung am Deckenrand mit Abdeckung, als Absturzsicherung.
+  fr: Relevé maçonné au bord de dalle avec couronnement, comme protection antichute.
+  it: Rialzo in muratura sul bordo di soletta con copertina, come protezione anticaduta.
+product: pragmaticbim:product/rap-parapet-masonry
+trade: masonry
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: walling
+  name:
+    en: Walling and coping
+    de: Aufmauern und Abdeckung
+    fr: Maçonnerie et couronnement
+    it: Muratura e copertina
+  requires:
+  - position-marked
+  produces:
+  - parapet-built
+  adds_products:
+  - pragmaticbim:product/rap-parapet-masonry
+  checklist:
+  - en: Parapet tied to the structure for the horizontal load
+    de: Brüstung für die Horizontallast mit dem Tragwerk verbunden
+    fr: Garde-corps lié à la structure pour la charge horizontale
+    it: Parapetto collegato alla struttura per il carico orizzontale
+  - en: Coping fitted with fall and drip
+    de: Abdeckung mit Gefälle und Tropfkante montiert
+    fr: Couronnement posé avec pente et larmier
+    it: Copertina montata con pendenza e gocciolatoio
+  tolerances:
+  - kind: verticality
+  - kind: slope
+  meets:
+  - pragmaticbim:requirement/sia-266
+- key: check
+  name:
+    en: Height and opening check
+    de: Höhen- und Öffnungskontrolle
+    fr: Contrôle de hauteur et d'ouverture
+    it: Controllo di altezza e aperture
+  requires:
+  - parapet-built
+  produces:
+  - railing-complete
+  checklist:
+  - en: Protective height measured from the standing surface, no climbable elements
+    de: Schutzhöhe ab Standfläche gemessen, keine Aufstiegshilfen
+    fr: Hauteur de protection mesurée depuis la surface de station, pas d'éléments grimpables
+    it: Altezza di protezione misurata dalla superficie di stazionamento, nessun elemento scalabile
+  - en: No openings larger than allowed
+    de: Keine Öffnungen grösser als zulässig
+    fr: Aucune ouverture supérieure à l'admissible
+    it: Nessuna apertura maggiore del consentito
+  inspection:
+    kind: hold
+    description:
+      en: Railing accepted against fall-protection requirements before the area is used
+      de: Geländer vor Nutzung des Bereichs auf Absturzsicherung abgenommen
+      fr: Garde-corps réceptionné pour la protection antichute avant utilisation de la zone
+      it: Parapetto collaudato per la protezione anticaduta prima dell'uso dell'area
+  meets:
+  - pragmaticbim:requirement/sia-358

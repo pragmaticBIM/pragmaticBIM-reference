@@ -1,0 +1,109 @@
+id: pragmaticbim:method/mep-gas-outlet
+code: CM-MEP-GAS-OUTLET
+sort_order: 87
+status: active
+name:
+  en: Gas outlet valve
+  de: Gasentnahmestelle
+  fr: Prise de gaz
+  it: Presa gas
+description:
+  en: Gas outlet valve at the end of a gas branch, tightness tested and released for connection of the
+    appliance.
+  de: Gasentnahmeventil am Ende einer Gasleitung, auf Dichtheit geprüft und für den Geräteanschluss freigegeben.
+  fr: Vanne de prise de gaz en extrémité d'une dérivation gaz, contrôlée pour l'étanchéité et libérée
+    pour le raccordement de l'appareil.
+  it: Valvola di presa gas all'estremità di una derivazione gas, controllata per la tenuta e rilasciata
+    per il collegamento dell'apparecchio.
+product: pragmaticbim:product/mtp-sm-gas-outlet
+trade: plumbing
+result:
+- pragmaticbim:element/mep-gas-terminal
+preconditions:
+- distribution-network-ready
+- wall-substrate-ready
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Branch pipes led to the terminal position, connection points fixed at the planned position and
+      height
+    de: Anschlussleitungen zum Endgerät geführt, Anschlusspunkte an geplanter Lage und Höhe befestigt
+    fr: Tuyauteries de dérivation menées jusqu'au terminal, points de raccordement fixés à la position
+      et hauteur prévues
+    it: Tubazioni di derivazione condotte fino al terminale, punti di collegamento fissati alla posizione
+      e altezza previste
+  - en: Open ends capped
+    de: Offene Enden verschlossen
+    fr: Extrémités ouvertes obturées
+    it: Estremità aperte chiuse
+  tolerances:
+  - kind: device-position
+- key: pressure-test
+  name:
+    en: Gas tightness test
+    de: Gasdichtheitsprüfung
+    fr: Essai d'étanchéité gaz
+    it: Prova di tenuta gas
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Load test and tightness test of the gas branch carried out
+    de: Belastungs- und Dichtheitsprüfung der Gasleitung durchgeführt
+    fr: Essai de charge et d'étanchéité de la dérivation gaz effectués
+    it: Prova di carico e di tenuta della derivazione gas eseguite
+  inspection:
+    kind: hold
+    description:
+      en: Tightness test recorded before the pipe is concealed
+      de: Dichtheitsprüfung vor dem Verdecken der Leitung protokolliert
+      fr: Essai d'étanchéité consigné avant l'encastrement de la tuyauterie
+      it: Prova di tenuta registrata prima della copertura della tubazione
+  meets:
+  - pragmaticbim:requirement/svgw-g1
+- key: fit
+  name:
+    en: Fit outlet valve
+    de: Entnahmeventil montieren
+    fr: Monter la vanne de prise
+    it: Montare la valvola di presa
+  requires:
+  - rough-in-tested
+  - wall-substrate-ready
+  produces:
+  - fixture-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-sm-gas-outlet
+  checklist:
+  - en: Outlet valve with safety coupling fixed at the planned position and labelled
+    de: Entnahmeventil mit Sicherheitskupplung an geplanter Lage befestigt und beschriftet
+    fr: Vanne de prise avec raccord de sécurité fixée à la position prévue et étiquetée
+    it: Valvola di presa con innesto di sicurezza fissata alla posizione prevista e etichettata
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: function-test
+  name:
+    en: Function test
+    de: Funktionsprüfung
+    fr: Essai de fonctionnement
+    it: Prova di funzionamento
+  requires:
+  - fixture-fitted
+  produces:
+  - fixture-in-service
+  checklist:
+  - en: Valve operates and closes tight, no leak at the coupling
+    de: Ventil öffnet und schliesst dicht, keine Undichtheit an der Kupplung
+    fr: Vanne s'ouvre et se ferme étanche, aucune fuite au raccord
+    it: Valvola apre e chiude a tenuta, nessuna perdita all'innesto
