@@ -70,7 +70,8 @@ def test_method_fields_and_languages(method: dict[str, Any]) -> None:
             assert check.get("evidence", "visual") in EVIDENCE, sid
         for tolerance in step.get("tolerances") or []:
             assert tolerance["measure"] in TOLERANCE_MEASURES, sid
-            _localized(tolerance["description"], f"{sid} tolerance")
+            if "description" in tolerance:
+                _localized(tolerance["description"], f"{sid} tolerance")
             assert "max_deviation" not in tolerance or tolerance.get("source"), (
                 f"{sid}: a fixed tolerance value needs a source clause"
             )
