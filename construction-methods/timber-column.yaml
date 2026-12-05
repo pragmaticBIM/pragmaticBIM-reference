@@ -1,0 +1,75 @@
+id: pragmaticbim:method/timber-column
+code: CM-TIMBER-COLUMN
+sort_order: 174
+status: active
+name:
+  en: Timber column
+  de: Holzstütze
+  fr: Poteau en bois
+  it: Pilastro in legno
+description:
+  en: Solid or glulam timber column on a steel shoe, connected to the structure.
+  de: Vollholz- oder Brettschichtholzstütze auf Stahlschuh, mit dem Tragwerk verbunden.
+  fr: Poteau en bois massif ou en lamellé-collé sur sabot en acier, relié à la structure.
+  it: Pilastro in legno massiccio o lamellare su scarpa in acciaio, collegato alla struttura.
+product: pragmaticbim:product/clp-timber
+trade: timber
+result:
+- pragmaticbim:element/architecture-column
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Steel shoe set above splash level and levelled
+    de: Stahlschuh über Spritzwasserhöhe gesetzt und ausgerichtet
+    fr: Sabot en acier posé au-dessus du niveau d'éclaboussures et mis de niveau
+    it: Scarpa in acciaio posata sopra il livello di schizzi e livellata
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Erect and connect
+    de: Montieren und verbinden
+    fr: Monter et assembler
+    it: Montare e collegare
+  requires:
+  - position-marked
+  produces:
+  - member-complete
+  adds_products:
+  - pragmaticbim:product/clp-timber
+  checklist:
+  - en: Member set with timber moisture checked, protected from rain
+    de: Bauteil mit geprüfter Holzfeuchte gesetzt, vor Regen geschützt
+    fr: Élément posé avec humidité du bois contrôlée, protégé de la pluie
+    it: Elemento posato con umidità del legno controllata, protetto dalla pioggia
+  - en: Connectors placed as in the structural detail
+    de: Verbindungsmittel gemäss Tragwerksdetail gesetzt
+    fr: Connecteurs posés selon le détail de structure
+    it: Mezzi di collegamento posati secondo il dettaglio strutturale
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  - kind: levelness
+  inspection:
+    kind: hold
+    description:
+      en: Connections inspected before loading
+      de: Verbindungen vor Belastung abgenommen
+      fr: Assemblages réceptionnés avant chargement
+      it: Collegamenti collaudati prima del carico
+  meets:
+  - pragmaticbim:requirement/sia-265

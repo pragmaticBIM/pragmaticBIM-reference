@@ -1,0 +1,109 @@
+id: pragmaticbim:method/mep-wc-flush
+code: CM-MEP-WC-FLUSH
+sort_order: 115
+status: active
+name:
+  en: WC flush cistern
+  de: WC-Spülkasten
+  fr: Réservoir de chasse WC
+  it: Cassetta di risciacquo WC
+description:
+  en: Concealed cistern in a pre-wall installation frame, closed by the wall and finished with the flush
+    plate.
+  de: Unterputz-Spülkasten im Vorwand-Installationselement, durch die Wand geschlossen und mit der Betätigungsplatte
+    abgeschlossen.
+  fr: Réservoir encastré dans un élément d'installation en pré-mur, fermé par le mur et terminé par la
+    plaque de déclenchement.
+  it: Cassetta a incasso in elemento di installazione a predoso, chiusa dalla parete e completata con
+    la placca di azionamento.
+product: pragmaticbim:product/mtp-fw-wc-flush
+trade: plumbing
+result:
+- pragmaticbim:element/mep-sanitary-terminal
+preconditions:
+- primary-structure-complete
+- distribution-network-ready
+- wall-substrate-ready
+steps:
+- key: frame
+  name:
+    en: Set installation frame
+    de: Installationselement setzen
+    fr: Poser l'élément d'installation
+    it: Posizionare l'elemento di installazione
+  requires:
+  - primary-structure-complete
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  adds_products:
+  - pragmaticbim:product/mtp-fw-wc-flush
+  checklist:
+  - en: Frame fixed to floor and wall, plumb, at the planned position and height
+    de: Element an Boden und Wand befestigt, lotrecht, an geplanter Lage und Höhe
+    fr: Élément fixé au sol et au mur, d'aplomb, à la position et hauteur prévues
+    it: Elemento fissato a pavimento e parete, a piombo, alla posizione e altezza previste
+  - en: Water supply connected to the cistern valve
+    de: Wasserzuleitung an das Füllventil angeschlossen
+    fr: Alimentation d'eau raccordée à la soupape de remplissage
+    it: Alimentazione acqua collegata alla valvola di riempimento
+  tolerances:
+  - kind: verticality
+  - kind: device-position
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: fit
+  name:
+    en: Fit flush plate
+    de: Betätigungsplatte montieren
+    fr: Monter la plaque de déclenchement
+    it: Montare la placca di azionamento
+  requires:
+  - rough-in-tested
+  - wall-substrate-ready
+  produces:
+  - fixture-fitted
+  checklist:
+  - en: Flush plate fitted flush with the finished wall, aligned with the tiles
+    de: Betätigungsplatte bündig mit der fertigen Wand montiert, auf die Platten ausgerichtet
+    fr: Plaque de déclenchement montée affleurante au mur fini, alignée sur le carrelage
+    it: Placca di azionamento montata a filo con la parete finita, allineata alle piastrelle
+  tolerances:
+  - kind: alignment
+- key: function-test
+  name:
+    en: Flush and function test
+    de: Spülen und Funktionsprüfung
+    fr: Rinçage et essai de fonctionnement
+    it: Sciacquatura e prova di funzionamento
+  requires:
+  - fixture-fitted
+  produces:
+  - fixture-in-service
+  checklist:
+  - en: Cistern fills and flushes with the set volumes, no running water
+    de: Spülkasten füllt und spült mit den eingestellten Mengen, kein Nachlaufen
+    fr: Réservoir se remplit et chasse avec les volumes réglés, pas de fuite continue
+    it: Cassetta si riempie e scarica con i volumi impostati, nessun stillicidio
+  meets:
+  - pragmaticbim:requirement/svgw-w3

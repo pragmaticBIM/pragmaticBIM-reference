@@ -1,0 +1,106 @@
+id: pragmaticbim:method/insitu-concrete-beam
+code: CM-INSITU-CONCRETE-BEAM
+sort_order: 52
+status: active
+name:
+  en: In-situ concrete beam
+  de: Ortbetonunterzug
+  fr: Poutre (retombée) en béton coulé sur place
+  it: Trave ribassata in calcestruzzo gettato in opera
+description:
+  en: Reinforced concrete beam cast on shored formwork, usually with the slab.
+  de: Stahlbetonunterzug auf gespriesster Schalung betoniert, meist mit der Decke.
+  fr: Poutre en béton armé coulée sur coffrage étayé, généralement avec la dalle.
+  it: Trave in cemento armato gettata su cassero puntellato, di regola con la soletta.
+product: pragmaticbim:product/bmp-rc-insitu
+trade: concrete
+result:
+- pragmaticbim:element/architecture-beam
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Shoring and setting out
+    de: Spriessung und Einmessen
+    fr: Étaiement et implantation
+    it: Puntellamento e tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Shoring set, soffit level including camber
+    de: Spriessung gestellt, Untersicht inklusive Überhöhung
+    fr: Étaiement posé, sous-face de niveau y compris contreflèche
+    it: Puntellamento posto, intradossi a livello inclusa la controfreccia
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - position-marked
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Cage placed as in the reinforcement drawings, spacers for the cover
+    de: Korb gemäss Bewehrungsplan gestellt, Abstandhalter für die Überdeckung
+    fr: Cage posée selon le plan d'armature, écarteurs pour l'enrobage
+    it: Gabbia posata secondo il piano d'armatura, distanziatori per il copriferro
+  tolerances:
+  - kind: concrete-cover
+- key: formwork
+  name:
+    en: Formwork
+    de: Schalung
+    fr: Coffrage
+    it: Cassero
+  requires:
+  - reinforcement-placed
+  produces:
+  - formwork-closed
+  trades:
+  - formwork
+  checklist:
+  - en: Formwork tight, braced, and to the face class
+    de: Schalung dicht, abgestützt und gemäss Schalungstyp
+    fr: Coffrage étanche, étayé et conforme à la classe de parement
+    it: Cassero a tenuta, puntellato e conforme alla classe di facciata
+  tolerances:
+  - kind: verticality
+  - kind: dimension
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement inspected before the formwork is closed
+      de: Bewehrung vor dem Schliessen der Schalung abgenommen
+      fr: Armature réceptionnée avant la fermeture du coffrage
+      it: Armatura collaudata prima della chiusura del cassero
+- key: pour
+  name:
+    en: Pour, strike, and cure
+    de: Betonieren, Ausschalen, Nachbehandeln
+    fr: Bétonnage, décoffrage et cure
+    it: Getto, scasseratura e stagionatura
+  requires:
+  - formwork-closed
+  produces:
+  - member-complete
+  adds_products:
+  - pragmaticbim:product/bmp-rc-insitu
+  checklist:
+  - en: Concrete compacted, struck after the required strength, cured
+    de: Beton verdichtet, nach erforderlicher Festigkeit ausgeschalt, nachbehandelt
+    fr: Béton compacté, décoffré après la résistance requise, traité
+    it: Calcestruzzo costipato, scasserato dopo la resistenza richiesta, stagionato
+  meets:
+  - pragmaticbim:requirement/sia-262

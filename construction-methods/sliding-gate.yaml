@@ -1,0 +1,106 @@
+id: pragmaticbim:method/sliding-gate
+code: CM-SLIDING-GATE
+sort_order: 156
+status: active
+name:
+  en: Sliding gate
+  de: Schiebetor
+  fr: Portail coulissant
+  it: Cancello scorrevole
+description:
+  en: Gate leaf sliding along a track or cantilevered, with powered drive.
+  de: Torflügel auf Laufschiene oder freitragend verschiebbar, mit Antrieb.
+  fr: Vantail de portail coulissant sur rail ou en porte-à-faux, avec motorisation.
+  it: Anta di cancello scorrevole su binario o a sbalzo, con motore.
+product: pragmaticbim:product/dcp-gate-sliding
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-door-exterior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size, position, and finished floor level checked
+    de: Rohbaumass, Lage und Fertigbodenhöhe geprüft
+    fr: Cote de gros œuvre, position et niveau du sol fini contrôlés
+    it: Quota grezza, posizione e quota del pavimento finito controllate
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: guides
+  name:
+    en: Guides and drive
+    de: Führungen und Antrieb
+    fr: Guidages et motorisation
+    it: Guide e motore
+  requires:
+  - opening-accepted
+  produces:
+  - guides-installed
+  trades:
+  - electrical
+  checklist:
+  - en: Guides, rails, or tracks fixed plumb and level
+    de: Führungen, Schienen bzw. Laufbahnen lot- und waagrecht befestigt
+    fr: Guidages, rails ou voies fixés d'aplomb et de niveau
+    it: Guide, binari o vie di corsa fissati a piombo e a livello
+  - en: Drive mounted and power supplied
+    de: Antrieb montiert und Stromversorgung angeschlossen
+    fr: Motorisation montée et alimentation raccordée
+    it: Motore montato e alimentazione collegata
+  tolerances:
+  - kind: verticality
+  - kind: levelness
+- key: leaf
+  name:
+    en: Leaf
+    de: Torflügel
+    fr: Vantail
+    it: Anta
+  requires:
+  - guides-installed
+  produces:
+  - gate-installed
+  adds_products:
+  - pragmaticbim:product/dcp-gate-sliding
+  checklist:
+  - en: Leaf runs freely, end stops fixed
+    de: Flügel läuft frei, Endanschläge befestigt
+    fr: Vantail coulisse librement, butées d'extrémité fixées
+    it: Anta scorre liberamente, finecorsa fissati
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - gate-installed
+  produces:
+  - door-complete
+  trades:
+  - electrical
+  checklist:
+  - en: Limits set, safety edges and light barriers tested
+    de: Endlagen eingestellt, Schliesskantensicherung und Lichtschranken geprüft
+    fr: Fins de course réglées, bords sensibles et barrières immatérielles contrôlés
+    it: Finecorsa regolati, costole di sicurezza e barriere fotoelettriche collaudati
+  inspection:
+    kind: hold
+    description:
+      en: Safety functions tested and recorded before handover
+      de: Sicherheitsfunktionen vor der Übergabe geprüft und protokolliert
+      fr: Fonctions de sécurité contrôlées et consignées avant la remise
+      it: Funzioni di sicurezza collaudate e registrate prima della consegna
+  meets:
+  - pragmaticbim:requirement/sia-343

@@ -1,0 +1,88 @@
+id: pragmaticbim:method/mep-data-outlet
+code: CM-MEP-DATA-OUTLET
+sort_order: 77
+status: active
+name:
+  en: Data outlet
+  de: Datendose
+  fr: Prise de données
+  it: Presa dati
+description:
+  en: Data outlet terminating a horizontal cable from the patch panel, certified as a permanent link.
+  de: Datendose als Abschluss eines horizontalen Kabels vom Patchpanel, als Übertragungsstrecke gemessen.
+  fr: Prise de données terminant un câble horizontal depuis le panneau de brassage, certifiée comme liaison
+    permanente.
+  it: Presa dati che termina un cavo orizzontale dal pannello di permutazione, certificata come collegamento
+    permanente.
+product: pragmaticbim:product/mtp-data-data-outlet
+trade: telecommunications
+result:
+- pragmaticbim:element/mep-outlet
+preconditions:
+- primary-structure-complete
+- wall-substrate-ready
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - primary-structure-complete
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Back boxes and conduits set at the planned position and height
+    de: Dosen und Leerrohre an geplanter Lage und Höhe gesetzt
+    fr: Boîtes et tubes posés à la position et hauteur prévues
+    it: Cassette e tubi posati alla posizione e altezza previste
+  - en: Cables pulled, labelled, and left with sufficient length
+    de: Kabel eingezogen, beschriftet und mit ausreichender Reserve abgelängt
+    fr: Câbles tirés, étiquetés et laissés avec une réserve suffisante
+    it: Cavi tirati, etichettati e lasciati con riserva sufficiente
+  tolerances:
+  - kind: device-position
+- key: fit
+  name:
+    en: Terminate outlet
+    de: Dose auflegen
+    fr: Terminer la prise
+    it: Terminazione della presa
+  requires:
+  - rough-in-complete
+  - wall-substrate-ready
+  produces:
+  - device-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-data-data-outlet
+  checklist:
+  - en: Cable terminated in the outlet module per the labelling scheme, bend radius kept
+    de: Kabel gemäss Beschriftungskonzept im Dosenmodul aufgelegt, Biegeradien eingehalten
+    fr: Câble terminé dans le module de prise selon le schéma d'étiquetage, rayon de courbure respecté
+    it: Cavo terminato nel modulo presa secondo lo schema di etichettatura, raggio di curvatura rispettato
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: certify
+  name:
+    en: Certify link
+    de: Strecke messen
+    fr: Certifier la liaison
+    it: Certificare il collegamento
+  requires:
+  - device-fitted
+  produces:
+  - link-certified
+  checklist:
+  - en: Permanent link measured against the specified cabling class
+    de: Übertragungsstrecke gegen die vorgegebene Verkabelungsklasse gemessen
+    fr: Liaison permanente mesurée selon la classe de câblage spécifiée
+    it: Collegamento permanente misurato secondo la classe di cablaggio specificata
+  inspection:
+    kind: hold
+    description:
+      en: Measurement report handed over
+      de: Messprotokoll übergeben
+      fr: Procès-verbal de mesure remis
+      it: Verbale di misura consegnato

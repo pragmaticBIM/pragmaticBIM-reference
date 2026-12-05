@@ -1,0 +1,119 @@
+id: pragmaticbim:method/mep-main-distribution-board
+code: CM-MEP-MAIN-DISTRIBUTION-BOARD
+sort_order: 96
+status: active
+name:
+  en: Main distribution board
+  de: Hauptverteilung
+  fr: Tableau principal
+  it: Quadro principale
+description:
+  en: Main low-voltage distribution board set in the electrical room and connected to the service entry
+    and outgoing feeders.
+  de: Niederspannungs-Hauptverteilung im Elektroraum aufgestellt und an Hausanschluss und Abgänge angeschlossen.
+  fr: Tableau principal basse tension placé dans le local électrique et raccordé au branchement et aux
+    départs.
+  it: Quadro principale di bassa tensione posizionato nel locale elettrico e collegato all'allaccio e
+    alle uscite.
+product: pragmaticbim:product/mup-elec-main-dist-board
+trade: electrical
+result:
+- pragmaticbim:element/mep-electric-distribution-board
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-elec-main-dist-board
+  checklist:
+  - en: Board sections set on the base frame, levelled, and bolted together
+    de: Verteilerfelder auf Sockelrahmen gestellt, ausgerichtet und verschraubt
+    fr: Champs de tableau posés sur le cadre de socle, alignés et boulonnés entre eux
+    it: Campate del quadro posate sul telaio di basamento, allineate e bullonate tra loro
+  - en: Operating and escape clearance in front of the board kept
+    de: Bedien- und Fluchtgang vor dem Verteiler freigehalten
+    fr: Couloir de manœuvre et de fuite devant le tableau libre
+    it: Corridoio di manovra e di fuga davanti al quadro libero
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: terminate
+  name:
+    en: Terminate cables
+    de: Kabel anschliessen
+    fr: Raccorder les câbles
+    it: Collegare i cavi
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - cables-terminated
+  checklist:
+  - en: Incoming and outgoing cables terminated, labelled, and strain-relieved
+    de: Ein- und abgehende Kabel angeschlossen, beschriftet und zugentlastet
+    fr: Câbles entrants et sortants raccordés, étiquetés et délestés
+    it: Cavi in entrata e in uscita collegati, etichettati e scaricati dalla trazione
+  - en: Equipotential bonding and earthing connected
+    de: Potenzialausgleich und Erdung angeschlossen
+    fr: Liaison équipotentielle et mise à la terre raccordées
+    it: Collegamento equipotenziale e messa a terra collegati
+- key: initial-verification
+  name:
+    en: Initial verification
+    de: Erstprüfung
+    fr: Vérification initiale
+    it: Verifica iniziale
+  requires:
+  - cables-terminated
+  produces:
+  - installation-verified
+  checklist:
+  - en: Insulation resistance, loop impedance, and protective devices measured
+    de: Isolationswiderstand, Schleifenimpedanz und Schutzorgane gemessen
+    fr: Résistance d'isolement, impédance de boucle et organes de protection mesurés
+    it: Resistenza di isolamento, impedenza dell'anello e dispositivi di protezione misurati
+  inspection:
+    kind: hold
+    description:
+      en: Safety certificate issued before energising
+      de: Sicherheitsnachweis vor dem Einschalten ausgestellt
+      fr: Attestation de sécurité établie avant la mise sous tension
+      it: Certificato di sicurezza emesso prima dell'inserimento
+  meets:
+  - pragmaticbim:requirement/sn-411000
+- key: energise
+  name:
+    en: Energise and hand over
+    de: Einschalten und übergeben
+    fr: Mettre sous tension et remettre
+    it: Mettere in tensione e consegnare
+  requires:
+  - installation-verified
+  produces:
+  - unit-commissioned
+  checklist:
+  - en: Circuits energised in sequence, phase rotation and voltages checked
+    de: Stromkreise schrittweise eingeschaltet, Drehfeld und Spannungen geprüft
+    fr: Circuits mis sous tension progressivement, sens de rotation et tensions contrôlés
+    it: Circuiti inseriti progressivamente, sequenza di fase e tensioni controllate
+  - en: As-built schematic stored in the board, all outgoing circuits labelled
+    de: Revidiertes Schema im Verteiler abgelegt, alle Abgänge beschriftet
+    fr: Schéma révisé déposé dans le tableau, tous les départs étiquetés
+    it: Schema as-built depositato nel quadro, tutte le uscite etichettate
+  inspection:
+    kind: hold
+    description:
+      en: Service connection released by the grid operator and meter installed
+      de: Hausanschluss durch den Netzbetreiber freigegeben und Zähler montiert
+      fr: Branchement libéré par le gestionnaire de réseau et compteur monté
+      it: Allaccio rilasciato dal gestore di rete e contatore montato

@@ -1,0 +1,95 @@
+id: pragmaticbim:method/mep-fire-damper-actuator
+code: CM-MEP-FIRE-DAMPER-ACTUATOR
+sort_order: 83
+status: active
+name:
+  en: Fire damper actuator
+  de: Brandschutzklappen-Antrieb
+  fr: Actionneur de clapet coupe-feu
+  it: Attuatore serranda tagliafuoco
+description:
+  en: Motorised actuator on a fire damper, wired to the building automation or fire alarm control, and
+    tested for closing time.
+  de: Motorischer Antrieb an einer Brandschutzklappe, auf Gebäudeautomation oder Brandmeldezentrale aufgeschaltet
+    und auf Schliesszeit geprüft.
+  fr: Actionneur motorisé sur un clapet coupe-feu, câblé à l'automatisation du bâtiment ou à la centrale
+    d'alarme incendie, et contrôlé pour le temps de fermeture.
+  it: Attuatore motorizzato su serranda tagliafuoco, cablato all'automazione dell'edificio o alla centrale
+    antincendio, e controllato per il tempo di chiusura.
+product: pragmaticbim:product/mtp-fire-fire-damper-actuator
+trade: building-automation
+result:
+- pragmaticbim:element/mep-actuator
+preconditions:
+- primary-structure-complete
+- power-supply-available
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - primary-structure-complete
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Cable led to the damper position with functional integrity where required
+    de: Kabel zur Klappenposition geführt, mit Funktionserhalt wo gefordert
+    fr: Câble mené à la position du clapet avec intégrité de fonctionnement où exigé
+    it: Cavo condotto alla posizione della serranda con integrità di funzionamento dove richiesto
+  tolerances:
+  - kind: device-position
+- key: mount
+  name:
+    en: Mount actuator
+    de: Antrieb montieren
+    fr: Monter l'actionneur
+    it: Montare l'attuatore
+  requires:
+  - rough-in-complete
+  produces:
+  - device-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-fire-fire-damper-actuator
+  checklist:
+  - en: Damper installed and accessible, actuator mounted on the damper shaft
+    de: Klappe eingebaut und zugänglich, Antrieb auf die Klappenachse montiert
+    fr: Clapet installé et accessible, actionneur monté sur l'axe du clapet
+    it: Serranda installata e accessibile, attuatore montato sull'asse della serranda
+  - en: Actuator and end switches connected
+    de: Antrieb und Endschalter angeschlossen
+    fr: Actionneur et contacts de fin de course raccordés
+    it: Attuatore e finecorsa collegati
+- key: function-test
+  name:
+    en: Function test
+    de: Funktionsprüfung
+    fr: Essai de fonctionnement
+    it: Prova di funzionamento
+  requires:
+  - device-fitted
+  - power-supply-available
+  produces:
+  - actuator-in-service
+  checklist:
+  - en: Closing on power loss and on fire alarm signal tested, closing time measured
+    de: Schliessen bei Stromausfall und bei Brandalarm geprüft, Schliesszeit gemessen
+    fr: Fermeture sur perte d'alimentation et sur signal d'alarme incendie contrôlée, temps de fermeture
+      mesuré
+    it: Chiusura su mancanza di alimentazione e su segnale di allarme incendio controllata, tempo di chiusura
+      misurato
+  - en: Position signals received by the control system
+    de: Stellungsmeldungen vom Leitsystem empfangen
+    fr: Signaux de position reçus par le système de gestion
+    it: Segnali di posizione ricevuti dal sistema di gestione
+  inspection:
+    kind: hold
+    description:
+      en: Integrated test with the fire alarm system recorded before handover
+      de: Integraler Test mit der Brandmeldeanlage vor der Übergabe protokolliert
+      fr: Essai intégré avec le système d'alarme incendie consigné avant la remise
+      it: Prova integrata con l'impianto di allarme incendio registrata prima della consegna
+  meets:
+  - pragmaticbim:requirement/vkf-25-15

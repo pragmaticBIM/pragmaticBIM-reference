@@ -1,0 +1,135 @@
+id: pragmaticbim:method/mep-chilled-beam
+code: CM-MEP-CHILLED-BEAM
+sort_order: 73
+status: active
+name:
+  en: Chilled beam
+  de: Kühlbalken
+  fr: Poutre froide
+  it: Trave fredda
+description:
+  en: Active or passive chilled beam suspended from the slab and connected to the chilled water circuit
+    and, if active, to the supply air.
+  de: Aktiver oder passiver Kühlbalken, an der Decke abgehängt und an den Kaltwasserkreis sowie bei aktiver
+    Ausführung an die Zuluft angeschlossen.
+  fr: Poutre froide active ou passive suspendue à la dalle et raccordée au circuit d'eau glacée et, si
+    active, à l'air de soufflage.
+  it: Trave fredda attiva o passiva sospesa alla soletta e collegata al circuito acqua refrigerata e,
+    se attiva, all'aria di mandata.
+product: pragmaticbim:product/mtp-cool-chilled-beam
+trade: hvac
+result:
+- pragmaticbim:element/mep-cooled-beam
+preconditions:
+- primary-structure-complete
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: mount
+  name:
+    en: Mount unit
+    de: Gerät montieren
+    fr: Monter l'appareil
+    it: Montare l'apparecchio
+  requires:
+  - primary-structure-complete
+  produces:
+  - unit-mounted
+  adds_products:
+  - pragmaticbim:product/mtp-cool-chilled-beam
+  checklist:
+  - en: Unit suspended or fixed at the planned position, levelled, and accessible for maintenance
+    de: Gerät an geplanter Lage abgehängt bzw. befestigt, ausgerichtet und für Wartung zugänglich
+    fr: Appareil suspendu ou fixé à la position prévue, mis de niveau et accessible pour l'entretien
+    it: Apparecchio sospeso o fissato alla posizione prevista, livellato e accessibile per la manutenzione
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect
+  name:
+    en: Connect water
+    de: Wasserseitig anschliessen
+    fr: Raccorder côté eau
+    it: Collegare lato acqua
+  requires:
+  - unit-mounted
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Supply and return connected with shut-off and balancing valves
+    de: Vor- und Rücklauf mit Absperr- und Regulierventilen angeschlossen
+    fr: Aller et retour raccordés avec vannes d'arrêt et d'équilibrage
+    it: Mandata e ritorno collegati con valvole di intercettazione e bilanciamento
+  - en: Supply air connected airtight for active beams
+    de: Zuluft bei aktiven Balken luftdicht angeschlossen
+    fr: Air de soufflage raccordé étanche à l'air pour les poutres actives
+    it: Aria di mandata collegata a tenuta d'aria per le travi attive
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: fill
+  name:
+    en: Fill and insulate
+    de: Füllen und dämmen
+    fr: Remplir et isoler
+    it: Riempire e isolare
+  requires:
+  - rough-in-tested
+  produces:
+  - terminal-filled
+  trades:
+  - insulation
+  checklist:
+  - en: Circuit filled and vented
+    de: Kreis gefüllt und entlüftet
+    fr: Circuit rempli et purgé
+    it: Circuito riempito e sfiattato
+  - en: Cold pipes and fittings insulated vapour-tight
+    de: Kalte Leitungen und Armaturen dampfdicht gedämmt
+    fr: Tuyaux et raccords froids isolés étanches à la vapeur
+    it: Tubi e raccordi freddi isolati a tenuta di vapore
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - terminal-filled
+  - power-supply-available
+  produces:
+  - terminal-commissioned
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Water and air flows measured and balanced
+    de: Wasser- und Luftmengen gemessen und einreguliert
+    fr: Débits d'eau et d'air mesurés et équilibrés
+    it: Portate d'acqua e d'aria misurate e bilanciate
+  - en: Dew point sensors and supply temperature control tested
+    de: Taupunktfühler und Vorlauftemperaturregelung geprüft
+    fr: Sondes de point de rosée et régulation de température de départ contrôlées
+    it: Sonde punto di rugiada e regolazione temperatura di mandata controllate
+  meets:
+  - pragmaticbim:requirement/sia-382-1

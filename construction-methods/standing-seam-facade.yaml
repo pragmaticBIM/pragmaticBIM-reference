@@ -1,0 +1,141 @@
+id: pragmaticbim:method/standing-seam-facade
+code: CM-STANDING-SEAM-FACADE
+sort_order: 158
+status: active
+name:
+  en: Standing-seam metal facade
+  de: Stehfalz-Metallfassade
+  fr: Façade métallique à joints debout
+  it: Facciata metallica a aggraffatura
+description:
+  en: Metal sheet trays joined by standing seams on boarding or a ventilated subframe.
+  de: Metallbahnen mit Stehfalz auf Schalung oder hinterlüfteter Unterkonstruktion.
+  fr: Bandes de tôle jointes par joints debout sur voligeage ou sous-construction ventilée.
+  it: Nastri metallici uniti a aggraffatura su tavolato o sottostruttura ventilata.
+product: pragmaticbim:product/facp-metal-sheet-standing-seam
+trade: sheet-metal
+result:
+- pragmaticbim:element/architecture-wall-cladding-exterior
+preconditions:
+- exterior-wall-complete
+steps:
+- key: brackets
+  name:
+    en: Brackets
+    de: Wandhalter
+    fr: Consoles
+    it: Supporti a parete
+  requires:
+  - exterior-wall-complete
+  produces:
+  - brackets-fixed
+  trades:
+  - surveying
+  checklist:
+  - en: Bracket grid set out from the cladding joint layout
+    de: Halterraster gemäss Fugenbild der Bekleidung abgesteckt
+    fr: Trame des consoles implantée selon le calepinage du bardage
+    it: Griglia dei supporti tracciata secondo lo schema dei giunti del rivestimento
+  - en: Brackets fixed with approved anchors and thermal pads
+    de: Halter mit zugelassenen Dübeln und thermischen Trennelementen befestigt
+    fr: Consoles fixées avec chevilles homologuées et plots thermiques
+    it: Supporti fissati con tasselli omologati e distanziali termici
+  tolerances:
+  - kind: alignment
+- key: insulation
+  name:
+    en: Insulation
+    de: Dämmung
+    fr: Isolation
+    it: Isolamento
+  requires:
+  - brackets-fixed
+  produces:
+  - insulation-fixed
+  trades:
+  - insulation
+  checklist:
+  - en: Insulation fitted tight around brackets, fixed with insulation anchors
+    de: Dämmung dicht um die Halter eingepasst, mit Dämmstoffdübeln befestigt
+    fr: Isolation ajustée serrée autour des consoles, fixée avec chevilles d'isolation
+    it: Isolamento adattato a contatto intorno ai supporti, fissato con tasselli per isolamento
+  - en: Fire barriers at storey lines where required
+    de: Brandsperren auf Geschosshöhe wo gefordert
+    fr: Coupe-feu à hauteur d'étage où exigé
+    it: Barriere antincendio a quota di piano dove richiesto
+  meets:
+  - pragmaticbim:requirement/vkf-15-15
+- key: wind-barrier
+  name:
+    en: Wind barrier and rails
+    de: Winddichtung und Tragprofile
+    fr: Pare-vent et profilés porteurs
+    it: Barriera al vento e profili portanti
+  requires:
+  - insulation-fixed
+  produces:
+  - subframe-complete
+  checklist:
+  - en: Boarding or rails fixed with ventilation gap behind
+    de: Schalung bzw. Profile mit Hinterlüftung befestigt
+    fr: Voligeage ou profilés fixés avec lame d'air derrière
+    it: Tavolato o profili fissati con intercapedine ventilata dietro
+  - en: Separation layer on boarding
+    de: Trennlage auf der Schalung
+    fr: Couche de séparation sur le voligeage
+    it: Strato di separazione sul tavolato
+  tolerances:
+  - kind: verticality
+  - kind: flatness
+  inspection:
+    kind: hold
+    description:
+      en: Subframe and wind barrier inspected before cladding starts
+      de: Unterkonstruktion und Winddichtung vor der Bekleidung abgenommen
+      fr: Sous-construction et pare-vent réceptionnés avant le bardage
+      it: Sottostruttura e barriera al vento collaudate prima del rivestimento
+- key: cladding
+  name:
+    en: Cladding
+    de: Bekleidung
+    fr: Bardage
+    it: Rivestimento
+  requires:
+  - subframe-complete
+  produces:
+  - cladding-fixed
+  adds_products:
+  - pragmaticbim:product/facp-metal-sheet-standing-seam
+  checklist:
+  - en: Trays fixed with clips allowing thermal movement, seams closed
+    de: Bahnen mit Haften für thermische Bewegung befestigt, Falze geschlossen
+    fr: Bandes fixées avec pattes permettant le mouvement thermique, joints fermés
+    it: Nastri fissati con graffe per movimento termico, aggraffature chiuse
+  tolerances:
+  - kind: flatness
+  - kind: joint-width
+  meets:
+  - pragmaticbim:requirement/sia-232-2
+- key: closures
+  name:
+    en: Closures and flashings
+    de: Abschlüsse und Bleche
+    fr: Habillages et tôles
+    it: Chiusure e lamierini
+  requires:
+  - cladding-fixed
+  produces:
+  - facade-complete
+  trades:
+  - sheet-metal
+  checklist:
+  - en: Base, head, and reveal closures with insect mesh at ventilation openings
+    de: Sockel-, Dach- und Leibungsabschlüsse mit Insektenschutz an Lüftungsöffnungen
+    fr: Habillages de socle, couronnement et tableaux avec grille anti-insectes aux ouvertures de ventilation
+    it: Chiusure di zoccolo, coronamento e spalle con rete antinsetti alle aperture di ventilazione
+  - en: Window sills and parapet flashings fitted with fall
+    de: Fensterbänke und Abdeckungen mit Gefälle montiert
+    fr: Appuis de fenêtre et couvertines posés avec pente
+    it: Davanzali e copertine montati con pendenza
+  tolerances:
+  - kind: slope

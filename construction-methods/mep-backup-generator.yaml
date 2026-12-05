@@ -1,0 +1,145 @@
+id: pragmaticbim:method/mep-backup-generator
+code: CM-MEP-BACKUP-GENERATOR
+sort_order: 71
+status: active
+name:
+  en: Backup generator
+  de: Notstromaggregat
+  fr: Groupe électrogène de secours
+  it: Gruppo elettrogeno di emergenza
+description:
+  en: Diesel or gas generator set with exhaust, fuel, and cooling air connections, coupled to the emergency
+    supply.
+  de: Diesel- oder Gasaggregat mit Abgas-, Brennstoff- und Kühlluftanschlüssen, auf die Notstromversorgung
+    geschaltet.
+  fr: Groupe diesel ou gaz avec raccordements échappement, combustible et air de refroidissement, couplé
+    à l'alimentation de secours.
+  it: Gruppo diesel o a gas con collegamenti scarico, combustibile e aria di raffreddamento, collegato
+    all'alimentazione di emergenza.
+product: pragmaticbim:product/mup-elec-generator
+trade: electrical
+result:
+- pragmaticbim:element/mep-electric-generator
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-elec-generator
+  trades:
+  - rigging
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: exhaust-and-fuel
+  name:
+    en: Exhaust, fuel, and cooling air
+    de: Abgas, Brennstoff und Kühlluft
+    fr: Échappement, combustible et air de refroidissement
+    it: Scarico, combustibile e aria di raffreddamento
+  requires:
+  - unit-placed
+  produces:
+  - auxiliaries-connected
+  trades:
+  - hvac
+  - plumbing
+  checklist:
+  - en: Exhaust pipe with silencer and expansion joint led outside, insulated
+    de: Abgasleitung mit Schalldämpfer und Kompensator ins Freie geführt, gedämmt
+    fr: Conduit d'échappement avec silencieux et compensateur mené à l'extérieur, isolé
+    it: Condotto di scarico con silenziatore e compensatore portato all'esterno, isolato
+  - en: Fuel tank and lines installed with leak protection
+    de: Tank und Brennstoffleitungen mit Leckschutz eingebaut
+    fr: Réservoir et conduites de combustible installés avec protection contre les fuites
+    it: Serbatoio e linee di combustibile installati con protezione contro le perdite
+  - en: Supply and exhaust air openings free and fitted with louvres
+    de: Zu- und Abluftöffnungen frei und mit Wetterschutzgittern versehen
+    fr: Ouvertures d'amenée et d'évacuation d'air libres et munies de grilles
+    it: Aperture di immissione e espulsione aria libere e munite di griglie
+- key: terminate
+  name:
+    en: Terminate cables
+    de: Kabel anschliessen
+    fr: Raccorder les câbles
+    it: Collegare i cavi
+  requires:
+  - auxiliaries-connected
+  - distribution-network-ready
+  produces:
+  - cables-terminated
+  checklist:
+  - en: Incoming and outgoing cables terminated, labelled, and strain-relieved
+    de: Ein- und abgehende Kabel angeschlossen, beschriftet und zugentlastet
+    fr: Câbles entrants et sortants raccordés, étiquetés et délestés
+    it: Cavi in entrata e in uscita collegati, etichettati e scaricati dalla trazione
+  - en: Equipotential bonding and earthing connected
+    de: Potenzialausgleich und Erdung angeschlossen
+    fr: Liaison équipotentielle et mise à la terre raccordées
+    it: Collegamento equipotenziale e messa a terra collegati
+- key: initial-verification
+  name:
+    en: Initial verification
+    de: Erstprüfung
+    fr: Vérification initiale
+    it: Verifica iniziale
+  requires:
+  - cables-terminated
+  produces:
+  - installation-verified
+  checklist:
+  - en: Insulation resistance, loop impedance, and protective devices measured
+    de: Isolationswiderstand, Schleifenimpedanz und Schutzorgane gemessen
+    fr: Résistance d'isolement, impédance de boucle et organes de protection mesurés
+    it: Resistenza di isolamento, impedenza dell'anello e dispositivi di protezione misurati
+  inspection:
+    kind: hold
+    description:
+      en: Safety certificate issued before energising
+      de: Sicherheitsnachweis vor dem Einschalten ausgestellt
+      fr: Attestation de sécurité établie avant la mise sous tension
+      it: Certificato di sicurezza emesso prima dell'inserimento
+  meets:
+  - pragmaticbim:requirement/sn-411000
+- key: energise
+  name:
+    en: Energise and hand over
+    de: Einschalten und übergeben
+    fr: Mettre sous tension et remettre
+    it: Mettere in tensione e consegnare
+  requires:
+  - installation-verified
+  produces:
+  - unit-commissioned
+  checklist:
+  - en: Automatic start on mains failure and load transfer tested
+    de: Automatischer Start bei Netzausfall und Lastübernahme geprüft
+    fr: Démarrage automatique en cas de panne réseau et transfert de charge contrôlés
+    it: Avviamento automatico in caso di mancanza rete e trasferimento di carico controllati
+  - en: Load test run at rated power and recorded
+    de: Lastprobe mit Nennleistung gefahren und protokolliert
+    fr: Essai en charge à puissance nominale effectué et consigné
+    it: Prova di carico a potenza nominale eseguita e registrata

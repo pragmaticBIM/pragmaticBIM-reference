@@ -1,0 +1,170 @@
+id: pragmaticbim:method/mep-water-heater
+code: CM-MEP-WATER-HEATER
+sort_order: 114
+status: active
+name:
+  en: Water heater
+  de: Wassererwärmer
+  fr: Chauffe-eau
+  it: Scaldacqua
+description:
+  en: Domestic hot water heater with storage connected to cold water, hot water, circulation, and heat
+    source.
+  de: Wassererwärmer mit Speicher, angeschlossen an Kaltwasser, Warmwasser, Zirkulation und Wärmeerzeuger.
+  fr: Chauffe-eau avec stockage raccordé à l'eau froide, l'eau chaude, la circulation et le générateur
+    de chaleur.
+  it: Scaldacqua con accumulo collegato ad acqua fredda, acqua calda, circolazione e generatore di calore.
+product: pragmaticbim:product/mup-fw-water-heater
+trade: plumbing
+result:
+- pragmaticbim:element/mep-boiler
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-fw-water-heater
+  trades:
+  - rigging
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Cold water with safety group, hot water, and circulation connected
+    de: Kaltwasser mit Sicherheitsgruppe, Warmwasser und Zirkulation angeschlossen
+    fr: Eau froide avec groupe de sécurité, eau chaude et circulation raccordées
+    it: Acqua fredda con gruppo di sicurezza, acqua calda e circolazione collegate
+  - en: Heating coil connected to the heat source
+    de: Heizregister an den Wärmeerzeuger angeschlossen
+    fr: Batterie de chauffe raccordée au générateur de chaleur
+    it: Serpentino di riscaldamento collegato al generatore di calore
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Pipework held at test pressure for the specified time without pressure drop
+    de: Leitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Tuyauteries maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Tubazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before pipework is insulated
+      de: Druckprobe vor dem Dämmen der Leitungen protokolliert
+      fr: Essai de pression consigné avant l'isolation des tuyauteries
+      it: Prova di pressione registrata prima dell'isolamento delle tubazioni
+- key: fill-and-insulate
+  name:
+    en: Flush, fill, and insulate
+    de: Spülen, füllen und dämmen
+    fr: Rincer, remplir et isoler
+    it: Sciacquare, riempire e isolare
+  requires:
+  - pipework-tested
+  produces:
+  - system-filled
+  trades:
+  - insulation
+  checklist:
+  - en: Storage filled, pipework flushed, and all draw-off points vented
+    de: Speicher gefüllt, Leitungen gespült und alle Entnahmestellen entlüftet
+    fr: Stockage rempli, tuyauteries rincées et tous les points de puisage purgés
+    it: Accumulo riempito, tubazioni sciacquate e tutti i punti di prelievo sfiatati
+  - en: Hot water and circulation pipes insulated
+    de: Warmwasser- und Zirkulationsleitungen gedämmt
+    fr: Tuyauteries d'eau chaude et de circulation isolées
+    it: Tubazioni di acqua calda e di circolazione isolate
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - system-filled
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply cable terminated, protective conductor and residual current device tested
+    de: Zuleitung angeschlossen, Schutzleiter und Fehlerstromschutz geprüft
+    fr: Câble d'alimentation raccordé, conducteur de protection et différentiel contrôlés
+    it: Cavo di alimentazione collegato, conduttore di protezione e interruttore differenziale controllati
+  - en: Sensors, actuators, and data points wired and addressed to the building automation
+    de: Fühler, Antriebe und Datenpunkte verdrahtet und auf die Gebäudeautomation aufgeschaltet
+    fr: Sondes, actionneurs et points de données câblés et raccordés à l'automatisation du bâtiment
+    it: Sonde, attuatori e punti dati cablati e collegati all'automazione dell'edificio
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  trades:
+  - building-automation
+  checklist:
+  - en: Storage temperature and legionella heating set, circulation return temperature measured
+    de: Speichertemperatur und Legionellenschaltung eingestellt, Zirkulationsrücklauftemperatur gemessen
+    fr: Température de stockage et cycle anti-légionelles réglés, température de retour de circulation
+      mesurée
+    it: Temperatura di accumulo e ciclo antilegionella impostati, temperatura di ritorno di circolazione
+      misurata
+  inspection:
+    kind: hold
+    description:
+      en: Commissioning report and operating instructions handed over
+      de: Inbetriebnahmeprotokoll und Bedienungsanleitung übergeben
+      fr: Procès-verbal de mise en service et notice d'utilisation remis
+      it: Verbale di messa in servizio e istruzioni d'uso consegnati
+  meets:
+  - pragmaticbim:requirement/sia-385-1
+  - pragmaticbim:requirement/svgw-w3

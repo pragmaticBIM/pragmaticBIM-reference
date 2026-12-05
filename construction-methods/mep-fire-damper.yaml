@@ -1,0 +1,104 @@
+id: pragmaticbim:method/mep-fire-damper
+code: CM-MEP-FIRE-DAMPER
+sort_order: 82
+status: active
+name:
+  en: Fire damper
+  de: Brandschutzklappe
+  fr: Clapet coupe-feu
+  it: Serranda tagliafuoco
+description:
+  en: Certified fire damper set in a fire-rated wall or slab, firestopped as tested, and connected to
+    the ductwork.
+  de: Zertifizierte Brandschutzklappe in brandabschnittsbildender Wand oder Decke versetzt, gemäss Prüfung
+    abgeschottet und an die Kanäle angeschlossen.
+  fr: Clapet coupe-feu certifié posé dans un mur ou une dalle coupe-feu, calfeutré coupe-feu selon l'essai,
+    et raccordé aux gaines.
+  it: Serranda tagliafuoco certificata posizionata in parete o soletta tagliafuoco, sigillata antincendio
+    secondo la prova, e collegata ai canali.
+product: pragmaticbim:product/mtp-fire-fire-damper
+trade: hvac
+result:
+- pragmaticbim:element/mep-damper
+preconditions:
+- primary-structure-complete
+- distribution-network-ready
+steps:
+- key: set
+  name:
+    en: Set damper
+    de: Klappe versetzen
+    fr: Poser le clapet
+    it: Posizionare la serranda
+  requires:
+  - primary-structure-complete
+  produces:
+  - damper-set
+  adds_products:
+  - pragmaticbim:product/mtp-fire-fire-damper
+  checklist:
+  - en: Damper set in the fire-rated wall or slab in the tested orientation and position
+    de: Klappe in geprüfter Einbaulage in der brandabschnittsbildenden Wand bzw. Decke versetzt
+    fr: Clapet posé dans le mur ou la dalle coupe-feu dans l'orientation et la position d'essai
+    it: Serranda posizionata nella parete o soletta tagliafuoco nell'orientamento e posizione di prova
+  tolerances:
+  - kind: device-position
+- key: firestop
+  name:
+    en: Firestop
+    de: Abschotten
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - damper-set
+  produces:
+  - damper-firestopped
+  trades:
+  - fire-protection
+  checklist:
+  - en: Annular gap closed with the system tested for the damper
+    de: Ringspalt mit dem für die Klappe geprüften System verschlossen
+    fr: Jeu annulaire fermé avec le système testé pour le clapet
+    it: Interstizio anulare chiuso con il sistema collaudato per la serranda
+  inspection:
+    kind: hold
+    description:
+      en: Installation checked against the certificate before ducts are connected
+      de: Einbau vor dem Anschliessen der Kanäle gegen das Zertifikat geprüft
+      fr: Pose contrôlée par rapport au certificat avant le raccordement des gaines
+      it: Installazione controllata rispetto al certificato prima del collegamento dei canali
+  meets:
+  - pragmaticbim:requirement/vkf-25-15
+- key: connect
+  name:
+    en: Connect ducts
+    de: Kanäle anschliessen
+    fr: Raccorder les gaines
+    it: Collegare i canali
+  requires:
+  - damper-firestopped
+  - distribution-network-ready
+  produces:
+  - damper-connected
+  checklist:
+  - en: Ducts connected with flexible connectors, inspection opening accessible
+    de: Kanäle mit elastischen Stutzen angeschlossen, Revisionsöffnung zugänglich
+    fr: Gaines raccordées avec manchons souples, ouverture de visite accessible
+    it: Canali collegati con manicotti flessibili, apertura di ispezione accessibile
+- key: function-test
+  name:
+    en: Function test
+    de: Funktionsprüfung
+    fr: Essai de fonctionnement
+    it: Prova di funzionamento
+  requires:
+  - damper-connected
+  produces:
+  - damper-in-service
+  checklist:
+  - en: Damper released and reset, closing confirmed at the end switch
+    de: Klappe ausgelöst und zurückgestellt, Schliessung am Endschalter bestätigt
+    fr: Clapet déclenché et réarmé, fermeture confirmée au contact de fin de course
+    it: Serranda rilasciata e ripristinata, chiusura confermata al finecorsa
+  meets:
+  - pragmaticbim:requirement/vkf-25-15

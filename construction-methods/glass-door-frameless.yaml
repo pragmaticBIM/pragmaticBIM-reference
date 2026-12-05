@@ -1,0 +1,98 @@
+id: pragmaticbim:method/glass-door-frameless
+code: CM-GLASS-DOOR-FRAMELESS
+sort_order: 40
+status: active
+name:
+  en: Frameless glass door
+  de: Ganzglastür
+  fr: Porte tout verre
+  it: Porta tutto vetro
+description:
+  en: Toughened glass leaf on patch fittings, pivots, or a top track, without a frame.
+  de: Einscheibensicherheitsglas-Flügel mit Eckbeschlägen, Drehlagern oder Laufschiene, ohne Rahmen.
+  fr: Vantail en verre trempé sur ferrures d'angle, pivots ou rail haut, sans cadre.
+  it: Anta in vetro temperato su ferramenta d'angolo, perni o guida superiore, senza telaio.
+product: pragmaticbim:product/dcp-glass-frameless
+trade: glazing
+result:
+- pragmaticbim:element/architecture-door-interior
+- pragmaticbim:element/architecture-door-exterior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size, position, and finished floor level checked
+    de: Rohbaumass, Lage und Fertigbodenhöhe geprüft
+    fr: Cote de gros œuvre, position et niveau du sol fini contrôlés
+    it: Quota grezza, posizione e quota del pavimento finito controllate
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: fittings
+  name:
+    en: Floor spring and top fittings
+    de: Bodentürschliesser und Oberlager
+    fr: Ferme-porte encastré et ferrures hautes
+    it: Chiudiporta a pavimento e supporti superiori
+  requires:
+  - opening-accepted
+  produces:
+  - frame-set
+  checklist:
+  - en: Floor spring set in the screed at the modelled position
+    de: Bodentürschliesser an modellierter Position im Unterlagsboden gesetzt
+    fr: Ferme-porte encastré posé dans la chape à la position modélisée
+    it: Chiudiporta a pavimento posato nel massetto alla posizione modellata
+  - en: Top pivot or track aligned vertically over it
+    de: Oberlager bzw. Laufschiene lotrecht darüber ausgerichtet
+    fr: Pivot haut ou rail aligné verticalement au-dessus
+    it: Perno superiore o guida allineati verticalmente sopra
+  tolerances:
+  - kind: verticality
+  - kind: levelness
+- key: leaf
+  name:
+    en: Hang leaf and fit hardware
+    de: Türblatt einhängen und beschlagen
+    fr: Pose du vantail et de la quincaillerie
+    it: Montaggio dell'anta e della ferramenta
+  requires:
+  - frame-set
+  produces:
+  - leaf-hung
+  adds_products:
+  - pragmaticbim:product/dcp-glass-frameless
+  checklist:
+  - en: Glass leaf hung on fittings, gaps even
+    de: Glasflügel an Beschlägen eingehängt, Fugen gleichmässig
+    fr: Vantail vitré posé sur ferrures, jeux réguliers
+    it: Anta in vetro montata sulle ferramenta, giochi uniformi
+  tolerances:
+  - kind: joint-width
+- key: function-test
+  name:
+    en: Function test
+    de: Funktionsprüfung
+    fr: Essai de fonctionnement
+    it: Prova di funzionamento
+  requires:
+  - leaf-hung
+  produces:
+  - door-complete
+  checklist:
+  - en: Door opens, closes, and latches without binding, seals continuous
+    de: Tür öffnet, schliesst und rastet ohne Klemmen, Dichtungen umlaufend
+    fr: Porte ouvre, ferme et s'enclenche sans coincer, joints continus
+    it: Porta apre, chiude e scatta senza inceppamenti, guarnizioni continue
+  meets:
+  - pragmaticbim:requirement/sia-343

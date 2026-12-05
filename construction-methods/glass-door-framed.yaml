@@ -1,0 +1,133 @@
+id: pragmaticbim:method/glass-door-framed
+code: CM-GLASS-DOOR-FRAMED
+sort_order: 39
+status: active
+name:
+  en: Framed glazed door
+  de: Gerahmte Glastür
+  fr: Porte vitrée à cadre
+  it: Porta vetrata a telaio
+description:
+  en: Door with glazed leaf in a metal or wood frame.
+  de: Tür mit verglastem Flügel in Metall- oder Holzrahmen.
+  fr: Porte à vantail vitré dans un cadre métal ou bois.
+  it: Porta con anta vetrata in telaio metallo o legno.
+product: pragmaticbim:product/dcp-glass-framed
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-door-interior
+- pragmaticbim:element/architecture-door-exterior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size, position, and finished floor level checked
+    de: Rohbaumass, Lage und Fertigbodenhöhe geprüft
+    fr: Cote de gros œuvre, position et niveau du sol fini contrôlés
+    it: Quota grezza, posizione e quota del pavimento finito controllate
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: frame
+  name:
+    en: Set frame
+    de: Zarge setzen
+    fr: Pose de l'huisserie
+    it: Posa del telaio
+  requires:
+  - opening-accepted
+  produces:
+  - frame-set
+  adds_products:
+  - pragmaticbim:product/dcp-glass-framed
+  checklist:
+  - en: Frame set plumb and square, fixed at the specified points
+    de: Zarge lot- und winkelrecht gesetzt, an den vorgegebenen Punkten befestigt
+    fr: Huisserie posée d'aplomb et d'équerre, fixée aux points prescrits
+    it: Telaio posato a piombo e a squadra, fissato ai punti prescritti
+  - en: Joint between frame and wall filled as specified
+    de: Fuge zwischen Zarge und Wand gemäss Vorgabe gefüllt
+    fr: Joint entre huisserie et mur rempli selon prescription
+    it: Giunto tra telaio e parete riempito secondo specifica
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+- key: seal
+  name:
+    en: Seal connection
+    de: Anschluss abdichten
+    fr: Étanchéité du raccordement
+    it: Sigillatura del collegamento
+  requires:
+  - frame-set
+  produces:
+  - connection-sealed
+  trades:
+  - joint-sealing
+  checklist:
+  - en: Inner airtight and outer weathertight connection tapes applied
+    de: Innen luftdichtes und aussen schlagregendichtes Anschlussband angebracht
+    fr: Bandes de raccordement intérieures étanches à l'air et extérieures étanches à la pluie battante
+      appliquées
+    it: Nastri di collegamento interni a tenuta all'aria ed esterni a tenuta alla pioggia battente applicati
+  - en: Threshold sealed to the floor waterproofing
+    de: Schwelle an die Bodenabdichtung angeschlossen
+    fr: Seuil raccordé à l'étanchéité de sol
+    it: Soglia collegata all'impermeabilizzazione del pavimento
+  inspection:
+    kind: hold
+    description:
+      en: Connection seals inspected before reveals are closed
+      de: Anschlussabdichtung vor dem Schliessen der Leibungen abgenommen
+      fr: Étanchéité de raccordement réceptionnée avant la fermeture des tableaux
+      it: Sigillatura del collegamento collaudata prima della chiusura degli intradossi
+- key: leaf
+  name:
+    en: Hang leaf and fit hardware
+    de: Türblatt einhängen und beschlagen
+    fr: Pose du vantail et de la quincaillerie
+    it: Montaggio dell'anta e della ferramenta
+  requires:
+  - connection-sealed
+  produces:
+  - leaf-hung
+  trades:
+  - glazing
+  checklist:
+  - en: Safety glass marked, glazing beads fixed
+    de: Sicherheitsglas gekennzeichnet, Glasleisten befestigt
+    fr: Verre de sécurité marqué, parcloses fixées
+    it: Vetro di sicurezza marcato, fermavetri fissati
+  - en: Leaf adjusted, hardware fitted
+    de: Flügel justiert, Beschläge montiert
+    fr: Vantail réglé, quincaillerie montée
+    it: Anta regolata, ferramenta montata
+  tolerances:
+  - kind: joint-width
+- key: function-test
+  name:
+    en: Function test
+    de: Funktionsprüfung
+    fr: Essai de fonctionnement
+    it: Prova di funzionamento
+  requires:
+  - leaf-hung
+  produces:
+  - door-complete
+  checklist:
+  - en: Door opens, closes, and latches without binding, seals continuous
+    de: Tür öffnet, schliesst und rastet ohne Klemmen, Dichtungen umlaufend
+    fr: Porte ouvre, ferme et s'enclenche sans coincer, joints continus
+    it: Porta apre, chiude e scatta senza inceppamenti, guarnizioni continue
+  meets:
+  - pragmaticbim:requirement/sia-343

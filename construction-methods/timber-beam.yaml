@@ -1,0 +1,75 @@
+id: pragmaticbim:method/timber-beam
+code: CM-TIMBER-BEAM
+sort_order: 172
+status: active
+name:
+  en: Timber beam
+  de: Holzträger
+  fr: Poutre en bois
+  it: Trave in legno
+description:
+  en: Solid or glulam timber beam set on bearings and connected with metal fasteners.
+  de: Vollholz- oder Brettschichtholzträger, auf Auflager gesetzt und mit Stahlverbindern verbunden.
+  fr: Poutre en bois massif ou en lamellé-collé, posée sur appuis et assemblée avec connecteurs métalliques.
+  it: Trave in legno massiccio o lamellare, posata su appoggi e collegata con connettori metallici.
+product: pragmaticbim:product/bmp-timber
+trade: timber
+result:
+- pragmaticbim:element/architecture-beam
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Erect and connect
+    de: Montieren und verbinden
+    fr: Monter et assembler
+    it: Montare e collegare
+  requires:
+  - position-marked
+  produces:
+  - member-complete
+  adds_products:
+  - pragmaticbim:product/bmp-timber
+  checklist:
+  - en: Member set with timber moisture checked, protected from rain
+    de: Bauteil mit geprüfter Holzfeuchte gesetzt, vor Regen geschützt
+    fr: Élément posé avec humidité du bois contrôlée, protégé de la pluie
+    it: Elemento posato con umidità del legno controllata, protetto dalla pioggia
+  - en: Connectors placed as in the structural detail
+    de: Verbindungsmittel gemäss Tragwerksdetail gesetzt
+    fr: Connecteurs posés selon le détail de structure
+    it: Mezzi di collegamento posati secondo il dettaglio strutturale
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  - kind: levelness
+  inspection:
+    kind: hold
+    description:
+      en: Connections inspected before loading
+      de: Verbindungen vor Belastung abgenommen
+      fr: Assemblages réceptionnés avant chargement
+      it: Collegamenti collaudati prima del carico
+  meets:
+  - pragmaticbim:requirement/sia-265

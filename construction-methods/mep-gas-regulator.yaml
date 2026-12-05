@@ -1,0 +1,102 @@
+id: pragmaticbim:method/mep-gas-regulator
+code: CM-MEP-GAS-REGULATOR
+sort_order: 88
+status: active
+name:
+  en: Gas pressure regulator
+  de: Gasdruckregler
+  fr: Détendeur de gaz
+  it: Riduttore di pressione gas
+description:
+  en: Gas pressure regulator mounted at the gas service entry with main shut-off valve and meter.
+  de: Gasdruckregler beim Gashausanschluss mit Hauptabsperrarmatur und Zähler montiert.
+  fr: Détendeur de gaz monté au branchement gaz avec vanne d'arrêt principale et compteur.
+  it: Riduttore di pressione gas montato all'allaccio gas con valvola di intercettazione principale e
+    contatore.
+product: pragmaticbim:product/mup-sm-gas-regulator
+trade: plumbing
+result:
+- pragmaticbim:element/mep-gas-regulator
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+steps:
+- key: place
+  name:
+    en: Mount regulator
+    de: Regler montieren
+    fr: Monter le détendeur
+    it: Montare il riduttore
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-sm-gas-regulator
+  checklist:
+  - en: Regulator mounted after the main shut-off valve, accessible and ventilated
+    de: Regler nach der Hauptabsperrarmatur montiert, zugänglich und belüftet
+    fr: Détendeur monté après la vanne d'arrêt principale, accessible et ventilé
+    it: Riduttore montato dopo la valvola di intercettazione principale, accessibile e ventilato
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Flexible connections, shut-off valves, strainers, and measuring points fitted at the unit
+    de: Kompensatoren, Absperrarmaturen, Schmutzfänger und Messstellen am Gerät montiert
+    fr: Compensateurs, vannes d'arrêt, filtres et points de mesure montés sur l'appareil
+    it: Compensatori, valvole di intercettazione, filtri e punti di misura montati sull'apparecchio
+  - en: Pipework supported independently so that no loads act on the unit connections
+    de: Leitungen unabhängig abgestützt, keine Lasten auf den Geräteanschlüssen
+    fr: Tuyauteries supportées indépendamment, sans charges sur les raccords de l'appareil
+    it: Tubazioni supportate indipendentemente, senza carichi sui collegamenti dell'apparecchio
+- key: pressure-test
+  name:
+    en: Gas tightness test
+    de: Gasdichtheitsprüfung
+    fr: Essai d'étanchéité gaz
+    it: Prova di tenuta gas
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Load test and tightness test of the gas line carried out
+    de: Belastungs- und Dichtheitsprüfung der Gasleitung durchgeführt
+    fr: Essai de charge et d'étanchéité de la conduite de gaz effectués
+    it: Prova di carico e di tenuta della linea gas eseguite
+  inspection:
+    kind: hold
+    description:
+      en: Tightness test recorded and gas supply released by the utility
+      de: Dichtheitsprüfung protokolliert und Gaszufuhr durch den Versorger freigegeben
+      fr: Essai d'étanchéité consigné et alimentation gaz libérée par le fournisseur
+      it: Prova di tenuta registrata e fornitura gas rilasciata dal fornitore
+  meets:
+  - pragmaticbim:requirement/svgw-g1
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - pipework-tested
+  produces:
+  - regulator-commissioned
+  checklist:
+  - en: Line purged, outlet pressure set, and safety shut-off tested
+    de: Leitung gespült, Ausgangsdruck eingestellt und Sicherheitsabsperrventil geprüft
+    fr: Conduite purgée, pression de sortie réglée et vanne de sécurité contrôlée
+    it: Linea spurgata, pressione di uscita impostata e valvola di sicurezza controllata

@@ -1,0 +1,102 @@
+id: pragmaticbim:method/prefab-modular-metal-facade
+code: CM-PREFAB-MODULAR-METAL-FACADE
+sort_order: 142
+status: active
+name:
+  en: Prefabricated modular metal facade
+  de: Vorgefertigte Metall-Modulfassade
+  fr: Façade métallique modulaire préfabriquée
+  it: Facciata metallica modulare prefabbricata
+description:
+  en: Storey-high metal facade modules with integrated insulation and cladding, hung on anchors.
+  de: Geschosshohe Metall-Fassadenmodule mit integrierter Dämmung und Bekleidung, an Ankern eingehängt.
+  fr: Modules de façade métalliques de hauteur d'étage avec isolation et bardage intégrés, accrochés sur
+    ancrages.
+  it: Moduli di facciata metallici a tutta altezza con isolamento e rivestimento integrati, montati su
+    ancoraggi.
+product: pragmaticbim:product/facp-prefab-modular-metal
+trade: facade
+result:
+- pragmaticbim:element/architecture-wall-cladding-exterior
+preconditions:
+- exterior-wall-complete
+steps:
+- key: anchors
+  name:
+    en: Anchors
+    de: Anker
+    fr: Ancrages
+    it: Ancoraggi
+  requires:
+  - exterior-wall-complete
+  produces:
+  - anchors-set
+  trades:
+  - surveying
+  checklist:
+  - en: Anchors set out from the module grid and fixed
+    de: Anker gemäss Modulraster abgesteckt und befestigt
+    fr: Ancrages implantés selon la trame des modules et fixés
+    it: Ancoraggi tracciati secondo la griglia dei moduli e fissati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: delivery-check
+  name:
+    en: Delivery check
+    de: Eingangskontrolle
+    fr: Contrôle à la livraison
+    it: Controllo in ingresso
+  requires:
+  - anchors-set
+  produces:
+  - modules-accepted
+  adds_products:
+  - pragmaticbim:product/facp-prefab-modular-metal
+  checklist:
+  - en: Module numbers match the installation sequence, no damage
+    de: Modulnummern gemäss Montagereihenfolge, keine Beschädigungen
+    fr: Numéros de modules conformes à la séquence de montage, sans dommages
+    it: Numeri dei moduli conformi alla sequenza di montaggio, senza danni
+- key: hang
+  name:
+    en: Hang modules
+    de: Module einhängen
+    fr: Accrochage des modules
+    it: Montaggio dei moduli
+  requires:
+  - modules-accepted
+  produces:
+  - modules-hung
+  checklist:
+  - en: Modules hung in sequence, adjusted, and secured
+    de: Module in Reihenfolge eingehängt, justiert und gesichert
+    fr: Modules accrochés dans l'ordre, réglés et sécurisés
+    it: Moduli montati in sequenza, regolati e assicurati
+  tolerances:
+  - kind: alignment
+  - kind: joint-width
+- key: joints
+  name:
+    en: Joints and closures
+    de: Fugen und Abschlüsse
+    fr: Joints et habillages
+    it: Giunti e chiusure
+  requires:
+  - modules-hung
+  produces:
+  - facade-complete
+  trades:
+  - joint-sealing
+  - sheet-metal
+  checklist:
+  - en: Module joints sealed airtight and weathertight
+    de: Modulfugen luft- und schlagregendicht geschlossen
+    fr: Joints de modules fermés étanches à l'air et à la pluie battante
+    it: Giunti dei moduli chiusi a tenuta d'aria e di pioggia battente
+  - en: Fire barriers at storey lines where required
+    de: Brandsperren auf Geschosshöhe wo gefordert
+    fr: Coupe-feu à hauteur d'étage où exigé
+    it: Barriere antincendio a quota di piano dove richiesto
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

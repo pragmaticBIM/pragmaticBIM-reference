@@ -1,0 +1,81 @@
+id: pragmaticbim:method/mep-network-rack
+code: CM-MEP-NETWORK-RACK
+sort_order: 97
+status: active
+name:
+  en: Network rack and switch
+  de: Netzwerkrack und Switch
+  fr: Baie réseau et switch
+  it: Rack di rete e switch
+description:
+  en: Network rack set in the communications room with active switches mounted, powered, and configured.
+  de: Netzwerkrack im Technikraum aufgestellt, aktive Switches montiert, versorgt und konfiguriert.
+  fr: Baie réseau placée dans le local technique, switches actifs montés, alimentés et configurés.
+  it: Rack di rete posizionato nel locale tecnico, switch attivi montati, alimentati e configurati.
+product: pragmaticbim:product/mup-data-network-switch
+trade: telecommunications
+result:
+- pragmaticbim:element/mep-communications-appliance
+preconditions:
+- plant-room-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Set rack
+    de: Rack aufstellen
+    fr: Poser la baie
+    it: Posizionare il rack
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  checklist:
+  - en: Rack set, levelled, fixed against tipping, and earthed
+    de: Rack aufgestellt, ausgerichtet, gegen Kippen gesichert und geerdet
+    fr: Baie posée, mise de niveau, fixée contre le basculement et mise à la terre
+    it: Rack posizionato, livellato, fissato contro il ribaltamento e messo a terra
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: mount-switches
+  name:
+    en: Mount switches
+    de: Switches montieren
+    fr: Monter les switches
+    it: Montare gli switch
+  requires:
+  - unit-placed
+  - power-supply-available
+  produces:
+  - switches-mounted
+  adds_products:
+  - pragmaticbim:product/mup-data-network-switch
+  checklist:
+  - en: Switches mounted with airflow direction matching the room cooling
+    de: Switches mit zur Raumkühlung passender Luftrichtung montiert
+    fr: Switches montés avec sens d'air correspondant au refroidissement du local
+    it: Switch montati con direzione del flusso d'aria coerente con il raffreddamento del locale
+  - en: Redundant power supplies on separate circuits
+    de: Redundante Netzteile an getrennten Stromkreisen
+    fr: Alimentations redondantes sur circuits séparés
+    it: Alimentatori ridondanti su circuiti separati
+- key: configure
+  name:
+    en: Patch and configure
+    de: Patchen und konfigurieren
+    fr: Brasser et configurer
+    it: Patchare e configurare
+  requires:
+  - switches-mounted
+  produces:
+  - network-operational
+  checklist:
+  - en: Ports patched per the port list, configuration loaded and backed up
+    de: Ports gemäss Portliste gepatcht, Konfiguration eingespielt und gesichert
+    fr: Ports brassés selon la liste des ports, configuration chargée et sauvegardée
+    it: Porte patchate secondo la lista porte, configurazione caricata e salvata
+  - en: Uplinks and network segments tested
+    de: Uplinks und Netzsegmente geprüft
+    fr: Uplinks et segments de réseau contrôlés
+    it: Uplink e segmenti di rete controllati

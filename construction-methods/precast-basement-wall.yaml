@@ -1,0 +1,82 @@
+id: pragmaticbim:method/precast-basement-wall
+code: CM-PRECAST-BASEMENT-WALL
+sort_order: 135
+status: active
+name:
+  en: Precast basement wall
+  de: Betonelement-Untergeschosswand
+  fr: Mur de sous-sol en éléments préfabriqués
+  it: Parete di cantina in elementi prefabbricati
+description:
+  en: Basement wall of precast or double-wall elements set on the base slab and filled or connected on
+    site.
+  de: Untergeschosswand aus Fertig- oder Doppelwandelementen, auf der Bodenplatte versetzt und vor Ort
+    verfüllt bzw. verbunden.
+  fr: Mur de sous-sol en éléments préfabriqués ou double paroi, posés sur la dalle de base et remplis
+    ou assemblés sur site.
+  it: Parete di cantina in elementi prefabbricati o a doppia parete, posati sulla soletta di base e riempiti
+    o collegati in cantiere.
+product: pragmaticbim:product/fdp-retaining-precast
+trade: precast-erection
+result:
+- pragmaticbim:element/structural-wall
+- pragmaticbim:element/architecture-wall-exterior
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - layout-marked
+  trades:
+  - surveying
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Set elements
+    de: Elemente versetzen
+    fr: Pose des éléments
+    it: Posa degli elementi
+  requires:
+  - layout-marked
+  produces:
+  - elements-set
+  adds_products:
+  - pragmaticbim:product/fdp-retaining-precast
+  checklist:
+  - en: Elements set on shims, braced, joints aligned
+    de: Elemente auf Futterplatten versetzt, abgestützt, Fugen ausgerichtet
+    fr: Éléments posés sur cales, étayés, joints alignés
+    it: Elementi posati su spessori, puntellati, giunti allineati
+  tolerances:
+  - kind: verticality
+  - kind: joint-width
+- key: fill
+  name:
+    en: Core fill and joints
+    de: Kernbeton und Fugen
+    fr: Béton de noyau et joints
+    it: Calcestruzzo del nucleo e giunti
+  requires:
+  - elements-set
+  produces:
+  - wall-complete
+  trades:
+  - concrete
+  - waterproofing
+  checklist:
+  - en: Core concrete placed in lifts, joint seals installed
+    de: Kernbeton lagenweise eingebracht, Fugenabdichtung eingebaut
+    fr: Béton de noyau mis en place par couches, étanchéité des joints installée
+    it: Calcestruzzo del nucleo gettato a strati, sigillatura giunti installata
+  meets:
+  - pragmaticbim:requirement/sia-262
+  - pragmaticbim:requirement/sia-272

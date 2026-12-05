@@ -1,0 +1,99 @@
+id: pragmaticbim:method/micropile
+code: CM-MICROPILE
+sort_order: 124
+status: active
+name:
+  en: Micropile
+  de: Mikropfahl
+  fr: Micropieu
+  it: Micropalo
+description:
+  en: Small-diameter drilled pile with a steel bar or tube, grouted under pressure.
+  de: Gebohrter Pfahl kleinen Durchmessers mit Stahlstab oder -rohr, unter Druck verpresst.
+  fr: Pieu foré de petit diamètre avec barre ou tube d'acier, injecté sous pression.
+  it: Palo trivellato di piccolo diametro con barra o tubo d'acciaio, iniettato sotto pressione.
+product: pragmaticbim:product/fdp-micro-pile-grouted
+trade: specialist-foundation
+result:
+- pragmaticbim:element/structural-footing
+preconditions:
+- excavation-complete
+steps:
+- key: platform
+  name:
+    en: Piling platform and setting out
+    de: Arbeitsebene und Absteckung
+    fr: Plateforme de travail et implantation
+    it: Piano di lavoro e tracciamento
+  requires:
+  - excavation-complete
+  produces:
+  - pile-positions-marked
+  trades:
+  - surveying
+  - earthworks
+  checklist:
+  - en: Working platform able to carry the rig
+    de: Arbeitsebene für das Bohrgerät tragfähig
+    fr: Plateforme de travail apte à porter l'engin
+    it: Piano di lavoro idoneo a sostenere la macchina
+  - en: Pile positions set out from the model
+    de: Pfahlpositionen gemäss Modell abgesteckt
+    fr: Positions des pieux implantées selon le modèle
+    it: Posizioni dei pali tracciate secondo il modello
+  tolerances:
+  - kind: alignment
+- key: drill-grout
+  name:
+    en: Drill and grout
+    de: Bohren und Verpressen
+    fr: Forage et injection
+    it: Trivellazione e iniezione
+  requires:
+  - pile-positions-marked
+  produces:
+  - piles-grouted
+  adds_products:
+  - pragmaticbim:product/fdp-micro-pile-grouted
+  checklist:
+  - en: Drill depth recorded, bar centred
+    de: Bohrtiefe protokolliert, Stab zentriert
+    fr: Profondeur de forage consignée, barre centrée
+    it: Profondità di trivellazione registrata, barra centrata
+  - en: Grout pressure and volume recorded
+    de: Verpressdruck und -menge protokolliert
+    fr: Pression et volume d'injection consignés
+    it: Pressione e volume di iniezione registrati
+- key: testing
+  name:
+    en: Testing and cut-off
+    de: Prüfung und Pfahlkopf
+    fr: Essais et tête de pieu
+    it: Prove e testa del palo
+  requires:
+  - piles-grouted
+  produces:
+  - piles-complete
+  trades:
+  - surveying
+  checklist:
+  - en: Integrity or load tests carried out as specified
+    de: Integritäts- bzw. Belastungsprüfungen gemäss Vorgabe durchgeführt
+    fr: Essais d'intégrité ou de charge réalisés selon prescription
+    it: Prove di integrità o di carico eseguite secondo specifica
+  - en: Pile heads cut to level, reinforcement exposed for the cap
+    de: Pfahlköpfe auf Höhe abgespitzt, Anschlussbewehrung freigelegt
+    fr: Têtes de pieux arasées de niveau, armature d'attente dégagée
+    it: Teste dei pali spuntate a livello, armatura di ripresa scoperta
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+  inspection:
+    kind: hold
+    description:
+      en: Test results and as-built positions accepted by the geotechnical engineer
+      de: Prüfergebnisse und Lage der Pfähle durch den Geotechniker freigegeben
+      fr: Résultats d'essais et positions as-built acceptés par le géotechnicien
+      it: Risultati delle prove e posizioni as-built accettati dal geotecnico
+  meets:
+  - pragmaticbim:requirement/sia-267

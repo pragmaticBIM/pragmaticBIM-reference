@@ -1,0 +1,85 @@
+id: pragmaticbim:method/timber-concrete-precast-slab
+code: CM-TIMBER-CONCRETE-PRECAST-SLAB
+sort_order: 176
+status: active
+name:
+  en: Precast timber–concrete composite slab
+  de: Holz-Beton-Verbunddecke aus Elementen
+  fr: Dalle mixte bois–béton en éléments préfabriqués
+  it: Soletta collaborante legno–calcestruzzo in elementi prefabbricati
+description:
+  en: Factory-made timber–concrete composite elements set by crane and connected on site.
+  de: Im Werk gefertigte Holz-Beton-Verbundelemente, per Kran verlegt und vor Ort verbunden.
+  fr: Éléments mixtes bois–béton fabriqués en usine, posés à la grue et assemblés sur site.
+  it: Elementi collaboranti legno–calcestruzzo prodotti in fabbrica, posati a gru e collegati in cantiere.
+product: pragmaticbim:product/ssp-timber-concrete-precast
+trade: precast-erection
+result:
+- pragmaticbim:element/architecture-slab-floor
+preconditions:
+- support-ready
+steps:
+- key: erect
+  name:
+    en: Erect elements
+    de: Elemente verlegen
+    fr: Pose des éléments
+    it: Posa degli elementi
+  requires:
+  - support-ready
+  produces:
+  - elements-laid
+  adds_products:
+  - pragmaticbim:product/ssp-timber-concrete-precast
+  checklist:
+  - en: Elements laid in erection-plan order on the specified bearing length
+    de: Elemente in der Reihenfolge des Montageplans mit vorgegebener Auflagerlänge verlegt
+    fr: Éléments posés dans l'ordre du plan de montage avec longueur d'appui prescrite
+    it: Elementi posati nell'ordine del piano di montaggio con lunghezza di appoggio prescritta
+  - en: Timber moisture content checked, elements protected from rain
+    de: Holzfeuchte geprüft, Elemente vor Regen geschützt
+    fr: Humidité du bois contrôlée, éléments protégés de la pluie
+    it: Umidità del legno controllata, elementi protetti dalla pioggia
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: connect
+  name:
+    en: Connect
+    de: Verbinden
+    fr: Assemblage
+    it: Collegamento
+  requires:
+  - elements-laid
+  produces:
+  - elements-connected
+  checklist:
+  - en: Element joints connected and grouted as in the structural detail
+    de: Elementfugen gemäss Tragwerksdetail verbunden und vergossen
+    fr: Joints d'éléments assemblés et scellés selon le détail structural
+    it: Giunti degli elementi collegati e stilati secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections and diaphragm action inspected by the structural engineer
+      de: Verbindungen und Scheibenwirkung durch den Tragwerksplaner abgenommen
+      fr: Assemblages et effet diaphragme réceptionnés par l'ingénieur civil
+      it: Collegamenti e comportamento a diaframma collaudati dall'ingegnere strutturale
+  meets:
+  - pragmaticbim:requirement/sia-265
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - elements-connected
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

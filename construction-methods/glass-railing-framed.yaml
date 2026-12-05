@@ -1,0 +1,92 @@
+id: pragmaticbim:method/glass-railing-framed
+code: CM-GLASS-RAILING-FRAMED
+sort_order: 41
+status: active
+name:
+  en: Framed glass railing
+  de: Gerahmtes Glasgeländer
+  fr: Garde-corps en verre encadré
+  it: Parapetto in vetro incorniciato
+description:
+  en: Laminated safety glass panels held in a frame or base clamp profile, with handrail.
+  de: Verbundsicherheitsglas in Rahmen oder Klemmprofil, mit Handlauf.
+  fr: Verre de sécurité feuilleté tenu dans un cadre ou un profilé de serrage, avec main courante.
+  it: Vetro di sicurezza stratificato trattenuto in telaio o profilo a morsetto, con corrimano.
+product: pragmaticbim:product/rap-glass-framed
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: posts
+  name:
+    en: Posts and fixings
+    de: Pfosten und Befestigung
+    fr: Montants et fixations
+    it: Montanti e fissaggi
+  requires:
+  - support-ready
+  produces:
+  - posts-fixed
+  trades:
+  - surveying
+  checklist:
+  - en: Post positions set out, fixings anchored into the slab or stringer edge
+    de: Pfostenpositionen abgesteckt, Befestigungen in Decken- bzw. Wangenrand verankert
+    fr: Positions des montants implantées, fixations ancrées dans le bord de dalle ou de limon
+    it: Posizioni dei montanti tracciate, fissaggi ancorati nel bordo di soletta o di cosciale
+  - en: Fixing pull-out tested on samples where required
+    de: Ausziehversuche an Mustern wo gefordert
+    fr: Essais d'arrachement des fixations sur échantillons si exigé
+    it: Prove di estrazione dei fissaggi su campioni se richiesto
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+- key: glazing
+  name:
+    en: Glazing and handrail
+    de: Verglasung und Handlauf
+    fr: Vitrage et main courante
+    it: Vetratura e corrimano
+  requires:
+  - posts-fixed
+  produces:
+  - infill-fixed
+  adds_products:
+  - pragmaticbim:product/rap-glass-framed
+  trades:
+  - glazing
+  checklist:
+  - en: Laminated safety glass marked, clamped with the specified edge cover
+    de: Verbundsicherheitsglas gekennzeichnet, mit vorgegebenem Glaseinstand geklemmt
+    fr: Verre de sécurité feuilleté marqué, serré avec l'enfoncement prescrit
+    it: Vetro di sicurezza stratificato marcato, serrato con l'incasso prescritto
+- key: check
+  name:
+    en: Height and opening check
+    de: Höhen- und Öffnungskontrolle
+    fr: Contrôle de hauteur et d'ouverture
+    it: Controllo di altezza e aperture
+  requires:
+  - infill-fixed
+  produces:
+  - railing-complete
+  checklist:
+  - en: Protective height measured from the standing surface, no climbable elements
+    de: Schutzhöhe ab Standfläche gemessen, keine Aufstiegshilfen
+    fr: Hauteur de protection mesurée depuis la surface de station, pas d'éléments grimpables
+    it: Altezza di protezione misurata dalla superficie di stazionamento, nessun elemento scalabile
+  - en: No openings larger than allowed
+    de: Keine Öffnungen grösser als zulässig
+    fr: Aucune ouverture supérieure à l'admissible
+    it: Nessuna apertura maggiore del consentito
+  inspection:
+    kind: hold
+    description:
+      en: Railing accepted against fall-protection requirements before the area is used
+      de: Geländer vor Nutzung des Bereichs auf Absturzsicherung abgenommen
+      fr: Garde-corps réceptionné pour la protection antichute avant utilisation de la zone
+      it: Parapetto collaudato per la protezione anticaduta prima dell'uso dell'area
+  meets:
+  - pragmaticbim:requirement/sia-358

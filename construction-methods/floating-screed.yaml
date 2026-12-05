@@ -1,0 +1,86 @@
+id: pragmaticbim:method/floating-screed
+code: CM-FLOATING-SCREED
+sort_order: 35
+status: active
+name:
+  en: Floating screed
+  de: Schwimmender Unterlagsboden
+  fr: Chape flottante
+  it: Massetto galleggiante
+description:
+  en: Screed laid on thermal and impact sound insulation, separated from walls by edge strips.
+  de: Unterlagsboden auf Wärme- und Trittschalldämmung, durch Randstreifen von den Wänden getrennt.
+  fr: Chape sur isolation thermique et phonique, désolidarisée des murs par bandes périphériques.
+  it: Massetto su isolamento termico e al calpestio, separato dalle pareti con fasce perimetrali.
+product: pragmaticbim:product/fcp-screed-floating
+trade: screed
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- rough-construction-dry
+steps:
+- key: insulation
+  name:
+    en: Insulation and edge strips
+    de: Dämmung und Randstreifen
+    fr: Isolation et bandes périphériques
+    it: Isolamento e fasce perimetrali
+  requires:
+  - rough-construction-dry
+  produces:
+  - insulation-laid
+  trades:
+  - insulation
+  checklist:
+  - en: Thermal and impact sound insulation laid tight, joints offset
+    de: Wärme- und Trittschalldämmung dicht gestossen, Fugen versetzt
+    fr: Isolation thermique et phonique posée jointive, joints décalés
+    it: Isolamento termico e al calpestio posato a contatto, giunti sfalsati
+  - en: Edge strips at all walls and penetrations
+    de: Randdämmstreifen an allen Wänden und Durchdringungen
+    fr: Bandes périphériques à tous les murs et pénétrations
+    it: Fasce perimetrali a tutte le pareti e penetrazioni
+  - en: Separation layer laid with lapped joints
+    de: Trennlage mit überlappten Stössen verlegt
+    fr: Couche de désolidarisation posée avec joints chevauchés
+    it: Strato di separazione posato con sormonti
+  meets:
+  - pragmaticbim:requirement/sia-181
+- key: pour
+  name:
+    en: Place screed
+    de: Unterlagsboden einbringen
+    fr: Mise en place de la chape
+    it: Getto del massetto
+  requires:
+  - insulation-laid
+  produces:
+  - screed-placed
+  adds_products:
+  - pragmaticbim:product/fcp-screed-floating
+  checklist:
+  - en: Screed thickness as specified, joints cut as in the joint plan
+    de: Dicke gemäss Vorgabe, Fugen gemäss Fugenplan geschnitten
+    fr: Épaisseur de chape selon prescription, joints coupés selon le plan de joints
+    it: Spessore del massetto secondo progetto, giunti tagliati secondo il piano dei giunti
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  - kind: slope
+  meets:
+  - pragmaticbim:requirement/sia-251
+- key: dry-out
+  name:
+    en: Dry out
+    de: Austrocknen
+    fr: Séchage
+    it: Essiccazione
+  requires:
+  - screed-placed
+  produces:
+  - screed-complete
+  checklist:
+  - en: Room ventilated, screed protected from draughts and direct sun
+    de: Raum gelüftet, Unterlagsboden vor Zugluft und direkter Sonne geschützt
+    fr: Local aéré, chape protégée des courants d'air et du soleil direct
+    it: Locale aerato, massetto protetto da correnti d'aria e sole diretto

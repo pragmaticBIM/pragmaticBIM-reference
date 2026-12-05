@@ -1,0 +1,105 @@
+id: pragmaticbim:method/insitu-concrete-stair
+code: CM-INSITU-CONCRETE-STAIR
+sort_order: 56
+status: active
+name:
+  en: In-situ concrete stair
+  de: Ortbetontreppe
+  fr: Escalier en béton coulé sur place
+  it: Scala in calcestruzzo gettato in opera
+description:
+  en: Reinforced concrete flight cast in stepped formwork on site, often acoustically separated.
+  de: Stahlbetonlauf vor Ort in Stufenschalung betoniert, oft akustisch getrennt.
+  fr: Volée en béton armé coulée sur place en coffrage à marches, souvent désolidarisée acoustiquement.
+  it: Rampa in cemento armato gettata in opera in cassero a gradini, spesso disgiunta acusticamente.
+product: pragmaticbim:product/srp-rc-insitu
+trade: concrete
+result:
+- pragmaticbim:element/architecture-stair
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - position-marked
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Reinforcement placed, acoustic bearings at landings where specified
+    de: Bewehrung verlegt, Trittschalllager an Podesten wo vorgegeben
+    fr: Armature posée, appuis antivibratoires aux paliers si prescrit
+    it: Armatura posata, appoggi anticalpestio ai pianerottoli se prescritto
+  tolerances:
+  - kind: concrete-cover
+- key: formwork
+  name:
+    en: Formwork
+    de: Schalung
+    fr: Coffrage
+    it: Cassero
+  requires:
+  - reinforcement-placed
+  produces:
+  - formwork-closed
+  trades:
+  - formwork
+  checklist:
+  - en: Riser and going equal over the flight
+    de: Steigung und Auftritt über den Lauf gleich
+    fr: Hauteur et giron constants sur la volée
+    it: Alzata e pedata costanti sulla rampa
+  tolerances:
+  - kind: dimension
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement inspected before the formwork is closed
+      de: Bewehrung vor dem Schliessen der Schalung abgenommen
+      fr: Armature réceptionnée avant la fermeture du coffrage
+      it: Armatura collaudata prima della chiusura del cassero
+- key: pour
+  name:
+    en: Pour, strike, and cure
+    de: Betonieren, Ausschalen, Nachbehandeln
+    fr: Bétonnage, décoffrage et cure
+    it: Getto, scasseratura e stagionatura
+  requires:
+  - formwork-closed
+  produces:
+  - member-complete
+  adds_products:
+  - pragmaticbim:product/srp-rc-insitu
+  checklist:
+  - en: Concrete compacted, struck after the required strength, cured
+    de: Beton verdichtet, nach erforderlicher Festigkeit ausgeschalt, nachbehandelt
+    fr: Béton compacté, décoffré après la résistance requise, traité
+    it: Calcestruzzo costipato, scasserato dopo la resistenza richiesta, stagionato
+  meets:
+  - pragmaticbim:requirement/sia-262

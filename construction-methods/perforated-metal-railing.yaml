@@ -1,0 +1,90 @@
+id: pragmaticbim:method/perforated-metal-railing
+code: CM-PERFORATED-METAL-RAILING
+sort_order: 132
+status: active
+name:
+  en: Perforated metal railing
+  de: Lochblechgeländer
+  fr: Garde-corps en tôle perforée
+  it: Parapetto in lamiera forata
+description:
+  en: Railing with perforated or expanded metal infill panels between posts.
+  de: Geländer mit Füllungen aus Loch- oder Streckmetall zwischen Pfosten.
+  fr: Garde-corps avec remplissages en tôle perforée ou déployée entre montants.
+  it: Parapetto con riempimenti in lamiera forata o stirata tra montanti.
+product: pragmaticbim:product/rap-perforated-metal
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: posts
+  name:
+    en: Posts and fixings
+    de: Pfosten und Befestigung
+    fr: Montants et fixations
+    it: Montanti e fissaggi
+  requires:
+  - support-ready
+  produces:
+  - posts-fixed
+  trades:
+  - surveying
+  checklist:
+  - en: Post positions set out, fixings anchored into the slab or stringer edge
+    de: Pfostenpositionen abgesteckt, Befestigungen in Decken- bzw. Wangenrand verankert
+    fr: Positions des montants implantées, fixations ancrées dans le bord de dalle ou de limon
+    it: Posizioni dei montanti tracciate, fissaggi ancorati nel bordo di soletta o di cosciale
+  - en: Fixing pull-out tested on samples where required
+    de: Ausziehversuche an Mustern wo gefordert
+    fr: Essais d'arrachement des fixations sur échantillons si exigé
+    it: Prove di estrazione dei fissaggi su campioni se richiesto
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+- key: infill
+  name:
+    en: Infill panels and handrail
+    de: Füllungen und Handlauf
+    fr: Remplissages et main courante
+    it: Riempimenti e corrimano
+  requires:
+  - posts-fixed
+  produces:
+  - infill-fixed
+  adds_products:
+  - pragmaticbim:product/rap-perforated-metal
+  checklist:
+  - en: Panels fixed without sharp edges, handrail continuous
+    de: Füllungen ohne scharfe Kanten befestigt, Handlauf durchgehend
+    fr: Remplissages fixés sans arêtes vives, main courante continue
+    it: Riempimenti fissati senza spigoli vivi, corrimano continuo
+- key: check
+  name:
+    en: Height and opening check
+    de: Höhen- und Öffnungskontrolle
+    fr: Contrôle de hauteur et d'ouverture
+    it: Controllo di altezza e aperture
+  requires:
+  - infill-fixed
+  produces:
+  - railing-complete
+  checklist:
+  - en: Protective height measured from the standing surface, no climbable elements
+    de: Schutzhöhe ab Standfläche gemessen, keine Aufstiegshilfen
+    fr: Hauteur de protection mesurée depuis la surface de station, pas d'éléments grimpables
+    it: Altezza di protezione misurata dalla superficie di stazionamento, nessun elemento scalabile
+  - en: No openings larger than allowed
+    de: Keine Öffnungen grösser als zulässig
+    fr: Aucune ouverture supérieure à l'admissible
+    it: Nessuna apertura maggiore del consentito
+  inspection:
+    kind: hold
+    description:
+      en: Railing accepted against fall-protection requirements before the area is used
+      de: Geländer vor Nutzung des Bereichs auf Absturzsicherung abgenommen
+      fr: Garde-corps réceptionné pour la protection antichute avant utilisation de la zone
+      it: Parapetto collaudato per la protezione anticaduta prima dell'uso dell'area
+  meets:
+  - pragmaticbim:requirement/sia-358

@@ -1,0 +1,102 @@
+id: pragmaticbim:method/mep-grease-separator
+code: CM-MEP-GREASE-SEPARATOR
+sort_order: 89
+status: active
+name:
+  en: Grease separator
+  de: Fettabscheider
+  fr: Séparateur à graisses
+  it: Separatore di grassi
+description:
+  en: Grease separator set in the ground or in the basement and connected between kitchen drainage and
+    sewer.
+  de: Fettabscheider im Erdreich oder im Untergeschoss eingebaut und zwischen Küchenentwässerung und Kanalisation
+    geschaltet.
+  fr: Séparateur à graisses placé en terre ou en sous-sol et intercalé entre l'évacuation de cuisine et
+    l'égout.
+  it: Separatore di grassi posizionato nel terreno o nel piano interrato e intercalato tra lo scarico
+    cucina e la fognatura.
+product: pragmaticbim:product/mup-ww-grease-separator
+trade: plumbing
+result:
+- pragmaticbim:element/mep-tank
+preconditions:
+- excavation-complete
+- distribution-network-ready
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - excavation-complete
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-ww-grease-separator
+  trades:
+  - rigging
+  checklist:
+  - en: Separator set level on the specified bedding, access cover at finished level
+    de: Abscheider auf vorgegebenem Auflager waagrecht versetzt, Schachtabdeckung auf Fertigniveau
+    fr: Séparateur posé de niveau sur l'assise prescrite, couvercle au niveau fini
+    it: Separatore posato a livello sul letto prescritto, chiusino a livello finito
+  tolerances:
+  - kind: levelness
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Inlet, outlet, vent, and sampling chamber connected
+    de: Zulauf, Ablauf, Entlüftung und Probenahmeschacht angeschlossen
+    fr: Arrivée, départ, ventilation et regard de prélèvement raccordés
+    it: Ingresso, uscita, sfiato e pozzetto di campionamento collegati
+- key: pressure-test
+  name:
+    en: Leak test
+    de: Dichtheitsprüfung
+    fr: Essai d'étanchéité
+    it: Prova di tenuta
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Separator and pipes filled with water and tested for leaks
+    de: Abscheider und Leitungen mit Wasser gefüllt und auf Dichtheit geprüft
+    fr: Séparateur et tuyaux remplis d'eau et contrôlés pour étanchéité
+    it: Separatore e tubi riempiti d'acqua e controllati a tenuta
+  inspection:
+    kind: hold
+    description:
+      en: Leak test accepted before backfilling
+      de: Dichtheitsprüfung vor dem Hinterfüllen abgenommen
+      fr: Essai d'étanchéité réceptionné avant le remblai
+      it: Prova di tenuta collaudata prima del rinterro
+  meets:
+  - pragmaticbim:requirement/sn-592000
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - pipework-tested
+  produces:
+  - separator-commissioned
+  checklist:
+  - en: Separator filled with clean water, emptying contract in place
+    de: Abscheider mit Frischwasser gefüllt, Entsorgungsvertrag vorhanden
+    fr: Séparateur rempli d'eau claire, contrat d'évacuation en place
+    it: Separatore riempito con acqua fresca, contratto di svuotamento in essere

@@ -1,0 +1,115 @@
+id: pragmaticbim:method/cavity-floor
+code: CM-CAVITY-FLOOR
+sort_order: 14
+status: active
+name:
+  en: Cavity floor
+  de: Hohlboden
+  fr: Plancher creux
+  it: Pavimento cavo
+description:
+  en: Continuous floor of boards or poured screed on pedestals over a service void, with access hatches.
+  de: Durchgehender Boden aus Platten oder Fliessestrich auf Stützen über einem Installationshohlraum,
+    mit Revisionsöffnungen.
+  fr: Plancher continu en panneaux ou chape fluide sur plots au-dessus d'un vide technique, avec trappes
+    de visite.
+  it: Pavimento continuo in pannelli o massetto fluido su piedini sopra un vano impianti, con aperture
+    di ispezione.
+product: pragmaticbim:product/fcp-cavity-floor
+trade: flooring
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- rough-construction-dry
+steps:
+- key: pedestals
+  name:
+    en: Pedestals
+    de: Stützen
+    fr: Plots
+    it: Piedini
+  requires:
+  - rough-construction-dry
+  produces:
+  - pedestals-set
+  trades:
+  - surveying
+  checklist:
+  - en: Pedestals bonded to the slab on the grid and set to height
+    de: Stützen im Raster auf die Decke geklebt und auf Höhe eingestellt
+    fr: Plots collés sur la dalle selon le treillis et réglés en hauteur
+    it: Piedini incollati sulla soletta secondo la griglia e regolati in altezza
+  - en: Edge sealing strips at walls
+    de: Randdichtstreifen an Wänden
+    fr: Bandes d'étanchéité périphériques aux murs
+    it: Fasce di tenuta perimetrali alle pareti
+  tolerances:
+  - kind: levelness
+- key: services
+  name:
+    en: Services in the void
+    de: Installationen im Hohlraum
+    fr: Installations dans le vide
+    it: Impianti nel vano
+  requires:
+  - pedestals-set
+  produces:
+  - void-services-installed
+  trades:
+  - electrical
+  - hvac
+  checklist:
+  - en: Cables and ducts routed clear of the pedestals
+    de: Kabel und Kanäle frei von den Stützen geführt
+    fr: Câbles et gaines posés hors des plots
+    it: Cavi e canali posati liberamente dai piedini
+  inspection:
+    kind: hold
+    description:
+      en: Services in the void inspected before the floor is closed
+      de: Installationen im Hohlraum vor dem Schliessen abgenommen
+      fr: Installations dans le vide réceptionnées avant la fermeture du plancher
+      it: Impianti nel vano collaudati prima della chiusura del pavimento
+- key: deck
+  name:
+    en: Deck
+    de: Tragschicht
+    fr: Couche porteuse
+    it: Strato portante
+  requires:
+  - void-services-installed
+  produces:
+  - deck-complete
+  adds_products:
+  - pragmaticbim:product/fcp-cavity-floor
+  checklist:
+  - en: Boards laid or screed poured on the formwork boards
+    de: Platten verlegt bzw. Fliessestrich auf Schalungsplatten eingebracht
+    fr: Panneaux posés ou chape fluide coulée sur panneaux de coffrage
+    it: Pannelli posati o massetto fluido gettato su pannelli di cassero
+  - en: Access hatches at modelled positions
+    de: Revisionsöffnungen an modellierten Positionen
+    fr: Trappes de visite aux positions du modèle
+    it: Aperture di ispezione alle posizioni del modello
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+- key: skirting
+  name:
+    en: Skirting and transitions
+    de: Sockelleisten und Übergänge
+    fr: Plinthes et transitions
+    it: Zoccolini e raccordi
+  requires:
+  - deck-complete
+  produces:
+  - floor-complete
+  checklist:
+  - en: Skirting fixed, transition and movement profiles at doors
+    de: Sockelleisten befestigt, Übergangs- und Bewegungsprofile an Türen
+    fr: Plinthes fixées, profilés de transition et de dilatation aux portes
+    it: Zoccolini fissati, profili di raccordo e di dilatazione alle porte
+  - en: Floor protected until handover
+    de: Boden bis zur Übergabe geschützt
+    fr: Sol protégé jusqu'à la remise
+    it: Pavimento protetto fino alla consegna

@@ -1,0 +1,108 @@
+id: pragmaticbim:method/render-etics
+code: CM-RENDER-ETICS
+sort_order: 150
+status: active
+name:
+  en: Render on ETICS
+  de: Verputzte Aussenwärmedämmung
+  fr: Enduit sur isolation thermique par l'extérieur
+  it: Intonaco su cappotto termico
+description:
+  en: Insulation boards bonded and anchored to the wall, reinforced base coat, and finishing render.
+  de: Dämmplatten auf die Wand geklebt und gedübelt, armierter Grundputz und Deckputz.
+  fr: Panneaux d'isolation collés et chevillés au mur, sous-enduit armé et enduit de finition.
+  it: Pannelli isolanti incollati e tassellati alla parete, rasatura armata e intonaco di finitura.
+product: pragmaticbim:product/facp-render-etics
+trade: plastering
+result:
+- pragmaticbim:element/architecture-wall-cladding-exterior
+preconditions:
+- exterior-wall-complete
+steps:
+- key: base-profile
+  name:
+    en: Base profile
+    de: Sockelprofil
+    fr: Profilé de socle
+    it: Profilo di zoccolo
+  requires:
+  - exterior-wall-complete
+  produces:
+  - base-set
+  trades:
+  - surveying
+  checklist:
+  - en: Base profile fixed level above the splash zone
+    de: Sockelprofil waagrecht über der Spritzwasserzone befestigt
+    fr: Profilé de socle fixé de niveau au-dessus de la zone d'éclaboussures
+    it: Profilo di zoccolo fissato a livello sopra la zona di schizzi
+  tolerances:
+  - kind: levelness
+- key: insulation
+  name:
+    en: Bond and anchor insulation
+    de: Dämmung kleben und dübeln
+    fr: Coller et cheviller l'isolation
+    it: Incollare e tassellare l'isolamento
+  requires:
+  - base-set
+  produces:
+  - insulation-fixed
+  adds_products:
+  - pragmaticbim:product/facp-render-etics
+  trades:
+  - insulation
+  checklist:
+  - en: Boards bonded with edge-and-dab, joints offset, no adhesive in joints
+    de: Platten im Wulst-Punkt-Verfahren geklebt, Fugen versetzt, kein Kleber in Fugen
+    fr: Panneaux collés en plot-boudin, joints décalés, pas de colle dans les joints
+    it: Pannelli incollati a cordolo e punti, giunti sfalsati, niente colla nei giunti
+  - en: Anchors per the anchoring plan, fire barriers where required
+    de: Dübel gemäss Dübelplan, Brandriegel wo gefordert
+    fr: Chevilles selon le plan de chevillage, coupe-feu où exigé
+    it: Tasselli secondo il piano di tassellatura, barriere antincendio dove richiesto
+  tolerances:
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/vkf-15-15
+- key: base-coat
+  name:
+    en: Reinforced base coat
+    de: Armierungsschicht
+    fr: Sous-enduit armé
+    it: Rasatura armata
+  requires:
+  - insulation-fixed
+  produces:
+  - base-coat-applied
+  checklist:
+  - en: Mesh embedded with laps, diagonal mesh at opening corners
+    de: Gewebe mit Überlappung eingebettet, Diagonalarmierung an Öffnungsecken
+    fr: Treillis noyé avec chevauchements, treillis diagonal aux angles d'ouvertures
+    it: Rete annegata con sormonti, rete diagonale agli angoli delle aperture
+  inspection:
+    kind: hold
+    description:
+      en: Base coat inspected before the finishing render
+      de: Armierungsschicht vor dem Deckputz abgenommen
+      fr: Sous-enduit réceptionné avant l'enduit de finition
+      it: Rasatura armata collaudata prima dell'intonaco di finitura
+- key: render
+  name:
+    en: Finishing render
+    de: Deckputz
+    fr: Enduit de finition
+    it: Intonaco di finitura
+  requires:
+  - base-coat-applied
+  produces:
+  - facade-complete
+  checklist:
+  - en: Render applied in one pass per surface, texture as in the sample
+    de: Deckputz je Fläche in einem Zug, Struktur gemäss Muster
+    fr: Enduit appliqué en une passe par surface, texture conforme à l'échantillon
+    it: Intonaco applicato in una passata per superficie, texture conforme al campione
+  tolerances:
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-243

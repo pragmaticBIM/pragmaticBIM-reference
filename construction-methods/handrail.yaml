@@ -1,0 +1,57 @@
+id: pragmaticbim:method/handrail
+code: CM-HANDRAIL
+sort_order: 48
+status: active
+name:
+  en: Handrail
+  de: Handlauf
+  fr: Main courante
+  it: Corrimano
+description:
+  en: Wall-mounted or post-mounted handrail along a stair or ramp, without fall-protection infill.
+  de: Wand- oder pfostenmontierter Handlauf an Treppe oder Rampe, ohne absturzsichernde Füllung.
+  fr: Main courante murale ou sur montants le long d'un escalier ou d'une rampe, sans remplissage antichute.
+  it: Corrimano a parete o su montanti lungo una scala o rampa, senza riempimento anticaduta.
+product: pragmaticbim:product/rap-handrail
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: brackets
+  name:
+    en: Brackets
+    de: Halter
+    fr: Supports
+    it: Supporti
+  requires:
+  - support-ready
+  produces:
+  - posts-fixed
+  checklist:
+  - en: Brackets fixed at the specified height parallel to the pitch line
+    de: Halter auf vorgegebener Höhe parallel zur Lauflinie befestigt
+    fr: Supports fixés à la hauteur prescrite parallèlement à la ligne de pente
+    it: Supporti fissati all'altezza prescritta paralleli alla linea di pendenza
+  tolerances:
+  - kind: alignment
+- key: rail
+  name:
+    en: Rail
+    de: Handlauf
+    fr: Main courante
+    it: Corrimano
+  requires:
+  - posts-fixed
+  produces:
+  - railing-complete
+  adds_products:
+  - pragmaticbim:product/rap-handrail
+  checklist:
+  - en: Rail continuous across landings, ends returned
+    de: Handlauf über Podeste durchgehend, Enden zurückgeführt
+    fr: Main courante continue sur les paliers, extrémités rentrées
+    it: Corrimano continuo sui pianerottoli, estremità ripiegate
+  meets:
+  - pragmaticbim:requirement/sia-358

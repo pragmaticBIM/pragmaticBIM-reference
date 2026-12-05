@@ -1,0 +1,115 @@
+id: pragmaticbim:method/mep-transformer
+code: CM-MEP-TRANSFORMER
+sort_order: 111
+status: active
+name:
+  en: Transformer
+  de: Transformator
+  fr: Transformateur
+  it: Trasformatore
+description:
+  en: Medium-voltage transformer set in a transformer room and connected to the medium- and low-voltage
+    network.
+  de: Mittelspannungstransformator in der Trafostation aufgestellt und an Mittel- und Niederspannungsnetz
+    angeschlossen.
+  fr: Transformateur moyenne tension placé dans le local transformateur et raccordé aux réseaux MT et
+    BT.
+  it: Trasformatore di media tensione posizionato nel locale trasformatore e collegato alle reti MT e
+    BT.
+product: pragmaticbim:product/mup-elec-transformer
+trade: electrical
+result:
+- pragmaticbim:element/mep-transformer
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-elec-transformer
+  trades:
+  - rigging
+  checklist:
+  - en: Transformer set on rails or foundation, oil sump or dry-type enclosure in place
+    de: Transformator auf Schienen oder Fundament abgesetzt, Ölwanne bzw. Gehäuse für Trockentrafo vorhanden
+    fr: Transformateur posé sur rails ou fondation, bac à huile ou enveloppe pour sec présent
+    it: Trasformatore posato su rotaie o fondazione, vasca olio o involucro per secco presente
+  - en: Clearances and ventilation openings of the transformer room kept
+    de: Abstände und Lüftungsöffnungen der Trafostation eingehalten
+    fr: Distances et ouvertures de ventilation du local transformateur respectées
+    it: Distanze e aperture di ventilazione del locale trasformatore rispettate
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: terminate
+  name:
+    en: Terminate cables
+    de: Kabel anschliessen
+    fr: Raccorder les câbles
+    it: Collegare i cavi
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - cables-terminated
+  checklist:
+  - en: Medium-voltage and low-voltage cables terminated, labelled, and strain-relieved
+    de: Mittel- und Niederspannungskabel angeschlossen, beschriftet und zugentlastet
+    fr: Câbles moyenne et basse tension raccordés, étiquetés et délestés
+    it: Cavi di media e bassa tensione collegati, etichettati e scaricati dalla trazione
+  - en: Earthing system connected and earth resistance measured
+    de: Erdungsanlage angeschlossen und Erdungswiderstand gemessen
+    fr: Installation de terre raccordée et résistance de terre mesurée
+    it: Impianto di terra collegato e resistenza di terra misurata
+- key: initial-verification
+  name:
+    en: Initial verification
+    de: Erstprüfung
+    fr: Vérification initiale
+    it: Verifica iniziale
+  requires:
+  - cables-terminated
+  produces:
+  - installation-verified
+  checklist:
+  - en: Insulation resistance, loop impedance, and protective devices measured
+    de: Isolationswiderstand, Schleifenimpedanz und Schutzorgane gemessen
+    fr: Résistance d'isolement, impédance de boucle et organes de protection mesurés
+    it: Resistenza di isolamento, impedenza dell'anello e dispositivi di protezione misurati
+  inspection:
+    kind: hold
+    description:
+      en: Acceptance by the grid operator before energising
+      de: Abnahme durch den Netzbetreiber vor dem Einschalten
+      fr: Réception par le gestionnaire de réseau avant la mise sous tension
+      it: Collaudo da parte del gestore di rete prima dell'inserimento
+  meets:
+  - pragmaticbim:requirement/sn-411000
+- key: energise
+  name:
+    en: Energise and hand over
+    de: Einschalten und übergeben
+    fr: Mettre sous tension et remettre
+    it: Mettere in tensione e consegnare
+  requires:
+  - installation-verified
+  produces:
+  - unit-commissioned
+  checklist:
+  - en: Circuits energised in sequence, phase rotation and voltages checked
+    de: Stromkreise schrittweise eingeschaltet, Drehfeld und Spannungen geprüft
+    fr: Circuits mis sous tension progressivement, sens de rotation et tensions contrôlés
+    it: Circuiti inseriti progressivamente, sequenza di fase e tensioni controllate
+  - en: As-built schematic stored in the board, all outgoing circuits labelled
+    de: Revidiertes Schema im Verteiler abgelegt, alle Abgänge beschriftet
+    fr: Schéma révisé déposé dans le tableau, tous les départs étiquetés
+    it: Schema as-built depositato nel quadro, tutte le uscite etichettate

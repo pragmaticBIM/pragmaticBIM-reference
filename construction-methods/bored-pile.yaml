@@ -1,0 +1,103 @@
+id: pragmaticbim:method/bored-pile
+code: CM-BORED-PILE
+sort_order: 9
+status: active
+name:
+  en: Bored pile
+  de: Bohrpfahl
+  fr: Pieu foré
+  it: Palo trivellato
+description:
+  en: Cast-in-place concrete pile bored to the bearing stratum and reinforced with a cage.
+  de: Ortbetonpfahl, bis in die tragfähige Schicht gebohrt und mit Bewehrungskorb versehen.
+  fr: Pieu en béton coulé en place foré jusqu'à la couche portante et armé d'une cage.
+  it: Palo in calcestruzzo gettato in opera trivellato fino allo strato portante e armato con gabbia.
+product: pragmaticbim:product/fdp-pile-bored
+trade: specialist-foundation
+result:
+- pragmaticbim:element/structural-footing
+preconditions:
+- excavation-complete
+steps:
+- key: platform
+  name:
+    en: Piling platform and setting out
+    de: Arbeitsebene und Absteckung
+    fr: Plateforme de travail et implantation
+    it: Piano di lavoro e tracciamento
+  requires:
+  - excavation-complete
+  produces:
+  - pile-positions-marked
+  trades:
+  - surveying
+  - earthworks
+  checklist:
+  - en: Working platform able to carry the rig
+    de: Arbeitsebene für das Bohrgerät tragfähig
+    fr: Plateforme de travail apte à porter l'engin
+    it: Piano di lavoro idoneo a sostenere la macchina
+  - en: Pile positions set out from the model
+    de: Pfahlpositionen gemäss Modell abgesteckt
+    fr: Positions des pieux implantées selon le modèle
+    it: Posizioni dei pali tracciate secondo il modello
+  tolerances:
+  - kind: alignment
+- key: bore-cast
+  name:
+    en: Bore and cast
+    de: Bohren und Betonieren
+    fr: Forage et bétonnage
+    it: Trivellazione e getto
+  requires:
+  - pile-positions-marked
+  produces:
+  - piles-cast
+  adds_products:
+  - pragmaticbim:product/fdp-pile-bored
+  trades:
+  - concrete
+  checklist:
+  - en: Bore depth and soil layers recorded per pile
+    de: Bohrtiefe und Bodenschichten je Pfahl protokolliert
+    fr: Profondeur de forage et couches de sol consignées par pieu
+    it: Profondità di trivellazione e strati di terreno registrati per palo
+  - en: Cage placed, concrete by tremie without interruption
+    de: Korb eingestellt, Beton im Kontraktorverfahren ohne Unterbruch
+    fr: Cage mise en place, bétonnage au tube plongeur sans interruption
+    it: Gabbia inserita, getto con tubo di convogliamento senza interruzione
+  tolerances:
+  - kind: verticality
+- key: testing
+  name:
+    en: Testing and cut-off
+    de: Prüfung und Pfahlkopf
+    fr: Essais et tête de pieu
+    it: Prove e testa del palo
+  requires:
+  - piles-cast
+  produces:
+  - piles-complete
+  trades:
+  - surveying
+  checklist:
+  - en: Integrity or load tests carried out as specified
+    de: Integritäts- bzw. Belastungsprüfungen gemäss Vorgabe durchgeführt
+    fr: Essais d'intégrité ou de charge réalisés selon prescription
+    it: Prove di integrità o di carico eseguite secondo specifica
+  - en: Pile heads cut to level, reinforcement exposed for the cap
+    de: Pfahlköpfe auf Höhe abgespitzt, Anschlussbewehrung freigelegt
+    fr: Têtes de pieux arasées de niveau, armature d'attente dégagée
+    it: Teste dei pali spuntate a livello, armatura di ripresa scoperta
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+  inspection:
+    kind: hold
+    description:
+      en: Test results and as-built positions accepted by the geotechnical engineer
+      de: Prüfergebnisse und Lage der Pfähle durch den Geotechniker freigegeben
+      fr: Résultats d'essais et positions as-built acceptés par le géotechnicien
+      it: Risultati delle prove e posizioni as-built accettati dal geotecnico
+  meets:
+  - pragmaticbim:requirement/sia-267

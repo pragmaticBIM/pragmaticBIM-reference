@@ -1,0 +1,104 @@
+id: pragmaticbim:method/laminate-floor
+code: CM-LAMINATE-FLOOR
+sort_order: 59
+status: active
+name:
+  en: Laminate floor
+  de: Laminatboden
+  fr: Sol stratifié
+  it: Pavimento laminato
+description:
+  en: Click-joined laminate boards laid floating on an underlay.
+  de: Laminatdielen mit Klickverbindung schwimmend auf Unterlage verlegt.
+  fr: Lames stratifiées à emboîtement posées flottantes sur sous-couche.
+  it: Doghe laminate a click posate flottanti su sottofondo.
+product: pragmaticbim:product/fcp-laminate
+trade: flooring
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- screed-dry
+steps:
+- key: substrate-check
+  name:
+    en: Substrate check
+    de: Untergrundprüfung
+    fr: Contrôle du support
+    it: Controllo del supporto
+  requires:
+  - screed-dry
+  produces:
+  - substrate-accepted
+  checklist:
+  - en: Residual moisture measured and within the limit for the covering
+    de: Restfeuchte gemessen und innerhalb des Grenzwerts für den Belag
+    fr: Humidité résiduelle mesurée et dans la limite pour le revêtement
+    it: Umidità residua misurata e entro il limite per la pavimentazione
+  - en: Flatness, strength, and cleanliness of the screed checked
+    de: Ebenheit, Festigkeit und Sauberkeit des Unterlagsbodens geprüft
+    fr: Planéité, résistance et propreté de la chape contrôlées
+    it: Planarità, resistenza e pulizia del massetto controllate
+  tolerances:
+  - kind: flatness
+  inspection:
+    kind: hold
+    description:
+      en: Substrate accepted in writing before the covering is laid
+      de: Untergrund vor dem Verlegen schriftlich abgenommen
+      fr: Support réceptionné par écrit avant la pose du revêtement
+      it: Supporto accettato per iscritto prima della posa della pavimentazione
+- key: underlay
+  name:
+    en: Underlay
+    de: Unterlage
+    fr: Sous-couche
+    it: Sottofondo
+  requires:
+  - substrate-accepted
+  produces:
+  - substrate-prepared
+  checklist:
+  - en: Vapour barrier and impact sound underlay laid
+    de: Dampfsperre und Trittschallunterlage verlegt
+    fr: Pare-vapeur et sous-couche phonique posés
+    it: Barriera al vapore e sottofondo anticalpestio posati
+- key: lay
+  name:
+    en: Lay and bond
+    de: Verlegen und Kleben
+    fr: Pose et collage
+    it: Posa e incollaggio
+  requires:
+  - substrate-prepared
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/fcp-laminate
+  checklist:
+  - en: Boards laid floating, expansion gap at walls
+    de: Dielen schwimmend verlegt, Dehnfuge an den Wänden
+    fr: Lames posées flottantes, joint de dilatation aux murs
+    it: Doghe posate flottanti, giunto di dilatazione alle pareti
+  tolerances:
+  - kind: joint-width
+  meets:
+  - pragmaticbim:requirement/sia-253
+- key: skirting
+  name:
+    en: Skirting and transitions
+    de: Sockelleisten und Übergänge
+    fr: Plinthes et transitions
+    it: Zoccolini e raccordi
+  requires:
+  - covering-laid
+  produces:
+  - floor-complete
+  checklist:
+  - en: Skirting fixed, transition and movement profiles at doors
+    de: Sockelleisten befestigt, Übergangs- und Bewegungsprofile an Türen
+    fr: Plinthes fixées, profilés de transition et de dilatation aux portes
+    it: Zoccolini fissati, profili di raccordo e di dilatazione alle porte
+  - en: Floor protected until handover
+    de: Boden bis zur Übergabe geschützt
+    fr: Sol protégé jusqu'à la remise
+    it: Pavimento protetto fino alla consegna

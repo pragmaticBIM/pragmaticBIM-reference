@@ -1,0 +1,81 @@
+id: pragmaticbim:method/foundation-drainage
+code: CM-FOUNDATION-DRAINAGE
+sort_order: 37
+status: active
+name:
+  en: Foundation drainage and protection
+  de: Sickerleitung und Schutzschicht
+  fr: Drainage de fondation et couche de protection
+  it: Drenaggio di fondazione e strato di protezione
+description:
+  en: Perimeter drain, filter layer, and protection boards that keep water away from the basement walls.
+  de: Sickerleitung, Filterschicht und Schutzplatten, die Wasser von den Untergeschosswänden fernhalten.
+  fr: Drain périphérique, couche filtrante et panneaux de protection éloignant l'eau des murs de sous-sol.
+  it: Dreno perimetrale, strato filtrante e pannelli di protezione che tengono l'acqua lontana dalle pareti
+    di cantina.
+product: pragmaticbim:product/fdp-drainage
+trade: earthworks
+result: []
+preconditions:
+- excavation-complete
+steps:
+- key: drain
+  name:
+    en: Lay drain
+    de: Sickerleitung verlegen
+    fr: Pose du drain
+    it: Posa del dreno
+  requires:
+  - excavation-complete
+  produces:
+  - drain-laid
+  adds_products:
+  - pragmaticbim:product/fdp-drainage
+  trades:
+  - plumbing
+  checklist:
+  - en: Drain laid to fall with inspection shafts at corners
+    de: Leitung im Gefälle mit Kontrollschächten an den Ecken verlegt
+    fr: Drain posé en pente avec regards de visite aux angles
+    it: Dreno posato in pendenza con pozzetti di ispezione agli angoli
+  tolerances:
+  - kind: slope
+- key: protect
+  name:
+    en: Protection and filter
+    de: Schutz und Filter
+    fr: Protection et filtre
+    it: Protezione e filtro
+  requires:
+  - drain-laid
+  produces:
+  - walls-protected
+  checklist:
+  - en: Drainage boards on the walls, filter fleece around the gravel
+    de: Drainageplatten an den Wänden, Filtervlies um den Kies
+    fr: Panneaux drainants sur les murs, géotextile filtrant autour du gravier
+    it: Pannelli drenanti sulle pareti, tessuto filtrante intorno alla ghiaia
+- key: backfill
+  name:
+    en: Backfill
+    de: Hinterfüllung
+    fr: Remblayage
+    it: Rinterro
+  requires:
+  - walls-protected
+  produces:
+  - backfill-complete
+  checklist:
+  - en: Backfill in layers without damaging the protection
+    de: Lagenweise hinterfüllt ohne Beschädigung der Schutzschicht
+    fr: Remblayage par couches sans endommager la protection
+    it: Rinterro a strati senza danneggiare la protezione
+  inspection:
+    kind: hold
+    description:
+      en: Drain flushed and inspected before backfill is closed
+      de: Leitung vor dem Schliessen gespült und kontrolliert
+      fr: Drain rincé et contrôlé avant la fermeture du remblai
+      it: Dreno lavato e controllato prima della chiusura del rinterro
+  meets:
+  - pragmaticbim:requirement/sia-272

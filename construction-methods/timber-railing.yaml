@@ -1,0 +1,90 @@
+id: pragmaticbim:method/timber-railing
+code: CM-TIMBER-RAILING
+sort_order: 178
+status: active
+name:
+  en: Timber railing
+  de: Holzgeländer
+  fr: Garde-corps en bois
+  it: Parapetto in legno
+description:
+  en: Timber posts, infill, and handrail fixed to the slab or stair.
+  de: Holzpfosten, -füllung und -handlauf an Decke oder Treppe befestigt.
+  fr: Montants, remplissage et main courante en bois fixés à la dalle ou à l'escalier.
+  it: Montanti, riempimento e corrimano in legno fissati alla soletta o alla scala.
+product: pragmaticbim:product/rap-timber
+trade: joinery
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: posts
+  name:
+    en: Posts and fixings
+    de: Pfosten und Befestigung
+    fr: Montants et fixations
+    it: Montanti e fissaggi
+  requires:
+  - support-ready
+  produces:
+  - posts-fixed
+  trades:
+  - surveying
+  checklist:
+  - en: Post positions set out, fixings anchored into the slab or stringer edge
+    de: Pfostenpositionen abgesteckt, Befestigungen in Decken- bzw. Wangenrand verankert
+    fr: Positions des montants implantées, fixations ancrées dans le bord de dalle ou de limon
+    it: Posizioni dei montanti tracciate, fissaggi ancorati nel bordo di soletta o di cosciale
+  - en: Fixing pull-out tested on samples where required
+    de: Ausziehversuche an Mustern wo gefordert
+    fr: Essais d'arrachement des fixations sur échantillons si exigé
+    it: Prove di estrazione dei fissaggi su campioni se richiesto
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+- key: infill
+  name:
+    en: Infill and handrail
+    de: Füllung und Handlauf
+    fr: Remplissage et main courante
+    it: Riempimento e corrimano
+  requires:
+  - posts-fixed
+  produces:
+  - infill-fixed
+  adds_products:
+  - pragmaticbim:product/rap-timber
+  checklist:
+  - en: Infill at the specified spacing, handrail continuous and smooth
+    de: Füllung im vorgegebenen Abstand, Handlauf durchgehend und glatt
+    fr: Remplissage à l'écartement prescrit, main courante continue et lisse
+    it: Riempimento alla distanza prescritta, corrimano continuo e liscio
+- key: check
+  name:
+    en: Height and opening check
+    de: Höhen- und Öffnungskontrolle
+    fr: Contrôle de hauteur et d'ouverture
+    it: Controllo di altezza e aperture
+  requires:
+  - infill-fixed
+  produces:
+  - railing-complete
+  checklist:
+  - en: Protective height measured from the standing surface, no climbable elements
+    de: Schutzhöhe ab Standfläche gemessen, keine Aufstiegshilfen
+    fr: Hauteur de protection mesurée depuis la surface de station, pas d'éléments grimpables
+    it: Altezza di protezione misurata dalla superficie di stazionamento, nessun elemento scalabile
+  - en: No openings larger than allowed
+    de: Keine Öffnungen grösser als zulässig
+    fr: Aucune ouverture supérieure à l'admissible
+    it: Nessuna apertura maggiore del consentito
+  inspection:
+    kind: hold
+    description:
+      en: Railing accepted against fall-protection requirements before the area is used
+      de: Geländer vor Nutzung des Bereichs auf Absturzsicherung abgenommen
+      fr: Garde-corps réceptionné pour la protection antichute avant utilisation de la zone
+      it: Parapetto collaudato per la protezione anticaduta prima dell'uso dell'area
+  meets:
+  - pragmaticbim:requirement/sia-358

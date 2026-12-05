@@ -1,0 +1,113 @@
+id: pragmaticbim:method/mep-underfloor-heating-manifold
+code: CM-MEP-UNDERFLOOR-HEATING-MANIFOLD
+sort_order: 112
+status: active
+name:
+  en: Underfloor heating manifold
+  de: Heizkreisverteiler Fussbodenheizung
+  fr: Collecteur de chauffage par le sol
+  it: Collettore riscaldamento a pavimento
+description:
+  en: Manifold in a wall cabinet connected to the riser and to the underfloor heating loops, tested before
+    the screed is laid.
+  de: Verteiler im Wandschrank, an Steigleitung und Fussbodenheizkreise angeschlossen, vor dem Einbringen
+    des Unterlagsbodens geprüft.
+  fr: Collecteur dans une armoire murale raccordé à la colonne et aux boucles de chauffage par le sol,
+    contrôlé avant la pose de la chape.
+  it: Collettore in armadio a parete collegato alla colonna e ai circuiti di riscaldamento a pavimento,
+    controllato prima della posa del massetto.
+product: pragmaticbim:product/mtp-heat-ufh-manifold
+trade: hvac
+result:
+- pragmaticbim:element/mep-valve
+preconditions:
+- primary-structure-complete
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: cabinet
+  name:
+    en: Set manifold cabinet
+    de: Verteilerschrank setzen
+    fr: Poser l'armoire de collecteur
+    it: Posizionare l'armadio collettore
+  requires:
+  - primary-structure-complete
+  produces:
+  - cabinet-set
+  adds_products:
+  - pragmaticbim:product/mtp-heat-ufh-manifold
+  checklist:
+  - en: Cabinet set plumb in the recess at the planned height, manifold mounted
+    de: Schrank lotrecht in der Nische auf geplanter Höhe gesetzt, Verteiler montiert
+    fr: Armoire posée d'aplomb dans la niche à la hauteur prévue, collecteur monté
+    it: Armadio posizionato a piombo nella nicchia all'altezza prevista, collettore montato
+  tolerances:
+  - kind: verticality
+  - kind: device-position
+- key: connect-loops
+  name:
+    en: Connect riser and loops
+    de: Steigleitung und Heizkreise anschliessen
+    fr: Raccorder la colonne et les boucles
+    it: Collegare la colonna e i circuiti
+  requires:
+  - cabinet-set
+  - distribution-network-ready
+  produces:
+  - loops-connected
+  checklist:
+  - en: Supply and return from the riser connected with shut-off valves and heat meter
+    de: Vor- und Rücklauf ab Steigleitung mit Absperrungen und Wärmezähler angeschlossen
+    fr: Aller et retour depuis la colonne raccordés avec vannes d'arrêt et compteur de chaleur
+    it: Mandata e ritorno dalla colonna collegati con valvole di intercettazione e contatore di calore
+  - en: Heating loops connected and labelled by room
+    de: Heizkreise angeschlossen und nach Räumen beschriftet
+    fr: Boucles de chauffage raccordées et étiquetées par local
+    it: Circuiti di riscaldamento collegati e etichettati per locale
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - loops-connected
+  produces:
+  - loops-tested
+  checklist:
+  - en: Loops held at test pressure, pressure kept on while the screed is laid
+    de: Heizkreise auf Prüfdruck gehalten, Druck während des Einbringens des Unterlagsbodens belassen
+    fr: Boucles maintenues à la pression d'essai, pression maintenue pendant la pose de la chape
+    it: Circuiti mantenuti alla pressione di prova, pressione mantenuta durante la posa del massetto
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before the screed is laid
+      de: Druckprobe vor dem Einbringen des Unterlagsbodens protokolliert
+      fr: Essai de pression consigné avant la pose de la chape
+      it: Prova di pressione registrata prima della posa del massetto
+- key: balance
+  name:
+    en: Balance and heat up
+    de: Abgleichen und aufheizen
+    fr: Équilibrer et chauffer
+    it: Bilanciare e riscaldare
+  requires:
+  - loops-tested
+  - power-supply-available
+  produces:
+  - manifold-in-service
+  trades:
+  - building-automation
+  checklist:
+  - en: Loop flows set to the balancing values, room actuators connected
+    de: Kreisdurchflüsse auf die Abgleichwerte eingestellt, Stellantriebe angeschlossen
+    fr: Débits des boucles réglés aux valeurs d'équilibrage, actionneurs de pièce raccordés
+    it: Portate dei circuiti impostate ai valori di bilanciamento, attuatori ambiente collegati
+  - en: Screed heating programme run and recorded
+    de: Aufheizprogramm des Unterlagsbodens gefahren und protokolliert
+    fr: Programme de chauffe de la chape exécuté et consigné
+    it: Programma di riscaldamento del massetto eseguito e registrato
+  meets:
+  - pragmaticbim:requirement/sia-384-1

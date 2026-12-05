@@ -1,0 +1,140 @@
+id: pragmaticbim:method/glass-door-automatic
+code: CM-GLASS-DOOR-AUTOMATIC
+sort_order: 38
+status: active
+name:
+  en: Automatic glazed door
+  de: Automatische Glasschiebetür
+  fr: Porte vitrée automatique
+  it: Porta vetrata automatica
+description:
+  en: Sliding, swing, or revolving glazed door with powered drive and safety sensors.
+  de: Schiebe-, Dreh- oder Karusselltür aus Glas mit Antrieb und Sicherheitssensorik.
+  fr: Porte vitrée coulissante, battante ou tournante avec motorisation et capteurs de sécurité.
+  it: Porta vetrata scorrevole, a battente o girevole con motore e sensori di sicurezza.
+product: pragmaticbim:product/dcp-glass-automatic
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-door-interior
+- pragmaticbim:element/architecture-door-exterior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size, position, and finished floor level checked
+    de: Rohbaumass, Lage und Fertigbodenhöhe geprüft
+    fr: Cote de gros œuvre, position et niveau du sol fini contrôlés
+    it: Quota grezza, posizione e quota del pavimento finito controllate
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: frame
+  name:
+    en: Set frame and drive
+    de: Rahmen und Antrieb setzen
+    fr: Pose du cadre et de la motorisation
+    it: Posa del telaio e del motore
+  requires:
+  - opening-accepted
+  produces:
+  - frame-set
+  adds_products:
+  - pragmaticbim:product/dcp-glass-automatic
+  trades:
+  - electrical
+  checklist:
+  - en: Frame set plumb and square, fixed at the specified points
+    de: Zarge lot- und winkelrecht gesetzt, an den vorgegebenen Punkten befestigt
+    fr: Huisserie posée d'aplomb et d'équerre, fixée aux points prescrits
+    it: Telaio posato a piombo e a squadra, fissato ai punti prescritti
+  - en: Joint between frame and wall filled as specified
+    de: Fuge zwischen Zarge und Wand gemäss Vorgabe gefüllt
+    fr: Joint entre huisserie et mur rempli selon prescription
+    it: Giunto tra telaio e parete riempito secondo specifica
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+- key: seal
+  name:
+    en: Seal connection
+    de: Anschluss abdichten
+    fr: Étanchéité du raccordement
+    it: Sigillatura del collegamento
+  requires:
+  - frame-set
+  produces:
+  - connection-sealed
+  trades:
+  - joint-sealing
+  checklist:
+  - en: Inner airtight and outer weathertight connection tapes applied
+    de: Innen luftdichtes und aussen schlagregendichtes Anschlussband angebracht
+    fr: Bandes de raccordement intérieures étanches à l'air et extérieures étanches à la pluie battante
+      appliquées
+    it: Nastri di collegamento interni a tenuta all'aria ed esterni a tenuta alla pioggia battente applicati
+  - en: Threshold sealed to the floor waterproofing
+    de: Schwelle an die Bodenabdichtung angeschlossen
+    fr: Seuil raccordé à l'étanchéité de sol
+    it: Soglia collegata all'impermeabilizzazione del pavimento
+  inspection:
+    kind: hold
+    description:
+      en: Connection seals inspected before reveals are closed
+      de: Anschlussabdichtung vor dem Schliessen der Leibungen abgenommen
+      fr: Étanchéité de raccordement réceptionnée avant la fermeture des tableaux
+      it: Sigillatura del collegamento collaudata prima della chiusura degli intradossi
+- key: leaves
+  name:
+    en: Hang leaves
+    de: Flügel einhängen
+    fr: Pose des vantaux
+    it: Montaggio delle ante
+  requires:
+  - connection-sealed
+  produces:
+  - gate-installed
+  trades:
+  - glazing
+  checklist:
+  - en: Leaves hung and aligned on the drive
+    de: Flügel am Antrieb eingehängt und ausgerichtet
+    fr: Vantaux posés et alignés sur la motorisation
+    it: Ante montate e allineate sul motore
+  tolerances:
+  - kind: joint-width
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - gate-installed
+  produces:
+  - door-complete
+  trades:
+  - electrical
+  checklist:
+  - en: Sensors, escape-route function, and emergency opening tested
+    de: Sensoren, Fluchtwegfunktion und Notöffnung geprüft
+    fr: Capteurs, fonction de voie d'évacuation et ouverture de secours contrôlés
+    it: Sensori, funzione via di fuga e apertura di emergenza collaudati
+  inspection:
+    kind: hold
+    description:
+      en: Safety functions tested and recorded before handover
+      de: Sicherheitsfunktionen vor der Übergabe geprüft und protokolliert
+      fr: Fonctions de sécurité contrôlées et consignées avant la remise
+      it: Funzioni di sicurezza collaudate e registrate prima della consegna
+  meets:
+  - pragmaticbim:requirement/sia-343

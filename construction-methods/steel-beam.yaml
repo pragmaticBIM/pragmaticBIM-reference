@@ -1,0 +1,87 @@
+id: pragmaticbim:method/steel-beam
+code: CM-STEEL-BEAM
+sort_order: 159
+status: active
+name:
+  en: Steel beam
+  de: Stahlträger
+  fr: Poutre en acier
+  it: Trave in acciaio
+description:
+  en: Rolled or welded steel beam bolted to columns or walls and fire-protected.
+  de: Gewalzter oder geschweisster Stahlträger, an Stützen oder Wände geschraubt und brandgeschützt.
+  fr: Poutre en acier laminée ou soudée, boulonnée aux poteaux ou murs et protégée au feu.
+  it: Trave in acciaio laminata o saldata, bullonata a pilastri o pareti e protetta al fuoco.
+product: pragmaticbim:product/bmp-steel
+trade: steel
+result:
+- pragmaticbim:element/architecture-beam
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Erect and bolt
+    de: Montieren und verschrauben
+    fr: Monter et boulonner
+    it: Montare e bullonare
+  requires:
+  - position-marked
+  produces:
+  - element-set
+  adds_products:
+  - pragmaticbim:product/bmp-steel
+  checklist:
+  - en: Member erected as in the shop drawings, connections bolted to the specified preload
+    de: Bauteil gemäss Werkstattplänen montiert, Verbindungen mit vorgegebener Vorspannung verschraubt
+    fr: Élément monté selon les plans d'atelier, assemblages boulonnés au couple prescrit
+    it: Elemento montato secondo i piani d'officina, collegamenti bullonati al pretensionamento prescritto
+  - en: Corrosion protection touched up
+    de: Korrosionsschutz ausgebessert
+    fr: Protection anticorrosion reprise
+    it: Protezione anticorrosione ritoccata
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  - kind: levelness
+  meets:
+  - pragmaticbim:requirement/sia-263
+- key: fire-protection
+  name:
+    en: Fire protection
+    de: Brandschutz
+    fr: Protection incendie
+    it: Protezione antincendio
+  requires:
+  - element-set
+  produces:
+  - member-complete
+  trades:
+  - fire-protection
+  checklist:
+  - en: Coating or encasement to the specified rating, thickness recorded
+    de: Beschichtung oder Bekleidung gemäss Feuerwiderstand, Schichtdicke protokolliert
+    fr: Revêtement ou enrobage selon la résistance au feu, épaisseur consignée
+    it: Rivestimento o rivestimento protettivo secondo la resistenza al fuoco, spessore registrato
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

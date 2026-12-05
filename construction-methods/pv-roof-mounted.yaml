@@ -1,0 +1,89 @@
+id: pragmaticbim:method/pv-roof-mounted
+code: CM-PV-ROOF-MOUNTED
+sort_order: 145
+status: active
+name:
+  en: Rack-mounted roof photovoltaics
+  de: Aufdach-Photovoltaik
+  fr: Photovoltaïque sur toiture
+  it: Fotovoltaico su tetto
+description:
+  en: Photovoltaic modules on a mounting rack over the finished roof covering, ballasted or fixed through
+    it.
+  de: Photovoltaikmodule auf Montagegestell über der fertigen Dacheindeckung, ballastiert oder durch sie
+    befestigt.
+  fr: Modules photovoltaïques sur châssis au-dessus de la couverture finie, lestés ou fixés à travers
+    celle-ci.
+  it: Moduli fotovoltaici su telaio sopra la copertura finita, zavorrati o fissati attraverso di essa.
+product: pragmaticbim:product/rcp-pv-mounted
+trade: solar
+result:
+- pragmaticbim:element/architecture-slab-flat-roof
+- pragmaticbim:element/architecture-roof-pitched
+preconditions:
+- roof-covering-complete
+steps:
+- key: rack
+  name:
+    en: Mounting rack
+    de: Montagegestell
+    fr: Châssis de montage
+    it: Telaio di montaggio
+  requires:
+  - roof-covering-complete
+  produces:
+  - rack-installed
+  trades:
+  - surveying
+  checklist:
+  - en: Ballast or roof hooks per the wind load calculation
+    de: Ballast bzw. Dachhaken gemäss Windlastberechnung
+    fr: Lestage ou crochets de toiture selon le calcul de charge de vent
+    it: Zavorra o ganci da tetto secondo il calcolo del carico del vento
+  - en: Penetrations of the covering sealed, protection mats under ballast
+    de: Durchdringungen der Eindeckung abgedichtet, Schutzmatten unter Ballast
+    fr: Pénétrations de la couverture étanchées, nattes de protection sous lestage
+    it: Penetrazioni della copertura sigillate, materassini di protezione sotto zavorra
+  tolerances:
+  - kind: alignment
+- key: modules
+  name:
+    en: Modules
+    de: Module
+    fr: Modules
+    it: Moduli
+  requires:
+  - rack-installed
+  produces:
+  - modules-mounted
+  adds_products:
+  - pragmaticbim:product/rcp-pv-mounted
+  checklist:
+  - en: Modules clamped at the specified clamp zones
+    de: Module in den vorgegebenen Klemmbereichen geklemmt
+    fr: Modules fixés dans les zones de serrage prescrites
+    it: Moduli fissati nelle zone di serraggio prescritte
+- key: connect
+  name:
+    en: Electrical connection
+    de: Elektrischer Anschluss
+    fr: Raccordement électrique
+    it: Collegamento elettrico
+  requires:
+  - modules-mounted
+  produces:
+  - pv-connected
+  trades:
+  - electrical
+  checklist:
+  - en: Strings connected to the inverter, earthing and surge protection installed
+    de: Strings am Wechselrichter angeschlossen, Erdung und Überspannungsschutz eingebaut
+    fr: Strings raccordés à l'onduleur, mise à la terre et protection contre les surtensions installées
+    it: Stringhe collegate all'inverter, messa a terra e protezione da sovratensioni installate
+  inspection:
+    kind: hold
+    description:
+      en: Electrical inspection and string measurement before commissioning
+      de: Elektrokontrolle und Stringmessung vor der Inbetriebnahme
+      fr: Contrôle électrique et mesure des strings avant la mise en service
+      it: Controllo elettrico e misura delle stringhe prima della messa in servizio

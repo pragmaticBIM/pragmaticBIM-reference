@@ -1,0 +1,82 @@
+id: pragmaticbim:method/mep-patch-panel
+code: CM-MEP-PATCH-PANEL
+sort_order: 98
+status: active
+name:
+  en: Patch panel
+  de: Patchpanel
+  fr: Panneau de brassage
+  it: Pannello di permutazione
+description:
+  en: Patch panel mounted in the rack with horizontal cables terminated and permanent links certified.
+  de: Patchpanel im Rack montiert, horizontale Kabel aufgelegt und Übertragungsstrecken gemessen.
+  fr: Panneau de brassage monté dans le rack, câbles horizontaux raccordés et liaisons permanentes certifiées.
+  it: Pannello di permutazione montato nel rack, cavi orizzontali terminati e collegamenti permanenti
+    certificati.
+product: pragmaticbim:product/mup-data-patch-panel
+trade: telecommunications
+result:
+- pragmaticbim:element/mep-communications-appliance
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+steps:
+- key: mount
+  name:
+    en: Mount panel
+    de: Panel montieren
+    fr: Monter le panneau
+    it: Montare il pannello
+  requires:
+  - plant-room-ready
+  produces:
+  - panel-mounted
+  adds_products:
+  - pragmaticbim:product/mup-data-patch-panel
+  checklist:
+  - en: Panel mounted in the planned rack unit with cable management
+    de: Panel in der geplanten Höheneinheit mit Kabelführung montiert
+    fr: Panneau monté dans l'unité de hauteur prévue avec gestion des câbles
+    it: Pannello montato nell'unità di altezza prevista con gestione dei cavi
+- key: terminate
+  name:
+    en: Terminate cables
+    de: Kabel auflegen
+    fr: Poser les câbles
+    it: Posare i cavi
+  requires:
+  - panel-mounted
+  - distribution-network-ready
+  produces:
+  - cables-terminated
+  checklist:
+  - en: Cables terminated per the labelling scheme, bend radius kept
+    de: Kabel gemäss Beschriftungskonzept aufgelegt, Biegeradien eingehalten
+    fr: Câbles raccordés selon le schéma d'étiquetage, rayons de courbure respectés
+    it: Cavi terminati secondo lo schema di etichettatura, raggi di curvatura rispettati
+  - en: Cable screens bonded to the rack earth
+    de: Kabelschirme mit der Rack-Erdung verbunden
+    fr: Blindages des câbles reliés à la terre du rack
+    it: Schermature dei cavi collegate alla terra del rack
+- key: certify
+  name:
+    en: Certify links
+    de: Strecken messen
+    fr: Certifier les liaisons
+    it: Certificare i collegamenti
+  requires:
+  - cables-terminated
+  produces:
+  - links-certified
+  checklist:
+  - en: Every permanent link measured against the specified cabling class
+    de: Jede Übertragungsstrecke gegen die vorgegebene Verkabelungsklasse gemessen
+    fr: Chaque liaison permanente mesurée par rapport à la classe de câblage prescrite
+    it: Ogni collegamento permanente misurato rispetto alla classe di cablaggio prescritta
+  inspection:
+    kind: hold
+    description:
+      en: Measurement report for all links handed over
+      de: Messprotokoll aller Strecken übergeben
+      fr: Rapport de mesure de toutes les liaisons remis
+      it: Verbale di misura di tutti i collegamenti consegnato

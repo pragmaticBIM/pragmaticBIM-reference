@@ -1,0 +1,177 @@
+id: pragmaticbim:method/insitu-concrete-slab
+code: CM-INSITU-CONCRETE-SLAB
+sort_order: 55
+status: active
+name:
+  en: In-situ concrete slab
+  de: Ortbetondecke
+  fr: Dalle en béton coulé en place
+  it: Soletta in calcestruzzo gettato in opera
+description:
+  en: Reinforced concrete slab cast on shored formwork on site.
+  de: Stahlbetondecke vor Ort auf gespriesster Schalung betoniert.
+  fr: Dalle en béton armé coulée sur site sur coffrage étayé.
+  it: Soletta in calcestruzzo armato gettata in cantiere su cassero puntellato.
+product: pragmaticbim:product/ssp-insitu
+trade: concrete
+result:
+- pragmaticbim:element/architecture-slab-floor
+- pragmaticbim:element/architecture-slab-balcony
+- pragmaticbim:element/architecture-slab-flat-roof
+preconditions:
+- support-ready
+steps:
+- key: shoring
+  name:
+    en: Shoring
+    de: Spriessung
+    fr: Étaiement
+    it: Puntellatura
+  requires:
+  - support-ready
+  produces:
+  - shoring-standing
+  trades:
+  - surveying
+  checklist:
+  - en: Props and beams set to the shoring plan
+    de: Stützen und Träger gemäss Spriessplan gestellt
+    fr: Étais et poutres posés selon le plan d'étaiement
+    it: Puntelli e travi posti secondo il piano di puntellatura
+  - en: Soffit level set including camber
+    de: Untersichtshöhe inklusive Überhöhung eingestellt
+    fr: Niveau de sous-face réglé y compris la contre-flèche
+    it: Quota dell'intradosso regolata inclusa la controfreccia
+  tolerances:
+  - kind: levelness
+- key: formwork
+  name:
+    en: Deck formwork
+    de: Deckenschalung
+    fr: Coffrage de dalle
+    it: Cassero di soletta
+  requires:
+  - shoring-standing
+  produces:
+  - formwork-laid
+  trades:
+  - formwork
+  checklist:
+  - en: Formwork tight, edges formed, release agent applied
+    de: Schalung dicht, Ränder abgeschalt, Trennmittel aufgetragen
+    fr: Coffrage étanche, rives coffrées, agent de démoulage appliqué
+    it: Cassero stagno, bordi casserati, distaccante applicato
+  tolerances:
+  - kind: levelness
+  - kind: dimension
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - formwork-laid
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Bars placed as in the reinforcement drawings, spacers for the specified cover
+    de: Bewehrung gemäss Bewehrungsplan verlegt, Abstandhalter für die geforderte Überdeckung
+    fr: Armatures posées selon plan d'armature, cales pour l'enrobage prescrit
+    it: Armature posate secondo piano d'armatura, distanziatori per il copriferro richiesto
+  tolerances:
+  - kind: concrete-cover
+- key: embeds
+  name:
+    en: Embeds and openings
+    de: Einlagen und Aussparungen
+    fr: Inserts et réservations
+    it: Inserti e vani
+  requires:
+  - reinforcement-placed
+  produces:
+  - embeds-placed
+  adds_elements:
+  - pragmaticbim:element/architecture-opening-void
+  trades:
+  - electrical
+  - plumbing
+  - hvac
+  checklist:
+  - en: Conduits, sleeves, and box-outs fixed at the modelled positions
+    de: Leerrohre, Hülsen und Aussparungskörper an den modellierten Positionen befestigt
+    fr: Gaines, fourreaux et corps de réservation fixés aux positions modélisées
+    it: Tubi vuoti, manicotti e corpi di vano fissati alle posizioni modellate
+  tolerances:
+  - kind: opening-position
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement and embeds inspected before the pour
+      de: Bewehrung und Einlagen vor dem Betonieren abgenommen
+      fr: Armature et inserts réceptionnés avant le bétonnage
+      it: Armatura e inserti collaudati prima del getto
+- key: pour
+  name:
+    en: Pour and cure
+    de: Betonieren und Nachbehandeln
+    fr: Bétonnage et cure
+    it: Getto e maturazione
+  requires:
+  - embeds-placed
+  produces:
+  - concrete-cast
+  adds_products:
+  - pragmaticbim:product/ssp-insitu
+  checklist:
+  - en: Concrete type matches the delivery note, compacted and levelled
+    de: Betonsorte gemäss Lieferschein, verdichtet und abgezogen
+    fr: Type de béton conforme au bon de livraison, compacté et dressé
+    it: Tipo di calcestruzzo conforme al documento di consegna, compattato e tirato
+  - en: Curing applied, test specimens taken
+    de: Nachbehandlung ausgeführt, Prüfkörper entnommen
+    fr: Cure appliquée, éprouvettes prélevées
+    it: Maturazione applicata, provini prelevati
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-262
+- key: strike
+  name:
+    en: Strike
+    de: Ausschalen
+    fr: Décoffrage
+    it: Scasseratura
+  requires:
+  - concrete-cast
+  produces:
+  - slab-complete
+  checklist:
+  - en: Props removed only after the required strength is reached, back-props as planned
+    de: Stützen erst nach Erreichen der erforderlichen Festigkeit entfernt, Notstützen gemäss Plan
+    fr: Étais retirés seulement après atteinte de la résistance requise, étais de reprise selon plan
+    it: Puntelli rimossi solo dopo il raggiungimento della resistenza richiesta, puntelli di ripresa secondo
+      piano
+  tolerances:
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-414-2
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - slab-complete
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

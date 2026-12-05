@@ -1,0 +1,137 @@
+id: pragmaticbim:method/facade-glazing-unit
+code: CM-FACADE-GLAZING-UNIT
+sort_order: 29
+status: active
+name:
+  en: Facade glazing unit
+  de: Fassadenverglasungselement
+  fr: Élément de vitrage de façade
+  it: Elemento di vetrazione di facciata
+description:
+  en: Large fixed or opening glazing unit set into a facade opening or between structural members.
+  de: Grosses festes oder öffenbares Verglasungselement in einer Fassadenöffnung oder zwischen Tragwerksteilen.
+  fr: Grand élément de vitrage fixe ou ouvrant posé dans une ouverture de façade ou entre éléments porteurs.
+  it: Grande elemento di vetrazione fisso o apribile posato in un'apertura di facciata o tra elementi
+    strutturali.
+product: pragmaticbim:product/wicp-facade-unit
+trade: facade
+result:
+- pragmaticbim:element/architecture-window-exterior
+preconditions:
+- opening-ready
+steps:
+- key: opening-check
+  name:
+    en: Opening check
+    de: Öffnungskontrolle
+    fr: Contrôle de l'ouverture
+    it: Controllo dell'apertura
+  requires:
+  - opening-ready
+  produces:
+  - opening-accepted
+  checklist:
+  - en: Structural opening size and position checked against the window schedule
+    de: Rohbaumass und Lage gegen die Fensterliste geprüft
+    fr: Cote de gros œuvre et position contrôlées par rapport à la liste des fenêtres
+    it: Quota grezza e posizione controllate rispetto all'elenco finestre
+  tolerances:
+  - kind: opening-position
+  - kind: dimension
+- key: frame
+  name:
+    en: Fix frame
+    de: Rahmen befestigen
+    fr: Fixation du cadre
+    it: Fissaggio del telaio
+  requires:
+  - opening-accepted
+  produces:
+  - frame-fixed
+  adds_products:
+  - pragmaticbim:product/wicp-facade-unit
+  checklist:
+  - en: Unit lifted with vacuum lifter, set on packers, and fixed
+    de: Element mit Vakuumheber versetzt, auf Klötze gesetzt und befestigt
+    fr: Élément levé au ventouse, posé sur cales et fixé
+    it: Elemento sollevato con ventosa, posato su zeppe e fissato
+  tolerances:
+  - kind: verticality
+  - kind: levelness
+  - kind: alignment
+- key: seal
+  name:
+    en: Seal connection
+    de: Anschluss abdichten
+    fr: Étanchéité du raccordement
+    it: Sigillatura del collegamento
+  requires:
+  - frame-fixed
+  produces:
+  - connection-sealed
+  trades:
+  - joint-sealing
+  checklist:
+  - en: Inner airtight tape, insulated joint, outer weathertight tape
+    de: Innen luftdichtes Band, gedämmte Fuge, aussen schlagregendichtes Band
+    fr: Bande intérieure étanche à l'air, joint isolé, bande extérieure étanche à la pluie battante
+    it: Nastro interno a tenuta all'aria, giunto isolato, nastro esterno a tenuta alla pioggia battente
+  - en: Sill waterproofing turned up behind the frame
+    de: Brüstungsabdichtung hinter dem Rahmen hochgezogen
+    fr: Étanchéité d'allège relevée derrière le cadre
+    it: Impermeabilizzazione del davanzale risvoltata dietro il telaio
+  inspection:
+    kind: hold
+    description:
+      en: Connection seals inspected before reveals and sills are closed
+      de: Anschlussabdichtung vor dem Schliessen von Leibungen und Bänken abgenommen
+      fr: Étanchéité de raccordement réceptionnée avant la fermeture des tableaux et appuis
+      it: Sigillatura del collegamento collaudata prima della chiusura di intradossi e davanzali
+  meets:
+  - pragmaticbim:requirement/sia-331
+- key: sashes
+  name:
+    en: Glazing and sashes
+    de: Verglasung und Flügel
+    fr: Vitrage et vantaux
+    it: Vetrazione e ante
+  requires:
+  - connection-sealed
+  produces:
+  - sashes-adjusted
+  trades:
+  - glazing
+  checklist:
+  - en: Glazing set on blocks, beads fixed
+    de: Verglasung auf Klötzen gesetzt, Glasleisten befestigt
+    fr: Vitrage posé sur cales, parcloses fixées
+    it: Vetrazione posata su zeppe, fermavetri fissati
+  - en: Sashes hung and adjusted, hardware operates smoothly
+    de: Flügel eingehängt und justiert, Beschläge leichtgängig
+    fr: Vantaux posés et réglés, quincaillerie manœuvrable sans effort
+    it: Ante montate e regolate, ferramenta scorrevole
+  tolerances:
+  - kind: joint-width
+- key: sill
+  name:
+    en: Sill and finishing
+    de: Fensterbank und Abschluss
+    fr: Appui et finition
+    it: Davanzale e finitura
+  requires:
+  - sashes-adjusted
+  produces:
+  - window-complete
+  trades:
+  - sheet-metal
+  checklist:
+  - en: External sill fitted with fall and end caps
+    de: Aussenfensterbank mit Gefälle und Bordprofilen montiert
+    fr: Appui extérieur monté avec pente et embouts
+    it: Davanzale esterno montato con pendenza e terminali
+  - en: Window protected until handover
+    de: Fenster bis zur Übergabe geschützt
+    fr: Fenêtre protégée jusqu'à la remise
+    it: Finestra protetta fino alla consegna
+  tolerances:
+  - kind: slope

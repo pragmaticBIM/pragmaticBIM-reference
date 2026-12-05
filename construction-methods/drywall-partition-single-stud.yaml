@@ -1,0 +1,132 @@
+id: pragmaticbim:method/drywall-partition-single-stud
+code: CM-DRYWALL-PARTITION-SINGLE-STUD
+sort_order: 27
+status: active
+name:
+  en: Single-stud drywall partition
+  de: Einfachständerwand in Trockenbau
+  fr: Cloison à simple ossature en construction sèche
+  it: Parete a montanti singoli in costruzione a secco
+description:
+  en: Non-load-bearing interior partition on one row of metal studs, boarded on both sides with services
+    in the cavity.
+  de: Nichttragende Innenwand auf einer Reihe Metallständer, beidseitig beplankt, mit Installationen im
+    Hohlraum.
+  fr: Cloison intérieure non porteuse sur une rangée de montants métalliques, plaques des deux côtés,
+    installations dans le vide.
+  it: Parete interna non portante su una fila di montanti metallici, lastre su entrambi i lati, impianti
+    nel vano.
+product: pragmaticbim:product/swp-drywall
+trade: drywall
+result:
+- pragmaticbim:element/architecture-wall-interior
+preconditions:
+- rough-construction-dry
+steps:
+- key: frame
+  name:
+    en: Frame
+    de: Unterkonstruktion
+    fr: Ossature
+    it: Sottostruttura
+  requires:
+  - rough-construction-dry
+  produces:
+  - frame-standing
+  adds_products:
+  - pragmaticbim:product/swp-drywall
+  checklist:
+  - en: Tracks fixed to floor and ceiling with decoupling strip
+    de: UW-Profile mit Anschlussdichtung an Boden und Decke befestigt
+    fr: Profilés UW fixés au sol et au plafond avec bande de découplage
+    it: Profili UW fissati a pavimento e soffitto con nastro di disaccoppiamento
+  - en: Studs fixed in the tracks, door studs reinforced
+    de: CW-Profile in den UW-Profilen gestellt, Türständer verstärkt
+    fr: Profilés CW posés dans les UW, montants de porte renforcés
+    it: Profili CW inseriti negli UW, montanti porta rinforzati
+  tolerances:
+  - kind: verticality
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Verstärkungen
+    fr: Renforts
+    it: Rinforzi
+  requires:
+  - frame-standing
+  produces:
+  - reinforcement-installed
+  adds_elements:
+  - pragmaticbim:element/architecture-drywall-reinforcement
+  checklist:
+  - en: Reinforcement behind every wall-hung fixture in the model
+    de: Verstärkung hinter jedem wandhängenden Objekt gemäss Modell
+    fr: Renfort derrière chaque objet mural selon le modèle
+    it: Rinforzo dietro ogni elemento a parete secondo il modello
+- key: board-side-a
+  name:
+    en: Board side A
+    de: Beplankung Seite A
+    fr: Plaquage côté A
+    it: Lastre lato A
+  requires:
+  - reinforcement-installed
+  produces:
+  - side-a-closed
+- key: services
+  name:
+    en: Services
+    de: Installationen
+    fr: Installations
+    it: Impianti
+  requires:
+  - side-a-closed
+  produces:
+  - services-installed
+  trades:
+  - electrical
+  - plumbing
+  inspection:
+    kind: hold
+    description:
+      en: Services inspected before closing
+      de: Installationen vor dem Schliessen abgenommen
+      fr: Installations réceptionnées avant fermeture
+      it: Impianti collaudati prima della chiusura
+- key: board-side-b
+  name:
+    en: Board side B
+    de: Beplankung Seite B
+    fr: Plaquage côté B
+    it: Lastre lato B
+  requires:
+  - services-installed
+  produces:
+  - wall-closed
+  checklist:
+  - en: Cavity filled with insulation, no gaps at the studs
+    de: Hohlraum mit Dämmung gefüllt, keine Fugen an den Ständern
+    fr: Vide rempli d'isolation, sans joints aux montants
+    it: Vano riempito di isolamento, senza giunti ai montanti
+  - en: Board joints staggered against side A
+    de: Plattenstösse gegenüber Seite A versetzt
+    fr: Joints de plaques décalés par rapport au côté A
+    it: Giunti delle lastre sfalsati rispetto al lato A
+  tolerances:
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-181-003
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - wall-closed
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  meets:
+  - pragmaticbim:requirement/vkf-15-15-011

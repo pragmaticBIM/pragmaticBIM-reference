@@ -1,0 +1,190 @@
+id: pragmaticbim:method/composite-beam-slab
+code: CM-COMPOSITE-BEAM-SLAB
+sort_order: 20
+status: active
+name:
+  en: Composite beam slab
+  de: Verbundträgerdecke
+  fr: Dalle sur poutres mixtes
+  it: Soletta su travi collaboranti
+description:
+  en: Concrete slab cast or laid on steel beams and made to act compositely with them through shear connectors.
+  de: Betondecke auf Stahlträgern betoniert oder verlegt und über Verbundmittel mit ihnen zum Verbund
+    gebracht.
+  fr: Dalle béton coulée ou posée sur poutres acier et rendue mixte par des connecteurs.
+  it: Soletta in calcestruzzo gettata o posata su travi in acciaio e resa collaborante tramite connettori.
+product: pragmaticbim:product/ssp-composite-beam
+trade: steel
+result:
+- pragmaticbim:element/architecture-slab-floor
+preconditions:
+- primary-structure-complete
+steps:
+- key: beams
+  name:
+    en: Erect beams
+    de: Träger montieren
+    fr: Montage des poutres
+    it: Montaggio delle travi
+  requires:
+  - primary-structure-complete
+  produces:
+  - beams-erected
+  adds_products:
+  - pragmaticbim:product/ssp-composite-beam
+  checklist:
+  - en: Beams erected and bolted as in the shop drawings
+    de: Träger gemäss Werkstattplänen montiert und verschraubt
+    fr: Poutres montées et boulonnées selon les plans d'atelier
+    it: Travi montate e bullonate secondo i disegni di officina
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+  meets:
+  - pragmaticbim:requirement/sia-263
+- key: studs
+  name:
+    en: Shear connectors
+    de: Verbundmittel
+    fr: Connecteurs
+    it: Connettori
+  requires:
+  - beams-erected
+  produces:
+  - studs-welded
+  checklist:
+  - en: Shear connectors placed at the specified spacing
+    de: Verbundmittel im vorgegebenen Abstand gesetzt
+    fr: Connecteurs posés au pas prescrit
+    it: Connettori posti al passo prescritto
+  inspection:
+    kind: hold
+    description:
+      en: Shear connectors inspected before the slab is formed
+      de: Verbundmittel vor dem Schalen der Decke abgenommen
+      fr: Connecteurs réceptionnés avant le coffrage de la dalle
+      it: Connettori collaudati prima del cassero della soletta
+- key: shoring
+  name:
+    en: Shoring
+    de: Spriessung
+    fr: Étaiement
+    it: Puntellatura
+  requires:
+  - studs-welded
+  produces:
+  - shoring-standing
+  trades:
+  - surveying
+  checklist:
+  - en: Props and beams set to the shoring plan
+    de: Stützen und Träger gemäss Spriessplan gestellt
+    fr: Étais et poutres posés selon le plan d'étaiement
+    it: Puntelli e travi posti secondo il piano di puntellatura
+  - en: Soffit level set including camber
+    de: Untersichtshöhe inklusive Überhöhung eingestellt
+    fr: Niveau de sous-face réglé y compris la contre-flèche
+    it: Quota dell'intradosso regolata inclusa la controfreccia
+  tolerances:
+  - kind: levelness
+- key: formwork
+  name:
+    en: Deck formwork
+    de: Deckenschalung
+    fr: Coffrage de dalle
+    it: Cassero di soletta
+  requires:
+  - shoring-standing
+  produces:
+  - formwork-laid
+  trades:
+  - formwork
+  tolerances:
+  - kind: levelness
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - formwork-laid
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Bars placed as in the reinforcement drawings, spacers for the specified cover
+    de: Bewehrung gemäss Bewehrungsplan verlegt, Abstandhalter für die geforderte Überdeckung
+    fr: Armatures posées selon plan d'armature, cales pour l'enrobage prescrit
+    it: Armature posate secondo piano d'armatura, distanziatori per il copriferro richiesto
+  tolerances:
+  - kind: concrete-cover
+- key: embeds
+  name:
+    en: Embeds and openings
+    de: Einlagen und Aussparungen
+    fr: Inserts et réservations
+    it: Inserti e vani
+  requires:
+  - reinforcement-placed
+  produces:
+  - embeds-placed
+  adds_elements:
+  - pragmaticbim:element/architecture-opening-void
+  trades:
+  - electrical
+  - plumbing
+  - hvac
+  checklist:
+  - en: Conduits, sleeves, and box-outs fixed at the modelled positions
+    de: Leerrohre, Hülsen und Aussparungskörper an den modellierten Positionen befestigt
+    fr: Gaines, fourreaux et corps de réservation fixés aux positions modélisées
+    it: Tubi vuoti, manicotti e corpi di vano fissati alle posizioni modellate
+  tolerances:
+  - kind: opening-position
+- key: pour
+  name:
+    en: Pour and cure
+    de: Betonieren und Nachbehandeln
+    fr: Bétonnage et cure
+    it: Getto e maturazione
+  requires:
+  - embeds-placed
+  produces:
+  - concrete-cast
+  checklist:
+  - en: Concrete type matches the delivery note, compacted and levelled
+    de: Betonsorte gemäss Lieferschein, verdichtet und abgezogen
+    fr: Type de béton conforme au bon de livraison, compacté et dressé
+    it: Tipo di calcestruzzo conforme al documento di consegna, compattato e tirato
+  - en: Curing applied, test specimens taken
+    de: Nachbehandlung ausgeführt, Prüfkörper entnommen
+    fr: Cure appliquée, éprouvettes prélevées
+    it: Maturazione applicata, provini prelevati
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-264
+- key: firestop
+  name:
+    en: Fire protection and firestop
+    de: Brandschutz und Abschottung
+    fr: Protection incendie et cloisonnement
+    it: Protezione antincendio e compartimentazione
+  requires:
+  - concrete-cast
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  checklist:
+  - en: Exposed steel beams protected to the specified rating
+    de: Sichtbare Stahlträger gemäss geforderter Feuerwiderstandsklasse geschützt
+    fr: Poutres acier apparentes protégées selon la classe de résistance au feu prescrite
+    it: Travi in acciaio a vista protette secondo la classe di resistenza al fuoco prescritta
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

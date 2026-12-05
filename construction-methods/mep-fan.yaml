@@ -1,0 +1,122 @@
+id: pragmaticbim:method/mep-fan
+code: CM-MEP-FAN
+sort_order: 79
+status: active
+name:
+  en: Fan
+  de: Ventilator
+  fr: Ventilateur
+  it: Ventilatore
+description:
+  en: Inline, roof, or box fan installed in the duct system and connected to power and controls.
+  de: Rohr-, Dach- oder Boxventilator im Kanalsystem eingebaut und an Strom und Steuerung angeschlossen.
+  fr: Ventilateur en ligne, de toiture ou en caisson installé dans le réseau de gaines et raccordé à l'alimentation
+    et à la commande.
+  it: Ventilatore in linea, da tetto o a cassa installato nel sistema di canali e collegato ad alimentazione
+    e comando.
+product: pragmaticbim:product/mup-vent-fan
+trade: hvac
+result:
+- pragmaticbim:element/mep-fan
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-vent-fan
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-ducts
+  name:
+    en: Connect ductwork
+    de: Luftkanäle anschliessen
+    fr: Raccorder les gaines
+    it: Collegare i canali
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - ducts-connected
+  checklist:
+  - en: Ducts connected with flexible connectors, joints airtight
+    de: Kanäle mit elastischen Stutzen angeschlossen, Verbindungen luftdicht
+    fr: Gaines raccordées avec manchons souples, joints étanches à l'air
+    it: Canali collegati con manicotti flessibili, giunti a tenuta d'aria
+  - en: Dampers, sound attenuators, and cleaning openings accessible
+    de: Klappen, Schalldämpfer und Reinigungsöffnungen zugänglich
+    fr: Registres, silencieux et ouvertures de nettoyage accessibles
+    it: Serrande, silenziatori e aperture di pulizia accessibili
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - ducts-connected
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply cable terminated, protective conductor and residual current device tested
+    de: Zuleitung angeschlossen, Schutzleiter und Fehlerstromschutz geprüft
+    fr: Câble d'alimentation raccordé, conducteur de protection et différentiel contrôlés
+    it: Cavo di alimentazione collegato, conduttore di protezione e interruttore differenziale controllati
+  - en: Sensors, actuators, and data points wired and addressed to the building automation
+    de: Fühler, Antriebe und Datenpunkte verdrahtet und auf die Gebäudeautomation aufgeschaltet
+    fr: Sondes, actionneurs et points de données câblés et raccordés à l'automatisation du bâtiment
+    it: Sonde, attuatori e punti dati cablati e collegati all'automazione dell'edificio
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  trades:
+  - building-automation
+  checklist:
+  - en: Direction of rotation checked, air flow measured and adjusted
+    de: Drehrichtung geprüft, Luftmenge gemessen und eingeregelt
+    fr: Sens de rotation contrôlé, débit d'air mesuré et réglé
+    it: Senso di rotazione controllato, portata d'aria misurata e regolata
+  inspection:
+    kind: hold
+    description:
+      en: Commissioning report and operating instructions handed over
+      de: Inbetriebnahmeprotokoll und Bedienungsanleitung übergeben
+      fr: Procès-verbal de mise en service et notice d'utilisation remis
+      it: Verbale di messa in servizio e istruzioni d'uso consegnati
+  meets:
+  - pragmaticbim:requirement/sia-382-1

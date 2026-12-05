@@ -1,0 +1,111 @@
+id: pragmaticbim:method/seamless-resin-floor
+code: CM-SEAMLESS-RESIN-FLOOR
+sort_order: 152
+status: active
+name:
+  en: Seamless resin floor
+  de: Fugenloser Kunstharzbelag
+  fr: Revêtement résine sans joints
+  it: Rivestimento resinoso continuo
+description:
+  en: Epoxy, polyurethane, or methacrylate coating applied seamlessly in layers on prepared screed or
+    concrete.
+  de: Epoxid-, Polyurethan- oder Methacrylatbeschichtung, fugenlos in Schichten auf vorbereiteten Unterlagsboden
+    oder Beton aufgetragen.
+  fr: Revêtement époxy, polyuréthane ou méthacrylate appliqué sans joints en couches sur chape ou béton
+    préparé.
+  it: Rivestimento epoxy, poliuretanico o metacrilato applicato senza giunti a strati su massetto o calcestruzzo
+    preparato.
+product: pragmaticbim:product/fcp-seamless-resin
+trade: flooring
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- screed-dry
+steps:
+- key: substrate-check
+  name:
+    en: Substrate check
+    de: Untergrundprüfung
+    fr: Contrôle du support
+    it: Controllo del supporto
+  requires:
+  - screed-dry
+  produces:
+  - substrate-accepted
+  checklist:
+  - en: Residual moisture measured and within the limit for the covering
+    de: Restfeuchte gemessen und innerhalb des Grenzwerts für den Belag
+    fr: Humidité résiduelle mesurée et dans la limite pour le revêtement
+    it: Umidità residua misurata e entro il limite per la pavimentazione
+  - en: Flatness, strength, and cleanliness of the screed checked
+    de: Ebenheit, Festigkeit und Sauberkeit des Unterlagsbodens geprüft
+    fr: Planéité, résistance et propreté de la chape contrôlées
+    it: Planarità, resistenza e pulizia del massetto controllate
+  tolerances:
+  - kind: flatness
+  inspection:
+    kind: hold
+    description:
+      en: Substrate accepted in writing before the covering is laid
+      de: Untergrund vor dem Verlegen schriftlich abgenommen
+      fr: Support réceptionné par écrit avant la pose du revêtement
+      it: Supporto accettato per iscritto prima della posa della pavimentazione
+- key: blast
+  name:
+    en: Shot-blast and prime
+    de: Kugelstrahlen und Grundieren
+    fr: Grenaillage et primaire
+    it: Pallinatura e primer
+  requires:
+  - substrate-accepted
+  produces:
+  - substrate-prepared
+  checklist:
+  - en: Surface shot-blasted, pull-off strength tested, primer applied
+    de: Oberfläche kugelgestrahlt, Haftzugfestigkeit geprüft, grundiert
+    fr: Surface grenaillée, adhérence contrôlée, primaire appliqué
+    it: Superficie pallinata, adesione controllata, primer applicato
+- key: coat
+  name:
+    en: Apply coating
+    de: Beschichten
+    fr: Application du revêtement
+    it: Applicazione del rivestimento
+  requires:
+  - substrate-prepared
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/fcp-seamless-resin
+  checklist:
+  - en: Layers applied at the specified thickness and temperature
+    de: Schichten in vorgegebener Dicke und Temperatur aufgetragen
+    fr: Couches appliquées à l'épaisseur et à la température prescrites
+    it: Strati applicati allo spessore e alla temperatura prescritti
+  - en: Coves formed at walls where specified
+    de: Hohlkehlen an Wänden wo vorgegeben ausgebildet
+    fr: Congés formés aux murs où prescrit
+    it: Gusci formati alle pareti dove prescritto
+  tolerances:
+  - kind: flatness
+  - kind: slope
+- key: skirting
+  name:
+    en: Skirting and transitions
+    de: Sockelleisten und Übergänge
+    fr: Plinthes et transitions
+    it: Zoccolini e raccordi
+  requires:
+  - covering-laid
+  produces:
+  - floor-complete
+  checklist:
+  - en: Skirting fixed, transition and movement profiles at doors
+    de: Sockelleisten befestigt, Übergangs- und Bewegungsprofile an Türen
+    fr: Plinthes fixées, profilés de transition et de dilatation aux portes
+    it: Zoccolini fissati, profili di raccordo e di dilatazione alle porte
+  - en: Floor protected until handover
+    de: Boden bis zur Übergabe geschützt
+    fr: Sol protégé jusqu'à la remise
+    it: Pavimento protetto fino alla consegna

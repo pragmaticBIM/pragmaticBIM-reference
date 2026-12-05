@@ -1,0 +1,101 @@
+id: pragmaticbim:method/driven-pile
+code: CM-DRIVEN-PILE
+sort_order: 26
+status: active
+name:
+  en: Driven pile
+  de: Rammpfahl
+  fr: Pieu battu
+  it: Palo battuto
+description:
+  en: Precast concrete or steel pile driven to the set criterion.
+  de: Betonfertig- oder Stahlpfahl, bis zum Abbruchkriterium gerammt.
+  fr: Pieu préfabriqué en béton ou acier battu jusqu'au critère d'arrêt.
+  it: Palo prefabbricato in calcestruzzo o acciaio battuto fino al criterio di rifiuto.
+product: pragmaticbim:product/fdp-pile-driven
+trade: specialist-foundation
+result:
+- pragmaticbim:element/structural-footing
+preconditions:
+- excavation-complete
+steps:
+- key: platform
+  name:
+    en: Piling platform and setting out
+    de: Arbeitsebene und Absteckung
+    fr: Plateforme de travail et implantation
+    it: Piano di lavoro e tracciamento
+  requires:
+  - excavation-complete
+  produces:
+  - pile-positions-marked
+  trades:
+  - surveying
+  - earthworks
+  checklist:
+  - en: Working platform able to carry the rig
+    de: Arbeitsebene für das Bohrgerät tragfähig
+    fr: Plateforme de travail apte à porter l'engin
+    it: Piano di lavoro idoneo a sostenere la macchina
+  - en: Pile positions set out from the model
+    de: Pfahlpositionen gemäss Modell abgesteckt
+    fr: Positions des pieux implantées selon le modèle
+    it: Posizioni dei pali tracciate secondo il modello
+  tolerances:
+  - kind: alignment
+- key: drive
+  name:
+    en: Drive
+    de: Rammen
+    fr: Battage
+    it: Battitura
+  requires:
+  - pile-positions-marked
+  produces:
+  - piles-driven
+  adds_products:
+  - pragmaticbim:product/fdp-pile-driven
+  checklist:
+  - en: Driving record with set per pile
+    de: Rammprotokoll mit Eindringung je Pfahl
+    fr: Procès-verbal de battage avec refus par pieu
+    it: Verbale di battitura con rifiuto per palo
+  - en: Vibration at neighbouring buildings monitored
+    de: Erschütterungen an Nachbargebäuden überwacht
+    fr: Vibrations aux bâtiments voisins surveillées
+    it: Vibrazioni agli edifici vicini monitorate
+  tolerances:
+  - kind: verticality
+- key: testing
+  name:
+    en: Testing and cut-off
+    de: Prüfung und Pfahlkopf
+    fr: Essais et tête de pieu
+    it: Prove e testa del palo
+  requires:
+  - piles-driven
+  produces:
+  - piles-complete
+  trades:
+  - surveying
+  checklist:
+  - en: Integrity or load tests carried out as specified
+    de: Integritäts- bzw. Belastungsprüfungen gemäss Vorgabe durchgeführt
+    fr: Essais d'intégrité ou de charge réalisés selon prescription
+    it: Prove di integrità o di carico eseguite secondo specifica
+  - en: Pile heads cut to level, reinforcement exposed for the cap
+    de: Pfahlköpfe auf Höhe abgespitzt, Anschlussbewehrung freigelegt
+    fr: Têtes de pieux arasées de niveau, armature d'attente dégagée
+    it: Teste dei pali spuntate a livello, armatura di ripresa scoperta
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+  inspection:
+    kind: hold
+    description:
+      en: Test results and as-built positions accepted by the geotechnical engineer
+      de: Prüfergebnisse und Lage der Pfähle durch den Geotechniker freigegeben
+      fr: Résultats d'essais et positions as-built acceptés par le géotechnicien
+      it: Risultati delle prove e posizioni as-built accettati dal geotecnico
+  meets:
+  - pragmaticbim:requirement/sia-267

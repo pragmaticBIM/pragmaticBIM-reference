@@ -1,0 +1,144 @@
+id: pragmaticbim:method/mep-fire-pump
+code: CM-MEP-FIRE-PUMP
+sort_order: 84
+status: active
+name:
+  en: Fire pump
+  de: Löschwasserpumpe
+  fr: Pompe incendie
+  it: Pompa antincendio
+description:
+  en: Fire pump set for a sprinkler or hose reel system, with its own protected power supply and test
+    line.
+  de: Löschwasserpumpe für Sprinkler- oder Wandhydrantenanlage mit eigener gesicherter Stromversorgung
+    und Prüfleitung.
+  fr: Pompe incendie pour installation sprinkler ou hydrants muraux, avec alimentation électrique protégée
+    propre et ligne d'essai.
+  it: Pompa antincendio per impianto sprinkler o idranti a muro, con propria alimentazione elettrica protetta
+    e linea di prova.
+product: pragmaticbim:product/mup-sm-fire-pump
+trade: sprinkler
+result:
+- pragmaticbim:element/mep-pump
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-sm-fire-pump
+  trades:
+  - rigging
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Suction, delivery, and test line with flow meter connected
+    de: Saug-, Druck- und Prüfleitung mit Durchflussmesser angeschlossen
+    fr: Aspiration, refoulement et ligne d'essai avec débitmètre raccordés
+    it: Aspirazione, mandata e linea di prova con flussimetro collegati
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Pipework held at test pressure for the specified time without pressure drop
+    de: Leitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Tuyauteries maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Tubazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before pipework is insulated
+      de: Druckprobe vor dem Dämmen der Leitungen protokolliert
+      fr: Essai de pression consigné avant l'isolation des tuyauteries
+      it: Prova di pressione registrata prima dell'isolamento delle tubazioni
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - pipework-tested
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  checklist:
+  - en: Supply from a separate circuit ahead of the main switch, cables with functional integrity
+    de: Speisung über separaten Stromkreis vor dem Hauptschalter, Kabel mit Funktionserhalt
+    fr: Alimentation depuis un circuit séparé en amont de l'interrupteur principal, câbles à tenue fonctionnelle
+    it: Alimentazione da un circuito separato a monte dell'interruttore principale, cavi con integrità
+      funzionale
+  - en: Pump running and fault signals transmitted to the sprinkler control
+    de: Betriebs- und Störmeldungen an die Sprinklerzentrale übertragen
+    fr: Signaux de marche et de défaut transmis à la centrale sprinkler
+    it: Segnali di funzionamento e di guasto trasmessi alla centrale sprinkler
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  checklist:
+  - en: Automatic start on pressure drop tested, pump curve measured on the test line
+    de: Automatischer Start bei Druckabfall geprüft, Pumpenkennlinie über die Prüfleitung gemessen
+    fr: Démarrage automatique en cas de chute de pression contrôlé, courbe de pompe mesurée sur la ligne
+      d'essai
+    it: Avviamento automatico in caso di calo di pressione controllato, curva della pompa misurata sulla
+      linea di prova
+  inspection:
+    kind: hold
+    description:
+      en: Acceptance by the fire authority before handover
+      de: Abnahme durch die Brandschutzbehörde vor der Übergabe
+      fr: Réception par l'autorité de protection incendie avant la remise
+      it: Collaudo da parte dell'autorità antincendio prima della consegna
+  meets:
+  - pragmaticbim:requirement/vkf-19-15

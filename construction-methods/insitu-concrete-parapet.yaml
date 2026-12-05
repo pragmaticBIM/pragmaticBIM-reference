@@ -1,0 +1,134 @@
+id: pragmaticbim:method/insitu-concrete-parapet
+code: CM-INSITU-CONCRETE-PARAPET
+sort_order: 54
+status: active
+name:
+  en: In-situ concrete parapet
+  de: Ortbetonbrüstung
+  fr: Garde-corps en béton coulé sur place
+  it: Parapetto in calcestruzzo gettato in opera
+description:
+  en: Reinforced concrete upstand cast on the slab edge as fall protection.
+  de: Stahlbetonaufbordung am Deckenrand als Absturzsicherung betoniert.
+  fr: Relevé en béton armé coulé au bord de dalle comme protection antichute.
+  it: Rialzo in cemento armato gettato sul bordo di soletta come protezione anticaduta.
+product: pragmaticbim:product/rap-parapet-insitu
+trade: concrete
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - position-marked
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Cage placed as in the reinforcement drawings, spacers for the cover
+    de: Korb gemäss Bewehrungsplan gestellt, Abstandhalter für die Überdeckung
+    fr: Cage posée selon le plan d'armature, écarteurs pour l'enrobage
+    it: Gabbia posata secondo il piano d'armatura, distanziatori per il copriferro
+  tolerances:
+  - kind: concrete-cover
+- key: formwork
+  name:
+    en: Formwork
+    de: Schalung
+    fr: Coffrage
+    it: Cassero
+  requires:
+  - reinforcement-placed
+  produces:
+  - formwork-closed
+  trades:
+  - formwork
+  checklist:
+  - en: Formwork tight, braced, and to the face class
+    de: Schalung dicht, abgestützt und gemäss Schalungstyp
+    fr: Coffrage étanche, étayé et conforme à la classe de parement
+    it: Cassero a tenuta, puntellato e conforme alla classe di facciata
+  tolerances:
+  - kind: verticality
+  - kind: dimension
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement inspected before the formwork is closed
+      de: Bewehrung vor dem Schliessen der Schalung abgenommen
+      fr: Armature réceptionnée avant la fermeture du coffrage
+      it: Armatura collaudata prima della chiusura del cassero
+- key: pour
+  name:
+    en: Pour, strike, and cure
+    de: Betonieren, Ausschalen, Nachbehandeln
+    fr: Bétonnage, décoffrage et cure
+    it: Getto, scasseratura e stagionatura
+  requires:
+  - formwork-closed
+  produces:
+  - parapet-cast
+  adds_products:
+  - pragmaticbim:product/rap-parapet-insitu
+  checklist:
+  - en: Concrete compacted, struck after the required strength, cured
+    de: Beton verdichtet, nach erforderlicher Festigkeit ausgeschalt, nachbehandelt
+    fr: Béton compacté, décoffré après la résistance requise, traité
+    it: Calcestruzzo costipato, scasserato dopo la resistenza richiesta, stagionato
+  meets:
+  - pragmaticbim:requirement/sia-262
+- key: check
+  name:
+    en: Height and opening check
+    de: Höhen- und Öffnungskontrolle
+    fr: Contrôle de hauteur et d'ouverture
+    it: Controllo di altezza e aperture
+  requires:
+  - parapet-cast
+  produces:
+  - railing-complete
+  checklist:
+  - en: Protective height measured from the standing surface, no climbable elements
+    de: Schutzhöhe ab Standfläche gemessen, keine Aufstiegshilfen
+    fr: Hauteur de protection mesurée depuis la surface de station, pas d'éléments grimpables
+    it: Altezza di protezione misurata dalla superficie di stazionamento, nessun elemento scalabile
+  - en: No openings larger than allowed
+    de: Keine Öffnungen grösser als zulässig
+    fr: Aucune ouverture supérieure à l'admissible
+    it: Nessuna apertura maggiore del consentito
+  inspection:
+    kind: hold
+    description:
+      en: Railing accepted against fall-protection requirements before the area is used
+      de: Geländer vor Nutzung des Bereichs auf Absturzsicherung abgenommen
+      fr: Garde-corps réceptionné pour la protection antichute avant utilisation de la zone
+      it: Parapetto collaudato per la protezione anticaduta prima dell'uso dell'area
+  meets:
+  - pragmaticbim:requirement/sia-358

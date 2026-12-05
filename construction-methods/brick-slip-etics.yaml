@@ -1,0 +1,91 @@
+id: pragmaticbim:method/brick-slip-etics
+code: CM-BRICK-SLIP-ETICS
+sort_order: 10
+status: active
+name:
+  en: Brick slips on ETICS
+  de: Klinkerriemchen auf Aussenwärmedämmung
+  fr: Plaquettes de brique sur isolation thermique par l'extérieur
+  it: Listelli di mattone su cappotto termico
+description:
+  en: Brick slips bonded into the reinforced base coat of an ETICS and pointed.
+  de: Klinkerriemchen in die Armierungsschicht einer Aussenwärmedämmung geklebt und verfugt.
+  fr: Plaquettes de brique collées dans le sous-enduit armé d'une isolation par l'extérieur et jointoyées.
+  it: Listelli di mattone incollati nella rasatura armata di un cappotto e stuccati.
+product: pragmaticbim:product/facp-brick-slip-bonded
+trade: plastering
+result:
+- pragmaticbim:element/architecture-wall-cladding-exterior
+preconditions:
+- exterior-wall-complete
+steps:
+- key: insulation
+  name:
+    en: Bond and anchor insulation
+    de: Dämmung kleben und dübeln
+    fr: Coller et cheviller l'isolation
+    it: Incollare e tassellare l'isolamento
+  requires:
+  - exterior-wall-complete
+  produces:
+  - insulation-fixed
+  trades:
+  - insulation
+  checklist:
+  - en: Boards bonded and anchored through the mesh for the slip load
+    de: Platten geklebt und für die Riemchenlast durch das Gewebe gedübelt
+    fr: Panneaux collés et chevillés à travers le treillis pour la charge des plaquettes
+    it: Pannelli incollati e tassellati attraverso la rete per il carico dei listelli
+  tolerances:
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/vkf-15-15
+- key: base-coat
+  name:
+    en: Reinforced base coat
+    de: Armierungsschicht
+    fr: Sous-enduit armé
+    it: Rasatura armata
+  requires:
+  - insulation-fixed
+  produces:
+  - base-coat-applied
+- key: slips
+  name:
+    en: Bond slips
+    de: Riemchen kleben
+    fr: Coller les plaquettes
+    it: Incollare i listelli
+  requires:
+  - base-coat-applied
+  produces:
+  - slips-bonded
+  adds_products:
+  - pragmaticbim:product/facp-brick-slip-bonded
+  trades:
+  - masonry
+  checklist:
+  - en: Slips bonded in full adhesive bed, bond as in the sample
+    de: Riemchen im vollen Kleberbett, Verband gemäss Muster
+    fr: Plaquettes collées en lit de colle plein, appareil conforme à l'échantillon
+    it: Listelli incollati a letto pieno di colla, tessitura conforme al campione
+  tolerances:
+  - kind: flatness
+  - kind: joint-width
+- key: pointing
+  name:
+    en: Pointing
+    de: Verfugen
+    fr: Jointoiement
+    it: Stuccatura
+  requires:
+  - slips-bonded
+  produces:
+  - facade-complete
+  checklist:
+  - en: Joints pointed, movement joints sealed
+    de: Fugen verfugt, Bewegungsfugen abgedichtet
+    fr: Joints jointoyés, joints de dilatation étanchés
+    it: Giunti stuccati, giunti di dilatazione sigillati
+  meets:
+  - pragmaticbim:requirement/sia-243

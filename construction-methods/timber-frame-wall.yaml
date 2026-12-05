@@ -1,0 +1,176 @@
+id: pragmaticbim:method/timber-frame-wall
+code: CM-TIMBER-FRAME-WALL
+sort_order: 177
+status: active
+name:
+  en: Timber frame wall
+  de: Holzrahmenbauwand
+  fr: Mur à ossature bois
+  it: Parete a telaio ligneo
+description:
+  en: Wall of prefabricated timber stud elements with insulation between the studs, erected on a sill
+    plate and closed on site.
+  de: Wand aus vorgefertigten Holzrahmenelementen mit Dämmung zwischen den Ständern, auf einer Schwelle
+    montiert und vor Ort geschlossen.
+  fr: Mur en éléments préfabriqués à ossature bois avec isolation entre montants, monté sur une sole et
+    fermé sur chantier.
+  it: Parete in elementi prefabbricati a telaio ligneo con isolamento tra i montanti, montata su una travetta
+    di base e chiusa in cantiere.
+product: pragmaticbim:product/swp-timber-frame
+trade: timber
+result:
+- pragmaticbim:element/architecture-wall-exterior
+- pragmaticbim:element/architecture-wall-interior
+preconditions:
+- support-ready
+steps:
+- key: sill
+  name:
+    en: Sill plate
+    de: Schwelle
+    fr: Sole
+    it: Travetta di base
+  requires:
+  - support-ready
+  produces:
+  - sill-ready
+  trades:
+  - surveying
+  checklist:
+  - en: Sill plate laid on a damp-proof layer and anchored
+    de: Schwelle auf Feuchtesperre verlegt und verankert
+    fr: Sole posée sur couche d'étanchéité et ancrée
+    it: Travetta di base posata su strato impermeabile e ancorata
+  - en: Sill plate levelled to the element bearing height
+    de: Schwelle auf Elementauflagerhöhe ausnivelliert
+    fr: Sole nivelée à la hauteur d'appui des éléments
+    it: Travetta di base livellata alla quota d'appoggio degli elementi
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: erect
+  name:
+    en: Erect elements
+    de: Elemente montieren
+    fr: Montage des éléments
+    it: Montaggio elementi
+  requires:
+  - sill-ready
+  produces:
+  - elements-set
+  adds_products:
+  - pragmaticbim:product/swp-timber-frame
+  checklist:
+  - en: Elements set in erection-plan order and braced
+    de: Elemente in der Reihenfolge des Montageplans gestellt und abgestützt
+    fr: Éléments posés dans l'ordre du plan de montage et étayés
+    it: Elementi posti nell'ordine del piano di montaggio e puntellati
+  - en: Timber moisture content checked on delivery
+    de: Holzfeuchte bei Anlieferung geprüft
+    fr: Humidité du bois contrôlée à la livraison
+    it: Umidità del legno verificata alla consegna
+  tolerances:
+  - kind: verticality
+- key: connect
+  name:
+    en: Connect
+    de: Verbinden
+    fr: Raccordement
+    it: Collegamento
+  requires:
+  - elements-set
+  produces:
+  - elements-connected
+  checklist:
+  - en: Fasteners and hold-downs placed as in the structural detail
+    de: Verbindungsmittel und Zuganker gemäss Tragwerksdetail gesetzt
+    fr: Fixations et ancrages de traction posés selon le détail structurel
+    it: Mezzi di collegamento e tiranti posti secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections inspected before the wall is closed
+      de: Verbindungen vor dem Schliessen der Wand abgenommen
+      fr: Raccordements réceptionnés avant fermeture du mur
+      it: Collegamenti collaudati prima della chiusura della parete
+  meets:
+  - pragmaticbim:requirement/sia-265
+- key: airtight-layer
+  name:
+    en: Airtight layer
+    de: Luftdichtheitsschicht
+    fr: Couche d'étanchéité à l'air
+    it: Strato di tenuta all'aria
+  requires:
+  - elements-connected
+  produces:
+  - airtight-layer-closed
+  checklist:
+  - en: Vapour control layer joints taped
+    de: Stösse der Dampfbremse verklebt
+    fr: Joints du pare-vapeur collés
+    it: Giunti del frenovapore nastrati
+  - en: Connections to slab and windows sealed
+    de: Anschlüsse an Decke und Fenster abgedichtet
+    fr: Raccordements à la dalle et aux fenêtres étanchés
+    it: Raccordi a soletta e finestre impermeabilizzati
+  inspection:
+    kind: hold
+    description:
+      en: Airtight layer inspected before the service cavity is closed
+      de: Luftdichtheitsschicht vor dem Schliessen der Installationsebene abgenommen
+      fr: Couche d'étanchéité à l'air réceptionnée avant fermeture du plan d'installations
+      it: Strato di tenuta all'aria collaudato prima della chiusura del piano impianti
+  meets:
+  - pragmaticbim:requirement/sia-180
+- key: services
+  name:
+    en: Services
+    de: Installationen
+    fr: Installations
+    it: Impianti
+  requires:
+  - airtight-layer-closed
+  produces:
+  - services-installed
+  trades:
+  - electrical
+  - plumbing
+  checklist:
+  - en: Services run in the service cavity without piercing the airtight layer
+    de: Installationen in der Installationsebene ohne Durchdringung der Luftdichtheitsschicht
+    fr: Installations dans le plan d'installations sans percer la couche d'étanchéité à l'air
+    it: Impianti nel piano impianti senza perforare lo strato di tenuta all'aria
+- key: lining
+  name:
+    en: Interior lining
+    de: Innenbeplankung
+    fr: Plaquage intérieur
+    it: Rivestimento interno
+  requires:
+  - services-installed
+  produces:
+  - wall-closed
+  checklist:
+  - en: Lining boards fixed at the specified spacing, joints staggered
+    de: Beplankung im vorgegebenen Raster befestigt, Stösse versetzt
+    fr: Plaques fixées selon le maillage prescrit, joints décalés
+    it: Lastre fissate secondo la maglia prescritta, giunti sfalsati
+  tolerances:
+  - kind: flatness
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - wall-closed
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

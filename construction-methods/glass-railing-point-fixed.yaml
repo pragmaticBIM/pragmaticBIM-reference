@@ -1,0 +1,93 @@
+id: pragmaticbim:method/glass-railing-point-fixed
+code: CM-GLASS-RAILING-POINT-FIXED
+sort_order: 42
+status: active
+name:
+  en: Point-fixed glass railing
+  de: Punktgehaltenes Glasgeländer
+  fr: Garde-corps en verre à points
+  it: Parapetto in vetro a punti
+description:
+  en: Structural laminated glass panels fixed by point fittings to the slab edge, without posts.
+  de: Tragendes Verbundsicherheitsglas, mit Punkthaltern am Deckenrand befestigt, ohne Pfosten.
+  fr: Verre de sécurité feuilleté porteur fixé par points au bord de dalle, sans montants.
+  it: Vetro di sicurezza stratificato portante fissato a punti sul bordo di soletta, senza montanti.
+product: pragmaticbim:product/rap-glass-point
+trade: glazing
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: posts
+  name:
+    en: Point fittings
+    de: Punkthalter
+    fr: Fixations ponctuelles
+    it: Supporti a punto
+  requires:
+  - support-ready
+  produces:
+  - posts-fixed
+  trades:
+  - surveying
+  checklist:
+  - en: Fittings anchored into the slab edge at the designed positions
+    de: Halter an den bemessenen Positionen im Deckenrand verankert
+    fr: Fixations ancrées dans le bord de dalle aux positions de calcul
+    it: Supporti ancorati nel bordo di soletta nelle posizioni di progetto
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+- key: glazing
+  name:
+    en: Hang glass
+    de: Glas montieren
+    fr: Monter le verre
+    it: Montare il vetro
+  requires:
+  - posts-fixed
+  produces:
+  - infill-fixed
+  adds_products:
+  - pragmaticbim:product/rap-glass-point
+  checklist:
+  - en: Glass fixed with liners, no glass-to-metal contact, handrail where required
+    de: Glas mit Zwischenlagen befestigt, kein Glas-Metall-Kontakt, Handlauf wo gefordert
+    fr: Verre fixé avec intercalaires, sans contact verre-métal, main courante si exigée
+    it: Vetro fissato con interposti, senza contatto vetro-metallo, corrimano se richiesto
+  inspection:
+    kind: hold
+    description:
+      en: Glass type and fitting torque checked against the structural design
+      de: Glasaufbau und Anzugsmoment gegen die Bemessung geprüft
+      fr: Composition du verre et couple de serrage contrôlés par rapport au dimensionnement
+      it: Composizione del vetro e coppia di serraggio controllate rispetto al dimensionamento
+- key: check
+  name:
+    en: Height and opening check
+    de: Höhen- und Öffnungskontrolle
+    fr: Contrôle de hauteur et d'ouverture
+    it: Controllo di altezza e aperture
+  requires:
+  - infill-fixed
+  produces:
+  - railing-complete
+  checklist:
+  - en: Protective height measured from the standing surface, no climbable elements
+    de: Schutzhöhe ab Standfläche gemessen, keine Aufstiegshilfen
+    fr: Hauteur de protection mesurée depuis la surface de station, pas d'éléments grimpables
+    it: Altezza di protezione misurata dalla superficie di stazionamento, nessun elemento scalabile
+  - en: No openings larger than allowed
+    de: Keine Öffnungen grösser als zulässig
+    fr: Aucune ouverture supérieure à l'admissible
+    it: Nessuna apertura maggiore del consentito
+  inspection:
+    kind: hold
+    description:
+      en: Railing accepted against fall-protection requirements before the area is used
+      de: Geländer vor Nutzung des Bereichs auf Absturzsicherung abgenommen
+      fr: Garde-corps réceptionné pour la protection antichute avant utilisation de la zone
+      it: Parapetto collaudato per la protezione anticaduta prima dell'uso dell'area
+  meets:
+  - pragmaticbim:requirement/sia-358

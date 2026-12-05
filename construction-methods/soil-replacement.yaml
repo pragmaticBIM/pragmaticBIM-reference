@@ -1,0 +1,63 @@
+id: pragmaticbim:method/soil-replacement
+code: CM-SOIL-REPLACEMENT
+sort_order: 157
+status: active
+name:
+  en: Soil replacement
+  de: Bodenersatz
+  fr: Substitution de sol
+  it: Sostituzione del terreno
+description:
+  en: Unsuitable soil under the foundation dug out and replaced by compacted granular fill.
+  de: Ungeeigneter Boden unter dem Fundament ausgehoben und durch verdichtetes Kiesmaterial ersetzt.
+  fr: Sol inapte sous la fondation excavé et remplacé par un remblai granulaire compacté.
+  it: Terreno inadatto sotto la fondazione scavato e sostituito con riempimento granulare compattato.
+product: pragmaticbim:product/fdp-soil-replacement
+trade: earthworks
+result: []
+preconditions:
+- excavation-complete
+steps:
+- key: excavate
+  name:
+    en: Excavate unsuitable soil
+    de: Ungeeigneten Boden ausheben
+    fr: Excavation du sol inapte
+    it: Scavo del terreno inadatto
+  requires:
+  - excavation-complete
+  produces:
+  - soft-soil-removed
+  checklist:
+  - en: Excavation to the depth set by the geotechnical engineer
+    de: Aushub bis auf die vom Geotechniker festgelegte Tiefe
+    fr: Excavation jusqu'à la profondeur fixée par le géotechnicien
+    it: Scavo fino alla profondità fissata dal geotecnico
+- key: fill
+  name:
+    en: Fill and compact
+    de: Einbauen und Verdichten
+    fr: Mise en place et compactage
+    it: Posa in opera e compattazione
+  requires:
+  - soft-soil-removed
+  produces:
+  - fill-compacted
+  adds_products:
+  - pragmaticbim:product/fdp-soil-replacement
+  checklist:
+  - en: Fill placed in layers and compacted
+    de: Material lagenweise eingebaut und verdichtet
+    fr: Remblai mis en place par couches et compacté
+    it: Materiale posato a strati e compattato
+  tolerances:
+  - kind: levelness
+  inspection:
+    kind: hold
+    description:
+      en: Plate load tests passed before foundations are built
+      de: Plattendruckversuche vor dem Fundamentbau bestanden
+      fr: Essais de plaque réussis avant la construction des fondations
+      it: Prove di carico su piastra superate prima della costruzione delle fondazioni
+  meets:
+  - pragmaticbim:requirement/sia-267

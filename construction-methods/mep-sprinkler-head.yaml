@@ -1,0 +1,116 @@
+id: pragmaticbim:method/mep-sprinkler-head
+code: CM-MEP-SPRINKLER-HEAD
+sort_order: 107
+status: active
+name:
+  en: Sprinkler head
+  de: Sprinklerkopf
+  fr: Tête de sprinkler
+  it: Testina sprinkler
+description:
+  en: Sprinkler head on a drop from the sprinkler network, positioned in the ceiling grid and fitted after
+    the ceiling finish.
+  de: Sprinklerkopf an einem Abgang des Sprinklernetzes, im Deckenraster positioniert und nach der Deckenoberfläche
+    montiert.
+  fr: Tête de sprinkler sur un départ du réseau sprinkler, positionnée dans le treillis de plafond et
+    montée après le revêtement de plafond.
+  it: Testina sprinkler su un ramo della rete sprinkler, posizionata nella griglia del soffitto e montata
+    dopo la finitura del soffitto.
+product: pragmaticbim:product/mtp-sm-sprinkler-head
+trade: sprinkler
+result:
+- pragmaticbim:element/mep-fire-suppression-terminal
+preconditions:
+- distribution-network-ready
+- ceiling-finish-complete
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Drops led to the head positions coordinated with the ceiling grid and luminaires
+    de: Abgänge zu den Kopfpositionen geführt, mit Deckenraster und Leuchten koordiniert
+    fr: Départs menés aux positions des têtes, coordonnés avec le treillis de plafond et les luminaires
+    it: Diramazioni condotte alle posizioni delle testine, coordinate con la griglia del soffitto e i
+      luminari
+  tolerances:
+  - kind: device-position
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+  meets:
+  - pragmaticbim:requirement/vkf-19-15
+- key: fit
+  name:
+    en: Fit heads
+    de: Köpfe montieren
+    fr: Monter les têtes
+    it: Montare le testine
+  requires:
+  - rough-in-tested
+  - ceiling-finish-complete
+  produces:
+  - heads-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-sm-sprinkler-head
+  checklist:
+  - en: Heads and rosettes fitted with the specified temperature rating and deflector distance
+    de: Köpfe und Rosetten mit vorgegebener Auslösetemperatur und Deflektorabstand montiert
+    fr: Têtes et rosaces montées avec la température de déclenchement et la distance du déflecteur prescrites
+    it: Testine e rosette montate con la temperatura di intervento e la distanza del deflettore prescritte
+  - en: Protective caps removed, heads not painted or covered
+    de: Schutzkappen entfernt, Köpfe nicht überstrichen oder abgedeckt
+    fr: Capuchons de protection retirés, têtes non peintes ni couvertes
+    it: Cappucci di protezione rimossi, testine non verniciate né coperte
+  tolerances:
+  - kind: device-position
+- key: acceptance
+  name:
+    en: Acceptance
+    de: Abnahme
+    fr: Réception
+    it: Collaudo
+  requires:
+  - heads-fitted
+  produces:
+  - heads-in-service
+  checklist:
+  - en: System filled, alarm valve and flow switches tested
+    de: Anlage gefüllt, Alarmventil und Strömungsmelder geprüft
+    fr: Installation remplie, vanne d'alarme et détecteurs de débit contrôlés
+    it: Impianto riempito, valvola di allarme e rilevatori di flusso controllati
+  inspection:
+    kind: hold
+    description:
+      en: Acceptance by the fire authority or its recognised inspector
+      de: Abnahme durch die Brandschutzbehörde bzw. die anerkannte Prüfstelle
+      fr: Réception par l'autorité de protection incendie ou son organe de contrôle reconnu
+      it: Collaudo dall'autorità antincendio o dal suo organo di controllo riconosciuto
+  meets:
+  - pragmaticbim:requirement/vkf-19-15

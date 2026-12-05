@@ -1,0 +1,108 @@
+id: pragmaticbim:method/timber-slab
+code: CM-TIMBER-SLAB
+sort_order: 179
+status: active
+name:
+  en: Timber joist slab
+  de: Holzbalkendecke
+  fr: Plancher à poutres en bois
+  it: Solaio a travetti in legno
+description:
+  en: Slab of timber joists or box elements with structural boarding, sound insulation, and ballast as
+    specified.
+  de: Decke aus Holzbalken oder Kastenelementen mit tragender Beplankung, Schalldämmung und Beschwerung
+    gemäss Vorgabe.
+  fr: Plancher en solives ou caissons bois avec panneautage porteur, isolation acoustique et lestage selon
+    prescription.
+  it: Solaio a travetti o elementi a cassetta in legno con tavolato portante, isolamento acustico e zavorra
+    secondo specifica.
+product: pragmaticbim:product/ssp-timber
+trade: timber
+result:
+- pragmaticbim:element/architecture-slab-floor
+preconditions:
+- support-ready
+steps:
+- key: erect
+  name:
+    en: Erect elements
+    de: Elemente verlegen
+    fr: Pose des éléments
+    it: Posa degli elementi
+  requires:
+  - support-ready
+  produces:
+  - elements-laid
+  adds_products:
+  - pragmaticbim:product/ssp-timber
+  checklist:
+  - en: Elements laid in erection-plan order on the specified bearing length
+    de: Elemente in der Reihenfolge des Montageplans mit vorgegebener Auflagerlänge verlegt
+    fr: Éléments posés dans l'ordre du plan de montage avec longueur d'appui prescrite
+    it: Elementi posati nell'ordine del piano di montaggio con lunghezza di appoggio prescritta
+  - en: Timber moisture content checked, elements protected from rain
+    de: Holzfeuchte geprüft, Elemente vor Regen geschützt
+    fr: Humidité du bois contrôlée, éléments protégés de la pluie
+    it: Umidità del legno controllata, elementi protetti dalla pioggia
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: connect
+  name:
+    en: Connect
+    de: Verbinden
+    fr: Assemblage
+    it: Collegamento
+  requires:
+  - elements-laid
+  produces:
+  - elements-connected
+  checklist:
+  - en: Screws, brackets, and diaphragm connections placed as in the structural detail
+    de: Schrauben, Winkel und Scheibenverbindungen gemäss Tragwerksdetail gesetzt
+    fr: Vis, équerres et liaisons de diaphragme posées selon le détail structural
+    it: Viti, angolari e collegamenti a diaframma posti secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections and diaphragm action inspected by the structural engineer
+      de: Verbindungen und Scheibenwirkung durch den Tragwerksplaner abgenommen
+      fr: Assemblages et effet diaphragme réceptionnés par l'ingénieur civil
+      it: Collegamenti e comportamento a diaframma collaudati dall'ingegnere strutturale
+  meets:
+  - pragmaticbim:requirement/sia-265
+- key: ballast
+  name:
+    en: Insulation and ballast
+    de: Dämmung und Beschwerung
+    fr: Isolation et lestage
+    it: Isolamento e zavorra
+  requires:
+  - elements-connected
+  produces:
+  - ballast-placed
+  trades:
+  - insulation
+  checklist:
+  - en: Cavity insulation and ballast placed as in the acoustic build-up
+    de: Hohlraumdämmung und Beschwerung gemäss Schallschutzaufbau eingebracht
+    fr: Isolation des vides et lestage selon le complexe acoustique
+    it: Isolamento delle cavità e zavorra secondo il pacchetto acustico
+  meets:
+  - pragmaticbim:requirement/sia-181
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - ballast-placed
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

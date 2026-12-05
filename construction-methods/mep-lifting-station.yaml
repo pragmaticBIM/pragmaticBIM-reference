@@ -1,0 +1,136 @@
+id: pragmaticbim:method/mep-lifting-station
+code: CM-MEP-LIFTING-STATION
+sort_order: 94
+status: active
+name:
+  en: Lifting station
+  de: Hebeanlage
+  fr: Poste de relevage
+  it: Stazione di sollevamento
+description:
+  en: Wastewater lifting station set below the backflow level, discharging over a backflow loop into the
+    sewer.
+  de: Abwasserhebeanlage unterhalb der Rückstauebene, die über eine Rückstauschleife in die Kanalisation
+    fördert.
+  fr: Poste de relevage des eaux usées situé sous le niveau de refoulement, refoulant via une boucle anti-retour
+    vers l'égout.
+  it: Stazione di sollevamento acque reflue sotto il livello di riflusso, che scarica tramite anello antireflusso
+    nella fognatura.
+product: pragmaticbim:product/mup-ww-lifting-station
+trade: plumbing
+result:
+- pragmaticbim:element/mep-pump
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+- power-supply-available
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-ww-lifting-station
+  checklist:
+  - en: Collecting tank set in the pit and anchored against buoyancy
+    de: Sammelbehälter in der Grube abgesetzt und gegen Auftrieb verankert
+    fr: Réservoir collecteur posé dans la fosse et ancré contre la poussée
+    it: Serbatoio di raccolta posato nella fossa e ancorato contro la spinta di galleggiamento
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: connect-pipework
+  name:
+    en: Connect pipework
+    de: Rohrleitungen anschliessen
+    fr: Raccorder les tuyauteries
+    it: Collegare le tubazioni
+  requires:
+  - unit-placed
+  - distribution-network-ready
+  produces:
+  - pipework-connected
+  checklist:
+  - en: Pressure pipe led over a backflow loop above the backflow level
+    de: Druckleitung über eine Rückstauschleife oberhalb der Rückstauebene geführt
+    fr: Conduite de refoulement menée via une boucle anti-retour au-dessus du niveau de refoulement
+    it: Tubazione in pressione condotta tramite anello antireflusso sopra il livello di riflusso
+  - en: Tank vent led through the roof
+    de: Behälterentlüftung über Dach geführt
+    fr: Ventilation du réservoir menée hors toiture
+    it: Sfiato del serbatoio portato fuori tetto
+- key: pressure-test
+  name:
+    en: Leak test
+    de: Dichtheitsprüfung
+    fr: Essai d'étanchéité
+    it: Prova di tenuta
+  requires:
+  - pipework-connected
+  produces:
+  - pipework-tested
+  checklist:
+  - en: Tank and pipework tested for leaks with water
+    de: Behälter und Leitungen mit Wasser auf Dichtheit geprüft
+    fr: Réservoir et tuyauteries éprouvés à l'eau pour étanchéité
+    it: Serbatoio e tubazioni collaudati ad acqua per la tenuta
+  inspection:
+    kind: hold
+    description:
+      en: Leak test recorded before the pit is closed
+      de: Dichtheitsprüfung vor dem Schliessen der Grube protokolliert
+      fr: Essai d'étanchéité consigné avant la fermeture de la fosse
+      it: Prova di tenuta registrata prima della chiusura della fossa
+- key: wire
+  name:
+    en: Power and controls
+    de: Stromversorgung und Steuerung
+    fr: Alimentation et commande
+    it: Alimentazione e comando
+  requires:
+  - pipework-tested
+  - power-supply-available
+  produces:
+  - unit-wired
+  trades:
+  - electrical
+  - building-automation
+  checklist:
+  - en: Supply cable terminated, protective conductor and residual current device tested
+    de: Zuleitung angeschlossen, Schutzleiter und Fehlerstromschutz geprüft
+    fr: Câble d'alimentation raccordé, conducteur de protection et différentiel contrôlés
+    it: Cavo di alimentazione collegato, conduttore di protezione e interruttore differenziale controllati
+  - en: Sensors, actuators, and data points wired and addressed to the building automation
+    de: Fühler, Antriebe und Datenpunkte verdrahtet und auf die Gebäudeautomation aufgeschaltet
+    fr: Sondes, actionneurs et points de données câblés et raccordés à l'automatisation du bâtiment
+    it: Sonde, attuatori e punti dati cablati e collegati all'automazione dell'edificio
+- key: commissioning
+  name:
+    en: Commissioning
+    de: Inbetriebnahme
+    fr: Mise en service
+    it: Messa in servizio
+  requires:
+  - unit-wired
+  produces:
+  - unit-commissioned
+  checklist:
+  - en: Switching levels and high-level alarm tested
+    de: Schaltniveaus und Hochwasseralarm geprüft
+    fr: Niveaux de commutation et alarme de niveau haut contrôlés
+    it: Livelli di commutazione e allarme di livello alto controllati
+  inspection:
+    kind: hold
+    description:
+      en: Commissioning report and operating instructions handed over
+      de: Inbetriebnahmeprotokoll und Bedienungsanleitung übergeben
+      fr: Procès-verbal de mise en service et notice d'utilisation remis
+      it: Verbale di messa in servizio e istruzioni d'uso consegnati
+  meets:
+  - pragmaticbim:requirement/sn-592000

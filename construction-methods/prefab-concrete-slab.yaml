@@ -1,0 +1,178 @@
+id: pragmaticbim:method/prefab-concrete-slab
+code: CM-PREFAB-CONCRETE-SLAB
+sort_order: 140
+status: active
+name:
+  en: Precast concrete slab
+  de: Betonelementdecke
+  fr: Dalle en éléments préfabriqués
+  it: Soletta in elementi prefabbricati
+description:
+  en: Slab of precast concrete planks or hollow-core units set by crane, with in-situ topping and joint
+    grouting.
+  de: Decke aus vorgefertigten Betonelementen oder Hohldielen, per Kran verlegt, mit Ortbetonergänzung
+    und Fugenverguss.
+  fr: Dalle en prédalles ou hourdis préfabriqués posés à la grue, avec chape rapportée et scellement des
+    joints.
+  it: Soletta in predalles o lastre alveolari prefabbricate posate a gru, con soletta collaborante e stilatura
+    dei giunti.
+product: pragmaticbim:product/ssp-prefab-conc
+trade: precast-erection
+result:
+- pragmaticbim:element/architecture-slab-floor
+- pragmaticbim:element/architecture-slab-balcony
+- pragmaticbim:element/architecture-slab-flat-roof
+preconditions:
+- support-ready
+steps:
+- key: shoring
+  name:
+    en: Shoring
+    de: Spriessung
+    fr: Étaiement
+    it: Puntellatura
+  requires:
+  - support-ready
+  produces:
+  - shoring-standing
+  trades:
+  - surveying
+  checklist:
+  - en: Props and beams set to the shoring plan
+    de: Stützen und Träger gemäss Spriessplan gestellt
+    fr: Étais et poutres posés selon le plan d'étaiement
+    it: Puntelli e travi posti secondo il piano di puntellatura
+  - en: Soffit level set including camber
+    de: Untersichtshöhe inklusive Überhöhung eingestellt
+    fr: Niveau de sous-face réglé y compris la contre-flèche
+    it: Quota dell'intradosso regolata inclusa la controfreccia
+  tolerances:
+  - kind: levelness
+- key: erect
+  name:
+    en: Set elements
+    de: Elemente verlegen
+    fr: Pose des éléments
+    it: Posa degli elementi
+  requires:
+  - shoring-standing
+  produces:
+  - elements-laid
+  adds_products:
+  - pragmaticbim:product/ssp-prefab-conc
+  checklist:
+  - en: Elements laid in erection-plan order on the specified bearing length
+    de: Elemente in der Reihenfolge des Montageplans mit vorgegebener Auflagerlänge verlegt
+    fr: Éléments posés dans l'ordre du plan de montage avec longueur d'appui prescrite
+    it: Elementi posati nell'ordine del piano di montaggio con lunghezza di appoggio prescritta
+  - en: Lifted only at the approved lifting points
+    de: Nur an den zugelassenen Anschlagpunkten gehoben
+    fr: Levés uniquement aux points de levage homologués
+    it: Sollevati solo ai punti di sollevamento ammessi
+  tolerances:
+  - kind: levelness
+  - kind: joint-width
+- key: reinforcement
+  name:
+    en: Joint and topping reinforcement
+    de: Fugen- und Aufbetonbewehrung
+    fr: Armature des joints et de la chape rapportée
+    it: Armatura dei giunti e della soletta collaborante
+  requires:
+  - elements-laid
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Bars placed as in the reinforcement drawings, spacers for the specified cover
+    de: Bewehrung gemäss Bewehrungsplan verlegt, Abstandhalter für die geforderte Überdeckung
+    fr: Armatures posées selon plan d'armature, cales pour l'enrobage prescrit
+    it: Armature posate secondo piano d'armatura, distanziatori per il copriferro richiesto
+  tolerances:
+  - kind: concrete-cover
+- key: embeds
+  name:
+    en: Embeds and openings
+    de: Einlagen und Aussparungen
+    fr: Inserts et réservations
+    it: Inserti e vani
+  requires:
+  - reinforcement-placed
+  produces:
+  - embeds-placed
+  adds_elements:
+  - pragmaticbim:element/architecture-opening-void
+  trades:
+  - electrical
+  - plumbing
+  - hvac
+  checklist:
+  - en: Conduits, sleeves, and box-outs fixed at the modelled positions
+    de: Leerrohre, Hülsen und Aussparungskörper an den modellierten Positionen befestigt
+    fr: Gaines, fourreaux et corps de réservation fixés aux positions modélisées
+    it: Tubi vuoti, manicotti e corpi di vano fissati alle posizioni modellate
+  tolerances:
+  - kind: opening-position
+  inspection:
+    kind: hold
+    description:
+      en: Reinforcement and embeds inspected before the topping is poured
+      de: Bewehrung und Einlagen vor dem Aufbeton abgenommen
+      fr: Armature et inserts réceptionnés avant le bétonnage de la chape rapportée
+      it: Armatura e inserti collaudati prima del getto della soletta collaborante
+- key: pour
+  name:
+    en: Topping and joint grout
+    de: Aufbeton und Fugenverguss
+    fr: Chape rapportée et scellement des joints
+    it: Soletta collaborante e stilatura dei giunti
+  requires:
+  - embeds-placed
+  produces:
+  - concrete-cast
+  checklist:
+  - en: Concrete type matches the delivery note, compacted and levelled
+    de: Betonsorte gemäss Lieferschein, verdichtet und abgezogen
+    fr: Type de béton conforme au bon de livraison, compacté et dressé
+    it: Tipo di calcestruzzo conforme al documento di consegna, compattato e tirato
+  - en: Curing applied, test specimens taken
+    de: Nachbehandlung ausgeführt, Prüfkörper entnommen
+    fr: Cure appliquée, éprouvettes prélevées
+    it: Maturazione applicata, provini prelevati
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-262
+- key: destrut
+  name:
+    en: Remove shoring
+    de: Spriessung entfernen
+    fr: Retrait de l'étaiement
+    it: Rimozione della puntellatura
+  requires:
+  - concrete-cast
+  produces:
+  - slab-complete
+  checklist:
+  - en: Shoring removed only after the topping has reached strength
+    de: Spriessung erst nach Erhärten des Aufbetons entfernt
+    fr: Étaiement retiré seulement après durcissement de la chape rapportée
+    it: Puntellatura rimossa solo dopo l'indurimento della soletta collaborante
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - slab-complete
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

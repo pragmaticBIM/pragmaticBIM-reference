@@ -1,0 +1,123 @@
+id: pragmaticbim:method/mep-shower
+code: CM-MEP-SHOWER
+sort_order: 103
+status: active
+name:
+  en: Shower
+  de: Dusche
+  fr: Douche
+  it: Doccia
+description:
+  en: Shower with concealed mixer body set in the wall, sealed into the waterproofing, and fitted after
+    tiling.
+  de: Dusche mit Unterputz-Grundkörper in der Wand, in die Abdichtung eingebunden und nach dem Plattenbelag
+    montiert.
+  fr: Douche avec corps de mitigeur encastré dans le mur, intégré à l'étanchéité et montée après le carrelage.
+  it: Doccia con corpo miscelatore a incasso nella parete, integrato nell'impermeabilizzazione e montata
+    dopo la piastrellatura.
+product: pragmaticbim:product/mtp-fw-shower
+trade: plumbing
+result:
+- pragmaticbim:element/mep-sanitary-terminal
+preconditions:
+- distribution-network-ready
+- wall-substrate-ready
+steps:
+- key: rough-in
+  name:
+    en: Rough-in
+    de: Rohinstallation
+    fr: Préinstallation
+    it: Preinstallazione
+  requires:
+  - distribution-network-ready
+  produces:
+  - rough-in-complete
+  checklist:
+  - en: Concealed mixer body set at the planned position, depth, and height
+    de: Unterputz-Grundkörper an geplanter Lage, Tiefe und Höhe gesetzt
+    fr: Corps de mitigeur encastré posé à la position, profondeur et hauteur prévues
+    it: Corpo miscelatore a incasso posizionato alla posizione, profondità e altezza previste
+  - en: Cold and hot water branches connected
+    de: Kalt- und Warmwasseranschluss angeschlossen
+    fr: Dérivations d'eau froide et chaude raccordées
+    it: Derivazioni acqua fredda e calda collegate
+  tolerances:
+  - kind: device-position
+- key: pressure-test
+  name:
+    en: Pressure test
+    de: Druckprobe
+    fr: Essai de pression
+    it: Prova di pressione
+  requires:
+  - rough-in-complete
+  produces:
+  - rough-in-tested
+  checklist:
+  - en: Branch pipes held at test pressure for the specified time without pressure drop
+    de: Anschlussleitungen während der vorgegebenen Zeit ohne Druckabfall auf Prüfdruck gehalten
+    fr: Dérivations maintenues à la pression d'essai pendant le temps prescrit sans chute de pression
+    it: Derivazioni mantenute alla pressione di prova per il tempo prescritto senza calo di pressione
+  inspection:
+    kind: hold
+    description:
+      en: Pressure test recorded before walls, floors, or ceilings are closed
+      de: Druckprobe vor dem Schliessen von Wänden, Böden oder Decken protokolliert
+      fr: Essai de pression consigné avant la fermeture des murs, sols ou plafonds
+      it: Prova di pressione registrata prima della chiusura di pareti, pavimenti o soffitti
+- key: seal-collar
+  name:
+    en: Seal into waterproofing
+    de: In Abdichtung einbinden
+    fr: Intégrer à l'étanchéité
+    it: Integrare nell'impermeabilizzazione
+  requires:
+  - rough-in-tested
+  produces:
+  - collar-sealed
+  trades:
+  - tiling
+  checklist:
+  - en: Sealing collar of the mixer body bonded into the wet-area waterproofing
+    de: Dichtmanschette des Grundkörpers in die Verbundabdichtung eingebunden
+    fr: Manchette d'étanchéité du corps de mitigeur collée dans l'étanchéité des zones humides
+    it: Manicotto di tenuta del corpo miscelatore incorporato nell'impermeabilizzazione delle zone umide
+- key: fit
+  name:
+    en: Fit fixture
+    de: Apparat montieren
+    fr: Monter l'appareil sanitaire
+    it: Montare l'apparecchio sanitario
+  requires:
+  - collar-sealed
+  - wall-substrate-ready
+  produces:
+  - fixture-fitted
+  adds_products:
+  - pragmaticbim:product/mtp-fw-shower
+  checklist:
+  - en: Trim, mixer, and shower head fitted, joints to the tiles sealed
+    de: Rosette, Mischer und Brause montiert, Fugen zu den Platten abgedichtet
+    fr: Rosace, mitigeur et pomme de douche montés, joints avec le carrelage étanchés
+    it: Rosetta, miscelatore e soffione montati, giunti con le piastrelle sigillati
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: function-test
+  name:
+    en: Flush and function test
+    de: Spülen und Funktionsprüfung
+    fr: Rinçage et essai de fonctionnement
+    it: Sciacquatura e prova di funzionamento
+  requires:
+  - fixture-fitted
+  produces:
+  - fixture-in-service
+  checklist:
+  - en: Pipes flushed, outlets tested for flow and temperature, no leaks
+    de: Leitungen gespült, Entnahmestellen auf Durchfluss und Temperatur geprüft, keine Undichtheiten
+    fr: Tuyauteries rincées, points de puisage contrôlés en débit et température, aucune fuite
+    it: Tubazioni sciacquate, punti di prelievo controllati per portata e temperatura, nessuna perdita
+  meets:
+  - pragmaticbim:requirement/svgw-w3

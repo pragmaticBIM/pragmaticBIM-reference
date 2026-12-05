@@ -1,0 +1,70 @@
+id: pragmaticbim:method/stretched-fabric-wall
+code: CM-STRETCHED-FABRIC-WALL
+sort_order: 165
+status: active
+name:
+  en: Stretched fabric wall
+  de: Gespannte Stoffwand
+  fr: Mur tendu en tissu
+  it: Parete in tessuto teso
+description:
+  en: Fabric stretched into perimeter profiles in front of the wall, with acoustic infill.
+  de: Stoff in Randprofile vor der Wand gespannt, mit Akustikfüllung.
+  fr: Tissu tendu dans des profilés périphériques devant le mur, avec remplissage acoustique.
+  it: Tessuto teso in profili perimetrali davanti alla parete, con riempimento acustico.
+product: pragmaticbim:product/wcp-fabric-stretched
+trade: textile-systems
+result:
+- pragmaticbim:element/architecture-wall-cladding-interior
+preconditions:
+- wall-substrate-ready
+steps:
+- key: profiles
+  name:
+    en: Perimeter profiles
+    de: Randprofile
+    fr: Profilés périphériques
+    it: Profili perimetrali
+  requires:
+  - wall-substrate-ready
+  produces:
+  - profiles-fixed
+  checklist:
+  - en: Profiles fixed on the outline and around openings and outlets
+    de: Profile am Umriss sowie um Öffnungen und Auslässe befestigt
+    fr: Profilés fixés sur le contour et autour des ouvertures et sorties
+    it: Profili fissati sul contorno e intorno ad aperture e uscite
+  tolerances:
+  - kind: alignment
+- key: infill
+  name:
+    en: Acoustic infill
+    de: Akustikfüllung
+    fr: Remplissage acoustique
+    it: Riempimento acustico
+  requires:
+  - profiles-fixed
+  produces:
+  - infill-placed
+  checklist:
+  - en: Absorber placed to the specified thickness
+    de: Absorber in vorgegebener Dicke eingelegt
+    fr: Absorbant placé à l'épaisseur prescrite
+    it: Assorbitore inserito allo spessore prescritto
+- key: stretch
+  name:
+    en: Stretch fabric
+    de: Stoff spannen
+    fr: Tension du tissu
+    it: Tensione del tessuto
+  requires:
+  - infill-placed
+  produces:
+  - covering-complete
+  adds_products:
+  - pragmaticbim:product/wcp-fabric-stretched
+  checklist:
+  - en: Fabric tensioned evenly without creases
+    de: Stoff gleichmässig und faltenfrei gespannt
+    fr: Tissu tendu uniformément sans plis
+    it: Tessuto teso in modo uniforme senza pieghe

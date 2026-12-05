@@ -1,0 +1,134 @@
+id: pragmaticbim:method/mep-ups
+code: CM-MEP-UPS
+sort_order: 113
+status: active
+name:
+  en: Uninterruptible power supply
+  de: USV-Anlage
+  fr: Alimentation sans interruption (ASI)
+  it: Gruppo di continuità (UPS)
+description:
+  en: UPS cabinets and battery racks set in a ventilated room and connected between supply and protected
+    circuits.
+  de: USV-Schränke und Batteriegestelle in belüftetem Raum aufgestellt und zwischen Einspeisung und geschützte
+    Stromkreise geschaltet.
+  fr: Armoires UPS et racks de batteries placés dans un local ventilé et intercalés entre alimentation
+    et circuits protégés.
+  it: Armadi UPS e rack batterie posizionati in un locale ventilato e intercalati tra alimentazione e
+    circuiti protetti.
+product: pragmaticbim:product/mup-elec-ups
+trade: electrical
+result:
+- pragmaticbim:element/mep-ups
+preconditions:
+- plant-room-ready
+- distribution-network-ready
+steps:
+- key: place
+  name:
+    en: Bring in and set
+    de: Einbringen und aufstellen
+    fr: Amener et poser
+    it: Introdurre e posizionare
+  requires:
+  - plant-room-ready
+  produces:
+  - unit-placed
+  adds_products:
+  - pragmaticbim:product/mup-elec-ups
+  trades:
+  - rigging
+  checklist:
+  - en: Transport route and lifting points checked against weight and dimensions
+    de: Einbringweg und Anschlagpunkte gegen Gewicht und Abmessungen geprüft
+    fr: Chemin d'amenée et points de levage contrôlés selon poids et dimensions
+    it: Percorso di introduzione e punti di sollevamento controllati rispetto a peso e dimensioni
+  - en: Unit set on plinth or frame with vibration isolators and levelled
+    de: Gerät auf Sockel oder Rahmen mit Schwingungsdämpfern abgesetzt und ausgerichtet
+    fr: Appareil posé sur socle ou cadre avec anti-vibratoires et mis de niveau
+    it: Apparecchio posato su basamento o telaio con antivibranti e livellato
+  - en: Service and maintenance clearances kept as specified by the manufacturer
+    de: Service- und Wartungsabstände gemäss Hersteller eingehalten
+    fr: Espaces de service et d'entretien respectés selon le fabricant
+    it: Spazi di servizio e manutenzione rispettati secondo il produttore
+  tolerances:
+  - kind: levelness
+  - kind: device-position
+- key: batteries
+  name:
+    en: Install batteries
+    de: Batterien einbauen
+    fr: Installer les batteries
+    it: Installare le batterie
+  requires:
+  - unit-placed
+  produces:
+  - batteries-installed
+  checklist:
+  - en: Batteries placed in racks, interconnected, and polarity checked
+    de: Batterien in Gestelle eingesetzt, verbunden und Polarität geprüft
+    fr: Batteries placées dans les racks, interconnectées et polarité contrôlée
+    it: Batterie collocate nei rack, interconnesse e polarità controllata
+  - en: Battery room ventilation in operation
+    de: Lüftung des Batterieraums in Betrieb
+    fr: Ventilation du local batteries en service
+    it: Ventilazione del locale batterie in funzione
+- key: terminate
+  name:
+    en: Terminate cables
+    de: Kabel anschliessen
+    fr: Raccorder les câbles
+    it: Collegare i cavi
+  requires:
+  - batteries-installed
+  - distribution-network-ready
+  produces:
+  - cables-terminated
+  checklist:
+  - en: Incoming and outgoing cables terminated, labelled, and strain-relieved
+    de: Ein- und abgehende Kabel angeschlossen, beschriftet und zugentlastet
+    fr: Câbles entrants et sortants raccordés, étiquetés et délestés
+    it: Cavi in entrata e in uscita collegati, etichettati e scaricati dalla trazione
+  - en: Equipotential bonding and earthing connected
+    de: Potenzialausgleich und Erdung angeschlossen
+    fr: Liaison équipotentielle et mise à la terre raccordées
+    it: Collegamento equipotenziale e messa a terra collegati
+- key: initial-verification
+  name:
+    en: Initial verification
+    de: Erstprüfung
+    fr: Vérification initiale
+    it: Verifica iniziale
+  requires:
+  - cables-terminated
+  produces:
+  - installation-verified
+  checklist:
+  - en: Insulation resistance, loop impedance, and protective devices measured
+    de: Isolationswiderstand, Schleifenimpedanz und Schutzorgane gemessen
+    fr: Résistance d'isolement, impédance de boucle et organes de protection mesurés
+    it: Resistenza di isolamento, impedenza dell'anello e dispositivi di protezione misurati
+  inspection:
+    kind: hold
+    description:
+      en: Safety certificate issued before energising
+      de: Sicherheitsnachweis vor dem Einschalten ausgestellt
+      fr: Attestation de sécurité établie avant la mise sous tension
+      it: Certificato di sicurezza emesso prima dell'inserimento
+  meets:
+  - pragmaticbim:requirement/sn-411000
+- key: energise
+  name:
+    en: Energise and hand over
+    de: Einschalten und übergeben
+    fr: Mettre sous tension et remettre
+    it: Mettere in tensione e consegnare
+  requires:
+  - installation-verified
+  produces:
+  - unit-commissioned
+  checklist:
+  - en: Switchover to battery and bypass tested, autonomy time measured under load
+    de: Umschaltung auf Batterie und Bypass geprüft, Überbrückungszeit unter Last gemessen
+    fr: Basculement sur batterie et bypass contrôlés, autonomie mesurée sous charge
+    it: Commutazione su batteria e bypass controllate, autonomia misurata sotto carico

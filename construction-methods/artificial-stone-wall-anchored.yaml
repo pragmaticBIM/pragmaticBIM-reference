@@ -1,0 +1,72 @@
+id: pragmaticbim:method/artificial-stone-wall-anchored
+code: CM-ARTIFICIAL-STONE-WALL-ANCHORED
+sort_order: 4
+status: active
+name:
+  en: Anchored artificial stone wall cladding
+  de: Verankerte Kunststeinbekleidung
+  fr: Habillage mural en pierre artificielle ancrée
+  it: Rivestimento murale in pietra artificiale ancorata
+description:
+  en: Artificial stone panels hung on anchors in front of the wall.
+  de: Kunststeinplatten an Ankern vor der Wand versetzt.
+  fr: Panneaux en pierre artificielle posés sur ancrages devant le mur.
+  it: Pannelli in pietra artificiale montati su ancoraggi davanti alla parete.
+product: pragmaticbim:product/wcp-artificial-stone-anchored
+trade: stone
+result:
+- pragmaticbim:element/architecture-wall-cladding-interior
+preconditions:
+- wall-substrate-ready
+steps:
+- key: anchors
+  name:
+    en: Anchors
+    de: Anker
+    fr: Ancrages
+    it: Ancoraggi
+  requires:
+  - wall-substrate-ready
+  produces:
+  - anchors-set
+  trades:
+  - surveying
+  checklist:
+  - en: Anchor positions set out from the joint layout
+    de: Ankerpositionen gemäss Fugenbild abgesteckt
+    fr: Positions des ancrages implantées selon le calepinage
+    it: Posizioni degli ancoraggi tracciate secondo lo schema dei giunti
+  - en: Anchors drilled and fixed with approved fixings
+    de: Anker gebohrt und mit zugelassenen Befestigungen gesetzt
+    fr: Ancrages forés et fixés avec des fixations homologuées
+    it: Ancoraggi forati e fissati con fissaggi omologati
+  tolerances:
+  - kind: alignment
+- key: panels
+  name:
+    en: Hang panels
+    de: Platten versetzen
+    fr: Pose des panneaux
+    it: Montaggio dei pannelli
+  requires:
+  - anchors-set
+  produces:
+  - covering-complete
+  adds_products:
+  - pragmaticbim:product/wcp-artificial-stone-anchored
+  checklist:
+  - en: Panels set on anchors with open or sealed joints as specified
+    de: Platten auf Ankern mit offenen bzw. geschlossenen Fugen gemäss Vorgabe versetzt
+    fr: Panneaux posés sur ancrages avec joints ouverts ou fermés selon prescription
+    it: Pannelli montati sugli ancoraggi con giunti aperti o chiusi secondo progetto
+  tolerances:
+  - kind: flatness
+  - kind: joint-width
+  - kind: verticality
+  inspection:
+    kind: hold
+    description:
+      en: Anchor fixing checked on a sample before the area is clad
+      de: Ankerbefestigung an einem Muster vor der Flächenmontage geprüft
+      fr: Fixation des ancrages contrôlée sur un échantillon avant le bardage
+      it: Fissaggio degli ancoraggi controllato su un campione prima del rivestimento

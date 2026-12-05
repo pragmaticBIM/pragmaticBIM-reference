@@ -1,0 +1,177 @@
+id: pragmaticbim:method/timber-concrete-insitu-slab
+code: CM-TIMBER-CONCRETE-INSITU-SLAB
+sort_order: 175
+status: active
+name:
+  en: In-situ timber–concrete composite slab
+  de: Holz-Beton-Verbunddecke mit Ortbeton
+  fr: Dalle mixte bois–béton coulée en place
+  it: Soletta collaborante legno–calcestruzzo gettata in opera
+description:
+  en: Timber slab with shear connectors and an in-situ concrete topping cast on site.
+  de: Holzdecke mit Verbundmitteln und vor Ort betonierter Ortbetonschicht.
+  fr: Plancher bois avec connecteurs et chape béton coulée en place sur site.
+  it: Solaio in legno con connettori e soletta in calcestruzzo gettata in cantiere.
+product: pragmaticbim:product/ssp-timber-concrete-insitu
+trade: timber
+result:
+- pragmaticbim:element/architecture-slab-floor
+preconditions:
+- support-ready
+steps:
+- key: erect
+  name:
+    en: Erect elements
+    de: Elemente verlegen
+    fr: Pose des éléments
+    it: Posa degli elementi
+  requires:
+  - support-ready
+  produces:
+  - elements-laid
+  adds_products:
+  - pragmaticbim:product/ssp-timber-concrete-insitu
+  checklist:
+  - en: Elements laid in erection-plan order on the specified bearing length
+    de: Elemente in der Reihenfolge des Montageplans mit vorgegebener Auflagerlänge verlegt
+    fr: Éléments posés dans l'ordre du plan de montage avec longueur d'appui prescrite
+    it: Elementi posati nell'ordine del piano di montaggio con lunghezza di appoggio prescritta
+  - en: Timber moisture content checked, elements protected from rain
+    de: Holzfeuchte geprüft, Elemente vor Regen geschützt
+    fr: Humidité du bois contrôlée, éléments protégés de la pluie
+    it: Umidità del legno controllata, elementi protetti dalla pioggia
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: connect
+  name:
+    en: Connect
+    de: Verbinden
+    fr: Assemblage
+    it: Collegamento
+  requires:
+  - elements-laid
+  produces:
+  - elements-connected
+  checklist:
+  - en: Screws, brackets, and diaphragm connections placed as in the structural detail
+    de: Schrauben, Winkel und Scheibenverbindungen gemäss Tragwerksdetail gesetzt
+    fr: Vis, équerres et liaisons de diaphragme posées selon le détail structural
+    it: Viti, angolari e collegamenti a diaframma posti secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections and diaphragm action inspected by the structural engineer
+      de: Verbindungen und Scheibenwirkung durch den Tragwerksplaner abgenommen
+      fr: Assemblages et effet diaphragme réceptionnés par l'ingénieur civil
+      it: Collegamenti e comportamento a diaframma collaudati dall'ingegnere strutturale
+  meets:
+  - pragmaticbim:requirement/sia-265
+- key: shoring
+  name:
+    en: Shoring
+    de: Spriessung
+    fr: Étaiement
+    it: Puntellatura
+  requires:
+  - elements-connected
+  produces:
+  - shoring-standing
+  trades:
+  - surveying
+  checklist:
+  - en: Props and beams set to the shoring plan
+    de: Stützen und Träger gemäss Spriessplan gestellt
+    fr: Étais et poutres posés selon le plan d'étaiement
+    it: Puntelli e travi posti secondo il piano di puntellatura
+  - en: Soffit level set including camber
+    de: Untersichtshöhe inklusive Überhöhung eingestellt
+    fr: Niveau de sous-face réglé y compris la contre-flèche
+    it: Quota dell'intradosso regolata inclusa la controfreccia
+  tolerances:
+  - kind: levelness
+- key: connectors
+  name:
+    en: Shear connectors and separation layer
+    de: Verbundmittel und Trennlage
+    fr: Connecteurs et couche de séparation
+    it: Connettori e strato di separazione
+  requires:
+  - shoring-standing
+  produces:
+  - connectors-placed
+  checklist:
+  - en: Separation layer laid to protect the timber from moisture
+    de: Trennlage zum Feuchteschutz des Holzes verlegt
+    fr: Couche de séparation posée pour protéger le bois de l'humidité
+    it: Strato di separazione posato per proteggere il legno dall'umidità
+  - en: Connectors set at the specified spacing and depth
+    de: Verbundmittel in vorgegebenem Abstand und Tiefe gesetzt
+    fr: Connecteurs posés au pas et à la profondeur prescrits
+    it: Connettori posti al passo e alla profondità prescritti
+  inspection:
+    kind: hold
+    description:
+      en: Connectors inspected before reinforcement is laid
+      de: Verbundmittel vor dem Bewehren abgenommen
+      fr: Connecteurs réceptionnés avant ferraillage
+      it: Connettori collaudati prima dell'armatura
+- key: reinforcement
+  name:
+    en: Reinforcement
+    de: Bewehrung
+    fr: Armature
+    it: Armatura
+  requires:
+  - connectors-placed
+  produces:
+  - reinforcement-placed
+  trades:
+  - reinforcement
+  checklist:
+  - en: Bars placed as in the reinforcement drawings, spacers for the specified cover
+    de: Bewehrung gemäss Bewehrungsplan verlegt, Abstandhalter für die geforderte Überdeckung
+    fr: Armatures posées selon plan d'armature, cales pour l'enrobage prescrit
+    it: Armature posate secondo piano d'armatura, distanziatori per il copriferro richiesto
+  tolerances:
+  - kind: concrete-cover
+- key: pour
+  name:
+    en: Pour and cure
+    de: Betonieren und Nachbehandeln
+    fr: Bétonnage et cure
+    it: Getto e maturazione
+  requires:
+  - reinforcement-placed
+  produces:
+  - concrete-cast
+  checklist:
+  - en: Concrete type matches the delivery note, compacted and levelled
+    de: Betonsorte gemäss Lieferschein, verdichtet und abgezogen
+    fr: Type de béton conforme au bon de livraison, compacté et dressé
+    it: Tipo di calcestruzzo conforme al documento di consegna, compattato e tirato
+  - en: Curing applied, test specimens taken
+    de: Nachbehandlung ausgeführt, Prüfkörper entnommen
+    fr: Cure appliquée, éprouvettes prélevées
+    it: Maturazione applicata, provini prelevati
+  tolerances:
+  - kind: levelness
+  - kind: flatness
+  meets:
+  - pragmaticbim:requirement/sia-262
+- key: firestop
+  name:
+    en: Firestop
+    de: Brandschutzabschottung
+    fr: Calfeutrement coupe-feu
+    it: Sigillatura antincendio
+  requires:
+  - concrete-cast
+  produces:
+  - penetrations-sealed
+  adds_elements:
+  - pragmaticbim:element/architecture-fire-acoustic-seal
+  trades:
+  - fire-protection
+  meets:
+  - pragmaticbim:requirement/vkf-15-15

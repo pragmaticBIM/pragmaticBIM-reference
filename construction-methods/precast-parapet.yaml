@@ -1,0 +1,116 @@
+id: pragmaticbim:method/precast-parapet
+code: CM-PRECAST-PARAPET
+sort_order: 139
+status: active
+name:
+  en: Precast parapet
+  de: Betonfertigteilbrüstung
+  fr: Garde-corps préfabriqué en béton
+  it: Parapetto prefabbricato in calcestruzzo
+description:
+  en: Factory-made concrete parapet elements set on the slab edge and connected.
+  de: Im Werk gefertigte Brüstungselemente aus Beton, am Deckenrand versetzt und verbunden.
+  fr: Éléments de garde-corps en béton fabriqués en usine, posés au bord de dalle et assemblés.
+  it: Elementi di parapetto in calcestruzzo prodotti in fabbrica, posati sul bordo di soletta e collegati.
+product: pragmaticbim:product/rap-parapet-precast
+trade: precast-erection
+result:
+- pragmaticbim:element/architecture-railing
+preconditions:
+- support-ready
+steps:
+- key: setting-out
+  name:
+    en: Setting out
+    de: Einmessen
+    fr: Implantation
+    it: Tracciamento
+  requires:
+  - support-ready
+  produces:
+  - position-marked
+  trades:
+  - surveying
+  checklist:
+  - en: Axes and levels marked from the model, starter bars or anchors checked
+    de: Achsen und Höhen gemäss Modell angezeichnet, Anschlusseisen bzw. Anker geprüft
+    fr: Axes et niveaux marqués selon le modèle, fers d'attente ou ancrages contrôlés
+    it: Assi e quote segnati secondo il modello, ferri di ripresa o ancoraggi controllati
+  tolerances:
+  - kind: alignment
+  - kind: levelness
+- key: erect
+  name:
+    en: Set element
+    de: Element versetzen
+    fr: Pose de l'élément
+    it: Posa dell'elemento
+  requires:
+  - position-marked
+  produces:
+  - element-set
+  adds_products:
+  - pragmaticbim:product/rap-parapet-precast
+  trades:
+  - precast-erection
+  checklist:
+  - en: Element lifted at approved anchors, set on shims or in the pocket, braced
+    de: Element an zugelassenen Ankern gehoben, auf Futterplatten bzw. in Köcher gesetzt, abgestützt
+    fr: Élément levé aux ancrages homologués, posé sur cales ou dans la réservation, étayé
+    it: Elemento sollevato agli ancoraggi omologati, posato su spessoratori o nel pozzetto, puntellato
+  tolerances:
+  - kind: verticality
+  - kind: alignment
+  - kind: levelness
+- key: connect
+  name:
+    en: Grout connections
+    de: Anschlüsse vergiessen
+    fr: Scellement des assemblages
+    it: Sigillatura dei collegamenti
+  requires:
+  - element-set
+  produces:
+  - parapet-connected
+  checklist:
+  - en: Pockets, sleeves, and bearings grouted as in the structural detail
+    de: Köcher, Hülsen und Auflager gemäss Tragwerksdetail vergossen
+    fr: Réservations, manchons et appuis injectés selon le détail de structure
+    it: Pozzetti, manicotti e appoggi iniettati secondo il dettaglio strutturale
+  inspection:
+    kind: hold
+    description:
+      en: Connections inspected before bracing is removed
+      de: Anschlüsse vor dem Entfernen der Abstützung abgenommen
+      fr: Assemblages réceptionnés avant le retrait de l'étaiement
+      it: Collegamenti collaudati prima della rimozione del puntellamento
+  meets:
+  - pragmaticbim:requirement/sia-262
+- key: check
+  name:
+    en: Height and opening check
+    de: Höhen- und Öffnungskontrolle
+    fr: Contrôle de hauteur et d'ouverture
+    it: Controllo di altezza e aperture
+  requires:
+  - parapet-connected
+  produces:
+  - railing-complete
+  checklist:
+  - en: Protective height measured from the standing surface, no climbable elements
+    de: Schutzhöhe ab Standfläche gemessen, keine Aufstiegshilfen
+    fr: Hauteur de protection mesurée depuis la surface de station, pas d'éléments grimpables
+    it: Altezza di protezione misurata dalla superficie di stazionamento, nessun elemento scalabile
+  - en: No openings larger than allowed
+    de: Keine Öffnungen grösser als zulässig
+    fr: Aucune ouverture supérieure à l'admissible
+    it: Nessuna apertura maggiore del consentito
+  inspection:
+    kind: hold
+    description:
+      en: Railing accepted against fall-protection requirements before the area is used
+      de: Geländer vor Nutzung des Bereichs auf Absturzsicherung abgenommen
+      fr: Garde-corps réceptionné pour la protection antichute avant utilisation de la zone
+      it: Parapetto collaudato per la protezione anticaduta prima dell'uso dell'area
+  meets:
+  - pragmaticbim:requirement/sia-358

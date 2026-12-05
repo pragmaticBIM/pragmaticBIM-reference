@@ -1,0 +1,110 @@
+id: pragmaticbim:method/lvt-floor
+code: CM-LVT-FLOOR
+sort_order: 64
+status: active
+name:
+  en: Vinyl / LVT floor
+  de: Vinyl- / LVT-Belag
+  fr: Revêtement vinyle / LVT
+  it: Rivestimento vinilico / LVT
+description:
+  en: Vinyl sheet or luxury vinyl tiles bonded to levelled screed or laid as click planks.
+  de: Vinylbahnen oder Designbeläge auf gespachteltem Unterlagsboden geklebt oder als Klickdielen verlegt.
+  fr: Vinyle en lés ou dalles design collé sur chape ragréée ou posé en lames à emboîtement.
+  it: Vinile in rotoli o piastrelle design incollato su massetto livellato o posato a doghe click.
+product: pragmaticbim:product/fcp-lvt
+trade: flooring
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- screed-dry
+steps:
+- key: substrate-check
+  name:
+    en: Substrate check
+    de: Untergrundprüfung
+    fr: Contrôle du support
+    it: Controllo del supporto
+  requires:
+  - screed-dry
+  produces:
+  - substrate-accepted
+  checklist:
+  - en: Residual moisture measured and within the limit for the covering
+    de: Restfeuchte gemessen und innerhalb des Grenzwerts für den Belag
+    fr: Humidité résiduelle mesurée et dans la limite pour le revêtement
+    it: Umidità residua misurata e entro il limite per la pavimentazione
+  - en: Flatness, strength, and cleanliness of the screed checked
+    de: Ebenheit, Festigkeit und Sauberkeit des Unterlagsbodens geprüft
+    fr: Planéité, résistance et propreté de la chape contrôlées
+    it: Planarità, resistenza e pulizia del massetto controllate
+  tolerances:
+  - kind: flatness
+  inspection:
+    kind: hold
+    description:
+      en: Substrate accepted in writing before the covering is laid
+      de: Untergrund vor dem Verlegen schriftlich abgenommen
+      fr: Support réceptionné par écrit avant la pose du revêtement
+      it: Supporto accettato per iscritto prima della posa della pavimentazione
+- key: priming
+  name:
+    en: Prime and level
+    de: Grundieren und Spachteln
+    fr: Primaire et ragréage
+    it: Primer e livellamento
+  requires:
+  - substrate-accepted
+  produces:
+  - substrate-prepared
+  checklist:
+  - en: Primer and levelling compound applied where needed
+    de: Grundierung und Ausgleichsmasse wo nötig aufgetragen
+    fr: Primaire et ragréage appliqués où nécessaire
+    it: Primer e malta livellante applicati dove necessario
+  tolerances:
+  - kind: flatness
+- key: lay
+  name:
+    en: Lay and bond
+    de: Verlegen und Kleben
+    fr: Pose et collage
+    it: Posa e incollaggio
+  requires:
+  - substrate-prepared
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/fcp-lvt
+  checklist:
+  - en: Material acclimatised in the room before laying
+    de: Material vor dem Verlegen im Raum akklimatisiert
+    fr: Matériau acclimaté dans le local avant la pose
+    it: Materiale acclimatato nel locale prima della posa
+  - en: Adhesive suited to the covering and underfloor heating
+    de: Kleber passend zu Belag und Fussbodenheizung
+    fr: Colle adaptée au revêtement et au chauffage par le sol
+    it: Colla adatta al rivestimento e al riscaldamento a pavimento
+  tolerances:
+  - kind: joint-width
+  meets:
+  - pragmaticbim:requirement/sia-253
+- key: skirting
+  name:
+    en: Skirting and transitions
+    de: Sockelleisten und Übergänge
+    fr: Plinthes et transitions
+    it: Zoccolini e raccordi
+  requires:
+  - covering-laid
+  produces:
+  - floor-complete
+  checklist:
+  - en: Skirting fixed, transition and movement profiles at doors
+    de: Sockelleisten befestigt, Übergangs- und Bewegungsprofile an Türen
+    fr: Plinthes fixées, profilés de transition et de dilatation aux portes
+    it: Zoccolini fissati, profili di raccordo e di dilatazione alle porte
+  - en: Floor protected until handover
+    de: Boden bis zur Übergabe geschützt
+    fr: Sol protégé jusqu'à la remise
+    it: Pavimento protetto fino alla consegna

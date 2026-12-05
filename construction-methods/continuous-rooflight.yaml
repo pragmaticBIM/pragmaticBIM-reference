@@ -1,0 +1,86 @@
+id: pragmaticbim:method/continuous-rooflight
+code: CM-CONTINUOUS-ROOFLIGHT
+sort_order: 23
+status: active
+name:
+  en: Continuous rooflight
+  de: Lichtband
+  fr: Lanterneau continu
+  it: Lucernario continuo
+description:
+  en: Continuous rooflight of glazing or polycarbonate on a long upstand over a roof opening.
+  de: Durchgehendes Lichtband aus Glas oder Polycarbonat auf langem Aufsatzkranz über einer Dachöffnung.
+  fr: Lanterneau continu en verre ou polycarbonate sur costière longue au-dessus d'une ouverture de toiture.
+  it: Lucernario continuo in vetro o policarbonato su rialzo lungo sopra un'apertura del tetto.
+product: pragmaticbim:product/wicp-rooflight-band
+trade: metal-construction
+result:
+- pragmaticbim:element/architecture-window-exterior
+preconditions:
+- opening-ready
+steps:
+- key: upstand
+  name:
+    en: Upstand
+    de: Aufsatzkranz
+    fr: Costière
+    it: Rialzo
+  requires:
+  - opening-ready
+  produces:
+  - frame-fixed
+  checklist:
+  - en: Upstand fixed on the roof opening at the specified height above the finished roof
+    de: Aufsatzkranz auf der Dachöffnung, auf vorgegebener Höhe über Dachfertigbelag befestigt
+    fr: Costière fixée sur l'ouverture de toiture à la hauteur prescrite au-dessus de la couverture finie
+    it: Rialzo fissato sull'apertura del tetto all'altezza prescritta sopra la copertura finita
+  tolerances:
+  - kind: levelness
+  - kind: alignment
+- key: seal
+  name:
+    en: Seal to roof waterproofing
+    de: An Dachabdichtung anschliessen
+    fr: Raccordement à l'étanchéité de toiture
+    it: Collegamento all'impermeabilizzazione del tetto
+  requires:
+  - frame-fixed
+  produces:
+  - connection-sealed
+  trades:
+  - waterproofing
+  checklist:
+  - en: Roof waterproofing turned up and fixed to the upstand
+    de: Dachabdichtung am Aufsatzkranz hochgezogen und befestigt
+    fr: Étanchéité de toiture relevée et fixée à la costière
+    it: Impermeabilizzazione del tetto risvoltata e fissata al rialzo
+  inspection:
+    kind: hold
+    description:
+      en: Upstand connection inspected before the glazing is fitted
+      de: Anschluss am Aufsatzkranz vor dem Aufsetzen der Verglasung abgenommen
+      fr: Raccordement de costière réceptionné avant la pose du vitrage
+      it: Collegamento del rialzo collaudato prima della posa della vetrazione
+  meets:
+  - pragmaticbim:requirement/sia-271
+- key: glazing
+  name:
+    en: Frame and glazing
+    de: Tragprofile und Verglasung
+    fr: Profilés porteurs et vitrage
+    it: Profili portanti e vetrazione
+  requires:
+  - connection-sealed
+  produces:
+  - window-complete
+  adds_products:
+  - pragmaticbim:product/wicp-rooflight-band
+  trades:
+  - glazing
+  checklist:
+  - en: Arches or rafters fixed, glazing sealed, vents tested
+    de: Bögen bzw. Sparren befestigt, Verglasung abgedichtet, Lüftungsklappen geprüft
+    fr: Arcs ou chevrons fixés, vitrage étanché, volets de ventilation contrôlés
+    it: Archi o travetti fissati, vetrazione sigillata, flap di ventilazione collaudati
+  tolerances:
+  - kind: alignment

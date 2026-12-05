@@ -1,0 +1,125 @@
+id: pragmaticbim:method/parquet-floor
+code: CM-PARQUET-FLOOR
+sort_order: 131
+status: active
+name:
+  en: Parquet floor
+  de: Parkett
+  fr: Parquet
+  it: Parquet
+description:
+  en: Solid or engineered wood parquet glued to screed, sanded and finished.
+  de: Massiv- oder Mehrschichtparkett auf Unterlagsboden geklebt, geschliffen und behandelt.
+  fr: Parquet massif ou multicouche collé sur chape, poncé et traité.
+  it: Parquet massiccio o multistrato incollato sul massetto, levigato e trattato.
+product: pragmaticbim:product/fcp-parquet
+trade: flooring
+result:
+- pragmaticbim:element/architecture-floor-covering
+preconditions:
+- screed-dry
+steps:
+- key: substrate-check
+  name:
+    en: Substrate check
+    de: Untergrundprüfung
+    fr: Contrôle du support
+    it: Controllo del supporto
+  requires:
+  - screed-dry
+  produces:
+  - substrate-accepted
+  checklist:
+  - en: Residual moisture measured and within the limit for the covering
+    de: Restfeuchte gemessen und innerhalb des Grenzwerts für den Belag
+    fr: Humidité résiduelle mesurée et dans la limite pour le revêtement
+    it: Umidità residua misurata e entro il limite per la pavimentazione
+  - en: Flatness, strength, and cleanliness of the screed checked
+    de: Ebenheit, Festigkeit und Sauberkeit des Unterlagsbodens geprüft
+    fr: Planéité, résistance et propreté de la chape contrôlées
+    it: Planarità, resistenza e pulizia del massetto controllate
+  tolerances:
+  - kind: flatness
+  inspection:
+    kind: hold
+    description:
+      en: Substrate accepted in writing before the covering is laid
+      de: Untergrund vor dem Verlegen schriftlich abgenommen
+      fr: Support réceptionné par écrit avant la pose du revêtement
+      it: Supporto accettato per iscritto prima della posa della pavimentazione
+- key: priming
+  name:
+    en: Prime and level
+    de: Grundieren und Spachteln
+    fr: Primaire et ragréage
+    it: Primer e livellamento
+  requires:
+  - substrate-accepted
+  produces:
+  - substrate-prepared
+  checklist:
+  - en: Primer and levelling compound applied where needed
+    de: Grundierung und Ausgleichsmasse wo nötig aufgetragen
+    fr: Primaire et ragréage appliqués où nécessaire
+    it: Primer e malta livellante applicati dove necessario
+  tolerances:
+  - kind: flatness
+- key: lay
+  name:
+    en: Lay and bond
+    de: Verlegen und Kleben
+    fr: Pose et collage
+    it: Posa e incollaggio
+  requires:
+  - substrate-prepared
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/fcp-parquet
+  checklist:
+  - en: Parquet acclimatised, room humidity within limits
+    de: Parkett akklimatisiert, Raumfeuchte innerhalb der Grenzwerte
+    fr: Parquet acclimaté, humidité du local dans les limites
+    it: Parquet acclimatato, umidità del locale entro i limiti
+  - en: Expansion gap left at walls
+    de: Dehnfuge an den Wänden belassen
+    fr: Joint de dilatation laissé aux murs
+    it: Giunto di dilatazione lasciato alle pareti
+  tolerances:
+  - kind: joint-width
+  meets:
+  - pragmaticbim:requirement/sia-253
+- key: finish
+  name:
+    en: Sand and finish
+    de: Schleifen und Behandeln
+    fr: Ponçage et finition
+    it: Levigatura e trattamento
+  requires:
+  - covering-laid
+  produces:
+  - covering-finished
+  checklist:
+  - en: Sanded and oiled or lacquered as specified
+    de: Geschliffen und geölt bzw. versiegelt gemäss Vorgabe
+    fr: Poncé et huilé ou vernis selon prescription
+    it: Levigato e oliato o verniciato secondo progetto
+- key: skirting
+  name:
+    en: Skirting and transitions
+    de: Sockelleisten und Übergänge
+    fr: Plinthes et transitions
+    it: Zoccolini e raccordi
+  requires:
+  - covering-finished
+  produces:
+  - floor-complete
+  checklist:
+  - en: Skirting fixed, transition and movement profiles at doors
+    de: Sockelleisten befestigt, Übergangs- und Bewegungsprofile an Türen
+    fr: Plinthes fixées, profilés de transition et de dilatation aux portes
+    it: Zoccolini fissati, profili di raccordo e di dilatazione alle porte
+  - en: Floor protected until handover
+    de: Boden bis zur Übergabe geschützt
+    fr: Sol protégé jusqu'à la remise
+    it: Pavimento protetto fino alla consegna

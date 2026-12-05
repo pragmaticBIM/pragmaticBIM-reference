@@ -1,0 +1,101 @@
+id: pragmaticbim:method/artificial-stone-wall-bonded
+code: CM-ARTIFICIAL-STONE-WALL-BONDED
+sort_order: 5
+status: active
+name:
+  en: Bonded artificial stone wall cladding
+  de: Geklebte Kunststeinbekleidung
+  fr: Habillage mural en pierre artificielle collée
+  it: Rivestimento murale in pietra artificiale incollata
+description:
+  en: Artificial stone tiles bonded in adhesive on the wall.
+  de: Kunststeinplatten im Kleber auf die Wand verlegt.
+  fr: Carreaux en pierre artificielle collés sur le mur.
+  it: Piastrelle in pietra artificiale incollate sulla parete.
+product: pragmaticbim:product/wcp-artificial-stone-bonded
+trade: tiling
+result:
+- pragmaticbim:element/architecture-wall-cladding-interior
+preconditions:
+- wall-substrate-ready
+steps:
+- key: substrate-check
+  name:
+    en: Substrate check
+    de: Untergrundprüfung
+    fr: Contrôle du support
+    it: Controllo del supporto
+  requires:
+  - wall-substrate-ready
+  produces:
+  - substrate-accepted
+  checklist:
+  - en: Substrate dry, sound, clean, and free of dust
+    de: Untergrund trocken, tragfähig, sauber und staubfrei
+    fr: Support sec, sain, propre et sans poussière
+    it: Supporto asciutto, solido, pulito e senza polvere
+  - en: Flatness checked against the covering's requirement
+    de: Ebenheit gegen die Anforderung des Belags geprüft
+    fr: Planéité contrôlée selon l'exigence du revêtement
+    it: Planarità controllata secondo i requisiti del rivestimento
+  tolerances:
+  - kind: flatness
+- key: prepare
+  name:
+    en: Fill and prime
+    de: Spachteln und Grundieren
+    fr: Enduit et primaire
+    it: Stuccatura e primer
+  requires:
+  - substrate-accepted
+  produces:
+  - substrate-prepared
+  checklist:
+  - en: Joints and defects filled and sanded to the specified surface quality
+    de: Fugen und Fehlstellen gespachtelt und geschliffen in der geforderten Oberflächengüte
+    fr: Joints et défauts enduits et poncés à la qualité de surface prescrite
+    it: Giunti e difetti stuccati e levigati alla qualità superficiale prescritta
+  - en: Primer suited to the substrate applied
+    de: Auf den Untergrund abgestimmte Grundierung aufgetragen
+    fr: Primaire adapté au support appliqué
+    it: Primer adatto al supporto applicato
+- key: lay
+  name:
+    en: Lay in adhesive
+    de: Im Kleber verlegen
+    fr: Pose au mortier-colle
+    it: Posa in colla
+  requires:
+  - substrate-prepared
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/wcp-artificial-stone-bonded
+  checklist:
+  - en: Waterproofing in splash zones before laying
+    de: Abdichtung in Spritzwasserbereichen vor dem Verlegen
+    fr: Étanchéité dans les zones d'éclaboussures avant la pose
+    it: Impermeabilizzazione nelle zone di schizzi prima della posa
+  - en: Joint layout and cuts as in the laying plan
+    de: Fugenbild und Anschnitte gemäss Verlegeplan
+    fr: Calepinage et coupes selon le plan de pose
+    it: Schema dei giunti e tagli secondo il piano di posa
+  tolerances:
+  - kind: flatness
+  - kind: joint-width
+  - kind: verticality
+- key: grout
+  name:
+    en: Grout and seal
+    de: Verfugen und Versiegeln
+    fr: Jointoiement et étanchéité
+    it: Stuccatura e sigillatura
+  requires:
+  - covering-laid
+  produces:
+  - covering-complete
+  checklist:
+  - en: Joints grouted, corners and connections sealed elastically
+    de: Fugen verfugt, Ecken und Anschlüsse elastisch geschlossen
+    fr: Joints jointoyés, angles et raccordements fermés élastiquement
+    it: Giunti stuccati, angoli e raccordi chiusi elasticamente

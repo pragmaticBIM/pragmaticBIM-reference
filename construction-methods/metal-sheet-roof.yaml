@@ -1,0 +1,104 @@
+id: pragmaticbim:method/metal-sheet-roof
+code: CM-METAL-SHEET-ROOF
+sort_order: 123
+status: active
+name:
+  en: Metal sheet roof
+  de: Metallblechdach
+  fr: Toiture en tôle métallique
+  it: Tetto in lamiera metallica
+description:
+  en: Standing-seam or profiled metal sheet roof on boarding with a separation layer.
+  de: Stehfalz- oder Profilblechdach auf Schalung mit Trennlage.
+  fr: Toiture en tôle à joints debout ou profilée sur voligeage avec couche de séparation.
+  it: Tetto in lamiera a aggraffatura o profilata su tavolato con strato di separazione.
+product: pragmaticbim:product/rcp-metal-sheet
+trade: sheet-metal
+result:
+- pragmaticbim:element/architecture-roof-pitched
+- pragmaticbim:element/architecture-slab-flat-roof
+preconditions:
+- roof-structure-complete
+steps:
+- key: underlay
+  name:
+    en: Underlay and counter-battens
+    de: Unterdach und Konterlattung
+    fr: Sous-toiture et contre-lattage
+    it: Sottotetto e controlistellatura
+  requires:
+  - roof-structure-complete
+  produces:
+  - underlay-laid
+  checklist:
+  - en: Underlay laid with laps and taped at penetrations
+    de: Unterdach mit Überlappungen verlegt, an Durchdringungen abgeklebt
+    fr: Sous-toiture posée avec chevauchements et collée aux pénétrations
+    it: Sottotetto posato con sormonti e nastrato alle penetrazioni
+  - en: Counter-battens fixed, ventilation openings at eaves and ridge
+    de: Konterlatten befestigt, Lüftungsöffnungen an Traufe und First
+    fr: Contre-lattes fixées, ouvertures de ventilation à l'égout et au faîte
+    it: Controlistelli fissati, aperture di ventilazione a gronda e colmo
+  meets:
+  - pragmaticbim:requirement/sia-232-1
+- key: boarding
+  name:
+    en: Boarding and separation layer
+    de: Schalung und Trennlage
+    fr: Voligeage et couche de séparation
+    it: Tavolato e strato di separazione
+  requires:
+  - underlay-laid
+  produces:
+  - battens-fixed
+  trades:
+  - timber
+  checklist:
+  - en: Boarding fixed flat, separation layer laid
+    de: Schalung eben befestigt, Trennlage verlegt
+    fr: Voligeage fixé plan, couche de séparation posée
+    it: Tavolato fissato piano, strato di separazione posato
+  tolerances:
+  - kind: flatness
+- key: covering
+  name:
+    en: Lay sheets
+    de: Bleche verlegen
+    fr: Pose des tôles
+    it: Posa delle lamiere
+  requires:
+  - battens-fixed
+  produces:
+  - covering-laid
+  adds_products:
+  - pragmaticbim:product/rcp-metal-sheet
+  checklist:
+  - en: Sheets fixed with sliding and fixed clips, seams closed
+    de: Bahnen mit Schiebe- und Festhaften befestigt, Falze geschlossen
+    fr: Bandes fixées avec pattes coulissantes et fixes, joints fermés
+    it: Nastri fissati con graffe scorrevoli e fisse, aggraffature chiuse
+- key: flashings
+  name:
+    en: Flashings and gutters
+    de: Anschlussbleche und Rinnen
+    fr: Solins et gouttières
+    it: Lamierini di raccordo e grondaie
+  requires:
+  - covering-laid
+  produces:
+  - roof-complete
+  adds_elements:
+  - pragmaticbim:element/architecture-roof-drainage
+  trades:
+  - sheet-metal
+  checklist:
+  - en: Eaves, verge, ridge, and penetration flashings fitted
+    de: Trauf-, Ort-, First- und Durchdringungsbleche montiert
+    fr: Solins d'égout, de rive, de faîte et de pénétrations montés
+    it: Lamierini di gronda, di riva, di colmo e di penetrazione montati
+  - en: Gutters hung to fall, downpipes connected
+    de: Rinnen im Gefälle, Fallrohre angeschlossen
+    fr: Gouttières posées en pente, descentes raccordées
+    it: Grondaie montate in pendenza, pluviali collegati
+  tolerances:
+  - kind: slope

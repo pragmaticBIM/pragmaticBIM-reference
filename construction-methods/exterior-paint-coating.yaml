@@ -1,0 +1,59 @@
+id: pragmaticbim:method/exterior-paint-coating
+code: CM-EXTERIOR-PAINT-COATING
+sort_order: 28
+status: active
+name:
+  en: Exterior paint or coating
+  de: Aussenanstrich
+  fr: Peinture ou revêtement extérieur
+  it: Verniciatura o rivestimento esterno
+description:
+  en: Protective paint or coating system applied on render, concrete, or masonry.
+  de: Schützender Anstrich oder Beschichtung auf Putz, Beton oder Mauerwerk.
+  fr: Système de peinture ou de revêtement protecteur appliqué sur enduit, béton ou maçonnerie.
+  it: Sistema di verniciatura o rivestimento protettivo applicato su intonaco, calcestruzzo o muratura.
+product: pragmaticbim:product/facp-exterior-paint-coating
+trade: painting
+result:
+- pragmaticbim:element/architecture-wall-cladding-exterior
+preconditions:
+- exterior-wall-complete
+steps:
+- key: prepare
+  name:
+    en: Prepare surface
+    de: Untergrund vorbereiten
+    fr: Préparer le support
+    it: Preparare il supporto
+  requires:
+  - exterior-wall-complete
+  produces:
+  - surface-prepared
+  checklist:
+  - en: Surface cleaned, loose material removed, cracks repaired
+    de: Untergrund gereinigt, lose Teile entfernt, Risse saniert
+    fr: Support nettoyé, parties lâches enlevées, fissures réparées
+    it: Supporto pulito, parti sciolte rimosse, fessure riparate
+  - en: Primer suited to the substrate applied
+    de: Auf den Untergrund abgestimmte Grundierung aufgetragen
+    fr: Primaire adapté au support appliqué
+    it: Primer adatto al supporto applicato
+- key: coat
+  name:
+    en: Apply coats
+    de: Beschichten
+    fr: Application des couches
+    it: Applicazione degli strati
+  requires:
+  - surface-prepared
+  produces:
+  - facade-complete
+  adds_products:
+  - pragmaticbim:product/facp-exterior-paint-coating
+  checklist:
+  - en: Coats applied within the temperature and humidity limits
+    de: Schichten innerhalb der Temperatur- und Feuchtegrenzen aufgetragen
+    fr: Couches appliquées dans les limites de température et d'humidité
+    it: Strati applicati entro i limiti di temperatura e umidità
+  meets:
+  - pragmaticbim:requirement/sia-257
