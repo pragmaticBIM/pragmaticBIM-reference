@@ -36,6 +36,7 @@ Keep requirements lean: no requirement without a benefit, as little as possible,
 | `documents/` | Project deliverables (plans, schedules, contracts) |
 | `regulations/` | Norms and directives by edition; rules link via `rule_source.regulation` |
 | `construction-methods/` | Bauverfahren: how a product class is built on site (Elementplan `ConstructionMethod`). Shared site gates in `_site-gates.yaml`. |
+| `construction-details/` | Standard details at the interface between components, as parametric sections a solver can draw (Elementplan `ConstructionDetail`). One file per detail type and product combination. |
 
 One file per regulation edition under `regulations/`. Fields: `id`, `code`, `edition`, multilingual `name`, `publisher`, `jurisdiction`, `valid_from`, `valid_until`, `superseded_by`, `access` (`free` or `licensed`), `url`, optional `default_for` (jurisdictions, project goal levels, domains). `jurisdiction` and `default_for.jurisdictions` use lowercase ISO 3166-1 codes (e.g. `ch`); empty/`[]` means international. Do not copy norm text; paraphrase requirements in rules and cite the clause.
 

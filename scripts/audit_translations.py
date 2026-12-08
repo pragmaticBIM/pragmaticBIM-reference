@@ -39,6 +39,7 @@ DATA_DIRS = (
     "domains",
     "solution_dimensions",
     "construction-methods",
+    "construction-details",
 )
 
 # Oxford British English: British word stock, -ize endings.
