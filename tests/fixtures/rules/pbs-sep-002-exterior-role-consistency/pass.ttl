@@ -1,0 +1,12 @@
+@prefix pbs: <https://schema.pragmaticbim.ch/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ex: <https://schema.pragmaticbim.ch/ex/> .
+
+ex:spaceInside a pbs:Space ;
+  pbs:metadata [ pbs:metadata_key "Pset_SpaceCommon.IsExternal" ; pbs:metadata_value "false" ] .
+ex:spaceOutside a pbs:Space ;
+  pbs:metadata [ pbs:metadata_key "Pset_SpaceCommon.IsExternal" ; pbs:metadata_value "true" ] .
+ex:focus pbs:separates_spaces ex:spaceInside , ex:spaceOutside ;
+  pbs:classifications [
+    pbs:classification_uri "https://pragmaticbim.ch/c/separator-wall-role/W_EXT"
+  ] .
