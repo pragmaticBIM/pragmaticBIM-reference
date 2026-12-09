@@ -93,6 +93,22 @@ configurations:
     name: OutdoorAirFlowRate
     pset: ePset_SpaceRequirement
     value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: mässig
+      fr: modérée
+      it: moderato
+      en: moderate
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
   equipment:
   - id: pragmaticbim:room-type-equipment/communications-room-default-rack
     sort_order: 1

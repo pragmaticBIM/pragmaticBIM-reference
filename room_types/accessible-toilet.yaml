@@ -117,6 +117,22 @@ configurations:
     name: HandicapAccessible
     pset: Pset_SpaceCommon
     value: 'TRUE'
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: mässig
+      fr: modérée
+      it: moderato
+      en: moderate
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
   equipment:
   - id: pragmaticbim:room-type-equipment/accessible-toilet-default-wc
     sort_order: 1

@@ -113,6 +113,22 @@ configurations:
     name: OutdoorAirFlowRate
     pset: ePset_SpaceRequirement
     value: 240
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: klein
+      fr: faible
+      it: debole
+      en: low
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: mittel
+      fr: moyenne
+      it: media
+      en: medium
   equipment:
   - id: pragmaticbim:room-type-equipment/library-room-default-regal
     sort_order: 1

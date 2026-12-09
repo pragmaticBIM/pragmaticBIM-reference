@@ -93,6 +93,22 @@ configurations:
     name: OutdoorAirFlowRate
     pset: ePset_SpaceRequirement
     value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: sehr stark
+      fr: très forte
+      it: molto forte
+      en: very high
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
   equipment:
   - id: pragmaticbim:room-type-equipment/chiller-room-default-kaeltemaschine
     sort_order: 1
