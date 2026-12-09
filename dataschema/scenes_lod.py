@@ -8,6 +8,7 @@ ghost volume. Openings are boolean differences so cut faces stay seamless.
 
 from __future__ import annotations
 
+import math
 from typing import Sequence
 
 import ifcopenshell
@@ -20,6 +21,50 @@ from dataschema.scene import Scene
 
 HOCH, MITTE, TIEF = "hoch", "mitte", "tief"
 LEVELS = (HOCH, MITTE, TIEF)
+
+
+def _rounded_rect(
+    x0: float, y0: float, x1: float, y1: float, radius: float, segments: int = 5
+) -> list[tuple[float, float]]:
+    """Axis-aligned plan polygon with filleted corners."""
+    r = min(radius, (x1 - x0) / 2, (y1 - y0) / 2)
+    if r <= 0:
+        return [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+    pts: list[tuple[float, float]] = []
+    for cx, cy, a0, a1 in (
+        (x0 + r, y0 + r, math.pi, 1.5 * math.pi),
+        (x1 - r, y0 + r, 1.5 * math.pi, 2.0 * math.pi),
+        (x1 - r, y1 - r, 0.0, 0.5 * math.pi),
+        (x0 + r, y1 - r, 0.5 * math.pi, math.pi),
+    ):
+        for i in range(segments + 1):
+            a = a0 + (a1 - a0) * i / segments
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+    return pts
+
+
+def _rounded_box(
+    f: ifcopenshell.file,
+    x0: float,
+    y0: float,
+    z0: float,
+    x1: float,
+    y1: float,
+    z1: float,
+    radius: float,
+    segments: int = 5,
+) -> ifcopenshell.entity_instance:
+    """Vertical prism with a rounded rectangular footprint."""
+    return prism(f, _rounded_rect(x0, y0, x1, y1, radius, segments), z0, z1)
+
+
+def _ellipse(
+    cx: float, cy: float, rx: float, ry: float, segments: int = 20
+) -> list[tuple[float, float]]:
+    return [
+        (cx + rx * math.cos(2.0 * math.pi * i / segments), cy + ry * math.sin(2.0 * math.pi * i / segments))
+        for i in range(segments)
+    ]
 
 
 def _cut(f: ifcopenshell.file, solid: ifcopenshell.entity_instance, *cutters: ifcopenshell.entity_instance) -> ifcopenshell.entity_instance:
@@ -713,9 +758,10 @@ STAIR = "treppe"
 def stairs(level: str) -> Scene:
     """Concrete flight with a sloped soffit on every level.
 
-    tief: flight only, standing on the floor; mitte: flight on elastomer bearings set into pockets of the floor
-    and the landing, the top step extended into the landing; hoch: as mitte, plus tread and riser covering with
-    nosing and a joint to the stairwell wall.
+    tief: flight only, standing on the floor; mitte: flight spanning floor to landing without
+    bearings; hoch: flight on elastomer bearings set into pockets of the floor and the landing,
+    the top step extended into the landing, plus tread and riser covering with nosing and a joint
+    to the stairwell wall.
     """
     s = Scene.new("Treppe")
     f = s.ifc_file
@@ -727,6 +773,14 @@ def stairs(level: str) -> Scene:
     tongue, tongue_t, foot_len, joint = 0.25, 0.2, 0.3, 0.02  # tongue_t > rise, or the tongue detaches from the flight
     if level == TIEF:
         _floor(s, -1.4, -0.6, run + 1.0, width + 0.8)
+    elif level == MITTE:
+        # Continuous slab; wall sits on top. No bearing pockets.
+        s.add(
+            "IfcSlab",
+            "Boden",
+            [box_solid(f, -1.4, -0.6, -0.25, run + 1.0, width + 0.8, 0.0)],
+            predefined_type="FLOOR",
+        )
     else:
         floor = box_solid(f, -1.4, -0.6, -0.25, run + 1.0, width + 0.8, 0.0)
         pocket = box_solid(f, run - foot_len - joint, gap - joint, -pad, run + joint, width + joint, 0.01)
@@ -743,11 +797,12 @@ def stairs(level: str) -> Scene:
     for xa, xb, z in treads:
         steps += [(xb, z), (xa, z)]
     landing = box_solid(f, -1.4, -0.2, top - landing_t, 0.0, width, top)
-    if level == TIEF:
+    if level in (TIEF, MITTE):
         s.add("IfcSlab", "Podest", [landing], predefined_type="LANDING")
         flight = [*steps, (0.0, soffit(0.0)), (run - (drop - rise) * go / rise, 0.0)]
     else:
         # The top step runs on into a landing pocket; both bearings lie flush inside the slabs.
+        landing = box_solid(f, -1.4, -0.2, top - landing_t, 0.0, width, top)
         seat = top - tongue_t
         pocket = box_solid(f, -tongue - joint, gap - joint, seat - pad, 0.01, width + joint, top + 0.01)
         _add(s, "IfcSlab", "Podest", [_cut(f, landing, pocket)], predefined_type="LANDING")
@@ -990,72 +1045,66 @@ SANITARY = "sanitareinrichtung"
 
 
 def sanitary_fixtures(level: str) -> Scene:
-    """Bathroom corner: WC (cistern + bowl + seat), washbasin with tap, shower tray/glass/head.
+    """Bathroom corner: WC (cistern + oval bowl), washbasin with tap, shower tray and head.
 
-    Library-style boxes in real proportions — no flush plate. ``level`` unused (one modelling level).
+    Soft library shapes with rounded corners — no seat, no flush plate. ``level`` unused (one modelling level).
     """
     s = Scene.new("Sanitaer")
     f = s.ifc_file
     w, d = 3.6, 2.4
-    _floor(s, -0.2, -0.2, w, d)
+    # Continuous slab extending past the walls so the walls clearly sit on top of it.
+    _floor(s, -0.45, -0.45, w + 0.2, d + 0.2)
     _back_walls(s, w, d, 2.4)
     key = (SANITARY,)
 
-    # Wall-hung WC (left): thin cistern on the wall, bowl clear of the floor, thin seat — no Betätigungsplatte.
+    # Wall-hung WC: rounded cistern, oval bowl clear of the floor — no seat, no Betätigungsplatte.
     cx, cistern_w, cistern_d = 0.55, 0.50, 0.14
-    bowl_w, bowl_d, bowl_h, seat_h = 0.36, 0.50, 0.38, 0.05
+    bowl_w, bowl_d, bowl_h = 0.36, 0.50, 0.38
     z_bowl = 0.40
     cistern_z0, cistern_z1 = z_bowl - 0.02, z_bowl + 0.55
     cx0, cx1 = cx - cistern_w / 2, cx + cistern_w / 2
-    bx0, bx1 = cx - bowl_w / 2, cx + bowl_w / 2
+    bowl_cy = cistern_d + bowl_d * 0.52
     s.add(
         "IfcSanitaryTerminal",
         "WC",
         [
-            box_solid(f, cx0, 0.0, cistern_z0, cx1, cistern_d, cistern_z1),
-            box_solid(f, bx0, cistern_d, z_bowl, bx1, cistern_d + bowl_d, z_bowl + bowl_h),
-            box_solid(f, bx0, cistern_d, z_bowl + bowl_h, bx1, cistern_d + bowl_d - 0.05, z_bowl + bowl_h + seat_h),
+            _rounded_box(f, cx0, 0.0, cistern_z0, cx1, cistern_d, cistern_z1, 0.04),
+            prism(f, _ellipse(cx, bowl_cy, bowl_w / 2, bowl_d * 0.48, segments=24), z_bowl, z_bowl + bowl_h),
         ],
         keys=key,
         predefined_type="TOILETPAN",
     )
 
-    # Washbasin on the back wall with a simplified L-tap.
+    # Washbasin on the back wall with a simplified L-tap (rounded basin, cylindrical spout).
     bx, by, bz = 1.35, 0.0, 0.82
     bw, bd, bh = 0.55, 0.42, 0.12
+    tap_x = bx + bw * 0.5
     s.add(
         "IfcSanitaryTerminal",
         "Lavabo",
         [
-            box_solid(f, bx, by, bz, bx + bw, by + bd, bz + bh),
-            box_solid(f, bx + bw * 0.42, by, bz + bh, bx + bw * 0.58, by + 0.06, bz + bh + 0.14),
-            box_solid(f, bx + bw * 0.42, by, bz + bh + 0.12, bx + bw * 0.58, by + 0.18, bz + bh + 0.16),
+            _rounded_box(f, bx, by, bz, bx + bw, by + bd, bz + bh, 0.06),
+            vertical_cylinder_solid(f, tap_x, by + 0.03, bz + bh, 0.018, 0.14, segments=16),
+            pipe_solid(f, (tap_x, by + 0.03, bz + bh + 0.12), (tap_x, by + 0.16, bz + bh + 0.12), 0.014, segments=16),
         ],
         keys=key,
         predefined_type="WASHHANDBASIN",
     )
 
-    # Shower on the right: tray, glass screen (white context proxy), wall arm + head.
+    # Shower on the right: rounded tray, wall arm + round head (no screen).
     sx0, sy0, tray = 2.35, 0.0, 0.05
     sx1, sy1 = 3.4, 1.05
+    arm_x, arm_z = sx0 + 0.12, 1.90
     s.add(
         "IfcSanitaryTerminal",
         "Dusche",
         [
-            box_solid(f, sx0, sy0, 0.0, sx1, sy1, tray),
-            box_solid(f, sx0 + 0.08, sy0, 1.85, sx0 + 0.14, sy0 + 0.45, 1.95),
-            box_solid(f, sx0 + 0.08, sy0, 1.90, sx0 + 0.22, sy0 + 0.08, 1.98),
+            _rounded_box(f, sx0, sy0, 0.0, sx1, sy1, tray, 0.08),
+            pipe_solid(f, (arm_x, 0.0, arm_z), (arm_x, 0.38, arm_z), 0.016, segments=16),
+            vertical_cylinder_solid(f, arm_x, 0.38, arm_z - 0.02, 0.055, 0.04, segments=20),
         ],
         keys=key,
         predefined_type="SHOWER",
-    )
-    # Not IfcPlate (catalog glass renders solid black) — thin white screen as context.
-    s.add(
-        "IfcBuildingElementProxy",
-        "Duschabtrennung",
-        [box_solid(f, sx0, sy1 - 0.02, tray, sx1, sy1, 1.9)],
-        object_type="Duschabtrennung",
-        thin=True,
     )
     return s
 
