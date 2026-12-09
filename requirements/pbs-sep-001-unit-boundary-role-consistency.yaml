@@ -1,0 +1,99 @@
+id: pragmaticbim:rule/pbs-sep-001-unit-boundary-role-consistency
+code: PBS-SEP-001
+sort_order: 1
+name:
+  de: Wohnungstrennwand-Rolle nur zwischen verschiedenen Nutzungseinheiten
+  fr: Rôle de paroi séparative d'unités uniquement entre unités d'utilisation distinctes
+  it: Ruolo di parete di confine unità solo tra unità d'uso diverse
+  en: Unit-boundary wall role only between different usage units
+description:
+  de: Eine Wand mit Trennwandrolle W-UNT trennt Nutzungseinheiten oder eine Nutzungseinheit von einem gemeinsamen
+    Raum. Trägt sie die Rolle, obwohl beide angrenzenden Innenräume dieselbe Nutzungseinheit haben, ist die
+    Klassifikation falsch.
+  fr: Un mur classé avec le rôle de séparateur W-UNT sépare des unités d'utilisation, ou une unité d'un local
+    commun. S'il porte ce rôle alors que les deux locaux intérieurs adjacents ont la même unité d'utilisation,
+    la classification est fausse.
+  it: Una parete con ruolo di separatore W-UNT separa unità d'uso, oppure un'unità da un locale comune. Se porta
+    quel ruolo mentre entrambi i locali interni adiacenti hanno la stessa unità d'uso, la classificazione è
+    errata.
+  en: A wall classified with separator role W-UNT separates usage units, or a usage unit from a shared space. If
+    it carries that role while both adjacent interior spaces have the same usage unit, the classification is
+    wrong.
+rule_status: shacl_defined
+severity: violation
+applies_to_elements:
+- pragmaticbim:element/architecture-wall-interior
+- pragmaticbim:element/architecture-wall-interior-loadbearing
+performance_property_keys: []
+domain: pragmaticbim:domain/architecture
+jurisdiction:
+- general
+rule_source:
+  source_document: Pragmatic BIM Data Contract — separator-role-to-space-activity mapping
+  source_page: null
+  source_quote: PBS separator-role-to-space-activity, W-UNT consistency with adjacent usage units
+  extracted_at: '2026-03-09'
+reviewed_by: null
+reviewed_at: null
+shacl: |-
+  rule:pbs-sep-001-unit-boundary-role-consistency-prefixes
+      sh:declare
+          [ sh:prefix "pbs" ; sh:namespace "https://schema.pragmaticbim.ch/"^^xsd:anyURI ] ,
+          [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+  rule:pbs-sep-001-unit-boundary-role-consistency a sh:NodeShape ;
+      sh:name "Wohnungstrennwand-Rolle nur zwischen verschiedenen Nutzungseinheiten"@de ,
+          "Unit-boundary wall role only between different usage units"@en ;
+      sh:description "Eine Wand mit Trennwandrolle W-UNT trennt Nutzungseinheiten oder eine Nutzungseinheit von einem gemeinsamen Raum. Trägt sie die Rolle, obwohl beide angrenzenden Innenräume dieselbe Nutzungseinheit haben, ist die Klassifikation falsch."@de ,
+          "A wall classified with separator role W-UNT separates usage units, or a usage unit from a shared space. If it carries that role while both adjacent interior spaces have the same usage unit, the classification is wrong."@en ;
+      sh:severity sh:Violation ;
+      sh:target [
+          a sh:SPARQLTarget ;
+          sh:prefixes rule:pbs-sep-001-unit-boundary-role-consistency-prefixes ;
+          sh:select """
+              SELECT DISTINCT ?this WHERE {
+                  ?this pbs:separates_spaces ?a , ?b .
+                  FILTER (?a != ?b)
+                  ?a a pbs:Space .
+                  ?b a pbs:Space .
+                  ?this pbs:classifications ?c .
+                  ?c pbs:classification_uri ?uri .
+                  FILTER (STRENDS(STR(?uri), "/W_INT_UNT") || STRENDS(STR(?uri), "/W-UNT"))
+                  FILTER NOT EXISTS {
+                      ?a pbs:metadata ?ax .
+                      ?ax pbs:metadata_key "Pset_SpaceCommon.IsExternal" ; pbs:metadata_value ?axv .
+                      FILTER (LCASE(STR(?axv)) = "true")
+                  }
+                  FILTER NOT EXISTS {
+                      ?a pbs:classifications ?ac .
+                      ?ac pbs:classification_uri ?au .
+                      FILTER (STRENDS(STR(?au), "/spaces-exterior"))
+                  }
+                  FILTER NOT EXISTS {
+                      ?b pbs:metadata ?bx .
+                      ?bx pbs:metadata_key "Pset_SpaceCommon.IsExternal" ; pbs:metadata_value ?bxv .
+                      FILTER (LCASE(STR(?bxv)) = "true")
+                  }
+                  FILTER NOT EXISTS {
+                      ?b pbs:classifications ?bc .
+                      ?bc pbs:classification_uri ?bu .
+                      FILTER (STRENDS(STR(?bu), "/spaces-exterior"))
+                  }
+              }"""
+      ] ;
+      sh:sparql [
+          a sh:SPARQLConstraint ;
+          sh:prefixes rule:pbs-sep-001-unit-boundary-role-consistency-prefixes ;
+          sh:message "Wand mit Rolle W-UNT zwischen Räumen derselben Nutzungseinheit."@de ,
+              "Wall with role W-UNT between spaces of the same usage unit."@en ;
+          sh:select """
+              SELECT $this WHERE {
+                  $this pbs:separates_spaces ?a , ?b .
+                  FILTER (?a != ?b)
+                  ?a pbs:metadata ?am .
+                  ?am pbs:metadata_key "ePset_Space.UsageUnitReference" ; pbs:metadata_value ?au .
+                  ?b pbs:metadata ?bm .
+                  ?bm pbs:metadata_key "ePset_Space.UsageUnitReference" ; pbs:metadata_value ?bu .
+                  FILTER (STR(?au) = STR(?bu))
+              }"""
+      ] .

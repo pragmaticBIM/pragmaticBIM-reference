@@ -1,0 +1,104 @@
+id: pragmaticbim:rule/pbs-sep-002-exterior-role-consistency
+code: PBS-SEP-002
+sort_order: 2
+name:
+  de: Aussenwand-Rolle nur gegen Aussenraum
+  fr: Rôle de mur extérieur uniquement contre un local extérieur
+  it: Ruolo di parete esterna solo verso uno spazio esterno
+  en: Exterior wall role only against an exterior space
+description:
+  de: Eine Wand mit Trennwandrolle W-EXT, W-ABG oder W-BLG trennt Innenraum von der Aussenumgebung. Trägt sie die
+    Rolle, obwohl keines der angrenzenden Räume aussen liegt, ist die Klassifikation falsch.
+  fr: Un mur classé W-EXT, W-ABG ou W-BLG sépare l'intérieur de l'environnement extérieur. S'il porte ce rôle alors
+    qu'aucun des locaux adjacents n'est extérieur, la classification est fausse.
+  it: Una parete classificata W-EXT, W-ABG o W-BLG separa l'interno dall'ambiente esterno. Se porta quel ruolo mentre
+    nessuno dei locali adiacenti è esterno, la classificazione è errata.
+  en: A wall classified W-EXT, W-ABG or W-BLG separates interior from the exterior environment. If it carries that
+    role while neither adjacent space is exterior, the classification is wrong.
+rule_status: shacl_defined
+severity: violation
+applies_to_elements:
+- pragmaticbim:element/architecture-wall-exterior
+- pragmaticbim:element/architecture-wall-interior
+- pragmaticbim:element/architecture-wall-interior-loadbearing
+performance_property_keys: []
+domain: pragmaticbim:domain/architecture
+jurisdiction:
+- general
+rule_source:
+  source_document: Pragmatic BIM Data Contract — separator-role-to-space-activity mapping
+  source_page: null
+  source_quote: PBS separator-role-to-space-activity, W-EXT consistency with adjacent outdoor space
+  extracted_at: '2026-03-09'
+reviewed_by: null
+reviewed_at: null
+shacl: |-
+  rule:pbs-sep-002-exterior-role-consistency-prefixes
+      sh:declare
+          [ sh:prefix "pbs" ; sh:namespace "https://schema.pragmaticbim.ch/"^^xsd:anyURI ] ,
+          [ sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI ] .
+
+  rule:pbs-sep-002-exterior-role-consistency a sh:NodeShape ;
+      sh:name "Aussenwand-Rolle nur gegen Aussenraum"@de ,
+          "Exterior wall role only against an exterior space"@en ;
+      sh:description "Eine Wand mit Trennwandrolle W-EXT, W-ABG oder W-BLG trennt Innenraum von der Aussenumgebung. Trägt sie die Rolle, obwohl keines der angrenzenden Räume aussen liegt, ist die Klassifikation falsch."@de ,
+          "A wall classified W-EXT, W-ABG or W-BLG separates interior from the exterior environment. If it carries that role while neither adjacent space is exterior, the classification is wrong."@en ;
+      sh:severity sh:Violation ;
+      sh:target [
+          a sh:SPARQLTarget ;
+          sh:prefixes rule:pbs-sep-002-exterior-role-consistency-prefixes ;
+          sh:select """
+              SELECT DISTINCT ?this WHERE {
+                  ?this pbs:separates_spaces ?a , ?b .
+                  FILTER (?a != ?b)
+                  ?a a pbs:Space .
+                  ?b a pbs:Space .
+                  ?this pbs:classifications ?c .
+                  ?c pbs:classification_uri ?uri .
+                  FILTER (
+                      STRENDS(STR(?uri), "/W_EXT")
+                      || STRENDS(STR(?uri), "/W_EXT_ABG")
+                      || STRENDS(STR(?uri), "/W_EXT_BLG")
+                      || STRENDS(STR(?uri), "/W-EXT")
+                      || STRENDS(STR(?uri), "/W-ABG")
+                      || STRENDS(STR(?uri), "/W-BLG")
+                  )
+              }"""
+      ] ;
+      sh:sparql [
+          a sh:SPARQLConstraint ;
+          sh:prefixes rule:pbs-sep-002-exterior-role-consistency-prefixes ;
+          sh:message "Wand mit Aussenrolle ohne angrenzenden Aussenraum."@de ,
+              "Wall with exterior role without an adjacent exterior space."@en ;
+          sh:select """
+              SELECT $this WHERE {
+                  $this pbs:separates_spaces ?a , ?b .
+                  FILTER (?a != ?b)
+                  FILTER NOT EXISTS {
+                      {
+                          ?a pbs:metadata ?ax .
+                          ?ax pbs:metadata_key "Pset_SpaceCommon.IsExternal" ; pbs:metadata_value ?axv .
+                          FILTER (LCASE(STR(?axv)) = "true")
+                      }
+                      UNION
+                      {
+                          ?a pbs:classifications ?ac .
+                          ?ac pbs:classification_uri ?au .
+                          FILTER (STRENDS(STR(?au), "/spaces-exterior"))
+                      }
+                  }
+                  FILTER NOT EXISTS {
+                      {
+                          ?b pbs:metadata ?bx .
+                          ?bx pbs:metadata_key "Pset_SpaceCommon.IsExternal" ; pbs:metadata_value ?bxv .
+                          FILTER (LCASE(STR(?bxv)) = "true")
+                      }
+                      UNION
+                      {
+                          ?b pbs:classifications ?bc .
+                          ?bc pbs:classification_uri ?bu .
+                          FILTER (STRENDS(STR(?bu), "/spaces-exterior"))
+                      }
+                  }
+              }"""
+      ] .
