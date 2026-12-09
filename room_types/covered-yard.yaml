@@ -65,6 +65,22 @@ configurations:
     name: DesignPointLoad
     pset: ePset_SpaceRequirement
     value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: stark
+      fr: forte
+      it: forte
+      en: high
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
   equipment:
   - id: pragmaticbim:room-type-equipment/covered-yard-default-steckdose-aussen
     sort_order: 1

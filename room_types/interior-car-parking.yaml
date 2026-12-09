@@ -27,6 +27,22 @@ configurations:
     name: ParkingUse
     pset: Pset_SpaceParking
     value: CAR
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: stark
+      fr: forte
+      it: forte
+      en: high
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
   equipment:
   - id: pragmaticbim:room-type-equipment/interior-car-parking-default-steckdose
     sort_order: 1

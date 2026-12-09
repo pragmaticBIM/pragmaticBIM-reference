@@ -118,6 +118,22 @@ configurations:
     name: OutdoorAirFlowRate
     pset: ePset_SpaceRequirement
     value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: mässig
+      fr: modérée
+      it: moderato
+      en: moderate
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: mittel
+      fr: moyenne
+      it: media
+      en: medium
   equipment:
   - id: pragmaticbim:room-type-equipment/kitchen-default-kuechenblock
     sort_order: 1
@@ -310,6 +326,22 @@ configurations:
     name: OutdoorAirFlowRate
     pset: ePset_SpaceRequirement
     value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: mässig
+      fr: modérée
+      it: moderato
+      en: moderate
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: mittel
+      fr: moyenne
+      it: media
+      en: medium
   equipment:
   - id: pragmaticbim:room-type-equipment/kitchen-small-kuechenblock
     sort_order: 1
