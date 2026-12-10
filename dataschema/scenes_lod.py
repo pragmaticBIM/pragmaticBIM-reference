@@ -1182,6 +1182,215 @@ def air_spaces(level: str) -> Scene:
     return s
 
 
+# ---------------------------------------------------------------------------
+# Gebäudetechnik, Umgebung, Infrastruktur
+# ---------------------------------------------------------------------------
+
+CABLE_TRAY = "kabeltrasse"
+
+
+def _u_section(y: float, z: float, width: float, height: float, t: float = 0.012) -> list[tuple[float, float]]:
+    """Open-top tray section (y, z) centred on ``y`` with its floor at ``z``."""
+    a, b = y - width / 2, y + width / 2
+    return [(a, z), (b, z), (b, z + height), (b - t, z + height), (b - t, z + t), (a + t, z + t), (a + t, z + height), (a, z + height)]
+
+
+def cable_trays(level: str) -> Scene:
+    """hoch: every tray; mitte: trays from 100 mm width only, narrow trays dotted. No cables on any level."""
+    s = Scene.new("Kabeltrassen")
+    f = s.ifc_file
+    w, d, h, zt = 6.0, 4.0, 3.0, 2.6
+    _floor(s, -0.2, -0.2, w, d)
+    _back_walls(s, w, d, h)
+    _floor(s, -0.2, -0.2, w, d, h + 0.25, dotted=True, name="Rohdecke")
+    wide = [profile_x(f, _u_section(0.45, zt, 0.4, 0.1), 0.0, w), profile_x(f, _u_section(1.1, zt, 0.2, 0.08), 0.0, w)]
+    s.add("IfcCableCarrierSegment", "Kabeltrasse breit", wide, keys=(CABLE_TRAY,), predefined_type="CABLETRAYSEGMENT")
+    narrow = [
+        profile_y(f, [(x - 0.03, zt - 0.25), (x + 0.03, zt - 0.25), (x + 0.03, zt - 0.2), (x - 0.03, zt - 0.2)], 0.7, d - 0.4)
+        for x in (1.5, 3.0, 4.5)
+    ]
+    if level == HOCH:
+        s.add("IfcCableCarrierSegment", "Kabelkanal schmal", narrow, keys=(CABLE_TRAY,), predefined_type="CABLETRUNKINGSEGMENT")
+    else:
+        s.add("IfcCableCarrierSegment", "Kabelkanal schmal", narrow, predefined_type="CABLETRUNKINGSEGMENT", dotted=True)
+    return s
+
+
+TERRAIN = "gelaende"
+_TERRAIN_TOP = [(0.0, 0.25), (1.5, 0.45), (3.0, 0.75), (4.0, 0.8)]
+
+
+def terrain(level: str) -> Scene:
+    """Green slope, retaining wall, hard paved square and a pond.
+    mitte: one smoothed terrain body, no surface types and no break edges;
+    hoch: one body per surface type with sharp break edges at the retaining wall and the kerb."""
+    s = Scene.new("Gelaende", storey_name="Terrain")
+    f = s.ifc_file
+    d, z0 = 7.0, -0.6
+    if level != HOCH:
+        whole = [(0.0, z0), *_TERRAIN_TOP, (5.2, 0.1), (7.6, 0.1), (9.0, -0.3), (11.0, -0.3), (11.0, z0)]
+        s.add("IfcGeographicElement", "Gelaende", [profile_y(f, whole, 0.0, d)], keys=(TERRAIN,), predefined_type="TERRAIN")
+        return s
+    s.add("IfcWall", "Stuetzmauer", [box_solid(f, 4.0, 0.0, z0, 4.25, d, 0.85)], predefined_type="SOLIDWALL")
+    s.add("IfcCivilElement", "Randstein", [box_solid(f, 7.75, 0.0, -0.1, 7.9, d, 0.12)], object_type="Randstein")
+    green = [(0.0, z0), *_TERRAIN_TOP, (4.0, z0)]
+    hard = [(4.25, z0), (4.25, 0.1), (7.75, 0.1), (7.75, z0)]
+    water = [(7.9, z0), (7.9, -0.05), (8.3, -0.3), (11.0, -0.3), (11.0, z0)]
+    for name, section in (("Gruenflaeche", green), ("Hartflaeche", hard), ("Wasserflaeche", water)):
+        s.add("IfcGeographicElement", name, [profile_y(f, section, 0.0, d)], keys=(TERRAIN,), predefined_type="TERRAIN")
+    return s
+
+
+SURROUNDING = "umgebungsgebaeude"
+_HOUSES = ((0.0, 0.0, 6.0, 4.0, 3.0), (9.0, 1.0, 14.0, 5.0, 3.0), (2.0, 8.0, 7.0, 12.0, 6.0))
+
+
+def surrounding_buildings(level: str) -> Scene:
+    """Three neighbouring houses. mitte: simple gable volumes; hoch: walls, roof and windows as separate parts."""
+    s = Scene.new("Umgebungsgebaeude", storey_name="Terrain")
+    f = s.ifc_file
+    s.add("IfcGeographicElement", "Terrain", [box_solid(f, -2.0, -2.0, -0.2, 16.0, 14.0, 0.0)], predefined_type="TERRAIN", dotted=True)
+    for i, (x0, y0, x1, y1, eave) in enumerate(_HOUSES):
+        ridge, xm = eave + 1.6, (x0 + x1) / 2
+        gable = [(x0, 0.0), (x1, 0.0), (x1, eave), (xm, ridge), (x0, eave)]
+        if level != HOCH:
+            s.add("IfcBuildingElementProxy", f"Haus-{i}", [profile_y(f, gable, y0, y1)], keys=(SURROUNDING,), object_type="Umgebungsgebaeude")
+            continue
+        walls = [(x0, 0.0), (x1, 0.0), (x1, eave), (xm, ridge - 0.25), (x0, eave)]
+        t, o = 0.2, 0.3
+        left = [(x0 - o, eave - 0.15), (xm, ridge - 0.15 + t), (xm, ridge + t), (x0 - o, eave - 0.15 + t)]
+        right = [(xm, ridge - 0.15 + t), (x1 + o, eave - 0.15), (x1 + o, eave - 0.15 + t), (xm, ridge + t)]
+        windows = []
+        for z in (0.9, eave - 1.3) if eave > 4 else (0.9,):
+            for wx in (x0 + 1.0, xm + 0.6):
+                windows += [box_solid(f, wx, y0 - 0.05, z, wx + 1.0, y0, z + 1.1), box_solid(f, wx, y1, z, wx + 1.0, y1 + 0.05, z + 1.1)]
+            for wy in (y0 + 0.8, y1 - 1.8):
+                windows += [box_solid(f, x0 - 0.05, wy, z, x0, wy + 1.0, z + 1.1), box_solid(f, x1, wy, z, x1 + 0.05, wy + 1.0, z + 1.1)]
+        s.add("IfcBuildingElementProxy", f"Fassade-{i}", [profile_y(f, walls, y0, y1)], keys=(SURROUNDING,), object_type="Umgebungsgebaeude")
+        s.add("IfcBuildingElementProxy", f"Dach-{i}", [profile_y(f, left, y0 - o, y1 + o), profile_y(f, right, y0 - o, y1 + o)], keys=(SURROUNDING,), object_type="Umgebungsgebaeude")
+        s.add("IfcBuildingElementProxy", f"Fenster-{i}", windows, keys=(SURROUNDING,), object_type="Umgebungsgebaeude")
+    return s
+
+
+FENCE = "zaun"
+_FENCE_POSTS = (0.0, 2.5, 5.0, 7.5, 10.5, 13.0, 15.5)
+_GATE = (7.5, 10.5)
+
+
+def fences(level: str) -> Scene:
+    """Fence with a gate gap (gate itself is its own element, context).
+    mitte: one panel per run along the fence axis; hoch: posts in real position, rails, infill as a thin surface."""
+    s = Scene.new("Zaun", storey_name="Terrain")
+    f = s.ifc_file
+    y, h = 2.0, 1.8
+    s.add("IfcGeographicElement", "Terrain", [box_solid(f, -1.0, 0.0, -0.2, 16.5, 4.0, 0.0)], predefined_type="TERRAIN")
+    s.add("IfcDoor", "Zauntor", [box_solid(f, _GATE[0] + 0.05, y - 0.02, 0.05, _GATE[1] - 0.05, y + 0.02, h - 0.1)], object_type="Zauntor")
+    runs = ((_FENCE_POSTS[0], _GATE[0]), (_GATE[1], _FENCE_POSTS[-1]))
+    if level != HOCH:
+        panels = [box_solid(f, a, y - 0.01, 0.0, b, y + 0.01, h) for a, b in runs]
+        s.add("IfcRailing", "Zaun", panels, keys=(FENCE,), object_type="Zaun")
+        return s
+    parts = [box_solid(f, x - 0.04, y - 0.04, 0.0, x + 0.04, y + 0.04, h + 0.1) for x in _FENCE_POSTS]
+    for a, b in runs:
+        parts.append(box_solid(f, a + 0.04, y - 0.02, h - 0.08, b - 0.04, y + 0.02, h - 0.02))
+        parts.append(box_solid(f, a + 0.04, y - 0.02, 0.1, b - 0.04, y + 0.02, 0.16))
+        parts.append(box_solid(f, a + 0.04, y - 0.004, 0.16, b - 0.04, y + 0.004, h - 0.08))
+    s.add("IfcRailing", "Zaun", parts, keys=(FENCE,), object_type="Zaun")
+    return s
+
+
+TRAFFIC_AREA = "verkehrsflaeche"
+
+
+def _curve(r: float, a0: float, a1: float, n: int = 10) -> list[tuple[float, float]]:
+    return [(r * math.cos(a0 + (a1 - a0) * i / n), r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + 1)]
+
+
+def traffic_areas(level: str) -> Scene:
+    """Curved street with sidewalk and square.
+    mitte: one flat body, sidewalk not separated; hoch: Fahrbahn, Trottoir and Platz separate, kerbs as own elements."""
+    s = Scene.new("Verkehrsflaechen", storey_name="Terrain")
+    f = s.ifc_file
+    a0, a1 = math.radians(200), math.radians(260)
+    r0, r1, r2 = 20.0, 26.5, 28.5
+    s.add("IfcGeographicElement", "Terrain", [prism(f, [*_curve(r0 - 3.0, a0, a1), *reversed(_curve(r2 + 3.0, a0, a1))], -0.6, -0.15)], predefined_type="TERRAIN", dotted=True)
+    plaza = [(-24.0, -24.0), (-30.5, -12.0), (-35.0, -14.0), (-31.0, -26.0)]
+    road = [*_curve(r0, a0, a1), *reversed(_curve(r1, a0, a1))]
+    walk = [*_curve(r1 + 0.15, a0, a1), *reversed(_curve(r2, a0, a1))]
+    if level != HOCH:
+        whole = [*_curve(r0, a0, a1, 4), *reversed(_curve(r2, a0, a1, 4))]
+        s.add("IfcCivilElement", "Verkehrsflaeche", [prism(f, whole, -0.15, 0.0), prism(f, plaza, -0.15, 0.0)], keys=(TRAFFIC_AREA,), object_type="Verkehrsflaeche")
+        return s
+    s.add("IfcCivilElement", "Fahrbahn", [prism(f, road, -0.15, 0.0)], keys=(TRAFFIC_AREA,), object_type="Verkehrsflaeche")
+    s.add("IfcCivilElement", "Trottoir", [prism(f, walk, -0.15, 0.12)], keys=(TRAFFIC_AREA,), object_type="Verkehrsflaeche")
+    s.add("IfcCivilElement", "Platz", [prism(f, plaza, -0.15, 0.12)], keys=(TRAFFIC_AREA,), object_type="Verkehrsflaeche")
+    s.add("IfcCivilElement", "Randstein", [prism(f, [*_curve(r1, a0, a1), *reversed(_curve(r1 + 0.15, a0, a1))], -0.3, 0.14)], object_type="Randstein")
+    return s
+
+
+MANHOLE = "schacht"
+
+
+def manholes(level: str) -> Scene:
+    """Round manhole below a paved surface (dotted).
+    mitte: cover at the surface only, shaft dotted; hoch: shaft body down to the documented invert."""
+    s = Scene.new("Schaechte", storey_name="Terrain")
+    f = s.ifc_file
+    s.add("IfcCivilElement", "Belag", [box_solid(f, -1.2, -1.2, -0.25, 1.2, 1.2, 0.0)], object_type="Verkehrsflaeche", dotted=True)
+    cover = vertical_cylinder_solid(f, 0.0, 0.0, -0.08, 0.36, 0.1, segments=28)
+    shaft = [
+        vertical_cylinder_solid(f, 0.0, 0.0, -0.6, 0.42, 0.52, segments=28),
+        vertical_cylinder_solid(f, 0.0, 0.0, -2.4, 0.62, 1.8, segments=28),
+        vertical_cylinder_solid(f, 0.0, 0.0, -2.6, 0.72, 0.2, segments=28),
+    ]
+    if level == HOCH:
+        s.add("IfcDistributionChamberElement", "Schacht", [cover, *shaft], keys=(MANHOLE,), predefined_type="MANHOLE")
+        return s
+    s.add("IfcDistributionChamberElement", "Schachtdeckel", [cover], keys=(MANHOLE,), predefined_type="MANHOLE")
+    s.add("IfcDistributionChamberElement", "Schachtkoerper", shaft, predefined_type="MANHOLE", dotted=True)
+    return s
+
+
+CAVERN = "kaverne"
+
+
+def _cavern_section(width: float, wall: float, segments: int = 14) -> list[tuple[float, float]]:
+    """Standard cross-section (y, z): flat invert, vertical walls up to ``wall``, semicircular vault."""
+    r = width / 2
+    vault = [(r * math.cos(math.pi * i / segments), wall + r * math.sin(math.pi * i / segments)) for i in range(segments + 1)]
+    return [(-r, 0.0), (r, 0.0), *vault[:-1], (-r, wall)]
+
+
+def _cavern_shell(f: ifcopenshell.file, x0: float, x1: float, width: float, wall: float, t: float = 0.5) -> ifcopenshell.entity_instance:
+    outer = [(y, z - t) if z == 0.0 else (y, z) for y, z in _cavern_section(width + 2 * t, wall)]
+    return _cut(f, profile_x(f, outer, x0, x1), profile_x(f, _cavern_section(width, wall), x0 - 0.1, x1 + 0.1))
+
+
+def caverns(level: str) -> Scene:
+    """Rock surface of a cavern as a shell around the void.
+    mitte: one idealised section extruded along the axis, one niche over 1 m; hoch: section re-derived every 5 m, small niches too."""
+    s = Scene.new("Kaverne", storey_name="Terrain")
+    f = s.ifc_file
+    length = 20.0
+    if level == HOCH:
+        sections = ((0.0, 5.0, 8.0, 3.0), (5.0, 10.0, 8.4, 3.2), (10.0, 15.0, 7.8, 2.9), (15.0, 20.0, 8.2, 3.1))
+        niches = [(3.0, 4.6, 1.2), (12.0, 12.6, 0.4), (17.0, 17.5, 0.35)]
+    else:
+        sections = ((0.0, length, 8.0, 3.0),)
+        niches = [(3.0, 4.6, 1.2)]
+    parts = []
+    for x0, x1, width, wall in sections:
+        half = width / 2
+        local = [n for n in niches if x0 <= n[0] < x1]
+        cutters = [box_solid(f, n0, half - 0.1, 0.0, n1, half + depth, 2.0) for n0, n1, depth in local]
+        parts.append(_cut(f, _cavern_shell(f, x0, x1, width, wall), *cutters))
+        for n0, n1, depth in local:
+            pocket = box_solid(f, n0 - 0.5, half + 0.5, -0.5, n1 + 0.5, half + depth + 0.5, 2.5)
+            parts.append(_cut(f, pocket, box_solid(f, n0, half, 0.0, n1, half + depth, 2.0)))
+    _add(s, "IfcCivilElement", "Kaverne", parts, keys=(CAVERN,), object_type="Kaverne")
+    return s
+
+
 # Bestand element family → (scene builder, accented key).
 _FAMILIES = {
     "wande": (walls, WALL),
@@ -1207,6 +1416,13 @@ _FAMILIES = {
     "bodenaufbauten": (floor_buildups, FLOOR_BUILDUP),
     "innenraum": (rooms, ROOM),
     "luftraum": (air_spaces, AIR_SPACE),
+    "kabeltrassen": (cable_trays, CABLE_TRAY),
+    "gelande": (terrain, TERRAIN),
+    "umgebungsgebaude": (surrounding_buildings, SURROUNDING),
+    "zaun": (fences, FENCE),
+    "verkehrsflachen": (traffic_areas, TRAFFIC_AREA),
+    "schachte": (manholes, MANHOLE),
+    "hohlraum-kaverne": (caverns, CAVERN),
 }
 
 # Families framed from the side so their section profile (or beam web) reads.
