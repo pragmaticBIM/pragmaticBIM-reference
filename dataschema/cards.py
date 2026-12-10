@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from dataschema import scenes_abstract as abstract
 from dataschema import scenes_access as access
+from dataschema import scenes_bestand as bestand
 from dataschema import scenes_building as building
 from dataschema import scenes_civil as civil
 from dataschema import scenes_rooms as rooms
@@ -437,4 +438,18 @@ CARDS: dict[str, Card] = {
     "sicherheitszone-schutzzonen": Card(abstract.protection_zone, "schutzzone", camera_padding=1.3, engrave=_LOWEST),
     "etappe": Card(abstract.stages, "etappe-1", camera_padding=1.3, engrave=_LOWEST),
     "modelleinfugepunkt-disziplin": Card(abstract.discipline_insertion_point, abstract.DISCIPLINES, camera_padding=1.3),
+    # Bestandsaufnahme Gebäudetechnik, Umgebung, Infrastruktur ---------------
+    **_room_cards(bestand.plant_room, (bestand.MANIFOLD, bestand.METER, bestand.STRAINER, bestand.SPRINKLER_STATION)),
+    **_room_cards(bestand.house_connection, (bestand.HOUSE_CONNECTION,)),
+    **_room_cards(bestand.duct_run, (bestand.SILENCER, bestand.FLEX_DUCT)),
+    **{
+        key: Card(build, key, camera_padding=1.3, engrave=_LOWEST)
+        for build, key in (
+            (bestand.forest, bestand.FOREST),
+            (bestand.outdoor_furniture, bestand.BENCH),
+            (bestand.railway, bestand.TRACK_BED),
+            (bestand.railway, bestand.RAILS),
+            (bestand.kerbs, bestand.KERB),
+        )
+    },
 }
