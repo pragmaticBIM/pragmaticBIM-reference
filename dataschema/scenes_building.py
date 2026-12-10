@@ -943,10 +943,49 @@ def fire_compartment(fire_object: bool = False) -> Scene:
 # ---------------------------------------------------------------------------
 
 FIRE_BRIGADE_AREA_HEIGHT = 1.0
+WINDFANG_WIDTH = 3.6
+WINDFANG_DEPTH = 2.8
+WINDFANG_HEIGHT = 2.7
+WINDFANG_LEAF = 0.9
+WINDFANG_DOOR_HEIGHT = 2.2
+
+
+def escape_clearance_vestibule() -> Scene:
+    """Windfang: outer and inner double doors with the Freihaltefläche in between.
+
+    Viewer side open. Exterior/interior walls full width; back wall flush between them
+    (closed corners).
+    """
+    s = Scene.new("Windfang")
+    f = s.ifc_file
+    t = 0.15
+    w, d, h = WINDFANG_WIDTH, WINDFANG_DEPTH, WINDFANG_HEIGHT
+    leaf, door_h = WINDFANG_LEAF, WINDFANG_DOOR_HEIGHT
+    door_x0 = (w - 2 * leaf) / 2.0
+    _floor(s, 0.0, 0.0, w, d)
+    outer_origin = (0.0, 0.0, 0.0)
+    inner_origin = (0.0, d - t, 0.0)
+    outer = _wall(s, "Aussenwand", outer_origin, w, h, t)
+    inner = _wall(s, "Innenwand", inner_origin, w, h, t)
+    # Back wall between the door walls, shifted toward the doors by its thickness.
+    _wall(s, "Rueckwand", (t, t, 0.0), d - 2 * t, h, t, direction=(0.0, 1.0))
+    for wall, origin, name in ((outer, outer_origin, "Aussen"), (inner, inner_origin, "Innen")):
+        framed_opening(s, wall, f"{name}tuer-L", wall_origin=origin, wall_thickness=t, along=door_x0, sill=0.0, width=leaf, height=door_h)
+        framed_opening(s, wall, f"{name}tuer-R", wall_origin=origin, wall_thickness=t, along=door_x0 + leaf, sill=0.0, width=leaf, height=door_h)
+    s.add(
+        "IfcBuildingElementProxy",
+        "Freihaltefläche Feuerwehr",
+        [box_solid(f, door_x0, t, 0.0, door_x0 + 2 * leaf, d - t, FIRE_BRIGADE_AREA_HEIGHT)],
+        keys=("freihalteflache-feuerwehr",),
+        predefined_type="USERDEFINED",
+        object_type="ESCAPECLEARANCE",
+    )
+    s.volume("freihalteflache-feuerwehr")
+    return s
 
 
 def fire_brigade_site(element: str) -> Scene:
-    """Terrain, building volume and access road; ``element`` adds the 1 m clearance area or the assembly point."""
+    """Terrain, building volume and access road; ``element`` adds the assembly point or access arrows."""
     s = Scene.new("Einsatzplan-Feuerwehr", storey_name="Terrain")
     f = s.ifc_file
     h = FIRE_BRIGADE_AREA_HEIGHT
@@ -954,16 +993,7 @@ def fire_brigade_site(element: str) -> Scene:
     s.add("IfcBuildingElementProxy", "Gebaeude", [box_solid(f, 3.0, 3.0, 0.0, 19.0, 13.0, 9.0)], object_type="Gebaeude")
     s.add("IfcBuildingElementProxy", "Zufahrt", [box_solid(f, 0.0, 20.0, 0.0, 34.0, 24.0, 0.05)], object_type="Strasse")
 
-    if element == "freihalteflache-feuerwehr":
-        s.add(
-            "IfcBuildingElementProxy",
-            "Freihaltefläche Feuerwehr",
-            [box_solid(f, 5.0, 14.0, 0.0, 17.0, 20.0, h)],
-            keys=("freihalteflache-feuerwehr",),
-            object_type="FIREBRIGADE-DeploymentArea",
-        )
-        s.volume("freihalteflache-feuerwehr")
-    elif element == "sammelplatz":
+    if element == "sammelplatz":
         point = s.add("IfcSpace", "Sammelplatz", [box_solid(f, 25.0, 6.0, 0.0, 31.0, 12.0, h)], keys=("sammelplatz",), predefined_type="USERDEFINED")
         point.ObjectType = "SAMMELPLATZ"
     elif element == "feuerwehr-zugang":
@@ -1276,7 +1306,12 @@ def roof_energy() -> Scene:
     s.add("IfcPipeSegment", "Solarleitung", [pipe_solid(f, (2.6, 2.6, z0 + 0.2), (2.6, 4.2, z0 + 0.2), 0.03)], serves=("i-074-warmeerz-solar",))
     s.add("IfcTank", "Solarspeicher", [horizontal_cylinder(f, 0.6, 2.4, 4.3, z0 + 0.3, 0.3, segments=16)], keys=("i-074-warmeerz-solar",), predefined_type="STORAGE")
     # Chimney with flue terminal.
-    s.add("IfcChimney", "Kamin", [box_solid(f, 3.05, 0.4, DEFAULT_SLAB_THICKNESS, 3.45, 0.8, 1.6)])
+    s.add(
+        "IfcChimney",
+        "Kamin",
+        [box_solid(f, 3.05, 0.4, DEFAULT_SLAB_THICKNESS, 3.45, 0.8, 1.6)],
+        keys=("kamin",),
+    )
     s.add(
         "IfcStackTerminal",
         "Abgasterminal",
