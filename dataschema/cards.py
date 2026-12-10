@@ -342,10 +342,9 @@ CARDS: dict[str, Card] = {
     # Brandabschnitt ---------------------------------------------------------
     **_room_cards(building.fire_compartment, ("feuer-diamant",)),
     "feuerwehr-objekt": Card(building.fire_compartment, "feuerwehr-objekt", {"fire_object": True}, engrave=_BACK_WALL),
-    "freihalteflache-feuerwehr": Card(building.escape_clearance_vestibule, "freihalteflache-feuerwehr", camera_padding=1.4, engrave=_BACK_WALL),
     **{
         card_id: Card(building.fire_brigade_site, card_id, {"element": card_id}, camera_padding=1.3, engrave=_LOWEST)
-        for card_id in ("sammelplatz", "feuerwehr-zugang")
+        for card_id in ("freihalteflache-feuerwehr", "sammelplatz", "feuerwehr-zugang")
     },
     "i-067-wasserkraftwerke": Card(building.site_power, "i-067-wasserkraftwerke", {"plant": "hydro"}, camera_padding=1.3, engrave=_LOWEST),
     "i-068-windkraftwerke": Card(building.site_power, "i-068-windkraftwerke", camera_padding=1.3, engrave=_LOWEST),
