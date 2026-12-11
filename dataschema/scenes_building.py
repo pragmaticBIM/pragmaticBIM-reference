@@ -899,8 +899,11 @@ COMPARTMENT_DEPTH = 4.5
 COMPARTMENT_HEIGHT = 3.0
 
 
-def fire_compartment() -> Scene:
-    """Compartment with fire door, wall hydrant and extinguisher; dashed compartment volume, fire diamond inside."""
+def fire_compartment(fire_object: bool = False) -> Scene:
+    """Compartment with fire door, wall hydrant and extinguisher; dashed compartment volume, fire diamond inside.
+
+    ``fire_object`` adds the Feuerwehr-Objekt cube (FireHydrant) next to the door.
+    """
     s = Scene.new("Brandabschnitt")
     f = s.ifc_file
     t = 0.2
@@ -923,6 +926,15 @@ def fire_compartment() -> Scene:
     diamond = s.add("IfcSpace", "Feuer-Diamant", [octahedron(f, 3.3, 2.5, 1.5, 0.75, 1.0)], keys=("feuer-diamant",), predefined_type="USERDEFINED")
     diamond.ObjectType = "FIREDIAMOND"
     s.solid("feuer-diamant")
+
+    if fire_object:
+        s.add(
+            "IfcBuildingElementProxy",
+            "Feuerhydrant",
+            [box_solid(f, 5.35, 0.05, 0.0, 5.85, 0.55, 0.5)],
+            keys=("feuerwehr-objekt",),
+            object_type="FEUERWEHROBJEKT",
+        )
     return s
 
 
@@ -934,36 +946,15 @@ FIRE_BRIGADE_AREA_HEIGHT = 1.0
 
 
 def fire_brigade_site(element: str) -> Scene:
-    """Terrain, building volume and access road; ``element`` adds the 1 m clearance area, the assembly point,
-    the access arrows or the Feuerwehr-Objekte.
-
-    ``feuerwehr-objekt`` shows one placeholder per FireBrigade flag (EmergencyAccessRoad, DeploymentArea,
-    MobileFan, FireFightingLift, FireHydrant); the building is dashed so the lift shaft shows.
-    """
+    """Terrain, building volume and access road; ``element`` adds the 1 m clearance area or the assembly point."""
     s = Scene.new("Einsatzplan-Feuerwehr", storey_name="Terrain")
     f = s.ifc_file
     h = FIRE_BRIGADE_AREA_HEIGHT
     add_slab(f, name="Terrain", body_context=s.body_context, storey=s.storey, polyline=rect_polyline(0.0, 0.0, 34.0, 26.0), thickness=0.4, z_bottom=-0.4, predefined_type="BASESLAB")
-    s.add(
-        "IfcBuildingElementProxy",
-        "Gebaeude",
-        [box_solid(f, 3.0, 3.0, 0.0, 19.0, 13.0, 9.0)],
-        object_type="Gebaeude",
-        dotted=element == "feuerwehr-objekt",
-    )
+    s.add("IfcBuildingElementProxy", "Gebaeude", [box_solid(f, 3.0, 3.0, 0.0, 19.0, 13.0, 9.0)], object_type="Gebaeude")
     s.add("IfcBuildingElementProxy", "Zufahrt", [box_solid(f, 0.0, 20.0, 0.0, 34.0, 24.0, 0.05)], object_type="Strasse")
 
-    if element == "feuerwehr-objekt":
-        s.add("IfcDoor", "Eingang", [box_solid(f, 6.4, 13.0, 0.0, 7.6, 13.15, 2.4)], predefined_type="DOOR")
-        for name, solid in (
-            ("EmergencyAccessRoad", box_solid(f, 20.0, 3.0, 0.0, 23.5, 20.0, 0.15)),
-            ("DeploymentArea", box_solid(f, 24.5, 4.0, 0.0, 31.0, 11.0, 0.15)),
-            ("MobileFan", box_solid(f, 6.5, 13.4, 0.0, 7.5, 14.4, 1.0)),
-            ("FireFightingLift", box_solid(f, 14.5, 8.5, 0.0, 16.5, 10.5, 9.0)),
-            ("FireHydrant", box_solid(f, 27.0, 17.6, 0.0, 28.0, 18.6, 1.0)),
-        ):
-            s.add("IfcBuildingElementProxy", name, [solid], keys=("feuerwehr-objekt",), object_type="FIREBRIGADE")
-    elif element == "freihalteflache-feuerwehr":
+    if element == "freihalteflache-feuerwehr":
         s.add(
             "IfcBuildingElementProxy",
             "Freihaltefläche Feuerwehr",
@@ -990,6 +981,31 @@ def fire_brigade_site(element: str) -> Scene:
             )
     else:
         raise ValueError(f"unknown fire-brigade element {element!r}")
+    return s
+
+
+FIRE_BRIGADE_OBJECTS = "feuerwehr-objekt-site"
+
+
+def fire_brigade_objects() -> Scene:
+    """Site with dashed building and one Feuerwehr-Objekt per active FireBrigade flag (armasuisse).
+
+    EmergencyAccessRoad, DeploymentArea, MobileFan, FireFightingLift and FireHydrant.
+    """
+    s = Scene.new("Einsatzplan-Feuerwehr", storey_name="Terrain")
+    f = s.ifc_file
+    add_slab(f, name="Terrain", body_context=s.body_context, storey=s.storey, polyline=rect_polyline(0.0, 0.0, 34.0, 26.0), thickness=0.4, z_bottom=-0.4, predefined_type="BASESLAB")
+    s.add("IfcBuildingElementProxy", "Gebaeude", [box_solid(f, 3.0, 3.0, 0.0, 19.0, 13.0, 9.0)], object_type="Gebaeude", dotted=True)
+    s.add("IfcBuildingElementProxy", "Zufahrt", [box_solid(f, 0.0, 20.0, 0.0, 34.0, 24.0, 0.05)], object_type="Strasse")
+    s.add("IfcDoor", "Eingang", [box_solid(f, 6.4, 13.0, 0.0, 7.6, 13.15, 2.4)], predefined_type="DOOR")
+    for name, solid in (
+        ("EmergencyAccessRoad", box_solid(f, 20.0, 3.0, 0.0, 23.5, 20.0, 0.15)),
+        ("DeploymentArea", box_solid(f, 24.5, 4.0, 0.0, 31.0, 11.0, 0.15)),
+        ("MobileFan", box_solid(f, 6.5, 13.4, 0.0, 7.5, 14.4, 1.0)),
+        ("FireFightingLift", box_solid(f, 14.5, 8.5, 0.0, 16.5, 10.5, 9.0)),
+        ("FireHydrant", box_solid(f, 27.0, 17.6, 0.0, 28.0, 18.6, 1.0)),
+    ):
+        s.add("IfcBuildingElementProxy", name, [solid], keys=(FIRE_BRIGADE_OBJECTS,), object_type="FIREBRIGADE")
     return s
 
 

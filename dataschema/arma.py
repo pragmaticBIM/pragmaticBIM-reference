@@ -16,6 +16,7 @@ ARMA_SOURCES: dict[str, str] = {
     "fordereinrichtung": "d12-04-001-fahrtreppe",
     "gebaude-bauwerke-ref": "gebaude-bauwerke",
     "heizkessel": "mep-boiler",
+    "feuerwehr-objekt": "feuerwehr-objekt-site",
     "innenraum-2": "feuer-diamant",
     "kaltemaschine": "mep-chiller",
     "kommunikationsgerat": "mep-communications-appliance",
