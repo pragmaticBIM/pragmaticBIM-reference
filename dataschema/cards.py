@@ -341,10 +341,9 @@ CARDS: dict[str, Card] = {
     access.NEMP_SHIELD: Card(access.protected_structure, access.NEMP_SHIELD, {"shield": True}, camera_padding=1.3, engrave=_BACK_WALL),
     # Brandabschnitt ---------------------------------------------------------
     **_room_cards(building.fire_compartment, ("feuer-diamant",)),
-    "feuerwehr-objekt": Card(building.fire_compartment, "feuerwehr-objekt", {"fire_object": True}, engrave=_BACK_WALL),
     **{
         card_id: Card(building.fire_brigade_site, card_id, {"element": card_id}, camera_padding=1.3, engrave=_LOWEST)
-        for card_id in ("freihalteflache-feuerwehr", "sammelplatz", "feuerwehr-zugang")
+        for card_id in ("feuerwehr-objekt", "freihalteflache-feuerwehr", "sammelplatz", "feuerwehr-zugang")
     },
     "i-067-wasserkraftwerke": Card(building.site_power, "i-067-wasserkraftwerke", {"plant": "hydro"}, camera_padding=1.3, engrave=_LOWEST),
     "i-068-windkraftwerke": Card(building.site_power, "i-068-windkraftwerke", camera_padding=1.3, engrave=_LOWEST),
