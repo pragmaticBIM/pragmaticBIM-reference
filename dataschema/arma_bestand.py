@@ -15,6 +15,7 @@ from __future__ import annotations
 BESTAND_SOURCES: dict[str, str] = {
     "luftraum": "luftraum",
     "aufzug": "i-007-aufzuge",
+    "sonnenschutz": "architecture-shading-device",
     "aussenraum-2": "aussenraum",
     "d01-11-007-evakuationsanlage": "i-025-evakuationsanlage",
     "innenraum-hoch": "innenraum",
@@ -86,8 +87,7 @@ BESTAND_SOURCES: dict[str, str] = {
     "umgebungsgebaude-detailstufe-2": "umgebungsgebaude-hoch",
     "zaun-detailstufe-1": "zaun-mitte",
     "zaun-detailstufe-2": "zaun-hoch",
-    "verkehrsflachen-detailstufe-1": "verkehrsflachen-mitte",
-    "verkehrsflachen-detailstufe-2": "verkehrsflachen-hoch",
+    "verkehrsflachen": "verkehrsflachen-hoch",
     "schachte-detailstufe-1": "schachte-mitte",
     "schachte-detailstufe-2": "schachte-hoch",
     "hohlraum-kaverne-detailstufe-1": "hohlraum-kaverne-mitte",
