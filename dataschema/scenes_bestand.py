@@ -119,14 +119,11 @@ _FOREST_EDGE = [(6.0, 0.0), (18.0, 0.0), (18.0, 12.0), (9.0, 12.0), (7.5, 9.5), 
 
 
 def forest() -> Scene:
-    """Closed forest as one surface along its edge; the trees inside are only indicated, a single tree stands outside."""
+    """Closed forest as one surface along its edge; a single tree stands outside (no individual trees inside)."""
     s = Scene.new("Waldflaeche", storey_name="Terrain")
     f = s.ifc_file
     s.add("IfcGeographicElement", "Terrain", [box_solid(f, -2.0, -1.0, -0.3, 18.0, 12.0, 0.0)], predefined_type="TERRAIN")
-    s.add("IfcGeographicElement", "Waldflaeche", [prism(f, _FOREST_EDGE, 0.0, 0.08)], keys=(FOREST,), predefined_type="USERDEFINED", object_type="Waldflaeche")
-    inside = [(9.0, 3.0), (14.0, 3.5), (11.0, 7.5), (15.5, 9.5)]
-    trees = [solid for x, y in inside for solid in _tree(f, x, y, 7.0, 1.4)]
-    s.add("IfcGeographicElement", "Waldbaeume", trees, predefined_type="USERDEFINED", object_type="Baum", dotted=True)
+    s.add("IfcGeographicElement", "Waldflaeche", [prism(f, _FOREST_EDGE, 0.0, 1.0)], keys=(FOREST,), predefined_type="USERDEFINED", object_type="Waldflaeche")
     s.add("IfcGeographicElement", "Einzelbaum", _tree(f, 1.0, 4.0), predefined_type="USERDEFINED", object_type="Baum")
     return s
 

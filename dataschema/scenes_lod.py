@@ -1218,26 +1218,49 @@ def cable_trays(level: str) -> Scene:
 
 TERRAIN = "gelaende"
 _TERRAIN_TOP = [(0.0, 0.25), (1.5, 0.45), (3.0, 0.75), (4.0, 0.8)]
+_TERRAIN_SURFACE_THICKNESS = 0.04
+
+
+def _terrain_surface(
+    f: ifcopenshell.file, top: Sequence[Sequence[float]], y0: float, y1: float
+) -> ifcopenshell.entity_instance:
+    """Thin Geländeoberfläche along ``top`` (x, z) extruded in Y — area, not volume."""
+    t = _TERRAIN_SURFACE_THICKNESS
+    section = [(float(x), float(z)) for x, z in top]
+    section += [(float(x), float(z) - t) for x, z in reversed(top)]
+    return profile_y(f, section, y0, y1)
 
 
 def terrain(level: str) -> Scene:
     """Green slope, retaining wall, hard paved square and a pond.
-    mitte: one smoothed terrain body, no surface types and no break edges;
-    hoch: one body per surface type with sharp break edges at the retaining wall and the kerb."""
+    mitte: one terrain surface area, no surface types and no break edges;
+    hoch: one surface per surface type with sharp break edges at the retaining wall and the kerb."""
     s = Scene.new("Gelaende", storey_name="Terrain")
     f = s.ifc_file
     d, z0 = 7.0, -0.6
     if level != HOCH:
-        whole = [(0.0, z0), *_TERRAIN_TOP, (5.2, 0.1), (7.6, 0.1), (9.0, -0.3), (11.0, -0.3), (11.0, z0)]
-        s.add("IfcGeographicElement", "Gelaende", [profile_y(f, whole, 0.0, d)], keys=(TERRAIN,), predefined_type="TERRAIN")
+        top = [*_TERRAIN_TOP, (5.2, 0.1), (7.6, 0.1), (9.0, -0.3), (11.0, -0.3)]
+        s.add(
+            "IfcGeographicElement",
+            "Gelaende",
+            [_terrain_surface(f, top, 0.0, d)],
+            keys=(TERRAIN,),
+            predefined_type="TERRAIN",
+        )
         return s
     s.add("IfcWall", "Stuetzmauer", [box_solid(f, 4.0, 0.0, z0, 4.25, d, 0.85)], predefined_type="SOLIDWALL")
     s.add("IfcCivilElement", "Randstein", [box_solid(f, 7.75, 0.0, -0.1, 7.9, d, 0.12)], object_type="Randstein")
-    green = [(0.0, z0), *_TERRAIN_TOP, (4.0, z0)]
-    hard = [(4.25, z0), (4.25, 0.1), (7.75, 0.1), (7.75, z0)]
-    water = [(7.9, z0), (7.9, -0.05), (8.3, -0.3), (11.0, -0.3), (11.0, z0)]
-    for name, section in (("Gruenflaeche", green), ("Hartflaeche", hard), ("Wasserflaeche", water)):
-        s.add("IfcGeographicElement", name, [profile_y(f, section, 0.0, d)], keys=(TERRAIN,), predefined_type="TERRAIN")
+    green = [*_TERRAIN_TOP]
+    hard = [(4.25, 0.1), (7.75, 0.1)]
+    water = [(7.9, -0.05), (8.3, -0.3), (11.0, -0.3)]
+    for name, top in (("Gruenflaeche", green), ("Hartflaeche", hard), ("Wasserflaeche", water)):
+        s.add(
+            "IfcGeographicElement",
+            name,
+            [_terrain_surface(f, top, 0.0, d)],
+            keys=(TERRAIN,),
+            predefined_type="TERRAIN",
+        )
     return s
 
 
