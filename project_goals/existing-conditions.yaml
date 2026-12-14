@@ -26,6 +26,7 @@ description:
   en: |-
     This framework condition determines which existing-condition information is procured: spatial reference and terrain only; those plus the building mass and structural shell; or structural shell, fit-out, and MEP. The brief defines the expected result and limits surveying and modelling to the scope the project actually needs.
 status: active
+is_boundary_condition: true
 comment: 'Kickoff / Konfigurator: Goal × Level → Workflow (kumulativ). Aufwandstiefe projektspezifisch.'
 levels:
 - id: pragmaticbim:project-goal-level/existing-spatial-reference

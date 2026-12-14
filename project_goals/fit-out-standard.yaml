@@ -26,6 +26,7 @@ description:
   en: |-
     This framework condition determines which uses the building accommodates and which fit-out standard applies to which spaces. It is the basis for designing spaces to suit their use and for checking the agreed requirements traceably.
 status: active
+is_boundary_condition: true
 comment: 'Kickoff / Konfigurator: Goal × Level → Workflow (kumulativ).'
 levels:
 - id: pragmaticbim:project-goal-level/fit-out-standard

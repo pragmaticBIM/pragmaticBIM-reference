@@ -22,6 +22,7 @@ description:
   en: |-
     This framework condition determines whether the construction method remains open, is designed conventionally, or targets a high degree of prefabrication in timber, steel, or concrete. This choice determines when contractors must be involved, interfaces resolved, and shop, production, and assembly information provided.
 status: active
+is_boundary_condition: true
 comment: 'Kickoff / Konfigurator: Goal × Level → Workflow (explizit, nicht kumulativ).'
 levels:
 - id: pragmaticbim:project-goal-level/construction-method-none
