@@ -26,6 +26,7 @@ description:
   en: |-
     This framework condition determines the procurement route: engaging designers directly, a competition, design-build, or IPD. Each route places different demands on foundations, models, and bids. The procurement strategy therefore sets the bid models and assessment criteria required.
 status: active
+is_boundary_condition: true
 comment: 'Kickoff / Konfigurator: Goal × Level → Workflow (kumulativ).'
 levels:
 - id: pragmaticbim:project-goal-level/procurement-designer

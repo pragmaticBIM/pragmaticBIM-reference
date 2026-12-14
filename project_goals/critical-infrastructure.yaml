@@ -22,6 +22,7 @@ description:
   en: |-
     This framework condition determines how strictly information and building security are handled for critical infrastructure: which CDEs are allowed and whether security-critical areas and building security measures must be managed and checked on a model basis.
 status: active
+is_boundary_condition: true
 comment: 'Kickoff / Konfigurator: Goal × Level → Workflow (explizit, nicht kumulativ).'
 levels:
 - id: pragmaticbim:project-goal-level/critical-infrastructure-low

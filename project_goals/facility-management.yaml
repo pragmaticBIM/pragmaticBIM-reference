@@ -49,6 +49,7 @@ practice:
       Asbestos will not be the last substance to be reassessed later. Worldwide, more than 350'000 chemicals and mixtures are registered for production and use. In the EU, around 21'500 substances are registered under REACH, and around three quarters of the registrations checked lacked important information. Whoever records today which product is installed where will know tomorrow where to look and where not to.
     lesson: What is not recorded today will have to be opened up in fifty years.
 status: active
+is_boundary_condition: true
 comment: 'Kickoff / Konfigurator: Goal × Level → Workflow (explizit, nicht kumulativ).'
 levels:
 - id: pragmaticbim:project-goal-level/facility-management-lists
