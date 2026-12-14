@@ -1,0 +1,48 @@
+id: pragmaticbim:value/interface-function
+code: INTERFACE-FUNCTION
+name:
+  de: Schnittstellenfunktion
+  fr: Fonction d'interface
+  it: Funzione di interfaccia
+  en: Interface function
+description:
+  de: 'Zulässige IFN-*-Notationen für ConstructionDetail.functions[].function. Quelle: https://schema.pragmaticbim.ch/classification/interface-function.html — Datenvertrag pragmatic-bim-data-contract@00b14f9a.'
+  fr: 'Notations IFN-* admissibles pour ConstructionDetail.functions[].function. Source : https://schema.pragmaticbim.ch/classification/interface-function.html — contrat de données pragmatic-bim-data-contract@00b14f9a.'
+  it: 'Notazioni IFN-* ammesse per ConstructionDetail.functions[].function. Fonte: https://schema.pragmaticbim.ch/classification/interface-function.html — data contract pragmatic-bim-data-contract@00b14f9a.'
+  en: 'Allowed IFN-* notations for ConstructionDetail.functions[].function. Source: https://schema.pragmaticbim.ch/classification/interface-function.html — data contract pragmatic-bim-data-contract@00b14f9a.'
+year: 2026
+norm_reference: Pragmatic BIM Data Contract (latest)
+status: active
+values:
+  de:
+  - IFN-LOAD
+  - IFN-THERMAL
+  - IFN-AIRTIGHT
+  - IFN-WATER
+  - IFN-SOUND
+  - IFN-MOVEMENT
+  - IFN-FIRE
+  fr:
+  - IFN-LOAD
+  - IFN-THERMAL
+  - IFN-AIRTIGHT
+  - IFN-WATER
+  - IFN-SOUND
+  - IFN-MOVEMENT
+  - IFN-FIRE
+  it:
+  - IFN-LOAD
+  - IFN-THERMAL
+  - IFN-AIRTIGHT
+  - IFN-WATER
+  - IFN-SOUND
+  - IFN-MOVEMENT
+  - IFN-FIRE
+  en:
+  - IFN-LOAD
+  - IFN-THERMAL
+  - IFN-AIRTIGHT
+  - IFN-WATER
+  - IFN-SOUND
+  - IFN-MOVEMENT
+  - IFN-FIRE

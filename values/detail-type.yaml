@@ -1,0 +1,84 @@
+id: pragmaticbim:value/detail-type
+code: DETAIL-TYPE
+name:
+  de: Konstruktionsdetail-Typ
+  fr: Type de détail de construction
+  it: Tipo di dettaglio costruttivo
+  en: Construction detail type
+description:
+  de: 'Zulässige DT-*-Blattnotationen für ConstructionDetail.detail_type (Anschlüsse zwischen Bauteilen). Quelle: https://schema.pragmaticbim.ch/classification/detail-type.html — Datenvertrag pragmatic-bim-data-contract@00b14f9a.'
+  fr: 'Notations DT-* admissibles pour ConstructionDetail.detail_type (raccords entre éléments). Source : https://schema.pragmaticbim.ch/classification/detail-type.html — contrat de données pragmatic-bim-data-contract@00b14f9a.'
+  it: 'Notazioni DT-* ammesse per ConstructionDetail.detail_type (raccordi tra componenti). Fonte: https://schema.pragmaticbim.ch/classification/detail-type.html — data contract pragmatic-bim-data-contract@00b14f9a.'
+  en: 'Allowed DT-* leaf notations for ConstructionDetail.detail_type (junctions between elements). Source: https://schema.pragmaticbim.ch/classification/detail-type.html — data contract pragmatic-bim-data-contract@00b14f9a.'
+year: 2026
+norm_reference: Pragmatic BIM Data Contract (latest)
+status: active
+values:
+  de:
+  - DT-WALL-EXT-X-ROOF-FLAT-PARAPET
+  - DT-WALL-EXT-X-ROOF-FLAT-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-VERGE
+  - DT-WALL-EXT-X-WALL-INT-TEE
+  - DT-WALL-EXT-X-WINDOW-SILL
+  - DT-WALL-EXT-X-WINDOW-JAMB
+  - DT-WALL-EXT-X-WINDOW-HEAD
+  - DT-WALL-EXT-X-DOOR-THRESHOLD
+  - DT-WALL-EXT-X-DOOR-JAMB
+  - DT-WALL-EXT-X-DOOR-HEAD
+  - DT-WALL-EXT-X-SLAB-BASE
+  - DT-WALL-EXT-X-FOOTING
+  - DT-WALL-INT-X-SLAB-FLOOR-HEAD
+  - DT-WALL-INT-X-SLAB-FLOOR-BASE
+  - DT-WALL-EXT-ABG-X-WALL-EXT-BLG
+  fr:
+  - DT-WALL-EXT-X-ROOF-FLAT-PARAPET
+  - DT-WALL-EXT-X-ROOF-FLAT-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-VERGE
+  - DT-WALL-EXT-X-WALL-INT-TEE
+  - DT-WALL-EXT-X-WINDOW-SILL
+  - DT-WALL-EXT-X-WINDOW-JAMB
+  - DT-WALL-EXT-X-WINDOW-HEAD
+  - DT-WALL-EXT-X-DOOR-THRESHOLD
+  - DT-WALL-EXT-X-DOOR-JAMB
+  - DT-WALL-EXT-X-DOOR-HEAD
+  - DT-WALL-EXT-X-SLAB-BASE
+  - DT-WALL-EXT-X-FOOTING
+  - DT-WALL-INT-X-SLAB-FLOOR-HEAD
+  - DT-WALL-INT-X-SLAB-FLOOR-BASE
+  - DT-WALL-EXT-ABG-X-WALL-EXT-BLG
+  it:
+  - DT-WALL-EXT-X-ROOF-FLAT-PARAPET
+  - DT-WALL-EXT-X-ROOF-FLAT-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-VERGE
+  - DT-WALL-EXT-X-WALL-INT-TEE
+  - DT-WALL-EXT-X-WINDOW-SILL
+  - DT-WALL-EXT-X-WINDOW-JAMB
+  - DT-WALL-EXT-X-WINDOW-HEAD
+  - DT-WALL-EXT-X-DOOR-THRESHOLD
+  - DT-WALL-EXT-X-DOOR-JAMB
+  - DT-WALL-EXT-X-DOOR-HEAD
+  - DT-WALL-EXT-X-SLAB-BASE
+  - DT-WALL-EXT-X-FOOTING
+  - DT-WALL-INT-X-SLAB-FLOOR-HEAD
+  - DT-WALL-INT-X-SLAB-FLOOR-BASE
+  - DT-WALL-EXT-ABG-X-WALL-EXT-BLG
+  en:
+  - DT-WALL-EXT-X-ROOF-FLAT-PARAPET
+  - DT-WALL-EXT-X-ROOF-FLAT-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-EAVES
+  - DT-WALL-EXT-X-ROOF-PITCH-VERGE
+  - DT-WALL-EXT-X-WALL-INT-TEE
+  - DT-WALL-EXT-X-WINDOW-SILL
+  - DT-WALL-EXT-X-WINDOW-JAMB
+  - DT-WALL-EXT-X-WINDOW-HEAD
+  - DT-WALL-EXT-X-DOOR-THRESHOLD
+  - DT-WALL-EXT-X-DOOR-JAMB
+  - DT-WALL-EXT-X-DOOR-HEAD
+  - DT-WALL-EXT-X-SLAB-BASE
+  - DT-WALL-EXT-X-FOOTING
+  - DT-WALL-INT-X-SLAB-FLOOR-HEAD
+  - DT-WALL-INT-X-SLAB-FLOOR-BASE
+  - DT-WALL-EXT-ABG-X-WALL-EXT-BLG

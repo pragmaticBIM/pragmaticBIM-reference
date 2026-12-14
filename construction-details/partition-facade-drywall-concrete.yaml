@@ -1,0 +1,112 @@
+id: pragmaticbim:detail/partition-facade-drywall-concrete
+code: DET-PARTITION-FACADE-DRYWALL-CONCRETE
+sort_order: 2
+status: wip
+name:
+  de: Leichtbauwand an Fassade, Beton mit verputzter Aussenwärmedämmung
+  fr: Cloison légère sur façade, béton avec isolation thermique extérieure crépie
+  it: Parete leggera su facciata, calcestruzzo con cappotto intonacato
+  en: Drywall partition to facade, concrete with rendered external insulation
+definition:
+  de: T-Anschluss einer Trockenbau-Innenwand an eine verputzte, aussen gedämmte Beton-Aussenwand.
+  fr: Raccord en T d'une cloison intérieure en plaques de plâtre à un mur extérieur en béton isolé par l'extérieur et crépi.
+  it: Raccordo a T di una parete interna a lastre di cartongesso a una parete esterna in calcestruzzo isolata all'esterno e intonacata.
+  en: Tee junction of an interior drywall partition to a rendered concrete exterior wall with external insulation.
+detail_type: DT-WALL-EXT-X-WALL-INT-TEE
+comment: Dimensions and parameter ranges are typical values for review, not taken from a norm.
+# Origin: outer face of the concrete, axis of the partition.
+view: {cut: horizontal, scale: 5, left: -insulation_thickness - 0.06, right: wall_thickness + 0.32, bottom: -0.22, top: 0.22}
+parameters:
+  wall_thickness: {default: 0.20, min: 0.18, max: 0.30, unit: m}
+  insulation_thickness: {default: 0.16, min: 0.10, max: 0.24, unit: m}
+  stud_depth: {default: 0.075, min: 0.05, max: 0.10, unit: m}
+  board_thickness: {default: 0.025, min: 0.0125, max: 0.0375, unit: m}
+  joint: {default: 0.005, min: 0.003, max: 0.01, unit: m}
+assemblies:
+- key: wall
+  element: pragmaticbim:element/architecture-wall-exterior
+  product: pragmaticbim:product/swp-ortbeton
+  run: y
+  left: 0
+  bottom: view.bottom
+  top: view.top
+  layers:
+  - {key: concrete, material: concrete, thickness: wall_thickness}
+  - {key: plaster, material: gypsum, thickness: 0.01, name: {de: Innenputz, fr: Enduit intérieur, it: Intonaco interno, en: Interior plaster}}
+- key: cladding
+  element: pragmaticbim:element/architecture-wall-cladding-exterior
+  product: pragmaticbim:product/facp-render-etics-wdvs
+  run: y
+  right: wall.left
+  bottom: view.bottom
+  top: view.top
+  layers:
+  - {key: render, material: render, thickness: 0.01, name: {de: Aussenputz, fr: Crépi extérieur, it: Intonaco esterno, en: Exterior render}}
+  - {key: insulation, material: insulation, thickness: insulation_thickness}
+- key: partition
+  element: pragmaticbim:element/architecture-wall-interior
+  product: pragmaticbim:product/swp-drywall
+  run: x
+  left: wall.concrete.right
+  right: view.right
+  top: 0.0625
+  layers:
+  - {key: board_a, material: gypsum, thickness: board_thickness, left: wall.concrete.right + joint, name: {de: Beplankung Seite A, fr: Habillage côté A, it: Rivestimento lato A, en: Boarding side A}}
+  - {key: core, material: insulation, thickness: stud_depth, name: {de: Hohlraumdämmung, fr: Isolation de cavité, it: Isolamento della cavità, en: Cavity insulation}}
+  - {key: board_b, material: gypsum, thickness: board_thickness, left: wall.concrete.right + joint, name: {de: Beplankung Seite B, fr: Habillage côté B, it: Rivestimento lato B, en: Boarding side B}}
+  cuts: [wall.plaster]
+parts:
+- key: strip
+  name: {de: Anschlussdichtung, fr: Bande de découplage, it: Striscia di disaccoppiamento, en: Decoupling strip}
+  kind: block
+  material: foam
+  left: wall.concrete.right
+  right: wall.concrete.right + joint
+  bottom: partition.core.bottom
+  top: partition.core.top
+  cuts: [partition.core]
+- key: stud_web
+  name: {de: Anschlussprofil, fr: Montant de rive, it: Montante di bordo, en: Edge stud}
+  kind: block
+  material: steel
+  left: strip.right
+  right: strip.right + 0.002
+  bottom: partition.core.bottom
+  top: partition.core.top
+  cuts: [partition.core]
+- key: seal_a
+  name: {de: Fugendichtung Seite A, fr: Joint côté A, it: Sigillante lato A, en: Sealant side A}
+  kind: block
+  material: sealant
+  left: wall.concrete.right
+  right: partition.board_a.left
+  bottom: partition.board_a.bottom
+  top: partition.board_a.top
+  cuts: [wall.plaster]
+- key: seal_b
+  name: {de: Fugendichtung Seite B, fr: Joint côté B, it: Sigillante lato B, en: Sealant side B}
+  kind: block
+  material: sealant
+  left: wall.concrete.right
+  right: partition.board_b.left
+  bottom: partition.board_b.bottom
+  top: partition.board_b.top
+  cuts: [wall.plaster]
+- key: anchor
+  name: {de: Dübel, fr: Cheville, it: Tassello, en: Anchor}
+  kind: fixing
+  material: steel
+  thickness: 0.006
+  path:
+  - {x: stud_web.right, y: 0}
+  - {x: wall.concrete.right - 0.04, y: 0}
+functions:
+- {function: IFN-AIRTIGHT, path: [wall.concrete]}
+- {function: IFN-FIRE, path: [wall.concrete, seal_a, partition.board_a]}
+- {function: IFN-FIRE, path: [wall.concrete, seal_b, partition.board_b]}
+- {function: IFN-SOUND, path: [wall.concrete, strip, stud_web, partition.core]}
+- {function: IFN-MOVEMENT, path: [wall.concrete, seal_a, partition.board_a]}
+dimensions:
+- {axis: x, from: cladding.insulation.left, to: cladding.insulation.right}
+- {axis: x, from: wall.concrete.left, to: wall.concrete.right}
+- {axis: y, from: partition.bottom, to: partition.top}
