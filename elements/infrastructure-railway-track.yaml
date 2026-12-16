@@ -1,0 +1,204 @@
+id: pragmaticbim:element/infrastructure-railway-track
+applicability:
+  de: (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType=Gleis) OR (entity_ifc2x3=IfcBuildingElementProxy AND ObjectType=Gleis)
+  en: (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType="Railway track") OR (entity_ifc2x3=IfcBuildingElementProxy AND ObjectType="Railway track")
+  fr: (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType="Voie ferrée") OR (entity_ifc2x3=IfcBuildingElementProxy AND ObjectType="Voie ferrée")
+  it: (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType=Binario) OR (entity_ifc2x3=IfcBuildingElementProxy AND ObjectType=Binario)
+attributes:
+- datatype: IfcLabel
+  definition:
+    de: Bezeichnung des Gleises.
+    en: Railway track designation.
+    fr: Désignation de la voie ferrée.
+    it: Denominazione del binario.
+  ifc_versions:
+  - ifc2x3
+  - ifc4
+  - ifc4x3
+  is_applicability: false
+  name: Name
+  needed_for_workflows:
+  - pragmaticbim:workflow/des-track-planning
+  needed_in_phases:
+  - '31'
+  - '32'
+  - '33'
+  - '41'
+  - '51'
+  - '52'
+  - '53'
+  pset: null
+  sort_order: 1
+  status: active
+- allowed_values: pragmaticbim:value/predefinedtype-building-element-proxy
+  datatype: IfcLabel
+  definition:
+    de: 'Kennzeichnet den Proxy als benutzerdefinierten Typ.
+
+
+      **Zulässige Werte**
+
+      - `USERDEFINED` — benutzerdefinierter Typ; ObjectType präzisiert die Art'
+    en: 'Marks the proxy as a user-defined type.
+
+
+      **Allowed values**
+
+      - `USERDEFINED` — user-defined type; ObjectType specifies the kind'
+    fr: 'Identifie le proxy comme type défini par l''utilisateur.
+
+
+      **Valeurs admises**
+
+      - `USERDEFINED` — type défini par l''utilisateur ; ObjectType précise la nature'
+    it: 'Identifica il proxy come tipo definito dall''utente.
+
+
+      **Valori ammessi**
+
+      - `USERDEFINED` — tipo definito dall''utente ; ObjectType precisa la natura'
+  ifc_versions:
+  - ifc4
+  - ifc4x3
+  is_applicability: true
+  name: PredefinedType
+  needed_for_workflows:
+  - pragmaticbim:workflow/des-track-planning
+  needed_in_phases:
+  - '31'
+  - '32'
+  - '33'
+  - '41'
+  - '51'
+  - '52'
+  - '53'
+  pset: null
+  sort_order: 2
+  status: active
+- allowed_values: pragmaticbim:value/objecttype-railway-track
+  datatype: IfcLabel
+  definition:
+    de: 'Art des Proxy-Elements.
+
+
+      **Zulässige Werte**
+
+      - `Gleis` — Gleis'
+    en: 'Kind of proxy element.
+
+
+      **Allowed values**
+
+      - `Railway track` — railway track'
+    fr: 'Nature de l''élément proxy.
+
+
+      **Valeurs admises**
+
+      - `Voie ferrée` — voie ferrée'
+    it: 'Tipo dell''elemento proxy.
+
+
+      **Valori ammessi**
+
+      - `Binario` — binario'
+  ifc_versions:
+  - ifc2x3
+  - ifc4
+  - ifc4x3
+  is_applicability: true
+  name: ObjectType
+  needed_for_workflows:
+  - pragmaticbim:workflow/des-track-planning
+  needed_in_phases:
+  - '31'
+  - '32'
+  - '33'
+  - '41'
+  - '51'
+  - '52'
+  - '53'
+  pset: null
+  sort_order: 3
+  status: active
+code: INF-RAIL-TRACK
+definition:
+  de: 'Macht bestehende und geplante Gleise im Projektumfeld sichtbar, damit Abstände und Lichtraum gegenüber dem Gebäude früh geprüft werden können.
+
+
+    **Beschreibung**
+
+    - Vereinfachter Körper entlang der Gleisachse, der Gleis und erforderlichen Lichtraum abbildet.
+
+    - Dient der Planung und Abstandsprüfung, nicht der Ausführungsplanung des Oberbaus.
+
+
+    **Modellierungshinweis**
+
+    - Als vereinfachten Proxy-Körper modellieren; Lage und Abmessungen gemäss Angaben der Bahninfrastrukturbetreiberin.
+
+    - Dem Aussenbereich bzw. dem zugehörigen Geschoss zuweisen; ObjectType = Gleis.
+
+    - Keine Schienen, Schwellen, Fahrleitungen oder Schotter im Detail modellieren.'
+  en: 'Makes existing and planned railway tracks around the project visible so that distances and clearance to the building can be checked early.
+
+
+    **Description**
+
+    - Simplified body along the track alignment representing the track and the required clearance envelope.
+
+    - Used for planning and distance checks, not for detailed design of the permanent way.
+
+
+    **Modelling guidelines**
+
+    - Model as a simplified proxy body; position and dimensions according to data from the railway infrastructure manager.
+
+    - Assign to the exterior area or matching storey; ObjectType = Railway track.
+
+    - Do not model rails, sleepers, overhead lines or ballast in detail.'
+  fr: 'Rend visibles les voies existantes et projetées autour du projet afin de vérifier tôt les distances et le gabarit par rapport au bâtiment.
+
+
+    **Description**
+
+    - Corps simplifié le long de l''axe de la voie représentant la voie et le gabarit requis.
+
+    - Sert à la planification et au contrôle des distances, pas au projet d''exécution de la superstructure.
+
+
+    **Directives de modélisation**
+
+    - Modéliser comme corps proxy simplifié ; position et dimensions selon les données du gestionnaire d''infrastructure.
+
+    - Rattacher à l''espace extérieur ou à l''étage concerné ; ObjectType = Voie ferrée.
+
+    - Ne pas modéliser en détail rails, traverses, caténaire ou ballast.'
+  it: 'Rende visibili i binari esistenti e previsti attorno al progetto per verificare presto distanze e sagoma rispetto all''edificio.
+
+
+    **Descrizione**
+
+    - Corpo semplificato lungo l''asse del binario che rappresenta binario e sagoma richiesta.
+
+    - Serve alla pianificazione e alla verifica delle distanze, non alla progettazione esecutiva della sovrastruttura.
+
+
+    **Direttive di modellazione**
+
+    - Modellare come corpo proxy semplificato; posizione e dimensioni secondo i dati del gestore dell''infrastruttura.
+
+    - Assegnare all''area esterna o al piano corrispondente; ObjectType = Binario.
+
+    - Non modellare in dettaglio rotaie, traversine, linea di contatto o massicciata.'
+entity_ifc2x3: IfcBuildingElementProxy
+entity_ifc4: IfcBuildingElementProxy
+entity_ifc4_3: IfcBuildingElementProxy
+name:
+  de: Gleis
+  en: Railway track
+  fr: Voie ferrée
+  it: Binario
+needed_in_domain:
+- pragmaticbim:domain/infrastructure
+status: active
