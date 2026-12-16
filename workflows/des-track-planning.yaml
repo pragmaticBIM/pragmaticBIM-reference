@@ -1,0 +1,137 @@
+id: pragmaticbim:workflow/des-track-planning
+code: DES-TRACK
+description:
+  de: 'Bestehende und geplante Gleise im Umfeld des Projekts im Modell abbilden, damit Abstände, Lichtraum und Schnittstellen zum Gebäude früh prüfbar sind.
+
+
+    **Ausgangslage**
+
+    - Gleise neben oder unter Bauprojekten setzen Vorgaben zu Abständen, Lichtraumprofil, Erschütterung und Lärm.
+
+    - Ohne Modellbezug werden diese Vorgaben bei Planungsänderungen spät oder gar nicht geprüft.
+
+
+    **Ziel & Nutzen**
+
+    - Gleisachsen und Lichtraum als vereinfachte Körper im Modell führen.
+
+    - Konflikte mit Gebäude, Baugrube und Erschliessung früh sichtbar machen.
+
+
+    **Ablauf**
+
+    1. Gleise gemäss Angaben der Bahninfrastrukturbetreiberin als vereinfachte Proxy-Körper modellieren.
+
+    2. Abstände und Lichtraum gegenüber Gebäude und Baustelle prüfen.
+
+    3. Prüfung bei Planungsänderungen wiederholen.
+
+
+    **Lieferergebnis**
+
+    - Modell mit klassifizierten Gleisen im Projektumfeld
+
+    - Dokumentierte Abstands- und Kollisionsprüfung'
+  en: 'Model existing and planned railway tracks around the project so that clearances, the structure gauge and interfaces with the building can be checked early.
+
+
+    **Starting point**
+
+    - Tracks next to or below a project set requirements for distances, structure gauge, vibration and noise.
+
+    - Without a model link, these requirements are checked late or not at all when the design changes.
+
+
+    **Goal & benefit**
+
+    - Keep track alignments and clearance envelopes as simplified bodies in the model.
+
+    - Make conflicts with the building, excavation and access visible early.
+
+
+    **Process**
+
+    1. Model tracks as simplified proxy bodies according to data from the railway infrastructure manager.
+
+    2. Check distances and clearance against the building and the site.
+
+    3. Repeat the check when the design changes.
+
+
+    **Deliverable**
+
+    - Model with classified tracks around the project
+
+    - Documented distance and clash check'
+  fr: 'Représenter dans le modèle les voies ferrées existantes et projetées autour du projet, afin de vérifier tôt les distances, le gabarit et les interfaces avec le bâtiment.
+
+
+    **Situation de départ**
+
+    - Les voies à proximité ou sous un projet imposent des exigences de distance, de gabarit, de vibrations et de bruit.
+
+    - Sans lien au modèle, ces exigences sont vérifiées tard ou pas du tout lors des modifications de projet.
+
+
+    **Objectif et bénéfice**
+
+    - Gérer axes de voie et gabarit comme corps simplifiés dans le modèle.
+
+    - Rendre visibles tôt les conflits avec le bâtiment, la fouille et la desserte.
+
+
+    **Déroulement**
+
+    1. Modéliser les voies selon les données du gestionnaire d''infrastructure comme corps proxy simplifiés.
+
+    2. Vérifier distances et gabarit par rapport au bâtiment et au chantier.
+
+    3. Répéter le contrôle lors des modifications de projet.
+
+
+    **Livrable**
+
+    - Maquette avec voies classifiées autour du projet
+
+    - Contrôle documenté des distances et collisions'
+  it: 'Rappresentare nel modello i binari esistenti e previsti attorno al progetto, per verificare presto distanze, sagoma limite e interfacce con l''edificio.
+
+
+    **Situazione di partenza**
+
+    - I binari vicino o sotto un progetto impongono requisiti di distanza, sagoma, vibrazioni e rumore.
+
+    - Senza collegamento al modello questi requisiti vengono verificati tardi o per nulla al variare del progetto.
+
+
+    **Obiettivo e beneficio**
+
+    - Gestire assi dei binari e sagoma come corpi semplificati nel modello.
+
+    - Rendere visibili presto i conflitti con edificio, scavo e accessi.
+
+
+    **Svolgimento**
+
+    1. Modellare i binari secondo i dati del gestore dell''infrastruttura come corpi proxy semplificati.
+
+    2. Verificare distanze e sagoma rispetto a edificio e cantiere.
+
+    3. Ripetere la verifica a ogni modifica di progetto.
+
+
+    **Risultato della fornitura**
+
+    - Modello con binari classificati attorno al progetto
+
+    - Verifica documentata di distanze e collisioni'
+name:
+  de: Gleise planen
+  en: Planning of tracks
+  fr: Planifier les voies ferrées
+  it: Pianificare i binari
+needed_in_domain:
+- pragmaticbim:domain/infrastructure
+parent_workflow: pragmaticbim:workflow/des
+status: active
+workflow_group: konzept-bewilligung

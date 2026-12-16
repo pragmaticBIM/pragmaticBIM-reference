@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<rect width="1024" height="1024" fill="#ededed"/>
+<g stroke="#000" stroke-width="2" stroke-linejoin="round">
+<polygon points="60.0,702.9 456.9,932.1 456.9,893.9 60.0,664.7" fill="#fff"/>
+<polygon points="964.0,639.3 456.9,932.1 456.9,893.9 964.0,601.1" fill="#fff"/>
+<polygon points="567.1,371.9 60.0,664.7 456.9,893.9 964.0,601.1" fill="#fff"/>
+<polygon points="538.5,452.1 825.1,617.6 825.1,596.0 538.5,430.5" fill="#fff"/>
+<polygon points="853.8,601.1 825.1,617.6 825.1,596.0 853.8,579.4" fill="#fff"/>
+<polygon points="567.1,414.0 538.5,430.5 825.1,596.0 853.8,579.4" fill="#fff"/>
+<polygon points="472.3,490.3 758.9,655.8 758.9,634.2 472.3,468.7" fill="#fff"/>
+<polygon points="787.6,639.3 758.9,655.8 758.9,634.2 787.6,617.6" fill="#fff"/>
+<polygon points="501.0,452.1 472.3,468.7 758.9,634.2 787.6,617.6" fill="#fff"/>
+<polygon points="406.2,528.5 692.8,694.0 692.8,672.4 406.2,506.9" fill="#fff"/>
+<polygon points="721.5,677.5 692.8,694.0 692.8,672.4 721.5,655.8" fill="#fff"/>
+<polygon points="434.8,490.3 406.2,506.9 692.8,672.4 721.5,655.8" fill="#fff"/>
+<polygon points="340.0,566.7 626.7,732.2 626.7,710.6 340.0,545.1" fill="#fff"/>
+<polygon points="655.3,715.6 626.7,732.2 626.7,710.6 655.3,694.0" fill="#fff"/>
+<polygon points="368.7,528.5 340.0,545.1 626.7,710.6 655.3,694.0" fill="#fff"/>
+<polygon points="273.9,604.9 560.5,770.4 560.5,748.7 273.9,583.3" fill="#fff"/>
+<polygon points="589.2,753.8 560.5,770.4 560.5,748.7 589.2,732.2" fill="#fff"/>
+<polygon points="302.5,566.7 273.9,583.3 560.5,748.7 589.2,732.2" fill="#fff"/>
+<polygon points="207.7,643.1 494.4,808.6 494.4,786.9 207.7,621.4" fill="#fff"/>
+<polygon points="523.0,792.0 494.4,808.6 494.4,786.9 523.0,770.4" fill="#fff"/>
+<polygon points="236.4,604.9 207.7,621.4 494.4,786.9 523.0,770.4" fill="#fff"/>
+<polygon points="182.6,701.2 190.4,705.6 190.4,683.7 182.6,679.3" fill="#f26a29"/>
+<polygon points="675.4,425.6 190.4,705.6 190.4,683.7 675.4,403.7" fill="#f26a29"/>
+<polygon points="667.7,399.2 182.6,679.3 190.4,683.7 675.4,403.7" fill="#f26a29"/>
+<polygon points="348.6,797.0 356.3,801.4 356.3,779.5 348.6,775.1" fill="#f26a29"/>
+<polygon points="841.4,521.4 356.3,801.4 356.3,779.5 841.4,499.5" fill="#f26a29"/>
+<polygon points="833.6,495.0 348.6,775.1 356.3,779.5 841.4,499.5" fill="#f26a29"/>
+</g>
+<g font-family="DejaVu Sans, Arial, sans-serif" font-size="19" stroke-width="1.5">
+<rect x="26" y="27" width="118" height="28" rx="3" fill="#fff" stroke="#000"/>
+<text x="34" y="47" fill="#000">IfcProject</text>
+<path d="M39,55 V81.0 H52" fill="none" stroke="#000"/>
+<rect x="52" y="67" width="87" height="28" rx="3" fill="#fff" stroke="#000"/>
+<text x="60" y="87" fill="#000">IfcSite</text>
+<path d="M65,95 V121.0 H78" fill="none" stroke="#000"/>
+<rect x="78" y="107" width="118" height="28" rx="3" fill="#fff" stroke="#000"/>
+<text x="86" y="127" fill="#000">IfcRailway</text>
+<path d="M91,135 V161.0 H104" fill="none" stroke="#000"/>
+<rect x="104" y="147" width="160" height="28" rx="3" fill="#fff" stroke="#000"/>
+<text x="112" y="167" fill="#000">IfcRailwayPart</text>
+<path d="M117,175 V201.0 H130" fill="none" stroke="#000"/>
+<rect x="130" y="187" width="87" height="28" rx="3" fill="#f26a29" stroke="#000"/>
+<text x="138" y="207" fill="#fff">IfcRail</text>
+<path d="M39,55 V241.0 H52" fill="none" stroke="#000" stroke-dasharray="4 4"/>
+<rect x="52" y="227" width="108" height="28" rx="3" fill="#fff" stroke="#000"/>
+<text x="60" y="247" fill="#000">IfcSystem</text>
+<path d="M39,55 V281.0 H52" fill="none" stroke="#000" stroke-dasharray="4 4"/>
+<rect x="52" y="267" width="87" height="28" rx="3" fill="#fff" stroke="#000"/>
+<text x="60" y="287" fill="#000">IfcZone</text>
+</g></svg>

@@ -1,0 +1,24 @@
+id: pragmaticbim:value/objecttype-railway-track
+code: OBJ-RAIL-TRACK
+description:
+  de: ObjectType für IfcBuildingElementProxy als Gleis-Proxy zur Planung und Prüfung von Gleisen im Projektumfeld.
+  en: ObjectType for IfcBuildingElementProxy as a railway-track proxy for planning and checking tracks around the project.
+  fr: ObjectType pour IfcBuildingElementProxy comme proxy de voie ferrée pour planifier et vérifier les voies autour du projet.
+  it: ObjectType per IfcBuildingElementProxy come proxy di binario per pianificare e verificare i binari attorno al progetto.
+name:
+  de: ObjectType Gleis
+  en: ObjectType railway track
+  fr: ObjectType voie ferrée
+  it: ObjectType binario
+norm_reference: IFC4
+status: active
+values:
+  de:
+  - Gleis
+  en:
+  - Railway track
+  fr:
+  - Voie ferrée
+  it:
+  - Binario
+year: 2026

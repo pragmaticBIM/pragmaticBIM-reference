@@ -1,0 +1,222 @@
+id: pragmaticbim:element/infrastructure-railway-track
+applicability:
+  de: (entity_ifc4_3=IfcRail AND PredefinedType=RAIL) OR (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType=Gleis) OR (entity_ifc2x3=IfcBuildingElementProxy AND ObjectType=Gleis)
+  en: (entity_ifc4_3=IfcRail AND PredefinedType=RAIL) OR (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType="Railway track") OR (entity_ifc2x3=IfcBuildingElementProxy AND
+    ObjectType="Railway track")
+  fr: (entity_ifc4_3=IfcRail AND PredefinedType=RAIL) OR (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType="Voie ferrée") OR (entity_ifc2x3=IfcBuildingElementProxy AND ObjectType="Voie
+    ferrée")
+  it: (entity_ifc4_3=IfcRail AND PredefinedType=RAIL) OR (entity_ifc4=IfcBuildingElementProxy AND PredefinedType=USERDEFINED AND ObjectType=Binario) OR (entity_ifc2x3=IfcBuildingElementProxy AND ObjectType=Binario)
+attributes:
+- datatype: IfcLabel
+  definition:
+    de: Bezeichnung des Gleises.
+    en: Railway track designation.
+    fr: Désignation de la voie ferrée.
+    it: Denominazione del binario.
+  ifc_versions:
+  - ifc2x3
+  - ifc4
+  - ifc4x3
+  is_applicability: false
+  name: Name
+  needed_for_workflows:
+  - pragmaticbim:workflow/des-track-planning
+  needed_in_phases:
+  - '31'
+  - '32'
+  - '33'
+  - '41'
+  - '51'
+  - '52'
+  - '53'
+  pset: null
+  sort_order: 1
+  status: active
+- allowed_values: pragmaticbim:value/predefinedtype-rail
+  datatype: IfcLabel
+  definition:
+    de: 'Art des Elements.
+
+
+      **Zulässige Werte**
+
+      - `RAIL` — Fahrschiene (IfcRail, IFC4.3)
+
+      - `USERDEFINED` — Proxy (IFC4); ObjectType präzisiert die Art'
+    en: 'Kind of element.
+
+
+      **Allowed values**
+
+      - `RAIL` — running rail (IfcRail, IFC4.3)
+
+      - `USERDEFINED` — proxy (IFC4); ObjectType specifies the kind'
+    fr: 'Nature de l''élément.
+
+
+      **Valeurs admises**
+
+      - `RAIL` — rail de roulement (IfcRail, IFC4.3)
+
+      - `USERDEFINED` — proxy (IFC4) ; ObjectType précise la nature'
+    it: 'Tipo dell''elemento.
+
+
+      **Valori ammessi**
+
+      - `RAIL` — rotaia di corsa (IfcRail, IFC4.3)
+
+      - `USERDEFINED` — proxy (IFC4); ObjectType precisa la natura'
+  ifc_versions:
+  - ifc4
+  - ifc4x3
+  is_applicability: true
+  name: PredefinedType
+  needed_for_workflows:
+  - pragmaticbim:workflow/des-track-planning
+  needed_in_phases:
+  - '31'
+  - '32'
+  - '33'
+  - '41'
+  - '51'
+  - '52'
+  - '53'
+  pset: null
+  sort_order: 2
+  status: active
+- allowed_values: pragmaticbim:value/objecttype-railway-track
+  datatype: IfcLabel
+  definition:
+    de: 'Art des Proxy-Elements (IFC2x3, IFC4).
+
+
+      **Zulässige Werte**
+
+      - `Gleis` — Gleis'
+    en: 'Kind of proxy element (IFC2x3, IFC4).
+
+
+      **Allowed values**
+
+      - `Railway track` — railway track'
+    fr: 'Nature de l''élément proxy (IFC2x3, IFC4).
+
+
+      **Valeurs admises**
+
+      - `Voie ferrée` — voie ferrée'
+    it: 'Tipo dell''elemento proxy (IFC2x3, IFC4).
+
+
+      **Valori ammessi**
+
+      - `Binario` — binario'
+  ifc_versions:
+  - ifc2x3
+  - ifc4
+  is_applicability: true
+  name: ObjectType
+  needed_for_workflows:
+  - pragmaticbim:workflow/des-track-planning
+  needed_in_phases:
+  - '31'
+  - '32'
+  - '33'
+  - '41'
+  - '51'
+  - '52'
+  - '53'
+  pset: null
+  sort_order: 3
+  status: active
+code: INF-RAIL-TRACK
+definition:
+  de: 'Macht bestehende und geplante Gleise im Projektumfeld sichtbar, damit Abstände und Lichtraum gegenüber dem Gebäude früh geprüft werden können.
+
+
+    **Beschreibung**
+
+    - Schienen eines Gleises entlang der Gleisachse, mit Schwellen und Schotterbett als Kontext.
+
+    - Dient der Planung und Abstandsprüfung, nicht der Ausführungsplanung des Oberbaus.
+
+
+    **Modellierungshinweis**
+
+    - In IFC4.3 jede Schiene als IfcRail mit PredefinedType = RAIL modellieren, in einem IfcRailwayPart (TRACK) unter IfcRailway.
+
+    - In IFC2x3 und IFC4 als vereinfachten Proxy-Körper modellieren; ObjectType = Gleis.
+
+    - Lage und Abmessungen gemäss Angaben der Bahninfrastrukturbetreiberin.
+
+    - Schwellen (IfcTrackElement) und Schotterbett (IfcCourse) nur vereinfacht, Fahrleitungen nicht modellieren.'
+  en: 'Makes existing and planned railway tracks around the project visible so that distances and clearance to the building can be checked early.
+
+
+    **Description**
+
+    - Rails of a track along its alignment, with sleepers and ballast bed as context.
+
+    - Used for planning and distance checks, not for detailed design of the permanent way.
+
+
+    **Modelling guidelines**
+
+    - In IFC4.3, model each rail as IfcRail with PredefinedType = RAIL, inside an IfcRailwayPart (TRACK) under IfcRailway.
+
+    - In IFC2x3 and IFC4, model as a simplified proxy body; ObjectType = Railway track.
+
+    - Position and dimensions according to data from the railway infrastructure manager.
+
+    - Model sleepers (IfcTrackElement) and ballast bed (IfcCourse) only in simplified form; do not model overhead lines.'
+  fr: 'Rend visibles les voies existantes et projetées autour du projet afin de vérifier tôt les distances et le gabarit par rapport au bâtiment.
+
+
+    **Description**
+
+    - Rails d''une voie le long de l''axe, avec traverses et lit de ballast comme contexte.
+
+    - Sert à la planification et au contrôle des distances, pas au projet d''exécution de la superstructure.
+
+
+    **Directives de modélisation**
+
+    - En IFC4.3, modéliser chaque rail comme IfcRail avec PredefinedType = RAIL, dans un IfcRailwayPart (TRACK) sous IfcRailway.
+
+    - En IFC2x3 et IFC4, modéliser comme corps proxy simplifié ; ObjectType = Voie ferrée.
+
+    - Position et dimensions selon les données du gestionnaire d''infrastructure.
+
+    - Traverses (IfcTrackElement) et lit de ballast (IfcCourse) seulement simplifiés, caténaire non modélisée.'
+  it: 'Rende visibili i binari esistenti e previsti attorno al progetto per verificare presto distanze e sagoma rispetto all''edificio.
+
+
+    **Descrizione**
+
+    - Rotaie di un binario lungo l''asse, con traversine e massicciata come contesto.
+
+    - Serve alla pianificazione e alla verifica delle distanze, non alla progettazione esecutiva della sovrastruttura.
+
+
+    **Direttive di modellazione**
+
+    - In IFC4.3 modellare ogni rotaia come IfcRail con PredefinedType = RAIL, in un IfcRailwayPart (TRACK) sotto IfcRailway.
+
+    - In IFC2x3 e IFC4 modellare come corpo proxy semplificato; ObjectType = Binario.
+
+    - Posizione e dimensioni secondo i dati del gestore dell''infrastruttura.
+
+    - Traversine (IfcTrackElement) e massicciata (IfcCourse) solo semplificate, linea di contatto non modellata.'
+entity_ifc2x3: IfcBuildingElementProxy
+entity_ifc4: IfcBuildingElementProxy
+entity_ifc4_3: IfcRail
+name:
+  de: Gleis
+  en: Railway track
+  fr: Voie ferrée
+  it: Binario
+needed_in_domain:
+- pragmaticbim:domain/infrastructure
+status: active
+picture_link: infrastructure-railway-track_infrastructure-railway-track.svg
