@@ -1,0 +1,24 @@
+id: pragmaticbim:value/predefinedtype-rail
+code: RAIL-TYPE
+description:
+  de: PredefinedType für IfcRail (IFC4.3) für die Schienen eines Gleises.
+  en: PredefinedType for IfcRail (IFC4.3) for the rails of a railway track.
+  fr: PredefinedType pour IfcRail (IFC4.3) pour les rails d'une voie ferrée.
+  it: PredefinedType per IfcRail (IFC4.3) per le rotaie di un binario.
+name:
+  de: Schienentyp
+  en: Rail type
+  fr: Type de rail
+  it: Tipo di rotaia
+norm_reference: IFC4.3
+status: active
+values:
+  de:
+  - RAIL
+  en:
+  - RAIL
+  fr:
+  - RAIL
+  it:
+  - RAIL
+year: 2026
