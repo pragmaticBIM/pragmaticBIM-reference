@@ -7,14 +7,10 @@ name:
   it: Fare colazione
   en: Having breakfast
 description:
-  de: Gäste frühstücken während ihres Aufenthalts. Das Angebot entscheidet über Gastraum, Wege und 
-    Betriebszeiten.
-  fr: Les hôtes prennent le petit-déjeuner pendant leur séjour. L'offre détermine la salle, les 
-    trajets et les horaires d'exploitation.
-  it: Gli ospiti fanno colazione durante il soggiorno. L'offerta determina sala, percorsi e orari di
-    esercizio.
-  en: Guests have breakfast during their stay. The provision determines dining space, travel, and 
-    operating hours.
+  de: Gäste frühstücken während ihres Aufenthalts. Der Umfang des Angebots entscheidet über Gastraum, Küchenfläche und Betriebszeiten.
+  fr: Les hôtes prennent le petit-déjeuner pendant leur séjour. L'étendue de l'offre détermine la salle, la surface de cuisine et les horaires d'exploitation.
+  it: Gli ospiti fanno colazione durante il soggiorno. L'ampiezza dell'offerta determina sala, superficie di cucina e orari di esercizio.
+  en: Guests have breakfast during their stay. The extent of the provision determines dining space, kitchen area, and operating hours.
 scope: use
 uses:
 - pragmaticbim:use/beherbergung
@@ -24,35 +20,77 @@ status: active
 jurisdiction:
 - general
 options:
-- id: pragmaticbim:scenario-option/fruehstuecken-restaurant
+- id: pragmaticbim:scenario-option/fruehstuecken-basic-buffet
+  legacy_ids:
+  - pragmaticbim:scenario-option/fruehstuecken-cafeteria
   sort_order: 1
   name:
-    de: Frühstücksrestaurant
-    fr: Restaurant du petit-déjeuner
-    it: Ristorante per la colazione
-    en: Breakfast restaurant
-  adds:
-  - pragmaticbim:room-type/restaurant
-  room_relationships:
-  - from_room_type: pragmaticbim:room-type/semi-public-circulation
-    to_room_type: pragmaticbim:room-type/restaurant
-- id: pragmaticbim:scenario-option/fruehstuecken-cafeteria
-  sort_order: 2
-  name:
-    de: Cafeteria
-    fr: Cafétéria
-    it: Caffetteria
-    en: Cafeteria
+    de: Einfaches Buffet
+    fr: Buffet simple
+    it: Buffet semplice
+    en: Basic buffet
   adds:
   - pragmaticbim:room-type/cafeteria
+  - pragmaticbim:room-type/commercial-kitchen
+  - pragmaticbim:room-type/cold-storage
   room_relationships:
   - from_room_type: pragmaticbim:room-type/semi-public-circulation
     to_room_type: pragmaticbim:room-type/cafeteria
-- id: pragmaticbim:scenario-option/fruehstuecken-external
+  - from_room_type: pragmaticbim:room-type/cafeteria
+    to_room_type: pragmaticbim:room-type/commercial-kitchen
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/cold-storage
+- id: pragmaticbim:scenario-option/fruehstuecken-full-buffet
+  legacy_ids:
+  - pragmaticbim:scenario-option/fruehstuecken-restaurant
+  sort_order: 2
+  name:
+    de: Warmes und kaltes Buffet
+    fr: Buffet chaud et froid
+    it: Buffet caldo e freddo
+    en: Hot and cold buffet
+  adds:
+  - pragmaticbim:room-type/cafeteria
+  - pragmaticbim:room-type/commercial-kitchen
+  - pragmaticbim:room-type/dishwashing-area
+  - pragmaticbim:room-type/cold-storage
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/cafeteria
+  - from_room_type: pragmaticbim:room-type/cafeteria
+    to_room_type: pragmaticbim:room-type/commercial-kitchen
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/dishwashing-area
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/cold-storage
+- id: pragmaticbim:scenario-option/fruehstuecken-table-service
   sort_order: 3
   name:
-    de: Externes Angebot
-    fr: Offre externe
-    it: Offerta esterna
-    en: External provision
+    de: Bedienung am Tisch
+    fr: Service à table
+    it: Servizio al tavolo
+    en: Table service
+  adds:
+  - pragmaticbim:room-type/restaurant
+  - pragmaticbim:room-type/commercial-kitchen
+  - pragmaticbim:room-type/dishwashing-area
+  - pragmaticbim:room-type/cold-storage
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/restaurant
+  - from_room_type: pragmaticbim:room-type/restaurant
+    to_room_type: pragmaticbim:room-type/commercial-kitchen
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/dishwashing-area
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/cold-storage
+- id: pragmaticbim:scenario-option/fruehstuecken-none-or-external
+  legacy_ids:
+  - pragmaticbim:scenario-option/fruehstuecken-external
+  sort_order: 4
+  name:
+    de: Kein oder externes Angebot
+    fr: Aucune offre ou offre externe
+    it: Nessuna offerta o offerta esterna
+    en: None or external provision
   exclusive: true

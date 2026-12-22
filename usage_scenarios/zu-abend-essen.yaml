@@ -1,0 +1,72 @@
+id: pragmaticbim:usage-scenario/zu-abend-essen
+code: US-BH-07
+sort_order: 6
+name:
+  de: Zu Abend essen
+  fr: Dîner
+  it: Cenare
+  en: Having dinner
+description:
+  de: Gäste essen am Abend im Haus oder in der Umgebung. Der Umfang des Angebots entscheidet über Gastraum, Küchenfläche und Personal am Abend.
+  fr: Les hôtes dînent dans l'établissement ou dans les environs. L'étendue de l'offre détermine la salle, la surface de cuisine et le personnel en soirée.
+  it: Gli ospiti cenano nella struttura o nei dintorni. L'ampiezza dell'offerta determina sala, superficie di cucina e personale serale.
+  en: Guests have dinner in the house or nearby. The extent of the provision determines dining space, kitchen area, and evening staffing.
+scope: use
+uses:
+- pragmaticbim:use/beherbergung
+tags:
+- verpflegung
+status: active
+jurisdiction:
+- general
+options:
+- id: pragmaticbim:scenario-option/zu-abend-essen-set-menu
+  sort_order: 1
+  name:
+    de: Ein Menü (Halbpension)
+    fr: Menu unique (demi-pension)
+    it: Menu unico (mezza pensione)
+    en: Set menu (half board)
+  adds:
+  - pragmaticbim:room-type/cafeteria
+  - pragmaticbim:room-type/commercial-kitchen
+  - pragmaticbim:room-type/dishwashing-area
+  - pragmaticbim:room-type/cold-storage
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/cafeteria
+  - from_room_type: pragmaticbim:room-type/cafeteria
+    to_room_type: pragmaticbim:room-type/commercial-kitchen
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/dishwashing-area
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/cold-storage
+- id: pragmaticbim:scenario-option/zu-abend-essen-a-la-carte
+  sort_order: 2
+  name:
+    de: À la carte
+    fr: À la carte
+    it: À la carte
+    en: À la carte
+  adds:
+  - pragmaticbim:room-type/restaurant
+  - pragmaticbim:room-type/commercial-kitchen
+  - pragmaticbim:room-type/dishwashing-area
+  - pragmaticbim:room-type/cold-storage
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/restaurant
+  - from_room_type: pragmaticbim:room-type/restaurant
+    to_room_type: pragmaticbim:room-type/commercial-kitchen
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/dishwashing-area
+  - from_room_type: pragmaticbim:room-type/commercial-kitchen
+    to_room_type: pragmaticbim:room-type/cold-storage
+- id: pragmaticbim:scenario-option/zu-abend-essen-none-or-external
+  sort_order: 3
+  name:
+    de: Kein oder externes Angebot
+    fr: Aucune offre ou offre externe
+    it: Nessuna offerta o offerta esterna
+    en: None or external provision
+  exclusive: true

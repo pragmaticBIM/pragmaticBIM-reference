@@ -1,0 +1,66 @@
+id: pragmaticbim:usage-scenario/kinder-spielen-lassen
+code: US-BH-08
+sort_order: 7
+name:
+  de: Kinder spielen lassen
+  fr: Laisser jouer les enfants
+  it: Far giocare i bambini
+  en: Letting children play
+description:
+  de: Kinder spielen während des Aufenthalts, auch bei schlechtem Wetter. Das Angebot entscheidet über Fläche, Lärm und Aufsicht.
+  fr: Les enfants jouent pendant le séjour, même par mauvais temps. L'offre détermine la surface, le bruit et la surveillance.
+  it: I bambini giocano durante il soggiorno, anche con il brutto tempo. L'offerta determina superficie, rumore e sorveglianza.
+  en: Children play during the stay, even in bad weather. The provision determines area, noise, and supervision.
+scope: use
+uses:
+- pragmaticbim:use/beherbergung
+tags:
+- freizeit
+status: active
+jurisdiction:
+- general
+options:
+- id: pragmaticbim:scenario-option/kinder-spielen-lassen-small
+  sort_order: 1
+  name:
+    de: Kleiner Spielraum
+    fr: Petite salle de jeux
+    it: Piccola sala giochi
+    en: Small playroom
+  adds:
+  - pragmaticbim:room-type/children-s-playroom
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/children-s-playroom
+- id: pragmaticbim:scenario-option/kinder-spielen-lassen-themed
+  sort_order: 2
+  name:
+    de: Themen-Spielwelt
+    fr: Univers de jeu thématique
+    it: Mondo giochi a tema
+    en: Themed play world
+  adds:
+  - pragmaticbim:room-type/children-s-playroom
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/semi-public-circulation
+    to_room_type: pragmaticbim:room-type/children-s-playroom
+- id: pragmaticbim:scenario-option/kinder-spielen-lassen-outdoor
+  sort_order: 3
+  name:
+    de: Spielplatz im Freien
+    fr: Place de jeux en plein air
+    it: Parco giochi all'aperto
+    en: Outdoor playground
+  adds:
+  - pragmaticbim:room-type/playground
+  room_relationships:
+  - from_room_type: pragmaticbim:room-type/lobby
+    to_room_type: pragmaticbim:room-type/playground
+- id: pragmaticbim:scenario-option/kinder-spielen-lassen-none
+  sort_order: 4
+  name:
+    de: Kein Spielangebot
+    fr: Aucune offre de jeu
+    it: Nessuna offerta di gioco
+    en: No play provision
+  exclusive: true
