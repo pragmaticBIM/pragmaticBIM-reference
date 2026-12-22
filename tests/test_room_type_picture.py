@@ -160,6 +160,18 @@ def test_room_type_without_equipment_still_gets_a_picture(tmp_path) -> None:
     ET.fromstring(written["plan_svg"].read_text(encoding="utf-8"))
 
 
+def test_ski_storage_room_places_lockers_with_clear_area() -> None:
+    picture = generate_room_type_picture(
+        "ski-storage-room", "pragmaticbim:room-type-configuration/ski-storage-room-lockers"
+    )
+    lockers = [i for i in picture.layout.items if i.component_id == "pragmaticbim:component/ski-locker"]
+    assert picture.unplaced == [] and picture.result.issues == []
+    assert len(lockers) > 1
+    for locker in lockers:
+        assert (locker.frame.width, locker.frame.depth) == pytest.approx((0.6, 0.6))
+        assert [zone.area for zone in locker.clearances] == pytest.approx([0.6 * 1.2])
+
+
 def test_runner_rejects_unknown_room_type(tmp_path, capsys) -> None:
     assert runner.main(["--only-room-type", "gibt-es-nicht", "--output-dir", str(tmp_path)]) == 1
     assert "No room type" in capsys.readouterr().err
