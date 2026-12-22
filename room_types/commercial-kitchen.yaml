@@ -19,6 +19,11 @@ status: active
 configurations:
 - id: pragmaticbim:room-type-configuration/commercial-kitchen-default
   sort_order: 1
+  name:
+    de: Standard
+    fr: Standard
+    it: Standard
+    en: Standard
   attribute_presets:
   - element: pragmaticbim:element/spaces-interior
     name: PredefinedType
@@ -207,6 +212,213 @@ configurations:
     quantity: 1
     status: active
   - id: pragmaticbim:room-type-opening/commercial-kitchen-default-fenster
+    sort_order: 2
+    function: daylight
+    components:
+    - pragmaticbim:component/window
+    connects_to:
+      exterior: true
+    quantity:
+      min: 0
+      default: 1
+    fallback: mechanical_ventilation
+    status: active
+  status: active
+- id: pragmaticbim:room-type-configuration/commercial-kitchen-small
+  sort_order: 2
+  name:
+    de: Klein
+    fr: Petite
+    it: Piccola
+    en: Small
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Gewerbeküche
+      fr: Cuisine professionnelle
+      it: Cucina professionale
+      en: Commercial kitchen
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: HNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 25
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Plattenbelag
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Plattenbelag
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Gipskarton-Decke
+      fr: Gypsum board ceiling
+      it: Gypsum board ceiling
+      en: Gypsum board ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Workshop
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Eingeschränkt
+      fr: Restreint
+      it: Ristretto
+      en: Restricted
+  - element: pragmaticbim:element/spaces-interior
+    name: WinterTemperatureMin
+    pset: ePset_SpaceRequirement
+    value: 18
+  - element: pragmaticbim:element/spaces-interior
+    name: WinterTemperatureMax
+    pset: ePset_SpaceRequirement
+    value: 24
+  - element: pragmaticbim:element/spaces-interior
+    name: SummerTemperatureMin
+    pset: ePset_SpaceRequirement
+    value: 20
+  - element: pragmaticbim:element/spaces-interior
+    name: SummerTemperatureMax
+    pset: ePset_SpaceRequirement
+    value: 28
+  - element: pragmaticbim:element/spaces-interior
+    name: RequiredIlluminance
+    pset: ePset_SpaceRequirement
+    value: 500
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 2
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 10
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: stark
+      fr: forte
+      it: forte
+      en: high
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
+  equipment:
+  - id: pragmaticbim:room-type-equipment/commercial-kitchen-small-kuechenzeile
+    sort_order: 1
+    function: kitchen
+    components:
+    - pragmaticbim:component/kitchen-single-row
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/commercial-kitchen-small-arbeitstisch
+    sort_order: 2
+    function: working
+    components:
+    - pragmaticbim:component/table-work
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 15
+    status: active
+  - id: pragmaticbim:room-type-equipment/commercial-kitchen-small-handwaschbecken
+    sort_order: 3
+    function: washbasin
+    components:
+    - pragmaticbim:component/washbasin
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/commercial-kitchen-small-regal
+    sort_order: 4
+    function: storage
+    components:
+    - pragmaticbim:component/shelf
+    quantity:
+      min: 1
+      max: 2
+      default: 1
+    status: active
+  - id: pragmaticbim:room-type-equipment/commercial-kitchen-small-steckdose
+    sort_order: 5
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+    - pragmaticbim:requirement/power-outlet-kitchen
+    - pragmaticbim:requirement/power-outlet-washbasin-height
+  - id: pragmaticbim:room-type-equipment/commercial-kitchen-small-lichtschalter
+    sort_order: 6
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
+  openings:
+  - id: pragmaticbim:room-type-opening/commercial-kitchen-small-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-double-interior
+    connects_to:
+      room_types:
+      - pragmaticbim:room-type/restaurant
+      - pragmaticbim:room-type/cafeteria
+      - pragmaticbim:room-type/food-court
+      - pragmaticbim:room-type/corridor
+    quantity: 1
+    status: active
+  - id: pragmaticbim:room-type-opening/commercial-kitchen-small-fenster
     sort_order: 2
     function: daylight
     components:

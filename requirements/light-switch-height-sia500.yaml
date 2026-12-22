@@ -31,6 +31,7 @@ subject:
   - pragmaticbim:room-type/changing-room
   - pragmaticbim:room-type/chemical-store
   - pragmaticbim:room-type/chemical-waste-room
+  - pragmaticbim:room-type/children-s-playroom
   - pragmaticbim:room-type/children-s-room
   - pragmaticbim:room-type/chiller-room
   - pragmaticbim:room-type/classroom
