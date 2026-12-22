@@ -1,0 +1,307 @@
+id: pragmaticbim:room-type/ski-storage-room
+code: RT-ST-13
+sort_order: 167
+name:
+  de: Skiraum
+  fr: Local à skis
+  it: Deposito sci
+  en: Ski storage room
+definition:
+  de: Raum zum Abstellen von Ski, Stöcken und Skischuhen, offen oder mit Skischränken.
+  fr: Local pour déposer skis, bâtons et chaussures de ski, ouvert ou équipé de casiers à skis.
+  it: Locale per depositare sci, bastoncini e scarponi, aperto o con armadietti per sci.
+  en: Room for storing skis, poles and ski boots, either open or with ski lockers.
+room_type_kind: room
+room_name: RN-10-10-09
+activity: S-STO-GEN
+default_scope: building
+status: active
+configurations:
+- id: pragmaticbim:room-type-configuration/ski-storage-room-default
+  sort_order: 1
+  name:
+    de: Offen
+    fr: Ouvert
+    it: Aperto
+    en: Open
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Skiraum
+      fr: Local à skis
+      it: Deposito sci
+      en: Ski storage room
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: NNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 15
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Plattenbelag
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Anstrich
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Gipskarton-Decke
+      fr: Gypsum board ceiling
+      it: Gypsum board ceiling
+      en: Gypsum board ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Residential (Night)
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Eingeschränkt
+      fr: Restreint
+      it: Ristretto
+      en: Restricted
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 2
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 1
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: klein
+      fr: faible
+      it: debole
+      en: low
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
+  equipment:
+  - id: pragmaticbim:room-type-equipment/ski-storage-room-default-steckdose
+    sort_order: 1
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+  - id: pragmaticbim:room-type-equipment/ski-storage-room-default-lichtschalter
+    sort_order: 2
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
+  openings:
+  - id: pragmaticbim:room-type-opening/ski-storage-room-default-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
+    connects_to:
+      room_types:
+      - pragmaticbim:room-type/corridor
+      - pragmaticbim:room-type/lobby
+      - pragmaticbim:room-type/vestibule
+    quantity: 1
+    status: active
+  status: active
+- id: pragmaticbim:room-type-configuration/ski-storage-room-lockers
+  sort_order: 2
+  name:
+    de: Mit Schränken
+    fr: Avec casiers
+    it: Con armadietti
+    en: With lockers
+  attribute_presets:
+  - element: pragmaticbim:element/spaces-interior
+    name: PredefinedType
+    value: SPACE
+  - element: pragmaticbim:element/spaces-interior
+    name: IsExternal
+    pset: Pset_SpaceCommon
+    value: false
+  - element: pragmaticbim:element/spaces-interior
+    name: LongName
+    value:
+      de: Skiraum
+      fr: Local à skis
+      it: Deposito sci
+      en: Ski storage room
+  - element: pragmaticbim:element/spaces-interior
+    name: Reference
+    pset: Pset_SpaceCommon
+    value: NNF
+  - element: pragmaticbim:element/spaces-interior
+    name: NetPlannedArea
+    pset: ePset_SpaceRequirement
+    value: 15
+  - element: pragmaticbim:element/spaces-interior
+    name: FloorCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Plattenbelag
+  - element: pragmaticbim:element/spaces-interior
+    name: WallCovering
+    pset: Pset_SpaceCoveringRequirements
+    value: Anstrich
+  - element: pragmaticbim:element/spaces-interior
+    name: CeilingCovering
+    pset: Pset_SpaceCoveringRequirements
+    value:
+      de: Gipskarton-Decke
+      fr: Gypsum board ceiling
+      it: Gypsum board ceiling
+      en: Gypsum board ceiling
+  - element: pragmaticbim:element/spaces-interior
+    name: VibrationRequirements
+    pset: ePset_SpaceRequirement
+    value: ISO Residential (Night)
+  - element: pragmaticbim:element/spaces-interior
+    name: InteriorOrExteriorSpace
+    value: INTERNAL
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignAreaLoad
+    pset: ePset_SpaceRequirement
+    value: 5.0
+  - element: pragmaticbim:element/spaces-interior
+    name: DesignPointLoad
+    pset: ePset_SpaceRequirement
+    value: 4.0
+  - element: pragmaticbim:element/spaces-interior
+    name: SecurityLevel
+    pset: ePset_Space
+    value:
+      de: Eingeschränkt
+      fr: Restreint
+      it: Ristretto
+      en: Restricted
+  - element: pragmaticbim:element/spaces-interior
+    name: PeakOccupancy
+    pset: ePset_SpaceRequirement
+    value: 2
+  - element: pragmaticbim:element/spaces-interior
+    name: DailyOperatingHours
+    pset: ePset_SpaceRequirement
+    value: 1
+  - element: pragmaticbim:element/spaces-interior
+    name: OutdoorAirFlowRate
+    pset: ePset_SpaceRequirement
+    value: 60
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseLoad
+    pset: ePset_Space
+    value:
+      de: klein
+      fr: faible
+      it: debole
+      en: low
+  - element: pragmaticbim:element/spaces-interior
+    name: NoiseSensitivity
+    pset: ePset_Space
+    value:
+      de: gering
+      fr: faible
+      it: bassa
+      en: low
+  equipment:
+  - id: pragmaticbim:room-type-equipment/ski-storage-room-lockers-skischraenke
+    sort_order: 1
+    function: lockers
+    components:
+    - pragmaticbim:component/ski-locker
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 2
+    comment: Anzahl aus der Raumfläche.
+    status: active
+  - id: pragmaticbim:room-type-equipment/ski-storage-room-lockers-steckdose
+    sort_order: 2
+    function: power_outlet
+    components:
+    - pragmaticbim:component/socket-outlet
+    quantity:
+      min: 1
+      per:
+        quantity: net_floor_area
+        divisor: 10
+    comment: Anzahl aus der Raumfläche.
+    status: active
+    requirements:
+    - pragmaticbim:requirement/power-outlet-height
+    - pragmaticbim:requirement/power-outlet-door-clear
+  - id: pragmaticbim:room-type-equipment/ski-storage-room-lockers-lichtschalter
+    sort_order: 3
+    function: light_switch
+    components:
+    - pragmaticbim:component/light-switch
+    quantity: 1
+    status: active
+    requirements:
+    - pragmaticbim:requirement/light-switch-door
+    - pragmaticbim:requirement/light-switch-height-sia500
+  openings:
+  - id: pragmaticbim:room-type-opening/ski-storage-room-lockers-zugang
+    sort_order: 1
+    function: access
+    components:
+    - pragmaticbim:component/door-swing-interior
+    - pragmaticbim:component/door-double-interior
+    connects_to:
+      room_types:
+      - pragmaticbim:room-type/corridor
+      - pragmaticbim:room-type/lobby
+      - pragmaticbim:room-type/vestibule
+    quantity: 1
+    status: active
+  status: active

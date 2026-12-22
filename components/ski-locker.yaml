@@ -1,0 +1,58 @@
+id: pragmaticbim:component/ski-locker
+code: CMP-STO-07
+sort_order: 85
+name:
+  de: Skischrank
+  fr: Casier à skis
+  it: Armadietto per sci
+  en: Ski locker
+definition:
+  de: Abschliessbarer Schrank für Ski, Stöcke und Skischuhe im Skiraum.
+  fr: Casier verrouillable pour skis, bâtons et chaussures de ski dans le local à skis.
+  it: Armadietto chiudibile per sci, bastoncini e scarponi nel deposito sci.
+  en: Lockable cabinet for skis, poles and ski boots in the ski storage room.
+element: pragmaticbim:element/architecture-built-in-furniture
+predefined_type: USERDEFINED
+object_type:
+  de: Einbaumöbel
+  fr: Mobilier intégré
+  it: Arredo fisso
+  en: Built-in furniture
+category: storage
+placement:
+  host: wall_face
+  edge_kinds:
+  - interior
+  - party_wall
+  - exterior
+parameters:
+  width:
+    default: 0.6
+    min: 0.6
+    max: 0.6
+    unit: m
+  depth:
+    default: 0.6
+    min: 0.6
+    max: 0.6
+    unit: m
+  height:
+    default: 2.0
+    min: 1.8
+    max: 2.2
+    unit: m
+clearances:
+- name:
+    de: Freifläche
+    fr: Aire libre
+    it: Area libera
+    en: Clear area
+  side: front
+  width: width
+  depth: 1.2
+representation:
+  body: box
+  plan_symbol: ski_locker
+picture_link: ski-locker-plan.svg
+attachment_link: ski-locker.ifc
+status: active

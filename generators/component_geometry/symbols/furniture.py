@@ -135,6 +135,18 @@ class LockersRecipe(BoxCabinetRecipe):
         return paths
 
 
+class SkiLockerRecipe(BoxCabinetRecipe):
+    """One compartment with a single door leaf at the front."""
+
+    def plan(self, ctx: GeometryContext) -> list[SvgPath]:
+        w, d = ctx.width, ctx.depth
+        return [
+            svg_mod.footprint_rect(w, d, fill="#dde5ee"),
+            svg_mod.line(0.0, d - 0.03, w, d - 0.03, stroke="#1a1a1a", stroke_width=0.008),
+            svg_mod.circle(w * 0.85, d - 0.08, 0.02, fill="none", stroke="#1a1a1a", stroke_width=0.008),
+        ]
+
+
 class PalletRackRecipe(BoxCabinetRecipe):
     def plan(self, ctx: GeometryContext) -> list[SvgPath]:
         w, d = ctx.width, ctx.depth
@@ -228,6 +240,7 @@ FURNITURE_RECIPES = {
     "wardrobe": WardrobeRecipe(),
     "filing_cabinet": FilingCabinetRecipe(),
     "lockers": LockersRecipe(),
+    "ski_locker": SkiLockerRecipe(),
     "pallet_rack": PalletRackRecipe(),
     "bench": BenchRecipe(),
     "chair_row": ChairRowRecipe(),
