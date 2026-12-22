@@ -129,6 +129,7 @@ subject:
   - pragmaticbim:room-type/server-room
   - pragmaticbim:room-type/shared-compost
   - pragmaticbim:room-type/shower-room
+  - pragmaticbim:room-type/ski-storage-room
   - pragmaticbim:room-type/spectator-stand
   - pragmaticbim:room-type/sports-hall
   - pragmaticbim:room-type/sprinkler-room
